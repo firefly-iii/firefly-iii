@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.14 - 2026-11-19
+
+### Fixed
+
+- [Issue 13321](https://github.com/firefly-iii/firefly-iii/issues/13321) (User group rename routine will hit a query violation) reported by @Tealk
+
 ## v6.7.13 - 2026-11-29
 
 <!-- summary: Minor fixes from the previous release. -->

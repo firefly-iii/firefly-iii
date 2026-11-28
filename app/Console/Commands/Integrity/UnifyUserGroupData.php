@@ -118,6 +118,21 @@ final class UnifyUserGroupData extends Command
         }
     }
 
+    private function findUniqueName(string $name): string
+    {
+        Log::debug(sprintf('Finding unique name for user "%s"', $name));
+        $originalName = $name;
+        $index        = 1;
+        while (UserGroup::query()->where('title', $name)->exists()) {
+            $name = sprintf('%s-%d', $originalName, $index);
+            ++$index;
+            Log::debug(sprintf('Name "%s" already exists, trying "%s"', $originalName, $name));
+        }
+        Log::debug(sprintf('Final name is "%s"', $name));
+
+        return $name;
+    }
+
     private function prepUser(User $user): void
     {
         $userGroup = $user->userGroup;
@@ -150,17 +165,17 @@ final class UnifyUserGroupData extends Command
 
     private function renamePrimaryUserGroup(User $user): void
     {
+        Log::debug(sprintf('Renaming primary group for user "%s"', $user->email));
         $userGroup   = $user->userGroup;
         $userGroupId = (int) $userGroup->id;
         // find other groups with the same title:
         $otherGroups = UserGroup::query()->where('id', '!=', $userGroupId)->where('title', $user->email)->get();
 
         /**
-         * @var int       $index
          * @var UserGroup $otherGroup
          */
-        foreach ($otherGroups as $index => $otherGroup) {
-            $otherGroup->title = sprintf('%s-%d', $user->email, $index);
+        foreach ($otherGroups as $otherGroup) {
+            $otherGroup->title = $this->findUniqueName($user->email);
             $otherGroup->save();
             Log::debug(sprintf('Temporarily renaming group #%d to "%s"', $otherGroup->id, $otherGroup->title));
         }
