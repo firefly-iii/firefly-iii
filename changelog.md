@@ -3,7 +3,13 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
-## v6.7.14 - 2026-11-19
+## v6.7.15 - 2026-11-30
+
+### Fixed
+
+- Restore notifications-settings on the preferences page.
+
+## v6.7.14 - 2026-11-29
 
 ### Fixed
 
