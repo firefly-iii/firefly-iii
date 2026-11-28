@@ -7,7 +7,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- #13321
+- [Issue 13321](https://github.com/firefly-iii/firefly-iii/issues/13321) (User group rename routine will hit a query violation) reported by @Tealk
 
 ## v6.7.13 - 2026-11-29
 
