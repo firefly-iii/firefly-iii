@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import Get from "../api/model/transaction/get.js";
 import { Chart, LinearScale } from "chart.js";
 import { Flow, SankeyController } from "chartjs-chart-sankey";
+import formatMoney from '../util/format-money.js';
 
 export default class {
     start = null;
@@ -117,6 +118,17 @@ export default class {
                 datasets: [],
             },
             options: {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function (tooltipItem) {
+                                "use strict";
+                                // let flow = context.dataset.data[context.dataIndex];
+                                return tooltipItem.raw.from + " → " + tooltipItem.raw.to + ": " + formatMoney(tooltipItem.raw.flow, tooltipItem.raw.currency_code);
+                            }
+                        }
+                    }
+                },
                 nodeMinSize: 8,
                 animations: false,
                 nodeLabels: {
@@ -151,7 +163,8 @@ export default class {
         for (let i in this.processedData.amounts) {
             if (Object.hasOwn(this.processedData.amounts, i)) {
                 let amount = this.processedData.amounts[i];
-                dataSet.data.push({ from: amount.from, to: amount.to, flow: amount.amount });
+                // console.log(amount);
+                dataSet.data.push({ from: amount.from, to: amount.to, flow: amount.amount,currency_code: amount.currency_code });
             }
         }
         options.data.datasets.push(dataSet);
@@ -293,6 +306,7 @@ export default class {
                 amount: 0,
                 type: "from-all",
                 id: budgetId,
+                currency_code: currencyCode,
             };
         }
         this.processedData.amounts[flowKey].amount += amount;
@@ -308,6 +322,7 @@ export default class {
                 amount: 0,
                 type: "from-budget",
                 id: categoryId,
+                currency_code: currencyCode,
             };
         }
         // console.log('Add expense to flow "'+flowKey+'"');
@@ -324,6 +339,7 @@ export default class {
                 amount: 0,
                 type: "from-category",
                 id: accountId,
+                currency_code: currencyCode,
             };
         }
         this.processedData.amounts[flowKey].amount += amount;
@@ -357,6 +373,7 @@ export default class {
                 amount: 0,
                 type: "to-category",
                 id: accountId,
+                currency_code: currencyCode,
             };
         }
         this.processedData.amounts[flowKey].amount += amount;
@@ -371,6 +388,7 @@ export default class {
                 amount: 0,
                 type: "to-expense",
                 id: categoryId,
+                currency_code: currencyCode,
             };
         }
         this.processedData.amounts[flowKey].amount += amount;
