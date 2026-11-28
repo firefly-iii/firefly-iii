@@ -30,8 +30,8 @@ use FireflyIII\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Log;
-use SensitiveParameter;
 use Override;
+use SensitiveParameter;
 
 /**
  * Class CLIToken

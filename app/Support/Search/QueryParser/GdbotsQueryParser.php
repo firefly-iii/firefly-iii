@@ -30,9 +30,9 @@ use Gdbots\QueryParser\Node as GdbotsNode;
 use Gdbots\QueryParser\QueryParser as BaseQueryParser;
 use Illuminate\Support\Facades\Log;
 use LogicException;
+use Override;
 use Safe\Exceptions\FilesystemException;
 use TypeError;
-use Override;
 
 use function Safe\fwrite;
 

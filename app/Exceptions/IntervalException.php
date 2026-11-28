@@ -26,8 +26,8 @@ namespace FireflyIII\Exceptions;
 
 use Exception;
 use FireflyIII\Support\Calendar\Periodicity;
-use Throwable;
 use Override;
+use Throwable;
 
 /**
  * Class IntervalException

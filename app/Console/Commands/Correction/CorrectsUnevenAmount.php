@@ -36,9 +36,9 @@ use FireflyIII\Support\Models\AccountBalanceCalculator;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 use stdClass;
 use ValueError;
-use Override;
 
 final class CorrectsUnevenAmount extends Command
 {

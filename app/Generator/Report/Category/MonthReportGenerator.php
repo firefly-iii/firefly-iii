@@ -30,8 +30,8 @@ use FireflyIII\Generator\Report\ReportGeneratorInterface;
 use FireflyIII\Helpers\Collector\GroupCollectorInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
-use Throwable;
 use Override;
+use Throwable;
 
 /**
  * Class MonthReportGenerator.

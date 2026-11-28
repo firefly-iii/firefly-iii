@@ -36,8 +36,8 @@ use FireflyIII\Support\Facades\Amount;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
-use Symfony\Component\Console\Command\Command as CommandAlias;
 use Override;
+use Symfony\Component\Console\Command\Command as CommandAlias;
 
 final class CorrectsCurrencies extends Command
 {

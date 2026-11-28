@@ -28,8 +28,8 @@ use Carbon\Carbon;
 use FireflyIII\Support\System\GeneratesInstallationId;
 use FireflyIII\Support\System\IsOldVersion;
 use Illuminate\Console\Command;
-use Random\RandomException;
 use Override;
+use Random\RandomException;
 
 final class OutputsInstructions extends Command
 {

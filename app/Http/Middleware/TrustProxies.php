@@ -24,8 +24,8 @@ declare(strict_types=1);
 namespace FireflyIII\Http\Middleware;
 
 use Illuminate\Http\Middleware\TrustProxies as Middleware;
-use Symfony\Component\HttpFoundation\Request;
 use Override;
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Class TrustProxies

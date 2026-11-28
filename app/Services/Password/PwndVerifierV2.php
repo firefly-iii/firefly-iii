@@ -27,8 +27,8 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Exception\RequestException;
 use Illuminate\Support\Facades\Log;
-use SensitiveParameter;
 use Override;
+use SensitiveParameter;
 
 /**
  * Class PwndVerifierV2.

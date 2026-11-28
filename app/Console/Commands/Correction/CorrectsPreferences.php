@@ -27,8 +27,8 @@ namespace FireflyIII\Console\Commands\Correction;
 use FireflyIII\Models\Preference;
 use FireflyIII\User;
 use Illuminate\Console\Command;
-use Symfony\Component\Console\Command\Command as CommandAlias;
 use Override;
+use Symfony\Component\Console\Command\Command as CommandAlias;
 
 final class CorrectsPreferences extends Command
 {

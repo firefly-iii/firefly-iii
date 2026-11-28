@@ -24,9 +24,9 @@ declare(strict_types=1);
 
 namespace FireflyIII\TransactionRules\Expressions;
 
+use Override;
 use Symfony\Component\ExpressionLanguage\ExpressionFunction;
 use Symfony\Component\ExpressionLanguage\ExpressionFunctionProviderInterface;
-use Override;
 
 /**
  * @SuppressWarnings("PHPMD.UnusedFormalParameter")

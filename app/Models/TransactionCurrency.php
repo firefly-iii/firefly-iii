@@ -33,8 +33,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Log;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Override;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 final class TransactionCurrency extends Model
 {

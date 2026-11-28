@@ -52,8 +52,8 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use LogicException;
-use TypeError;
 use Override;
+use TypeError;
 
 /**
  * Class OperatorQuerySearch

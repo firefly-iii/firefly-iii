@@ -27,8 +27,8 @@ namespace FireflyIII\Console\Commands\System;
 use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
-use Symfony\Component\Console\Command\Command as CommandAlias;
 use Override;
+use Symfony\Component\Console\Command\Command as CommandAlias;
 
 final class CallsLaravelPassportKeys extends Command
 {

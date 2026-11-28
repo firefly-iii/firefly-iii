@@ -26,9 +26,9 @@ namespace FireflyIII\Support\Search\QueryParser;
 
 use Illuminate\Support\Facades\Log;
 use LogicException;
+use Override;
 use Safe\Exceptions\PcreException;
 use SensitiveParameter;
-use Override;
 
 use function Safe\mb_convert_encoding;
 use function Safe\preg_split;

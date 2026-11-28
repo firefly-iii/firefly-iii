@@ -26,8 +26,8 @@ namespace FireflyIII\Support\Binder;
 use FireflyIII\Models\Account;
 use FireflyIII\User;
 use Illuminate\Routing\Route;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Override;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Class UserGroupAccount.
