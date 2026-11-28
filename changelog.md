@@ -9,9 +9,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- #13296
-- #13310
-- #13314
+- [Issue 13296](https://github.com/firefly-iii/firefly-iii/issues/13296) (API: all past transactions returned when querying a tag currently without transactions) reported by @pvieira84
+- [Issue 13310](https://github.com/firefly-iii/firefly-iii/issues/13310) (Missing localisation? default_group_title_name) reported by @davidschlachter
+- [Issue 13314](https://github.com/firefly-iii/firefly-iii/issues/13314) (Left to spend widget only considers primary currency budgets) reported by @absdjfh
 
 
 ## v6.7.12 - 2026-11-27
