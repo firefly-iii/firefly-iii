@@ -29,8 +29,8 @@ use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\Support\System\GeneratesInstallationId;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
-use Safe\Exceptions\InfoException;
 use Override;
+use Safe\Exceptions\InfoException;
 
 use function Safe\set_time_limit;
 

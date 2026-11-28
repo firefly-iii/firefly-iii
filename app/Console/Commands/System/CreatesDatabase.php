@@ -27,9 +27,9 @@ namespace FireflyIII\Console\Commands\System;
 use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use FireflyIII\Console\Commands\Tools\VerifiesDatabaseConnectionTrait;
 use Illuminate\Console\Command;
+use Override;
 use PDO;
 use PDOException;
-use Override;
 
 final class CreatesDatabase extends Command
 {

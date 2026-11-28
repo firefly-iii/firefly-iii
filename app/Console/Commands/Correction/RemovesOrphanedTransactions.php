@@ -29,8 +29,8 @@ use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use FireflyIII\Models\Transaction;
 use FireflyIII\Models\TransactionJournal;
 use Illuminate\Console\Command;
-use stdClass;
 use Override;
+use stdClass;
 
 /**
  * Deletes transactions where the journal has been deleted.

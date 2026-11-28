@@ -28,8 +28,8 @@ use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Generator\Report\ReportGeneratorInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
-use Throwable;
 use Override;
+use Throwable;
 
 /**
  * Class MonthReportGenerator.

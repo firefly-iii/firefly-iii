@@ -35,8 +35,8 @@ use FireflyIII\Support\Facades\Amount;
 use FireflyIII\Support\Facades\Steam;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
-use Throwable;
 use Override;
+use Throwable;
 
 /**
  * Class MonthReportGenerator.

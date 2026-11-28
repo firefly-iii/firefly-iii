@@ -40,8 +40,8 @@ use Override;
 final class RemoteUserGuard implements Guard
 {
     // protected Application $application;
-    private ?User $user = null;
-    private bool $tried = false;
+    private ?User $user      = null;
+    private bool      $tried = false;
 
     /**
      * Create a new authentication guard.

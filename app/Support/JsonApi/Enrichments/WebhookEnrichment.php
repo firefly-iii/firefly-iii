@@ -37,8 +37,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use stdClass;
 use Override;
+use stdClass;
 
 final class WebhookEnrichment implements EnrichmentInterface
 {

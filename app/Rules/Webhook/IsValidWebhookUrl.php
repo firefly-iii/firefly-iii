@@ -28,8 +28,8 @@ use Closure;
 use FireflyIII\Support\Facades\AppConfiguration;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
-use Symfony\Component\HttpFoundation\IpUtils;
 use Override;
+use Symfony\Component\HttpFoundation\IpUtils;
 
 use function Safe\parse_url;
 
