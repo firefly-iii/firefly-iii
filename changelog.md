@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.13 - 2026-11-29
+
+<!-- summary: Minor fixes from the previous release. -->
+
+### Fixed
+
+- #13296
+- #13310
+- #13314
+
+
 ## v6.7.12 - 2026-11-27
 
 <!-- summary: This release fixes several (security) issues and introduces a sankey chart. -->
