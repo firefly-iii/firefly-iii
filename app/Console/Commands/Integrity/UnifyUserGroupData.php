@@ -96,10 +96,7 @@ final class UnifyUserGroupData extends Command
     {
         $totalCount = 0;
         foreach ($this->tables as $table) {
-            $count = DB::table($table)
-                ->where('user_group_id', (int) $group->id)
-                ->count()
-            ;
+            $count = DB::table($table)->where('user_group_id', (int) $group->id)->count();
             $totalCount += $count;
         }
         if (0 === $totalCount && 0 === $group->groupMemberships()->count()) {
@@ -137,12 +134,7 @@ final class UnifyUserGroupData extends Command
         if (null === $fullOwner) {
             throw new FireflyException('The user role is unexpectedly empty. Did you run all migrations?');
         }
-        $count       = DB::table('group_memberships')
-            ->where('user_id', (int) $user->id)
-            ->where('user_group_id', '!=', $userGroupId)
-            ->where('user_role_id', '!=', $fullOwner->id)
-            ->delete()
-        ;
+        $count       = DB::table('group_memberships')->where('user_id', (int) $user->id)->where('user_group_id', '!=', $userGroupId)->where('user_role_id', '!=', $fullOwner->id)->delete();
         if ($count > 0) {
             Log::debug(sprintf('Removed %d other memberships for user "%s"', $count, $user->email));
         }
@@ -150,17 +142,17 @@ final class UnifyUserGroupData extends Command
 
     private function renamePrimaryUserGroup(User $user): void
     {
+        Log::debug(sprintf('Renaming primary group for user "%s"', $user->email));
         $userGroup   = $user->userGroup;
         $userGroupId = (int) $userGroup->id;
         // find other groups with the same title:
         $otherGroups = UserGroup::query()->where('id', '!=', $userGroupId)->where('title', $user->email)->get();
 
         /**
-         * @var int       $index
          * @var UserGroup $otherGroup
          */
-        foreach ($otherGroups as $index => $otherGroup) {
-            $otherGroup->title = sprintf('%s-%d', $user->email, $index);
+        foreach ($otherGroups as $otherGroup) {
+            $otherGroup->title = $this->findUniqueName($user->email);
             $otherGroup->save();
             Log::debug(sprintf('Temporarily renaming group #%d to "%s"', $otherGroup->id, $otherGroup->title));
         }
@@ -192,5 +184,18 @@ final class UnifyUserGroupData extends Command
                 Log::debug(sprintf('Updated %d items in "%s" for user "%s" to group "%s"', $count, $table, $user->email, $userGroup->title));
             }
         }
+    }
+    private function findUniqueName(string $name): string {
+        Log::debug(sprintf('Finding unique name for user "%s"', $name));
+        $originalName = $name;
+        $index        = 1;
+        while (UserGroup::query()->where('title', $name)->exists()) {
+            $name = sprintf('%s-%d', $originalName, $index);
+            ++$index;
+            Log::debug(sprintf('Name "%s" already exists, trying "%s"', $originalName, $name));
+        }
+        Log::debug(sprintf('Final name is "%s"', $name));
+
+        return $name;
     }
 }
