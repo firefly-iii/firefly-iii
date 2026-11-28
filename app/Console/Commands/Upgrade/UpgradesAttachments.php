@@ -31,15 +31,18 @@ use FireflyIII\Models\Note;
 use FireflyIII\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class UpgradesAttachments extends Command
+final class UpgradesAttachments extends Command
 {
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '480_migrate_attachments';
 
+    #[Override]
     protected $description          = 'Migrates attachment meta-data.';
 
+    #[Override]
     protected $signature            = 'upgrade:480-attachments {--F|force : Force the execution of this command.}';
 
     /**

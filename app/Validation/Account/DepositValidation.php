@@ -181,6 +181,6 @@ trait DepositValidation
             $this->setSource($account);
         }
 
-        return $result ?? false;
+        return null === $result ? false : $result;
     }
 }

@@ -36,19 +36,22 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * @property null|Carbon         $target_date
  * @property null|Carbon         $start_date
  * @property TransactionCurrency $transactionCurrency
+ * @property string              $target_amount
  */
 #[ObservedBy([PiggyBankObserver::class])]
-class PiggyBank extends Model
+final class PiggyBank extends Model
 {
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = [
         'name',
         'order',
@@ -95,6 +98,11 @@ class PiggyBank extends Model
         return $this->belongsTo(Account::class);
     }
 
+    public function accountId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     public function accounts(): BelongsToMany
     {
         return $this->belongsToMany(Account::class)->withPivot(['current_amount', 'native_current_amount']);
@@ -121,6 +129,11 @@ class PiggyBank extends Model
         return $this->morphToMany(ObjectGroup::class, 'object_groupable');
     }
 
+    public function order(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     public function piggyBankEvents(): HasMany
     {
         return $this->hasMany(PiggyBankEvent::class);
@@ -139,16 +152,20 @@ class PiggyBank extends Model
         $this->attributes['target_amount'] = (string) $value;
     }
 
+    /**
+     * Get the max amount
+     */
+    public function targetAmount(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): string => (string) $value);
+    }
+
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
-    protected function accountId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -163,18 +180,5 @@ class PiggyBank extends Model
             'target_amount'        => 'string',
             'native_target_amount' => 'string',
         ];
-    }
-
-    protected function order(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    /**
-     * Get the max amount
-     */
-    protected function targetAmount(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 }

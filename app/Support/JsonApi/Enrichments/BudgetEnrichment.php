@@ -36,8 +36,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class BudgetEnrichment implements EnrichmentInterface
+final class BudgetEnrichment implements EnrichmentInterface
 {
     private array $autoBudgets         = [];
     private Collection $collection;
@@ -53,6 +54,7 @@ class BudgetEnrichment implements EnrichmentInterface
     private User $user;
     private UserGroup $userGroup;
 
+    #[Override]
     public function enrich(Collection $collection): Collection
     {
         $this->collection = $collection;
@@ -67,6 +69,7 @@ class BudgetEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
         Log::debug(__METHOD__);
@@ -86,12 +89,14 @@ class BudgetEnrichment implements EnrichmentInterface
         $this->start = $start;
     }
 
+    #[Override]
     public function setUser(User $user): void
     {
         $this->user = $user;
         $this->setUserGroup($user->userGroup);
     }
 
+    #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;

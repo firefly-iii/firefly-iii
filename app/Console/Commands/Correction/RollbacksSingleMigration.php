@@ -27,8 +27,9 @@ namespace FireflyIII\Console\Commands\Correction;
 use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Override;
 
-class RollbacksSingleMigration extends Command
+final class RollbacksSingleMigration extends Command
 {
     use ShowsFriendlyMessages;
 
@@ -37,6 +38,7 @@ class RollbacksSingleMigration extends Command
      *
      * @var string
      */
+    #[Override]
     protected $description = 'Removes the last entry from the migration table. ';
 
     /**
@@ -44,6 +46,7 @@ class RollbacksSingleMigration extends Command
      *
      * @var string
      */
+    #[Override]
     protected $signature   = 'correction:rollback-single-migration {--force}';
 
     /**

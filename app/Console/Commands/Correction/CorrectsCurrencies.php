@@ -36,13 +36,16 @@ use FireflyIII\Support\Facades\Amount;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 use Symfony\Component\Console\Command\Command as CommandAlias;
 
-class CorrectsCurrencies extends Command
+final class CorrectsCurrencies extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Enables all currencies in use.';
+    #[Override]
     protected $signature   = 'correction:currencies';
 
     /**

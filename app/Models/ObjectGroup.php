@@ -32,13 +32,15 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class ObjectGroup extends Model
+final class ObjectGroup extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
 
+    #[Override]
     protected $fillable = ['title', 'order', 'user_id', 'user_group_id'];
 
     /**
@@ -90,6 +92,11 @@ class ObjectGroup extends Model
         return $this->morphedByMany(Category::class, 'object_groupable');
     }
 
+    public function order(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     /**
      * @return MorphToMany
      */
@@ -103,6 +110,7 @@ class ObjectGroup extends Model
         return $this->belongsTo(User::class);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -112,10 +120,5 @@ class ObjectGroup extends Model
             'user_group_id' => 'integer',
             'deleted_at'    => 'datetime',
         ];
-    }
-
-    protected function order(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

@@ -35,6 +35,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -43,12 +44,13 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property Collection<TransactionJournal> $transactionJournals
  */
 #[ObservedBy([DeletedTransactionGroupObserver::class])]
-class TransactionGroup extends Model
+final class TransactionGroup extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = ['user_id', 'user_group_id', 'title'];
 
     /**
@@ -104,6 +106,7 @@ class TransactionGroup extends Model
         return $this->belongsTo(UserGroup::class);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [

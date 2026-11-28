@@ -41,6 +41,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -52,12 +53,13 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property Carbon                $date
  */
 #[ObservedBy([DeletedTransactionJournalObserver::class])]
-class TransactionJournal extends Model
+final class TransactionJournal extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = [
         'user_id',
         'user_group_id',
@@ -72,6 +74,7 @@ class TransactionJournal extends Model
         'date_tz',
     ];
 
+    #[Override]
     protected $hidden   = ['encrypted'];
 
     /**
@@ -169,6 +172,11 @@ class TransactionJournal extends Model
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    public function order(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     public function piggyBankEvents(): HasMany
     {
         return $this->hasMany(PiggyBankEvent::class);
@@ -219,6 +227,22 @@ class TransactionJournal extends Model
         return $this->belongsTo(TransactionType::class);
     }
 
+    public function transactionTypeId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    #[Scope]
+    public function transactionTypes(EloquentBuilder $query, array $types): void
+    {
+        if (!self::isJoined($query, 'transaction_types')) {
+            $query->leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id');
+        }
+        if (0 !== count($types)) {
+            $query->whereIn('transaction_types.type', $types);
+        }
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -229,6 +253,7 @@ class TransactionJournal extends Model
         return $this->belongsTo(UserGroup::class);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -246,26 +271,5 @@ class TransactionJournal extends Model
             'user_id'       => 'integer',
             'user_group_id' => 'integer',
         ];
-    }
-
-    protected function order(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function transactionTypeId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    #[Scope]
-    protected function transactionTypes(EloquentBuilder $query, array $types): void
-    {
-        if (!self::isJoined($query, 'transaction_types')) {
-            $query->leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id');
-        }
-        if (0 !== count($types)) {
-            $query->whereIn('transaction_types.type', $types);
-        }
     }
 }

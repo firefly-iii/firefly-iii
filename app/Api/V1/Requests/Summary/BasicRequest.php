@@ -27,9 +27,11 @@ namespace FireflyIII\Api\V1\Requests\Summary;
 use FireflyIII\Api\V1\Requests\AggregateFormRequest;
 use FireflyIII\Api\V1\Requests\Models\TransactionCurrency\CurrencyCodeRequest;
 use FireflyIII\Api\V1\Requests\SameDateRangeRequest;
+use Override;
 
-class BasicRequest extends AggregateFormRequest
+final class BasicRequest extends AggregateFormRequest
 {
+    #[Override]
     protected function getRequests(): array
     {
         return [[SameDateRangeRequest::class, 'required'], CurrencyCodeRequest::class];

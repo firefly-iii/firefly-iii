@@ -29,8 +29,9 @@ use FireflyIII\Rules\IsBoolean;
 use Illuminate\Contracts\Validation\Validator;
 use Override;
 
-class CountRequest extends AggregateFormRequest
+final class CountRequest extends AggregateFormRequest
 {
+    #[Override]
     public function rules(): array
     {
         return [
@@ -42,6 +43,7 @@ class CountRequest extends AggregateFormRequest
         ];
     }
 
+    #[Override]
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

@@ -31,13 +31,16 @@ use Illuminate\Console\Command;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class RemovesEmptyJournals extends Command
+final class RemovesEmptyJournals extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Delete empty and uneven transaction journals.';
 
+    #[Override]
     protected $signature   = 'correction:empty-journals';
 
     /**

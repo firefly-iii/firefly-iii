@@ -32,12 +32,13 @@ use FireflyIII\Models\TransactionJournal;
 use FireflyIII\Support\Request\ConvertsDataTypes;
 use FireflyIII\TransactionRules\Traits\RefreshNotesTrait;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class AppendNotesToDescription
  * TODO Can be replaced (and migrated) to action "set description" with a prefilled expression
  */
-class AppendNotesToDescription implements ActionInterface
+final class AppendNotesToDescription implements ActionInterface
 {
     use ConvertsDataTypes;
     use RefreshNotesTrait;
@@ -49,6 +50,7 @@ class AppendNotesToDescription implements ActionInterface
         private RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         Log::debug('Now in AppendNotesToDescription');
@@ -88,6 +90,7 @@ class AppendNotesToDescription implements ActionInterface
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function get(string $key, mixed $default = null): mixed
     {
         return null;
@@ -96,6 +99,7 @@ class AppendNotesToDescription implements ActionInterface
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function has(mixed $key): mixed
     {
         return null;

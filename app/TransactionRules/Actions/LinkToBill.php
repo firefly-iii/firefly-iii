@@ -32,11 +32,12 @@ use FireflyIII\Repositories\Bill\BillRepositoryInterface;
 use FireflyIII\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class LinkToBill.
  */
-class LinkToBill implements ActionInterface
+final class LinkToBill implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
@@ -45,6 +46,7 @@ class LinkToBill implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         /** @var User $user */

@@ -28,15 +28,18 @@ use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use FireflyIII\Models\RuleAction;
 use FireflyIII\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
+use Override;
 
-class UpgradesRuleActions extends Command
+final class UpgradesRuleActions extends Command
 {
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '610_migrate_rule_actions';
 
+    #[Override]
     protected $description          = 'Migrate rule actions away from expression engine';
 
+    #[Override]
     protected $signature            = 'upgrade:600-rule-actions {--F|force : Force the execution of this command.}';
 
     /**

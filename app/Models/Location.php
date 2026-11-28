@@ -29,11 +29,13 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Override;
 
-class Location extends Model
+final class Location extends Model
 {
     use ReturnsIntegerIdTrait;
 
+    #[Override]
     protected $fillable = ['locatable_id', 'locatable_type', 'latitude', 'longitude', 'zoom_level'];
 
     /**
@@ -61,11 +63,17 @@ class Location extends Model
         return $this->morphTo();
     }
 
+    public function locatableId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     public function transactionJournals(): MorphMany
     {
         return $this->morphMany(TransactionJournal::class, 'locatable');
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -76,10 +84,5 @@ class Location extends Model
             'latitude'   => 'float',
             'longitude'  => 'float',
         ];
-    }
-
-    protected function locatableId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

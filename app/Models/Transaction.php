@@ -34,6 +34,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 
 /**
  * @property null|Account             $account
@@ -41,13 +42,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property null|TransactionCurrency $foreignCurrency
  * @property null|string              $balance_before
  * @property null|string              $balance_after
+ * @property null|string              $foreign_amount
+ * @property string                   $amount
  */
 #[ObservedBy([TransactionObserver::class])]
-class Transaction extends Model
+final class Transaction extends Model
 {
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = [
         'account_id',
         'transaction_journal_id',
@@ -62,6 +66,7 @@ class Transaction extends Model
         'reconciled',
     ];
 
+    #[Override]
     protected $hidden   = ['encrypted'];
 
     /**
@@ -88,6 +93,48 @@ class Transaction extends Model
         return $this->belongsTo(Account::class);
     }
 
+    public function accountId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    /**
+     * Check for transactions AFTER a specified date.
+     */
+    #[Scope]
+    public function after(Builder $query, Carbon $date): void
+    {
+        if (!self::isJoined($query, 'transaction_journals')) {
+            $query->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id');
+        }
+        $query->where('transaction_journals.date', '>=', $date->format('Y-m-d 00:00:00'));
+    }
+
+    /**
+     * Get the amount
+     */
+    public function amount(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): string => (string) $value);
+    }
+
+    public function balanceDirty(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): bool => 1 === (int) $value);
+    }
+
+    /**
+     * Check for transactions BEFORE the specified date.
+     */
+    #[Scope]
+    public function before(Builder $query, Carbon $date): void
+    {
+        if (!self::isJoined($query, 'transaction_journals')) {
+            $query->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id');
+        }
+        $query->where('transaction_journals.date', '<=', $date->format('Y-m-d 23:59:59'));
+    }
+
     /**
      * Get the budget(s) this object belongs to.
      */
@@ -102,6 +149,14 @@ class Transaction extends Model
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class);
+    }
+
+    /**
+     * Get the foreign amount
+     */
+    public function foreignAmount(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
     /**
@@ -130,48 +185,25 @@ class Transaction extends Model
         return $this->belongsTo(TransactionJournal::class);
     }
 
-    protected function accountId(): Attribute
+    public function transactionJournalId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
-    /**
-     * Check for transactions AFTER a specified date.
-     */
     #[Scope]
-    protected function after(Builder $query, Carbon $date): void
+    public function transactionTypes(Builder $query, array $types): void
     {
         if (!self::isJoined($query, 'transaction_journals')) {
             $query->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id');
         }
-        $query->where('transaction_journals.date', '>=', $date->format('Y-m-d 00:00:00'));
-    }
 
-    /**
-     * Get the amount
-     */
-    protected function amount(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): string => (string) $value);
-    }
-
-    protected function balanceDirty(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): bool => 1 === (int) $value);
-    }
-
-    /**
-     * Check for transactions BEFORE the specified date.
-     */
-    #[Scope]
-    protected function before(Builder $query, Carbon $date): void
-    {
-        if (!self::isJoined($query, 'transaction_journals')) {
-            $query->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id');
+        if (!self::isJoined($query, 'transaction_types')) {
+            $query->leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id');
         }
-        $query->where('transaction_journals.date', '<=', $date->format('Y-m-d 23:59:59'));
+        $query->whereIn('transaction_types.type', $types);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -191,31 +223,5 @@ class Transaction extends Model
             'native_amount'         => 'string',
             'native_foreign_amount' => 'string',
         ];
-    }
-
-    /**
-     * Get the foreign amount
-     */
-    protected function foreignAmount(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): string => (string) $value);
-    }
-
-    protected function transactionJournalId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    #[Scope]
-    protected function transactionTypes(Builder $query, array $types): void
-    {
-        if (!self::isJoined($query, 'transaction_journals')) {
-            $query->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id');
-        }
-
-        if (!self::isJoined($query, 'transaction_types')) {
-            $query->leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id');
-        }
-        $query->whereIn('transaction_types.type', $types);
     }
 }

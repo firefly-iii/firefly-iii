@@ -26,13 +26,15 @@ namespace FireflyIII\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Override;
 
-class IsValidSortInstruction implements ValidationRule
+final class IsValidSortInstruction implements ValidationRule
 {
     public function __construct(
         private readonly string $class
     ) {}
 
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $shortClass      = str_replace('FireflyIII\Models\\', '', $this->class);

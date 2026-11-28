@@ -30,11 +30,12 @@ use FireflyIII\Models\TransactionJournal;
 use FireflyIII\Services\Internal\Destroy\JournalDestroyService;
 use FireflyIII\Services\Internal\Destroy\TransactionGroupDestroyService;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class DeleteTransaction.
  */
-class DeleteTransaction implements ActionInterface
+final class DeleteTransaction implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
@@ -43,6 +44,7 @@ class DeleteTransaction implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         $count  = TransactionJournal::query()->where('transaction_group_id', $journal['transaction_group_id'])->count();

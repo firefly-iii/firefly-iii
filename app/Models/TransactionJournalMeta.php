@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 
 use function Safe\json_decode;
 use function Safe\json_encode;
@@ -35,26 +36,18 @@ use function Safe\json_encode;
 /**
  * @property TransactionJournal $transactionJournal
  */
-class TransactionJournalMeta extends Model
+final class TransactionJournalMeta extends Model
 {
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = ['transaction_journal_id', 'name', 'data', 'hash'];
 
+    #[Override]
     protected $table    = 'journal_meta';
 
-    public function transactionJournal(): BelongsTo
-    {
-        return $this->belongsTo(TransactionJournal::class);
-    }
-
-    protected function casts(): array
-    {
-        return ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
-    }
-
-    protected function data(): Attribute
+    public function data(): Attribute
     {
         return Attribute::make(get: static fn ($value): mixed => json_decode((string) $value, false), set: static function ($value): array {
             $data = json_encode($value);
@@ -63,8 +56,19 @@ class TransactionJournalMeta extends Model
         });
     }
 
-    protected function transactionJournalId(): Attribute
+    public function transactionJournal(): BelongsTo
+    {
+        return $this->belongsTo(TransactionJournal::class);
+    }
+
+    public function transactionJournalId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    #[Override]
+    protected function casts(): array
+    {
+        return ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
     }
 }

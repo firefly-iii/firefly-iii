@@ -27,13 +27,16 @@ namespace FireflyIII\Console\Commands\Correction;
 use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use FireflyIII\Models\LinkType;
 use Illuminate\Console\Command;
+use Override;
 
-class CreatesLinkTypes extends Command
+final class CreatesLinkTypes extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Creates all link types.';
 
+    #[Override]
     protected $signature   = 'correction:link-types';
 
     /**

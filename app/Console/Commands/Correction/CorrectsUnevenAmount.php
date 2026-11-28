@@ -36,14 +36,17 @@ use FireflyIII\Support\Models\AccountBalanceCalculator;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 use stdClass;
 use ValueError;
 
-class CorrectsUnevenAmount extends Command
+final class CorrectsUnevenAmount extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Fix journals with uneven amounts.';
+    #[Override]
     protected $signature   = 'correction:uneven-amounts';
     private int $count;
 

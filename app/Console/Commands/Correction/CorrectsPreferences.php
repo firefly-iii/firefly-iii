@@ -27,12 +27,15 @@ namespace FireflyIII\Console\Commands\Correction;
 use FireflyIII\Models\Preference;
 use FireflyIII\User;
 use Illuminate\Console\Command;
+use Override;
 use Symfony\Component\Console\Command\Command as CommandAlias;
 
-class CorrectsPreferences extends Command
+final class CorrectsPreferences extends Command
 {
+    #[Override]
     protected $description = 'Give Firefly III preferences a user group ID so they can be made administration specific.';
 
+    #[Override]
     protected $signature   = 'correction:preferences';
 
     /**

@@ -30,11 +30,12 @@ use FireflyIII\Repositories\User\UserRepositoryInterface;
 use FireflyIII\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class IsDefaultUserGroupName
  */
-class IsDefaultUserGroupName implements ValidationRule
+final class IsDefaultUserGroupName implements ValidationRule
 {
     public function __construct(
         private readonly UserGroup $userGroup
@@ -43,6 +44,7 @@ class IsDefaultUserGroupName implements ValidationRule
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         Log::debug(sprintf('Now in %s(%s)', __METHOD__, $value));

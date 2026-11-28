@@ -26,8 +26,9 @@ namespace FireflyIII\Console\Commands\Tools;
 
 use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use Illuminate\Console\Command;
+use Override;
 
-class VerifiesDatabaseConnection extends Command
+final class VerifiesDatabaseConnection extends Command
 {
     use ShowsFriendlyMessages;
     use VerifiesDatabaseConnectionTrait;
@@ -37,6 +38,7 @@ class VerifiesDatabaseConnection extends Command
      *
      * @var string
      */
+    #[Override]
     protected $description = 'This command tries to connect to the database.';
 
     /**
@@ -44,6 +46,7 @@ class VerifiesDatabaseConnection extends Command
      *
      * @var string
      */
+    #[Override]
     protected $signature   = 'firefly-iii:verify-database-connection';
 
     /**

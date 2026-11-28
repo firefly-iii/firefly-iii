@@ -27,16 +27,18 @@ use FireflyIII\Enums\TransactionTypeEnum;
 use FireflyIII\Helpers\Collector\GroupCollectorInterface;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Log;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Class JournalList.
  */
-class JournalList implements BinderInterface
+final class JournalList implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
      */
+    #[Override]
     public static function routeBinder(string $value, Route $route): array
     {
         if (auth()->check()) {
@@ -64,7 +66,7 @@ class JournalList implements BinderInterface
         throw new NotFoundHttpException();
     }
 
-    protected static function parseList(string $value): array
+    private static function parseList(string $value): array
     {
         if ('' === $value) {
             Log::warning('Category list count is zero, return 404.');

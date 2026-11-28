@@ -39,17 +39,20 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
+use Override;
 use Safe\Exceptions\FilesystemException;
 
 use function Safe\file_put_contents;
 
-class ExportsData extends Command
+final class ExportsData extends Command
 {
     use ShowsFriendlyMessages;
     use VerifiesAccessToken;
 
+    #[Override]
     protected $description = 'Command to export data from Firefly III.';
 
+    #[Override]
     protected $signature   = 'firefly-iii:export-data
     {--user=1 : The user ID that the export should run for.}
     {--token= : The user\'s access token.}

@@ -33,13 +33,14 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * @property array|string $message
  */
 #[ObservedBy([DeletedWebhookMessageObserver::class])]
-class WebhookMessage extends Model
+final class WebhookMessage extends Model
 {
     use ReturnsIntegerIdTrait;
 
@@ -71,6 +72,14 @@ class WebhookMessage extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Get the amount
+     */
+    public function sent(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): bool => (bool) $value);
+    }
+
     public function webhook(): BelongsTo
     {
         return $this->belongsTo(Webhook::class);
@@ -81,21 +90,14 @@ class WebhookMessage extends Model
         return $this->hasMany(WebhookAttempt::class);
     }
 
+    public function webhookId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    #[Override]
     protected function casts(): array
     {
         return ['sent' => 'boolean', 'errored' => 'boolean', 'uuid' => 'string', 'message' => 'json', 'logs' => 'json'];
-    }
-
-    /**
-     * Get the amount
-     */
-    protected function sent(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): bool => (bool) $value);
-    }
-
-    protected function webhookId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

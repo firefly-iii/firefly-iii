@@ -26,17 +26,19 @@ namespace FireflyIII\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Override;
 
 /**
  * Class ValidRecurrenceRepetitionType
  */
-class ValidRecurrenceRepetitionType implements ValidationRule
+final class ValidRecurrenceRepetitionType implements ValidationRule
 {
     /**
      * Determine if the validation rule passes.
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $value = (string) $value;

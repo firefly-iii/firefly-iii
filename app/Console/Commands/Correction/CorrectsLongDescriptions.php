@@ -29,14 +29,17 @@ use FireflyIII\Models\TransactionGroup;
 use FireflyIII\Models\TransactionJournal;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Override;
 
-class CorrectsLongDescriptions extends Command
+final class CorrectsLongDescriptions extends Command
 {
     use ShowsFriendlyMessages;
 
     private const int MAX_LENGTH = 1000;
 
+    #[Override]
     protected $description       = 'Fixes long descriptions in journals and groups.';
+    #[Override]
     protected $signature         = 'correction:long-descriptions';
 
     /**

@@ -32,14 +32,17 @@ use FireflyIII\Models\AccountType;
 use FireflyIII\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
+use Override;
 
-class UpgradesCreditCardLiabilities extends Command
+final class UpgradesCreditCardLiabilities extends Command
 {
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '480_cc_liabilities';
 
+    #[Override]
     protected $description          = 'Convert old credit card liabilities.';
+    #[Override]
     protected $signature            = 'upgrade:480-cc-liabilities {--F|force : Force the execution of this command.}';
 
     /**

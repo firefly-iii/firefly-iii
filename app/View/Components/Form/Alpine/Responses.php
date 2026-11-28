@@ -24,11 +24,11 @@ declare(strict_types=1);
 
 namespace FireflyIII\View\Components\Form\Alpine;
 
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Override;
 
-class Responses extends Component
+final class Responses extends Component
 {
     public string $value;
 
@@ -43,7 +43,8 @@ class Responses extends Component
     /**
      * Get the view / contents that represent the component.
      */
-    public function render(): Closure|string|View
+    #[Override]
+    public function render(): View
     {
         return view('components.form.alpine.responses');
     }

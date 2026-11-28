@@ -44,7 +44,7 @@ use Illuminate\Support\Facades\Log;
  * Class AccountUpdateService
  * TODO this service is messy and convoluted.
  */
-class AccountUpdateService
+final class AccountUpdateService
 {
     use AccountServiceTrait;
     use CreatesObjectGroups;
@@ -219,7 +219,12 @@ class AccountUpdateService
 
     private function getAccountType(string $type): AccountType
     {
-        return AccountType::whereType(ucfirst($type))->first();
+        $res = AccountType::whereType(ucfirst($type))->first();
+        if (null === $res) {
+            throw new FireflyException(sprintf('Account type "%s" not found.', $type));
+        }
+
+        return $res;
     }
 
     private function getTypeIds(array $array): array

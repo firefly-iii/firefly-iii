@@ -24,14 +24,16 @@ declare(strict_types=1);
 namespace FireflyIII\Http\Middleware;
 
 use Illuminate\Http\Middleware\TrustProxies as Middleware;
+use Override;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Class TrustProxies
  */
-class TrustProxies extends Middleware
+final class TrustProxies extends Middleware
 {
     // After...
+    #[Override]
     protected $headers
         = Request::HEADER_X_FORWARDED_FOR
         | Request::HEADER_X_FORWARDED_HOST

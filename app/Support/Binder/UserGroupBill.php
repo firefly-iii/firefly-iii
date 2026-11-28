@@ -26,16 +26,18 @@ namespace FireflyIII\Support\Binder;
 use FireflyIII\Models\Bill;
 use FireflyIII\User;
 use Illuminate\Routing\Route;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Class UserGroupBill.
  */
-class UserGroupBill implements BinderInterface
+final class UserGroupBill implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
      */
+    #[Override]
     public static function routeBinder(string $value, Route $route): Bill
     {
         if (auth()->check()) {

@@ -32,13 +32,16 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Override;
 
-class CreatesFirstUser extends Command
+final class CreatesFirstUser extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Creates a new user and gives admin rights. Outputs the password on the command line. Strictly for testing.';
 
+    #[Override]
     protected $signature   = 'system:create-first-user {email}';
     private UserRepositoryInterface $repository;
 

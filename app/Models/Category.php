@@ -36,17 +36,20 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 #[ObservedBy([DeletedCategoryObserver::class])]
-class Category extends Model
+final class Category extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = ['user_id', 'user_group_id', 'name', 'color'];
 
+    #[Override]
     protected $hidden   = ['encrypted'];
 
     /**
@@ -115,6 +118,7 @@ class Category extends Model
         return $this->belongsTo(User::class);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [

@@ -133,6 +133,6 @@ trait OBValidation
             $this->setSource($account);
         }
 
-        return $result ?? false;
+        return null === $result ? false : $result;
     }
 }

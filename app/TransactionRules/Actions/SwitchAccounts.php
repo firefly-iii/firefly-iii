@@ -31,11 +31,12 @@ use FireflyIII\Models\RuleAction;
 use FireflyIII\Models\Transaction;
 use FireflyIII\Models\TransactionJournal;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class SwitchAccounts
  */
-class SwitchAccounts implements ActionInterface
+final class SwitchAccounts implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
@@ -44,6 +45,7 @@ class SwitchAccounts implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         // make object from array (so the data is fresh).

@@ -29,15 +29,18 @@ use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Models\AccountMeta;
 use FireflyIII\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
+use Override;
 
-class UpgradesAccountMetaData extends Command
+final class UpgradesAccountMetaData extends Command
 {
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '480_rename_account_meta';
 
+    #[Override]
     protected $description          = 'Rename account meta-data to new format.';
 
+    #[Override]
     protected $signature            = 'upgrade:480-account-meta {--F|force : Force the execution of this command.}';
 
     /**

@@ -25,11 +25,14 @@ declare(strict_types=1);
 namespace FireflyIII\Console\Commands\System;
 
 use Illuminate\Console\Command;
+use Override;
 
-class OutputsVersion extends Command
+final class OutputsVersion extends Command
 {
+    #[Override]
     protected $description = 'Outputs the Firefly III version';
 
+    #[Override]
     protected $signature   = 'firefly-iii:output-version';
 
     /**

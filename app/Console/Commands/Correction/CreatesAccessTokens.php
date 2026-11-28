@@ -30,13 +30,16 @@ use FireflyIII\Repositories\User\UserRepositoryInterface;
 use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\User;
 use Illuminate\Console\Command;
+use Override;
 
-class CreatesAccessTokens extends Command
+final class CreatesAccessTokens extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Creates user access tokens which are used for command line access to personal data.';
 
+    #[Override]
     protected $signature   = 'correction:access-tokens';
 
     /**

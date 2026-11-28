@@ -34,11 +34,12 @@ use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use FireflyIII\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class SetDestinationToCashAccount
  */
-class SetDestinationToCashAccount implements ActionInterface
+final class SetDestinationToCashAccount implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
@@ -47,6 +48,7 @@ class SetDestinationToCashAccount implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         /** @var User $user */

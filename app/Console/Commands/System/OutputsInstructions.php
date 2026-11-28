@@ -28,15 +28,18 @@ use Carbon\Carbon;
 use FireflyIII\Support\System\GeneratesInstallationId;
 use FireflyIII\Support\System\IsOldVersion;
 use Illuminate\Console\Command;
+use Override;
 use Random\RandomException;
 
-class OutputsInstructions extends Command
+final class OutputsInstructions extends Command
 {
     use GeneratesInstallationId;
     use IsOldVersion;
 
+    #[Override]
     protected $description = 'Instructions in case of upgrade trouble.';
 
+    #[Override]
     protected $signature   = 'firefly-iii:instructions {task=install}';
 
     /**

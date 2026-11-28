@@ -29,14 +29,16 @@ use FireflyIII\Rules\IsValidFilterInstruction;
 use FireflyIII\Support\Request\ChecksLogin;
 use FireflyIII\Support\Request\ConvertsDataTypes;
 use Illuminate\Contracts\Validation\Validator;
+use Override;
 
-class FilterRequest extends ApiRequest
+final class FilterRequest extends ApiRequest
 {
     use ChecksLogin;
     use ConvertsDataTypes;
 
     private ?string $filterClass = null;
 
+    #[Override]
     public function handleConfig(array $config): void
     {
         parent::handleConfig($config);

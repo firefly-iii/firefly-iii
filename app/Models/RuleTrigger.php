@@ -27,18 +27,31 @@ use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Override;
 
-class RuleTrigger extends Model
+final class RuleTrigger extends Model
 {
     use ReturnsIntegerIdTrait;
 
+    #[Override]
     protected $fillable = ['rule_id', 'trigger_type', 'trigger_value', 'order', 'active', 'stop_processing'];
+
+    public function order(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
 
     public function rule(): BelongsTo
     {
         return $this->belongsTo(Rule::class);
     }
 
+    public function ruleId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -48,15 +61,5 @@ class RuleTrigger extends Model
             'order'           => 'int',
             'stop_processing' => 'boolean',
         ];
-    }
-
-    protected function order(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function ruleId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

@@ -34,15 +34,18 @@ use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
+use Override;
 
-class UpgradesCurrencyPreferences extends Command
+final class UpgradesCurrencyPreferences extends Command
 {
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '610_upgrade_currency_prefs';
 
+    #[Override]
     protected $description          = 'Upgrade user currency preferences';
 
+    #[Override]
     protected $signature            = 'upgrade:610-currency-preferences {--F|force : Force the execution of this command.}';
 
     /**

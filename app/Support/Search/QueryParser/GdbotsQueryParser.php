@@ -30,12 +30,13 @@ use Gdbots\QueryParser\Node as GdbotsNode;
 use Gdbots\QueryParser\QueryParser as BaseQueryParser;
 use Illuminate\Support\Facades\Log;
 use LogicException;
+use Override;
 use Safe\Exceptions\FilesystemException;
 use TypeError;
 
 use function Safe\fwrite;
 
-class GdbotsQueryParser implements QueryParserInterface
+final class GdbotsQueryParser implements QueryParserInterface
 {
     private readonly BaseQueryParser $parser;
 
@@ -48,6 +49,7 @@ class GdbotsQueryParser implements QueryParserInterface
      * @throws FireflyException
      * @throws FilesystemException
      */
+    #[Override]
     public function parse(string $query): NodeGroup
     {
         try {

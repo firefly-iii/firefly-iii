@@ -35,15 +35,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 #[ObservedBy([DeletedAttachmentObserver::class])]
-class Attachment extends Model
+final class Attachment extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = [
         'attachable_id',
         'attachable_type',
@@ -94,6 +96,11 @@ class Attachment extends Model
         return $this->morphTo();
     }
 
+    public function attachableId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     /**
      * Returns the expected filename for this attachment.
      */
@@ -115,11 +122,7 @@ class Attachment extends Model
         return $this->belongsTo(User::class);
     }
 
-    protected function attachableId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
+    #[Override]
     protected function casts(): array
     {
         return [

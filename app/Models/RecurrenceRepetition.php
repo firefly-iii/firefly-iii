@@ -29,8 +29,9 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 
-class RecurrenceRepetition extends Model
+final class RecurrenceRepetition extends Model
 {
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
@@ -40,10 +41,28 @@ class RecurrenceRepetition extends Model
         return $this->belongsTo(Recurrence::class);
     }
 
+    #[Override]
     protected $fillable = ['recurrence_id', 'weekend', 'repetition_type', 'repetition_moment', 'repetition_skip'];
 
+    #[Override]
     protected $table    = 'recurrences_repetitions';
 
+    public function recurrenceId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    public function repetitionSkip(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    public function weekend(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -55,20 +74,5 @@ class RecurrenceRepetition extends Model
             'repetition_skip'   => 'int',
             'weekend'           => 'int',
         ];
-    }
-
-    protected function recurrenceId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function repetitionSkip(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function weekend(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

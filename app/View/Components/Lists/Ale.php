@@ -24,12 +24,12 @@ declare(strict_types=1);
 
 namespace FireflyIII\View\Components\Lists;
 
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\View\Component;
+use Override;
 
-class Ale extends Component
+final class Ale extends Component
 {
     public array|Collection $logEntries;
 
@@ -44,7 +44,8 @@ class Ale extends Component
     /**
      * Get the view / contents that represent the component.
      */
-    public function render(): Closure|string|View
+    #[Override]
+    public function render(): View
     {
         return view('components.lists.ale');
     }

@@ -34,14 +34,17 @@ use FireflyIII\Services\Internal\Support\CreditRecalculateService;
 use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\User;
 use Illuminate\Console\Command;
+use Override;
 
-class UpgradesLiabilities extends Command
+final class UpgradesLiabilities extends Command
 {
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '560_upgrade_liabilities';
 
+    #[Override]
     protected $description          = 'Upgrade liabilities to new 5.6.0 structure.';
+    #[Override]
     protected $signature            = 'upgrade:560-liabilities {--F|force : Force the execution of this command.}';
 
     /**

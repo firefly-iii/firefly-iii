@@ -32,16 +32,19 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 
 /**
  * @property Carbon $date
+ * @property string $rate
  */
-class CurrencyExchangeRate extends Model
+final class CurrencyExchangeRate extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = ['user_id', 'user_group_id', 'from_currency_id', 'to_currency_id', 'date', 'date_tz', 'rate'];
 
     public function fromCurrency(): BelongsTo
@@ -49,9 +52,24 @@ class CurrencyExchangeRate extends Model
         return $this->belongsTo(TransactionCurrency::class, 'from_currency_id');
     }
 
+    public function fromCurrencyId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    public function rate(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): string => (string) $value);
+    }
+
     public function toCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class, 'to_currency_id');
+    }
+
+    public function toCurrencyId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
     public function user(): BelongsTo
@@ -64,6 +82,12 @@ class CurrencyExchangeRate extends Model
         return $this->belongsTo(UserGroup::class);
     }
 
+    public function userRate(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): string => (string) $value);
+    }
+
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -77,25 +101,5 @@ class CurrencyExchangeRate extends Model
             'rate'             => 'string',
             'user_rate'        => 'string',
         ];
-    }
-
-    protected function fromCurrencyId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function rate(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): string => (string) $value);
-    }
-
-    protected function toCurrencyId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function userRate(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 }

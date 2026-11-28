@@ -33,7 +33,7 @@ use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class DeletedAccountObserver
+final class DeletedAccountObserver
 {
     public function deleting(Account $account): void
     {
@@ -49,7 +49,7 @@ class DeletedAccountObserver
             $repository->destroy($attachment);
         }
 
-        $journalIds = Transaction::query()
+        $journalIds = Transaction::query() // @phpstan-ignore larastan.noUnnecessaryCollectionCall
             ->where('account_id', $account->id)
             ->get(['transactions.transaction_journal_id'])
             ->pluck('transaction_journal_id')

@@ -36,8 +36,9 @@ use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
 use FireflyIII\Support\Facades\Amount;
 use FireflyIII\User;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class UpdatePiggyBank implements ActionInterface
+final class UpdatePiggyBank implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
@@ -46,6 +47,7 @@ class UpdatePiggyBank implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         $actionValue = $this->action->getValue($journal);

@@ -30,15 +30,17 @@ use Carbon\Exceptions\InvalidFormatException;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class IsDateOrTime
  */
-class IsDateOrTime implements ValidationRule
+final class IsDateOrTime implements ValidationRule
 {
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $value = (string) $value;

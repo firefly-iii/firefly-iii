@@ -31,15 +31,21 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Override;
 
 /**
  * @property Carbon $start
  * @property Carbon $end
  * @property string $amount
  */
-class PeriodStatistic extends Model
+final class PeriodStatistic extends Model
 {
     use ReturnsIntegerUserIdTrait;
+
+    public function count(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
 
     public function primaryStatable(): MorphTo
     {
@@ -61,6 +67,7 @@ class PeriodStatistic extends Model
         return $this->belongsTo(UserGroup::class);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -69,10 +76,5 @@ class PeriodStatistic extends Model
             'start'      => SeparateTimezoneCaster::class,
             'end'        => SeparateTimezoneCaster::class,
         ];
-    }
-
-    protected function count(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

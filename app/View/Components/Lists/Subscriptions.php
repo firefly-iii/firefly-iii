@@ -25,11 +25,11 @@ declare(strict_types=1);
 namespace FireflyIII\View\Components\Lists;
 
 use Carbon\Carbon;
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Override;
 
-class Subscriptions extends Component
+final class Subscriptions extends Component
 {
     public array $bills;
     public array $sums;
@@ -50,7 +50,8 @@ class Subscriptions extends Component
     /**
      * Get the view / contents that represent the component.
      */
-    public function render(): Closure|string|View
+    #[Override]
+    public function render(): View
     {
         return view('components.lists.subscriptions');
     }

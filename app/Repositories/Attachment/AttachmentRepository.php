@@ -38,17 +38,19 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use League\Flysystem\UnableToDeleteFile;
 use LogicException;
+use Override;
 
 /**
  * Class AttachmentRepository.
  */
-class AttachmentRepository implements AttachmentRepositoryInterface, UserGroupInterface
+final class AttachmentRepository implements AttachmentRepositoryInterface, UserGroupInterface
 {
     use UserGroupTrait;
 
     /**
      * @throws Exception
      */
+    #[Override]
     public function destroy(Attachment $attachment): bool
     {
         /** @var AttachmentHelperInterface $helper */
@@ -66,6 +68,7 @@ class AttachmentRepository implements AttachmentRepositoryInterface, UserGroupIn
         return true;
     }
 
+    #[Override]
     public function exists(Attachment $attachment): bool
     {
         /** @var Storage $disk */
@@ -74,11 +77,13 @@ class AttachmentRepository implements AttachmentRepositoryInterface, UserGroupIn
         return $disk->exists($attachment->fileName());
     }
 
+    #[Override]
     public function get(): Collection
     {
         return $this->user->attachments()->get();
     }
 
+    #[Override]
     public function getContent(Attachment $attachment): string
     {
         // create a disk.
@@ -103,6 +108,7 @@ class AttachmentRepository implements AttachmentRepositoryInterface, UserGroupIn
     /**
      * Get attachment note text or empty string.
      */
+    #[Override]
     public function getNoteText(Attachment $attachment): ?string
     {
         $note = $attachment->notes()->first();
@@ -116,19 +122,17 @@ class AttachmentRepository implements AttachmentRepositoryInterface, UserGroupIn
     /**
      * @throws FireflyException
      */
+    #[Override]
     public function store(array $data): Attachment
     {
         /** @var AttachmentFactory $factory */
         $factory = app(AttachmentFactory::class);
         $factory->setUser($this->user);
-        $result  = $factory->create($data);
-        if (null === $result) {
-            throw new FireflyException('Could not store attachment.');
-        }
 
-        return $result;
+        return $factory->create($data);
     }
 
+    #[Override]
     public function update(Attachment $attachment, array $data): Attachment
     {
         if (array_key_exists('title', $data)) {

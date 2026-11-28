@@ -38,11 +38,11 @@ use Illuminate\Support\Facades\Log;
 /**
  * Class FrontpageChartGenerator
  */
-class FrontpageChartGenerator
+final class FrontpageChartGenerator
 {
     public bool $convertToPrimary     = false;
     public TransactionCurrency $default;
-    protected OperationsRepositoryInterface $opsRepository;
+    private OperationsRepositoryInterface $opsRepository;
     private readonly BudgetLimitRepositoryInterface $blRepository;
     private readonly BudgetRepositoryInterface $budgetRepository;
     private Carbon $end;

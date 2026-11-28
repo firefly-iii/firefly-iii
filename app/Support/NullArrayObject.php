@@ -25,11 +25,12 @@ declare(strict_types=1);
 namespace FireflyIII\Support;
 
 use ArrayObject;
+use Override;
 
 /**
  * Class NullArrayObject
  */
-class NullArrayObject extends ArrayObject
+final class NullArrayObject extends ArrayObject
 {
     /**
      * NullArrayObject constructor.
@@ -46,6 +47,7 @@ class NullArrayObject extends ArrayObject
     /**
      * @param mixed $key
      */
+    #[Override]
     public function offsetGet($key): mixed
     {
         if ($this->offsetExists($key)) {

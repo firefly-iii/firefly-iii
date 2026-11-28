@@ -27,13 +27,16 @@ namespace FireflyIII\Console\Commands\System;
 use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
+use Override;
 use Symfony\Component\Console\Command\Command as CommandAlias;
 
-class CallsLaravelPassportKeys extends Command
+final class CallsLaravelPassportKeys extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Calls the Laravel "passport:keys" but doesn\'t exit 1.';
+    #[Override]
     protected $signature   = 'firefly-iii:laravel-passport-keys';
 
     /**

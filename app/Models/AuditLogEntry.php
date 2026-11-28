@@ -29,8 +29,9 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 
-class AuditLogEntry extends Model
+final class AuditLogEntry extends Model
 {
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
@@ -40,23 +41,24 @@ class AuditLogEntry extends Model
         return $this->morphTo();
     }
 
+    public function auditableId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     public function changer(): MorphTo
     {
         return $this->morphTo();
     }
 
-    protected function auditableId(): Attribute
+    public function changerId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return ['before' => 'array', 'after' => 'array', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
-    }
-
-    protected function changerId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

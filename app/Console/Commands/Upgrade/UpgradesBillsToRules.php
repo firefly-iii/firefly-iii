@@ -37,15 +37,18 @@ use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\User;
 use Illuminate\Console\Command;
+use Override;
 
-class UpgradesBillsToRules extends Command
+final class UpgradesBillsToRules extends Command
 {
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '480_bills_to_rules';
 
+    #[Override]
     protected $description          = 'Migrate bills to rules.';
 
+    #[Override]
     protected $signature            = 'upgrade:480-bills-to-rules {--F|force : Force the execution of this command.}';
     private BillRepositoryInterface $billRepository;
     private int $count;

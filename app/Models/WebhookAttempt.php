@@ -33,7 +33,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class WebhookAttempt extends Model
+final class WebhookAttempt extends Model
 {
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
@@ -71,7 +71,7 @@ class WebhookAttempt extends Model
         return $this->belongsTo(WebhookMessage::class);
     }
 
-    protected function webhookMessageId(): Attribute
+    public function webhookMessageId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }

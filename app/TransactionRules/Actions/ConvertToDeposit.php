@@ -38,11 +38,12 @@ use FireflyIII\Models\TransactionType;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class ConvertToDeposit
  */
-class ConvertToDeposit implements ActionInterface
+final class ConvertToDeposit implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
@@ -51,6 +52,7 @@ class ConvertToDeposit implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         $actionValue = $this->action->getValue($journal);

@@ -29,16 +29,18 @@ use FireflyIII\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * @property mixed $data
  */
-class Preference extends Model
+final class Preference extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
 
+    #[Override]
     protected $fillable = ['user_id', 'data', 'name', 'user_group_id'];
 
     /**
@@ -107,6 +109,7 @@ class Preference extends Model
         return $this->belongsTo(User::class);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [

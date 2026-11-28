@@ -36,6 +36,7 @@ use FireflyIII\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * This class can handle both request with and without a user group and will return the appropriate repository when
@@ -43,7 +44,7 @@ use Illuminate\Support\Facades\Log;
  *
  * Class NetWorth
  */
-class NetWorth implements NetWorthInterface
+final class NetWorth implements NetWorthInterface
 {
     private AccountRepositoryInterface $accountRepository;
 
@@ -55,6 +56,7 @@ class NetWorth implements NetWorthInterface
      *
      * @throws FireflyException
      */
+    #[Override]
     public function byAccounts(Collection $accounts, Carbon $date): array
     {
         // start in the past, end in the future? use $date
@@ -112,6 +114,7 @@ class NetWorth implements NetWorthInterface
         return $netWorth;
     }
 
+    #[Override]
     public function setUser(Authenticatable|User|null $user): void
     {
         if (!$user instanceof User) {
@@ -120,6 +123,7 @@ class NetWorth implements NetWorthInterface
         $this->setUserGroup($user->userGroup);
     }
 
+    #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->accountRepository = app(AccountRepositoryInterface::class);

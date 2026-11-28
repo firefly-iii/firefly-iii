@@ -25,26 +25,24 @@ namespace FireflyIII\Http\Middleware;
 
 use Closure;
 use FireflyIII\Support\Domain;
-use Illuminate\Contracts\Auth\Factory as Auth;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 
 /**
  * Class Binder
  */
-class Binder
+final class Binder
 {
     /**
      * The binders.
      */
-    protected array $binders;
+    private array $binders;
 
     /**
      * Binder constructor.
      */
-    public function __construct(
-        protected Auth $auth
-    ) {
+    public function __construct()
+    {
         $this->binders = Domain::getBindables();
     }
 

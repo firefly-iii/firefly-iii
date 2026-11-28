@@ -28,15 +28,17 @@ use Closure;
 use FireflyIII\Models\TransactionJournal;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class ValidJournals
  */
-class ValidJournals implements ValidationRule
+final class ValidJournals implements ValidationRule
 {
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         Log::debug('In ValidJournals::passes');

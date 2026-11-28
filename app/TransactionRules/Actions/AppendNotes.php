@@ -29,12 +29,13 @@ use FireflyIII\Models\RuleAction;
 use FireflyIII\Models\TransactionJournal;
 use FireflyIII\TransactionRules\Traits\RefreshNotesTrait;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class AppendNotes.
  * TODO Can be replaced (and migrated) to action "set notes" with a prefilled expression
  */
-class AppendNotes implements ActionInterface
+final class AppendNotes implements ActionInterface
 {
     use RefreshNotesTrait;
 
@@ -45,6 +46,7 @@ class AppendNotes implements ActionInterface
         private RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         $this->refreshNotes($journal);

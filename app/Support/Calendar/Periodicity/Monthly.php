@@ -25,12 +25,14 @@ declare(strict_types=1);
 namespace FireflyIII\Support\Calendar\Periodicity;
 
 use Carbon\Carbon;
+use Override;
 
 /**
  * Class Monthly
  */
 class Monthly extends Interval
 {
+    #[Override]
     public function nextDate(Carbon $date, int $interval = 1): Carbon
     {
         return $date->clone()->addMonthsNoOverflow($this->skip($interval));

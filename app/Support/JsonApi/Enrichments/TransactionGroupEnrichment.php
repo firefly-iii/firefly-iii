@@ -43,7 +43,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Override;
 
-class TransactionGroupEnrichment implements EnrichmentInterface
+final class TransactionGroupEnrichment implements EnrichmentInterface
 {
     private array $attachmentCount = [];
     private Collection $collection;
@@ -94,8 +94,10 @@ class TransactionGroupEnrichment implements EnrichmentInterface
         throw new FireflyException('Cannot enrich single model.');
     }
 
+    #[Override]
     public function setUser(User $user): void {}
 
+    #[Override]
     public function setUserGroup(UserGroup $userGroup): void {}
 
     private function appendCollectedData(): void

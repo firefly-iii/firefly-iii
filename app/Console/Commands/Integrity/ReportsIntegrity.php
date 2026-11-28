@@ -27,13 +27,16 @@ namespace FireflyIII\Console\Commands\Integrity;
 use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Schema;
+use Override;
 
-class ReportsIntegrity extends Command
+final class ReportsIntegrity extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Will report on the integrity of your database.';
 
+    #[Override]
     protected $signature   = 'firefly-iii:report-integrity';
 
     /**
@@ -45,7 +48,7 @@ class ReportsIntegrity extends Command
         if (!Schema::hasTable('users')) {
             return 1;
         }
-        $commands = ['integrity:empty-objects', 'integrity:total-sums', 'integrity:file-permissions'];
+        $commands = ['integrity:unify-user-group-data', 'integrity:empty-objects', 'integrity:total-sums', 'integrity:file-permissions'];
         foreach ($commands as $command) {
             $moment = date('H:i:s');
             $this->friendlyLine(sprintf('[%s] Now executing command %s', $moment, $command));

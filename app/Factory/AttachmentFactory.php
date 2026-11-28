@@ -34,14 +34,14 @@ use FireflyIII\User;
 /**
  * Class AttachmentFactory
  */
-class AttachmentFactory
+final class AttachmentFactory
 {
     private User $user;
 
     /**
      * @throws FireflyException
      */
-    public function create(array $data): ?Attachment
+    public function create(array $data): Attachment
     {
         // append if necessary.
         $model      = str_contains((string) $data['attachable_type'], 'FireflyIII')

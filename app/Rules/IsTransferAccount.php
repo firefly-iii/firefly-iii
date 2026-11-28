@@ -29,15 +29,17 @@ use FireflyIII\Enums\TransactionTypeEnum;
 use FireflyIII\Validation\AccountValidator;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class IsTransferAccount
  */
-class IsTransferAccount implements ValidationRule
+final class IsTransferAccount implements ValidationRule
 {
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         Log::debug(sprintf('Now in %s(%s)', __METHOD__, $value));

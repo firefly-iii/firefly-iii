@@ -38,6 +38,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -47,12 +48,13 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property User        $user
  */
 #[ObservedBy([DeletedRecurrenceObserver::class])]
-class Recurrence extends Model
+final class Recurrence extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = [
         'user_id',
         'user_group_id',
@@ -70,6 +72,7 @@ class Recurrence extends Model
         'active',
     ];
 
+    #[Override]
     protected $table    = 'recurrences';
 
     /**
@@ -138,11 +141,17 @@ class Recurrence extends Model
         return $this->belongsTo(TransactionType::class);
     }
 
+    public function transactionTypeId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -161,10 +170,5 @@ class Recurrence extends Model
             'user_id'       => 'integer',
             'user_group_id' => 'integer',
         ];
-    }
-
-    protected function transactionTypeId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

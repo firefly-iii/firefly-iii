@@ -34,15 +34,18 @@ use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use JsonException;
+use Override;
 use stdClass;
 
 use function Safe\json_decode;
 
-class RemovesDatabaseDecryption extends Command
+final class RemovesDatabaseDecryption extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Decrypts the database.';
+    #[Override]
     protected $signature   = 'upgrade:480-decrypt-all';
 
     /**

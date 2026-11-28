@@ -35,6 +35,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -42,12 +43,13 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property Collection<RuleTrigger> $ruleTriggers
  */
 #[ObservedBy([DeletedRuleObserver::class])]
-class Rule extends Model
+final class Rule extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = ['rule_group_id', 'order', 'active', 'title', 'description', 'user_id', 'user_group_id', 'strict'];
 
     /**
@@ -78,6 +80,16 @@ class Rule extends Model
         throw new AuthenticationException();
     }
 
+    public function description(): Attribute
+    {
+        return Attribute::make(set: static fn ($value): array => ['description' => e($value)]);
+    }
+
+    public function order(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     public function ruleActions(): HasMany
     {
         return $this->hasMany(RuleAction::class);
@@ -86,6 +98,11 @@ class Rule extends Model
     public function ruleGroup(): BelongsTo
     {
         return $this->belongsTo(RuleGroup::class);
+    }
+
+    public function ruleGroupId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
     public function ruleTriggers(): HasMany
@@ -103,6 +120,7 @@ class Rule extends Model
         return $this->belongsTo(UserGroup::class);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -117,20 +135,5 @@ class Rule extends Model
             'user_id'         => 'integer',
             'user_group_id'   => 'integer',
         ];
-    }
-
-    protected function description(): Attribute
-    {
-        return Attribute::make(set: static fn ($value): array => ['description' => e($value)]);
-    }
-
-    protected function order(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function ruleGroupId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

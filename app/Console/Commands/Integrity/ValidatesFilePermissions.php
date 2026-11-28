@@ -27,8 +27,9 @@ namespace FireflyIII\Console\Commands\Integrity;
 use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class ValidatesFilePermissions extends Command
+final class ValidatesFilePermissions extends Command
 {
     use ShowsFriendlyMessages;
 
@@ -37,6 +38,7 @@ class ValidatesFilePermissions extends Command
      *
      * @var string
      */
+    #[Override]
     protected $description = 'Command description';
 
     /**
@@ -44,6 +46,7 @@ class ValidatesFilePermissions extends Command
      *
      * @var string
      */
+    #[Override]
     protected $signature   = 'integrity:file-permissions';
 
     /**

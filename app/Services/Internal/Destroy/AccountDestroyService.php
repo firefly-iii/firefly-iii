@@ -38,7 +38,7 @@ use stdClass;
 /**
  * Class AccountDestroyService
  */
-class AccountDestroyService
+final class AccountDestroyService
 {
     public function destroy(Account $account, ?Account $moveTo): void
     {
@@ -141,7 +141,7 @@ class AccountDestroyService
 
     private function destroyRecurrences(Account $account): void
     {
-        $recurrences    = RecurrenceTransaction::query()
+        $recurrences    = RecurrenceTransaction::query() // @phpstan-ignore larastan.noUnnecessaryCollectionCall
             ->where(static function (Builder $q) use ($account): void {
                 $q->where('source_id', $account->id);
                 $q->orWhere('destination_id', $account->id);

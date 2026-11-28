@@ -29,8 +29,9 @@ use FireflyIII\Models\BudgetLimit;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class CorrectsInvertedBudgetLimits extends Command
+final class CorrectsInvertedBudgetLimits extends Command
 {
     use ShowsFriendlyMessages;
 
@@ -39,6 +40,7 @@ class CorrectsInvertedBudgetLimits extends Command
      *
      * @var string
      */
+    #[Override]
     protected $description = 'Reverse budget limits where the dates are inverted.';
 
     /**
@@ -46,6 +48,7 @@ class CorrectsInvertedBudgetLimits extends Command
      *
      * @var string
      */
+    #[Override]
     protected $signature   = 'correction:corrects-inverted-budget-limits';
 
     /**

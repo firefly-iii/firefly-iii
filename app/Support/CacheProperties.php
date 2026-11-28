@@ -35,10 +35,10 @@ use function Safe\json_encode;
 /**
  * Class CacheProperties.
  */
-class CacheProperties
+final class CacheProperties
 {
-    protected string $hash = '';
-    protected Collection $properties;
+    private string $hash = '';
+    private Collection $properties;
 
     public function __construct()
     {

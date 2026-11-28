@@ -31,16 +31,55 @@ use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Override;
 
-class PiggyBankRepetition extends Model
+/**
+ * @property string $current_amount
+ */
+final class PiggyBankRepetition extends Model
 {
     use ReturnsIntegerIdTrait;
 
+    #[Override]
     protected $fillable = ['piggy_bank_id', 'start_date', 'start_date_tz', 'target_date', 'target_date_tz', 'current_amount'];
+
+    /**
+     * Get the amount
+     */
+    public function currentAmount(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): string => (string) $value);
+    }
+
+    #[Scope]
+    public function onDates(EloquentBuilder $query, Carbon $start, Carbon $target): EloquentBuilder
+    {
+        return $query->where('start_date', $start->format('Y-m-d'))->where('target_date', $target->format('Y-m-d'));
+    }
 
     public function piggyBank(): BelongsTo
     {
         return $this->belongsTo(PiggyBank::class);
+    }
+
+    public function piggyBankId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    /**
+     * @return EloquentBuilder
+     */
+    #[Scope]
+    public function relevantOnDate(EloquentBuilder $query, Carbon $date)
+    {
+        return $query->where(static function (EloquentBuilder $q) use ($date): void {
+            $q->where('start_date', '<=', $date->format('Y-m-d 00:00:00'));
+            $q->orWhereNull('start_date');
+        })->where(static function (EloquentBuilder $q) use ($date): void {
+            $q->where('target_date', '>=', $date->format('Y-m-d 00:00:00'));
+            $q->orWhereNull('target_date');
+        });
     }
 
     /**
@@ -51,6 +90,7 @@ class PiggyBankRepetition extends Model
         $this->attributes['current_amount'] = (string) $value;
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -60,39 +100,5 @@ class PiggyBankRepetition extends Model
             'target_date'     => SeparateTimezoneCaster::class,
             'virtual_balance' => 'string',
         ];
-    }
-
-    /**
-     * Get the amount
-     */
-    protected function currentAmount(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): string => (string) $value);
-    }
-
-    #[Scope]
-    protected function onDates(EloquentBuilder $query, Carbon $start, Carbon $target): EloquentBuilder
-    {
-        return $query->where('start_date', $start->format('Y-m-d'))->where('target_date', $target->format('Y-m-d'));
-    }
-
-    protected function piggyBankId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    /**
-     * @return EloquentBuilder
-     */
-    #[Scope]
-    protected function relevantOnDate(EloquentBuilder $query, Carbon $date)
-    {
-        return $query->where(static function (EloquentBuilder $q) use ($date): void {
-            $q->where('start_date', '<=', $date->format('Y-m-d 00:00:00'));
-            $q->orWhereNull('start_date');
-        })->where(static function (EloquentBuilder $q) use ($date): void {
-            $q->where('target_date', '>=', $date->format('Y-m-d 00:00:00'));
-            $q->orWhereNull('target_date');
-        });
     }
 }

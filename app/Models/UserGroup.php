@@ -32,12 +32,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class UserGroup extends Model
+final class UserGroup extends Model
 {
     use ReturnsIntegerIdTrait;
 
+    #[Override]
     protected $fillable = ['title'];
 
     /**

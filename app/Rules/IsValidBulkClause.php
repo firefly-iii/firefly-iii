@@ -28,13 +28,14 @@ use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Validator;
 use JsonException;
+use Override;
 
 use function Safe\json_decode;
 
 /**
  * Class IsValidBulkClause
  */
-class IsValidBulkClause implements ValidationRule
+final class IsValidBulkClause implements ValidationRule
 {
     private string $error;
     private array $rules;
@@ -53,6 +54,7 @@ class IsValidBulkClause implements ValidationRule
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $result = $this->basicValidation((string) $value);

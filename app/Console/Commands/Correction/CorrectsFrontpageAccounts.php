@@ -31,12 +31,15 @@ use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\User;
 use Illuminate\Console\Command;
+use Override;
 
-class CorrectsFrontpageAccounts extends Command
+final class CorrectsFrontpageAccounts extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Fixes a preference that may include deleted accounts or accounts of another type.';
+    #[Override]
     protected $signature   = 'correction:frontpage-accounts';
 
     /**

@@ -29,9 +29,11 @@ use FireflyIII\Api\V1\Requests\DateRangeRequest;
 use FireflyIII\Api\V1\Requests\DateRequest;
 use FireflyIII\Api\V1\Requests\PaginationRequest;
 use FireflyIII\Models\Category;
+use Override;
 
-class ShowRequest extends AggregateFormRequest
+final class ShowRequest extends AggregateFormRequest
 {
+    #[Override]
     protected function getRequests(): array
     {
         return [

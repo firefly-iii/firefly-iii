@@ -31,11 +31,12 @@ use FireflyIII\Models\TransactionJournal;
 use FireflyIII\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class SetCategory.
  */
-class SetCategory implements ActionInterface
+final class SetCategory implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
@@ -44,6 +45,7 @@ class SetCategory implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         /** @var null|User $user */

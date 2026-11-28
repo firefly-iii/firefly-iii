@@ -25,24 +25,24 @@ declare(strict_types=1);
 namespace FireflyIII\Console\Commands\Correction;
 
 use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Support\Authentication\HandlesUserRegistrationTrait;
 use Illuminate\Console\Command;
+use Override;
 
-class CreatesGroupMemberships extends Command
+final class CreatesGroupMemberships extends Command
 {
     use HandlesUserRegistrationTrait;
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '560_create_group_memberships';
 
+    #[Override]
     protected $description          = 'Update group memberships';
+    #[Override]
     protected $signature            = 'correction:create-group-memberships';
 
     /**
      * Execute the console command.
-     *
-     * @throws FireflyException
      */
     public function handle(): int
     {

@@ -26,17 +26,19 @@ namespace FireflyIII\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Override;
 
 /**
  * TODO not sure where this is used.
  *
  * Class IsDuplicateTransaction
  */
-class IsDuplicateTransaction implements ValidationRule
+final class IsDuplicateTransaction implements ValidationRule
 {
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $fail($value);

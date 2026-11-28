@@ -29,19 +29,21 @@ use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Models\WebhookMessage;
 use Illuminate\Support\Facades\Log;
 use JsonException;
+use Override;
 
 use function Safe\json_encode;
 
 /**
  * Class Sha3SignatureGenerator
  */
-class Sha3SignatureGenerator implements SignatureGeneratorInterface
+final class Sha3SignatureGenerator implements SignatureGeneratorInterface
 {
     private int $version = 1;
 
     /**
      * @throws FireflyException
      */
+    #[Override]
     public function generate(WebhookMessage $message): string
     {
         // webhook is deleted
@@ -78,6 +80,7 @@ class Sha3SignatureGenerator implements SignatureGeneratorInterface
         return sprintf('t=%s,v%d=%s', $timestamp, $this->getVersion(), $signature);
     }
 
+    #[Override]
     public function getVersion(): int
     {
         return $this->version;

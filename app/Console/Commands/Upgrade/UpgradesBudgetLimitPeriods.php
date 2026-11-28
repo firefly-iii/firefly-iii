@@ -29,15 +29,18 @@ use FireflyIII\Models\BudgetLimit;
 use FireflyIII\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class UpgradesBudgetLimitPeriods extends Command
+final class UpgradesBudgetLimitPeriods extends Command
 {
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '550_budget_limit_periods';
 
+    #[Override]
     protected $description          = 'Append budget limits with their (estimated) timeframe.';
 
+    #[Override]
     protected $signature            = 'upgrade:550-budget-limit-periods {--F|force : Force the execution of this command.}';
 
     /**

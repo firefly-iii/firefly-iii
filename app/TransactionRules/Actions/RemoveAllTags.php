@@ -29,11 +29,12 @@ use FireflyIII\Models\RuleAction;
 use FireflyIII\Models\TransactionJournal;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class RemoveAllTags.
  */
-class RemoveAllTags implements ActionInterface
+final class RemoveAllTags implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
@@ -42,6 +43,7 @@ class RemoveAllTags implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         DB::table('tag_transaction_journal')->where('transaction_journal_id', $journal['transaction_journal_id'])->delete();

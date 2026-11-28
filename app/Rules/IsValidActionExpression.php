@@ -30,8 +30,9 @@ use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\TransactionRules\Expressions\ActionExpression;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Translation\PotentiallyTranslatedString;
+use Override;
 
-class IsValidActionExpression implements ValidationRule
+final class IsValidActionExpression implements ValidationRule
 {
     /**
      * Check that the given action expression is syntactically valid.
@@ -40,6 +41,7 @@ class IsValidActionExpression implements ValidationRule
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (false === AppConfiguration::get('enable_expression_engine', false)->data) {

@@ -37,7 +37,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * Class BillFactory
  */
-class BillFactory
+final class BillFactory
 {
     use BillServiceTrait;
     use CreatesObjectGroups;
@@ -47,7 +47,7 @@ class BillFactory
     /**
      * @throws FireflyException
      */
-    public function create(array $data): ?Bill
+    public function create(array $data): Bill
     {
         Log::debug(sprintf('Now in %s', __METHOD__), $data);
         $factory          = app(TransactionCurrencyFactory::class);

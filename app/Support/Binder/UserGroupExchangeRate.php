@@ -26,13 +26,15 @@ namespace FireflyIII\Support\Binder;
 use FireflyIII\Models\CurrencyExchangeRate;
 use FireflyIII\User;
 use Illuminate\Routing\Route;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Class UserGroupTransaction.
  */
-class UserGroupExchangeRate implements BinderInterface
+final class UserGroupExchangeRate implements BinderInterface
 {
+    #[Override]
     public static function routeBinder(string $value, Route $route): CurrencyExchangeRate
     {
         if (auth()->check()) {

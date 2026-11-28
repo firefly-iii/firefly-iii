@@ -33,6 +33,7 @@ use FireflyIII\Enums\TransactionTypeEnum;
 use FireflyIII\Helpers\Collector\GroupCollectorInterface;
 use FireflyIII\Helpers\Report\NetWorthInterface;
 use FireflyIII\Models\Account;
+use FireflyIII\Models\BudgetLimit;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use FireflyIII\Repositories\Bill\BillRepositoryInterface;
 use FireflyIII\Repositories\Budget\AvailableBudgetRepositoryInterface;
@@ -48,12 +49,14 @@ use FireflyIII\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class BasicController
  */
 final class BasicController extends Controller
 {
+    #[Override]
     protected array $acceptedRoles = [];
     private AvailableBudgetRepositoryInterface $abRepository;
     private AccountRepositoryInterface $accountRepository;
@@ -102,10 +105,10 @@ final class BasicController extends Controller
         $billData                                           = $this->getSubscriptionInformation($start, $end);
         $spentData                                          = $this->getLeftToSpendInfo($start, $end);
         $netWorthData                                       = $this->getNetWorthInfo($end);
-        //                        $balanceData  = [];
-        //                        $billData     = [];
-        //                $spentData    = [];
-        //                        $netWorthData = [];
+        //        $balanceData  = [];
+        //        $billData     = [];
+        //        $spentData    = [];
+        //        $netWorthData = [];
         $total                                              = array_merge($balanceData, $billData, $spentData, $netWorthData);
 
         // give new keys
@@ -327,42 +330,55 @@ final class BasicController extends Controller
         $range      = Navigation::getViewRange(true);
         $abStart    = Navigation::startOfPeriod($start, $range);
         $abEnd      = Navigation::endOfPeriod($abStart, $range);
-
-        $available  = $this->abRepository->getAvailableBudgetWithCurrency($abStart, $abEnd);
         $budgets    = $this->budgetRepository->getActiveBudgets();
         $spent      = $this->opsRepository->sumExpenses($abStart, $abEnd, null, $budgets, null, true);
         $days       = (int) $today->diffInDays($end, true) + 1;
         $currencies = [];
+        $converter  = new ExchangeRateConverter();
 
-        // first, create an entry for each entry in the "available" array.
-        /** @var string $availableBudget */
-        foreach ($available as $currencyId => $availableBudget) {
+        $limits     = $this->blRepository->getAllBudgetLimits($abStart, $abEnd);
+
+        /** @var BudgetLimit $limit */
+        foreach ($limits as $limit) {
+            $currencyId                            = (int) $limit->transaction_currency_id;
             $currencies[$currencyId] ??= $this->currencyRepos->find($currencyId);
-            $budgeted               = $this->blRepository->budgeted($start, $end, $currencies[$currencyId]);
-            $return[$currencyId]    = [
+            $amount                                = (string) $limit->amount;
+            if ($this->convertToPrimary) {
+                $currencyId = $this->primaryCurrency->id;
+                $currencies[$currencyId] ??= $this->currencyRepos->find($currencyId);
+                $amount     = $converter->convert($limit->transactionCurrency, $this->primaryCurrency, $limit->start_date, $limit->amount);
+            }
+            $return[$currencyId]     ??= [
                 'key'                     => sprintf('left-to-spend-in-%s', $currencies[$currencyId]->code),
                 'title'                   => trans('firefly.box_left_to_spend_in_currency', ['currency' => $currencies[$currencyId]->symbol]),
                 'no_available_budgets'    => false,
-                'monetary_value'          => $budgeted, // overruled to show budgeted amount, not available amount.
+                'monetary_value'          => '0',
                 'currency_id'             => (string) $currencies[$currencyId]->id,
                 'currency_code'           => $currencies[$currencyId]->code,
                 'currency_symbol'         => $currencies[$currencyId]->symbol,
                 'currency_decimal_places' => $currencies[$currencyId]->decimal_places,
-                'value_parsed'            => Amount::formatFlat($currencies[$currencyId]->symbol, $currencies[$currencyId]->decimal_places, $availableBudget, false),
-                'sub_title'               => Amount::formatFlat(
-                    $currencies[$currencyId]->symbol,
-                    $currencies[$currencyId]->decimal_places,
-                    bcdiv($availableBudget, (string) $days),
-                    false
-                ),
+                'value_parsed'            => Amount::formatFlat($currencies[$currencyId]->symbol, $currencies[$currencyId]->decimal_places, '0', false),
+                'sub_title'               => Amount::formatFlat($currencies[$currencyId]->symbol, $currencies[$currencyId]->decimal_places, '0', false),
             ];
-            // TODO with this overrule in place, the collection of available budgets has little use.
-            $available[$currencyId] = $budgeted;
+            $return[$currencyId]['monetary_value'] = bcadd($return[$currencyId]['monetary_value'], $amount);
+            $return[$currencyId]['value_parsed']   = Amount::formatFlat(
+                $currencies[$currencyId]->symbol,
+                $currencies[$currencyId]->decimal_places,
+                $return[$currencyId]['monetary_value'],
+                false
+            );
+            $return[$currencyId]['sub_title']      = Amount::formatFlat(
+                $currencies[$currencyId]->symbol,
+                $currencies[$currencyId]->decimal_places,
+                bcdiv($return[$currencyId]['monetary_value'], (string) $days),
+                false
+            );
         }
+
         foreach ($spent as $row) {
             // either an amount was budgeted or 0 is available.
             $currencyId          = (int) $row['currency_id'];
-            $amount              = (string) ($available[$currencyId] ?? '0');
+            $amount              = (string) ($return[$currencyId]['monetary_value'] ?? '0');
             if (0 === bccomp($amount, '0')) {
                 // #9858 skip over currencies with no available budget.
                 continue;

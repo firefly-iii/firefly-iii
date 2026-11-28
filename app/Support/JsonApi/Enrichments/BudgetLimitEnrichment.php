@@ -36,8 +36,9 @@ use FireflyIII\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class BudgetLimitEnrichment implements EnrichmentInterface
+final class BudgetLimitEnrichment implements EnrichmentInterface
 {
     private Collection $collection;
     private readonly bool $convertToPrimary;
@@ -58,6 +59,7 @@ class BudgetLimitEnrichment implements EnrichmentInterface
         $this->primaryCurrency  = Amount::getPrimaryCurrency();
     }
 
+    #[Override]
     public function enrich(Collection $collection): Collection
     {
         $this->collection = $collection;
@@ -71,6 +73,7 @@ class BudgetLimitEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
         Log::debug(__METHOD__);
@@ -80,11 +83,13 @@ class BudgetLimitEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    #[Override]
     public function setUser(User $user): void
     {
         $this->user = $user;
     }
 
+    #[Override]
     public function setUserGroup(UserGroup $userGroup): void {}
 
     private function appendCollectedData(): void

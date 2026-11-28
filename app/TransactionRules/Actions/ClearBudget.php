@@ -29,11 +29,12 @@ use FireflyIII\Models\RuleAction;
 use FireflyIII\Models\TransactionJournal;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class ClearBudget.
  */
-class ClearBudget implements ActionInterface
+final class ClearBudget implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
@@ -42,6 +43,7 @@ class ClearBudget implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         /** @var TransactionJournal $object */

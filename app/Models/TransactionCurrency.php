@@ -33,9 +33,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Log;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class TransactionCurrency extends Model
+final class TransactionCurrency extends Model
 {
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
@@ -43,6 +44,7 @@ class TransactionCurrency extends Model
     public ?bool $userGroupEnabled = null;
     public ?bool $userGroupNative  = null;
 
+    #[Override]
     protected $fillable            = ['name', 'code', 'symbol', 'decimal_places', 'enabled'];
 
     /**
@@ -73,6 +75,11 @@ class TransactionCurrency extends Model
     public function budgetLimits(): HasMany
     {
         return $this->hasMany(BudgetLimit::class);
+    }
+
+    public function decimalPlaces(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
     public function refreshForUser(User $user): void
@@ -114,6 +121,7 @@ class TransactionCurrency extends Model
         return $this->belongsToMany(User::class)->withTimestamps()->withPivot('user_default');
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -123,10 +131,5 @@ class TransactionCurrency extends Model
             'decimal_places' => 'int',
             'enabled'        => 'bool',
         ];
-    }
-
-    protected function decimalPlaces(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

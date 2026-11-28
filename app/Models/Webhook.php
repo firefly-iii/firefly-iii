@@ -38,10 +38,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 #[ObservedBy([DeletedWebhookObserver::class])]
-class Webhook extends Model
+final class Webhook extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
@@ -58,6 +59,7 @@ class Webhook extends Model
         return $array;
     }
 
+    #[Override]
     protected $fillable = ['active', 'trigger', 'response', 'delivery', 'user_id', 'user_group_id', 'url', 'title', 'secret'];
 
     public static function getDeliveriesForValidation(): array
@@ -169,6 +171,7 @@ class Webhook extends Model
         return $this->belongsToMany(WebhookTrigger::class);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [

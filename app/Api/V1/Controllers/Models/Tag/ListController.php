@@ -100,7 +100,7 @@ final class ListController extends Controller
      */
     public function transactions(Request $request, Tag $tag): JsonResponse
     {
-        $pageSize     = $this->parameters->get('limit');
+        $pageSize     = clamp($this->parameters->get('limit'), 1, 1338);
         $type         = $request->input('type') ?? 'default';
         $this->parameters->set('type', $type);
 
@@ -128,6 +128,9 @@ final class ListController extends Controller
             // set types of transactions to return.
             ->setTypes($types)
         ;
+        if (0 === count($journals)) {
+            $collector->findNothing();
+        }
 
         if (null !== $this->parameters->get('start')) {
             $collector->setStart($this->parameters->get('start'));

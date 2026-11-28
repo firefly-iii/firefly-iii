@@ -17,7 +17,7 @@ use FireflyIII\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 
-class HandlesNewUserRegistration implements ShouldQueue
+final class HandlesNewUserRegistration implements ShouldQueue
 {
     use HandlesUserRegistrationTrait;
 
@@ -26,7 +26,7 @@ class HandlesNewUserRegistration implements ShouldQueue
         $this->sendRegistrationMail($event->user);
         $this->sendAdminRegistrationNotification($event->user, $event->owner);
         $this->attachUserRole($event->user);
-        $this->createGroupMembership($event->user);
+        $this->createGroupMembership($event->user, true);
         $this->createExchangeRates();
     }
 

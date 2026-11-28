@@ -50,10 +50,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 use function Safe\json_decode;
 
-class RecurringEnrichment implements EnrichmentInterface
+final class RecurringEnrichment implements EnrichmentInterface
 {
     private array $accounts                = [];
     private Collection $collection;
@@ -81,6 +82,7 @@ class RecurringEnrichment implements EnrichmentInterface
         $this->convertToPrimary = Amount::convertToPrimary();
     }
 
+    #[Override]
     public function enrich(Collection $collection): Collection
     {
         Log::debug(__METHOD__);
@@ -98,6 +100,7 @@ class RecurringEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
         Log::debug(__METHOD__);
@@ -169,6 +172,7 @@ class RecurringEnrichment implements EnrichmentInterface
         return '';
     }
 
+    #[Override]
     public function setUser(User $user): void
     {
         $this->user = $user;
@@ -176,6 +180,7 @@ class RecurringEnrichment implements EnrichmentInterface
         $this->getLanguage();
     }
 
+    #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;

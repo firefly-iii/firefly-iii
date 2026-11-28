@@ -28,12 +28,13 @@ use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Generator\Report\ReportGeneratorInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 use Throwable;
 
 /**
  * Class MonthReportGenerator.
  */
-class MultiYearReportGenerator implements ReportGeneratorInterface
+final class MultiYearReportGenerator implements ReportGeneratorInterface
 {
     /** @var Collection The accounts involved. */
     private ?Collection $accounts = null;
@@ -49,6 +50,7 @@ class MultiYearReportGenerator implements ReportGeneratorInterface
      *
      * @throws FireflyException
      */
+    #[Override]
     public function generate(): string
     {
         // and some id's, joined:
@@ -73,6 +75,7 @@ class MultiYearReportGenerator implements ReportGeneratorInterface
     /**
      * Sets the accounts used in the report.
      */
+    #[Override]
     public function setAccounts(Collection $accounts): ReportGeneratorInterface
     {
         $this->accounts = $accounts;
@@ -83,6 +86,7 @@ class MultiYearReportGenerator implements ReportGeneratorInterface
     /**
      * Sets the budgets used in the report.
      */
+    #[Override]
     public function setBudgets(Collection $budgets): ReportGeneratorInterface
     {
         return $this;
@@ -91,6 +95,7 @@ class MultiYearReportGenerator implements ReportGeneratorInterface
     /**
      * Sets the categories used in the report.
      */
+    #[Override]
     public function setCategories(Collection $categories): ReportGeneratorInterface
     {
         return $this;
@@ -99,6 +104,7 @@ class MultiYearReportGenerator implements ReportGeneratorInterface
     /**
      * Sets the end date used in the report.
      */
+    #[Override]
     public function setEndDate(Carbon $date): ReportGeneratorInterface
     {
         $this->end = $date;
@@ -109,6 +115,7 @@ class MultiYearReportGenerator implements ReportGeneratorInterface
     /**
      * Unused setter for expenses.
      */
+    #[Override]
     public function setExpense(Collection $expense): ReportGeneratorInterface
     {
         return $this;
@@ -117,6 +124,7 @@ class MultiYearReportGenerator implements ReportGeneratorInterface
     /**
      * Set the start date of the report.
      */
+    #[Override]
     public function setStartDate(Carbon $date): ReportGeneratorInterface
     {
         $this->start = $date;
@@ -127,6 +135,7 @@ class MultiYearReportGenerator implements ReportGeneratorInterface
     /**
      * Set the tags for the report.
      */
+    #[Override]
     public function setTags(Collection $tags): ReportGeneratorInterface
     {
         return $this;

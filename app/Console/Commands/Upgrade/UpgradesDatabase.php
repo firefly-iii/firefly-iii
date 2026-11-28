@@ -29,6 +29,7 @@ use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\Support\System\GeneratesInstallationId;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
+use Override;
 use Safe\Exceptions\InfoException;
 
 use function Safe\set_time_limit;
@@ -39,12 +40,14 @@ try {
     Log::warning('set_time_limit returned false. This could be an issue, unless you also run XDebug.');
 }
 
-class UpgradesDatabase extends Command
+final class UpgradesDatabase extends Command
 {
     use GeneratesInstallationId;
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Upgrades the database to the latest version.';
+    #[Override]
     protected $signature   = 'firefly-iii:upgrade-database {--F|force : Force all upgrades.}';
 
     /**

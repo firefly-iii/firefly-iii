@@ -31,16 +31,19 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use League\Flysystem\FilesystemException;
+use Override;
 use Safe\Exceptions\JsonException;
 
 use function Safe\json_decode;
 
-class VerifySecurityAlerts extends Command
+final class VerifySecurityAlerts extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Verify security alerts';
 
+    #[Override]
     protected $signature   = 'firefly-iii:verify-security-alerts';
 
     /**

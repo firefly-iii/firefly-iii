@@ -26,13 +26,15 @@ namespace FireflyIII\Support\Binder;
 use FireflyIII\Models\TransactionGroup;
 use FireflyIII\User;
 use Illuminate\Routing\Route;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Class UserGroupTransaction.
  */
-class UserGroupTransaction implements BinderInterface
+final class UserGroupTransaction implements BinderInterface
 {
+    #[Override]
     public static function routeBinder(string $value, Route $route): TransactionGroup
     {
         if (auth()->check()) {

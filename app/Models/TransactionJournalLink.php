@@ -29,12 +29,14 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class TransactionJournalLink extends Model
+final class TransactionJournalLink extends Model
 {
     use ReturnsIntegerIdTrait;
 
+    #[Override]
     protected $table = 'journal_links';
 
     /**
@@ -72,9 +74,19 @@ class TransactionJournalLink extends Model
         return $this->belongsTo(TransactionJournal::class, 'destination_id');
     }
 
+    public function destinationId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     public function linkType(): BelongsTo
     {
         return $this->belongsTo(LinkType::class);
+    }
+
+    public function linkTypeId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
     /**
@@ -90,23 +102,14 @@ class TransactionJournalLink extends Model
         return $this->belongsTo(TransactionJournal::class, 'source_id');
     }
 
+    public function sourceId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    #[Override]
     protected function casts(): array
     {
         return ['created_at' => 'datetime', 'updated_at' => 'datetime'];
-    }
-
-    protected function destinationId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function linkTypeId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function sourceId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

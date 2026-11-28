@@ -63,13 +63,14 @@ use League\Csv\CannotInsertRecord;
 use League\Csv\EscapeFormula;
 use League\Csv\Exception;
 use League\Csv\Writer;
+use Override;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
 /**
  * Class ExportDataGenerator
  */
-class ExportDataGenerator
+final class ExportDataGenerator
 {
     use ConvertsDataTypes;
 
@@ -144,6 +145,7 @@ class ExportDataGenerator
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function get(string $key, mixed $default = null): mixed
     {
         return null;
@@ -152,6 +154,7 @@ class ExportDataGenerator
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function has(mixed $key): mixed
     {
         return null;

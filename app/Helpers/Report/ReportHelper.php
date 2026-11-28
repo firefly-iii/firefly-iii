@@ -28,29 +28,22 @@ use FireflyIII\Helpers\Collector\GroupCollectorInterface;
 use FireflyIII\Helpers\Fiscal\FiscalHelperInterface;
 use FireflyIII\Models\Bill;
 use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
 use FireflyIII\Support\Facades\Navigation;
 use Illuminate\Support\Collection;
+use Override;
 
 /**
  * Class ReportHelper.
  */
-class ReportHelper implements ReportHelperInterface
+final class ReportHelper implements ReportHelperInterface
 {
-    /**
-     * ReportHelper constructor.
-     */
-    public function __construct(
-        /** @var BudgetRepositoryInterface The budget repository */
-        protected BudgetRepositoryInterface $budgetRepository
-    ) {}
-
     /**
      * This method generates a full report for the given period on all
      * the users bills and their payments.
      *
      * Excludes bills which have not had a payment on the mentioned accounts.
      */
+    #[Override]
     public function getBillReport(Collection $accounts, Carbon $start, Carbon $end): array
     {
         /** @var BillRepositoryInterface $repository */
@@ -99,6 +92,7 @@ class ReportHelper implements ReportHelperInterface
     /**
      * Generate a list of months for the report.
      */
+    #[Override]
     public function listOfMonths(Carbon $date): array
     {
         /** @var FiscalHelperInterface $fiscalHelper */

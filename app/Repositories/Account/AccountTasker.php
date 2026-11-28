@@ -35,17 +35,19 @@ use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
 use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class AccountTasker.
  */
-class AccountTasker implements AccountTaskerInterface, UserGroupInterface
+final class AccountTasker implements AccountTaskerInterface, UserGroupInterface
 {
     use UserGroupTrait;
 
     /**
      * @throws FireflyException
      */
+    #[Override]
     public function getAccountReport(Collection $accounts, Carbon $start, Carbon $end): array
     {
         $yesterday           = clone $start;
@@ -116,6 +118,7 @@ class AccountTasker implements AccountTaskerInterface, UserGroupInterface
     /**
      * @throws FireflyException
      */
+    #[Override]
     public function getExpenseReport(Carbon $start, Carbon $end, Collection $accounts): array
     {
         // get all expenses for the given accounts in the given period!
@@ -147,6 +150,7 @@ class AccountTasker implements AccountTaskerInterface, UserGroupInterface
     /**
      * @throws FireflyException
      */
+    #[Override]
     public function getIncomeReport(Carbon $start, Carbon $end, Collection $accounts): array
     {
         // get all incomes for the given accounts in the given period!

@@ -26,11 +26,12 @@ namespace FireflyIII\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Override;
 
 /**
  * Class LessThanPiggyTarget
  */
-class LessThanPiggyTarget implements ValidationRule
+final class LessThanPiggyTarget implements ValidationRule
 {
     /**
      * Get the validation error message.
@@ -43,6 +44,7 @@ class LessThanPiggyTarget implements ValidationRule
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         // TODO not sure if this is still used.

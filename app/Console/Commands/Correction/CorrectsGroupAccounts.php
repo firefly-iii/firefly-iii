@@ -34,12 +34,15 @@ use FireflyIII\Models\TransactionJournal;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class CorrectsGroupAccounts extends Command
+final class CorrectsGroupAccounts extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Unify the source / destination accounts of split groups.';
+    #[Override]
     protected $signature   = 'correction:group-accounts';
 
     /**
@@ -57,7 +60,7 @@ class CorrectsGroupAccounts extends Command
         //            DB::raw('COUNT(transaction_group_id) as the_count'),
         //        ]);
 
-        $groups                   = TransactionJournal::query() // @phpstan-ignore-line
+        $groups                   = TransactionJournal::query()
             ->groupBy('transaction_group_id')
             ->havingRaw('COUNT(transaction_group_id) > 1')
             ->get([

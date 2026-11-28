@@ -24,14 +24,14 @@ declare(strict_types=1);
 
 namespace FireflyIII\View\Components\Lists;
 
-use Closure;
 use FireflyIII\Models\Account;
 use Illuminate\Contracts\View\View;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\View\Component;
+use Override;
 
-class GroupsLarge extends Component
+final class GroupsLarge extends Component
 {
     public Collection|LengthAwarePaginator $groups;
     public ?Account $account;
@@ -52,7 +52,8 @@ class GroupsLarge extends Component
     /**
      * Get the view / contents that represent the component.
      */
-    public function render(): Closure|string|View
+    #[Override]
+    public function render(): View
     {
         return view('components.lists.groups-large');
     }

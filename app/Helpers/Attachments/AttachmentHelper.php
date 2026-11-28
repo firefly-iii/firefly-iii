@@ -34,6 +34,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\MessageBag;
+use Override;
 use Safe\Exceptions\FileinfoException;
 use Safe\Exceptions\FilesystemException;
 use Safe\Exceptions\StringsException;
@@ -50,15 +51,15 @@ use const DIRECTORY_SEPARATOR;
 /**
  * Class AttachmentHelper.
  */
-class AttachmentHelper implements AttachmentHelperInterface
+final class AttachmentHelper implements AttachmentHelperInterface
 {
     public Collection $attachments;
     public MessageBag $errors;
     public MessageBag $messages;
-    protected array $allowedMimes  = [];
-    protected int   $maxUploadSize = 0;
+    private array $allowedMimes  = [];
+    private int   $maxUploadSize = 0;
 
-    protected Filesystem $uploadDisk;
+    private Filesystem $uploadDisk;
 
     /**
      * AttachmentHelper constructor.
@@ -76,6 +77,7 @@ class AttachmentHelper implements AttachmentHelperInterface
     /**
      * Returns the content of an attachment.
      */
+    #[Override]
     public function getAttachmentContent(Attachment $attachment): string
     {
         $encryptedData = (string) $this->uploadDisk->get(sprintf('at-%d.data', $attachment->id));
@@ -93,6 +95,7 @@ class AttachmentHelper implements AttachmentHelperInterface
     /**
      * Returns the file path relative to upload disk for an attachment,
      */
+    #[Override]
     public function getAttachmentLocation(Attachment $attachment): string
     {
         return sprintf('%sat-%d.data', DIRECTORY_SEPARATOR, $attachment->id);
@@ -101,6 +104,7 @@ class AttachmentHelper implements AttachmentHelperInterface
     /**
      * Get all attachments.
      */
+    #[Override]
     public function getAttachments(): Collection
     {
         return $this->attachments;
@@ -109,6 +113,7 @@ class AttachmentHelper implements AttachmentHelperInterface
     /**
      * Get all errors.
      */
+    #[Override]
     public function getErrors(): MessageBag
     {
         return $this->errors;
@@ -117,6 +122,7 @@ class AttachmentHelper implements AttachmentHelperInterface
     /**
      * Get all messages.
      */
+    #[Override]
     public function getMessages(): MessageBag
     {
         return $this->messages;
@@ -125,6 +131,7 @@ class AttachmentHelper implements AttachmentHelperInterface
     /**
      * Uploads a file as a string.
      */
+    #[Override]
     public function saveAttachmentFromApi(Attachment $attachment, string $content): bool
     {
         Log::debug(sprintf('Now in %s', __METHOD__));
@@ -199,6 +206,7 @@ class AttachmentHelper implements AttachmentHelperInterface
      *
      * @throws FireflyException
      */
+    #[Override]
     public function saveAttachmentsForModel(object $model, ?array $files): bool
     {
         if (!$model instanceof Model) {
@@ -227,7 +235,7 @@ class AttachmentHelper implements AttachmentHelperInterface
     /**
      * Check if a model already has this file attached.
      */
-    protected function hasFile(UploadedFile $file, Model $model): bool
+    private function hasFile(UploadedFile $file, Model $model): bool
     {
         $md5    = md5_file($file->getRealPath());
         $name   = $file->getClientOriginalName();
@@ -265,7 +273,7 @@ class AttachmentHelper implements AttachmentHelperInterface
      *
      * @throws StringsException
      */
-    protected function processFile(UploadedFile $file, Model $model): ?Attachment
+    private function processFile(UploadedFile $file, Model $model): ?Attachment
     {
         Log::debug('Now in processFile()');
         $validation = $this->validateUpload($file, $model);
@@ -317,7 +325,7 @@ class AttachmentHelper implements AttachmentHelperInterface
     /**
      * Verify if the file was uploaded correctly.
      */
-    protected function validateUpload(UploadedFile $file, Model $model): bool
+    private function validateUpload(UploadedFile $file, Model $model): bool
     {
         Log::debug('Now in validateUpload()');
         $result = true;
@@ -344,7 +352,7 @@ class AttachmentHelper implements AttachmentHelperInterface
     /**
      * Verify if the mime of a file is valid.
      */
-    protected function validMime(UploadedFile $file): bool
+    private function validMime(UploadedFile $file): bool
     {
         Log::debug('Now in validMime()');
         $mime   = e($file->getMimeType());
@@ -367,7 +375,7 @@ class AttachmentHelper implements AttachmentHelperInterface
     /**
      * Verify if the size of a file is valid.
      */
-    protected function validSize(UploadedFile $file): bool
+    private function validSize(UploadedFile $file): bool
     {
         $size   = $file->getSize();
         $name   = e($file->getClientOriginalName());

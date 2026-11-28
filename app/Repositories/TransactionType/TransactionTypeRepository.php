@@ -25,15 +25,18 @@ declare(strict_types=1);
 namespace FireflyIII\Repositories\TransactionType;
 
 use FireflyIII\Enums\TransactionTypeEnum;
+use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Models\TransactionType;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class TransactionTypeRepository
  */
-class TransactionTypeRepository implements TransactionTypeRepositoryInterface
+final class TransactionTypeRepository implements TransactionTypeRepositoryInterface
 {
+    #[Override]
     public function findByType(string $type): ?TransactionType
     {
         $search = ucfirst($type);
@@ -41,6 +44,7 @@ class TransactionTypeRepository implements TransactionTypeRepositoryInterface
         return TransactionType::whereType($search)->first();
     }
 
+    #[Override]
     public function findTransactionType(?TransactionType $type, ?string $typeString): TransactionType
     {
         Log::debug('Now looking for a transaction type.');
@@ -52,13 +56,18 @@ class TransactionTypeRepository implements TransactionTypeRepositoryInterface
         $typeString ??= TransactionTypeEnum::WITHDRAWAL->value;
         $search = $this->findByType($typeString);
         if (!$search instanceof TransactionType) {
-            $search = $this->findByType(TransactionTypeEnum::WITHDRAWAL->value);
+            $typeString = TransactionTypeEnum::WITHDRAWAL->value;
+            $search     = $this->findByType($typeString);
+        }
+        if (null === $search) {
+            throw new FireflyException(sprintf('Could not find a transaction type for "%s".', $typeString));
         }
         Log::debug(sprintf('Tried to search for "%s", came up with "%s". Will return it.', $typeString, $search->type));
 
         return $search;
     }
 
+    #[Override]
     public function searchTypes(string $query, int $limit): Collection
     {
         if ('' === $query) {

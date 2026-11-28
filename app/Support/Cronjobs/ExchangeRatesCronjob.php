@@ -32,12 +32,14 @@ use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\Support\Facades\Steam;
 use FireflyIII\User;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class ExchangeRatesCronjob
  */
-class ExchangeRatesCronjob extends AbstractCronjob
+final class ExchangeRatesCronjob extends AbstractCronjob
 {
+    #[Override]
     public function fire(): void
     {
         /** @var User $user */

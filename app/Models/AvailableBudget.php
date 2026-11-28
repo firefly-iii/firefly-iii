@@ -34,19 +34,24 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * @property User                $user
  * @property TransactionCurrency $transactionCurrency
+ * @property Carbon              $start_date
+ * @property Carbon              $end_date
+ * @property string              $amount
  */
 #[ObservedBy([AvailableBudgetObserver::class])]
-class AvailableBudget extends Model
+final class AvailableBudget extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = [
         'user_id',
         'user_group_id',
@@ -87,9 +92,35 @@ class AvailableBudget extends Model
         throw new AuthenticationException();
     }
 
+    public function amount(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): string => (string) $value);
+    }
+
+    public function endDate(): Attribute
+    {
+        return Attribute::make(
+            get: static fn (string $value): Carbon => Carbon::parse($value),
+            set: static fn (Carbon $value): string => $value->format('Y-m-d')
+        );
+    }
+
+    public function startDate(): Attribute
+    {
+        return Attribute::make(
+            get: static fn (string $value): Carbon => Carbon::parse($value),
+            set: static fn (Carbon $value): string => $value->format('Y-m-d')
+        );
+    }
+
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
+    }
+
+    public function transactionCurrencyId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
     public function user(): BelongsTo
@@ -97,11 +128,7 @@ class AvailableBudget extends Model
         return $this->belongsTo(User::class);
     }
 
-    protected function amount(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): string => (string) $value);
-    }
-
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -116,26 +143,5 @@ class AvailableBudget extends Model
             'user_id'                 => 'integer',
             'user_group_id'           => 'integer',
         ];
-    }
-
-    protected function endDate(): Attribute
-    {
-        return Attribute::make(
-            get: static fn (string $value): Carbon => Carbon::parse($value),
-            set: static fn (Carbon $value): string => $value->format('Y-m-d')
-        );
-    }
-
-    protected function startDate(): Attribute
-    {
-        return Attribute::make(
-            get: static fn (string $value): Carbon => Carbon::parse($value),
-            set: static fn (Carbon $value): string => $value->format('Y-m-d')
-        );
-    }
-
-    protected function transactionCurrencyId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

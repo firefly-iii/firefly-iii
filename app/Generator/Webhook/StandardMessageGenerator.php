@@ -46,13 +46,14 @@ use FireflyIII\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\ParameterBag;
 
 /**
  * Class StandardMessageGenerator
  */
-class StandardMessageGenerator implements MessageGeneratorInterface
+final class StandardMessageGenerator implements MessageGeneratorInterface
 {
     private Collection $objects;
     private WebhookTrigger $trigger;
@@ -66,6 +67,7 @@ class StandardMessageGenerator implements MessageGeneratorInterface
         $this->webhooks = new Collection();
     }
 
+    #[Override]
     public function generateMessages(): void
     {
         Log::debug(__METHOD__);
@@ -83,26 +85,31 @@ class StandardMessageGenerator implements MessageGeneratorInterface
         $this->run();
     }
 
+    #[Override]
     public function getVersion(): int
     {
         return $this->version;
     }
 
+    #[Override]
     public function setObjects(Collection $objects): void
     {
         $this->objects = $objects;
     }
 
+    #[Override]
     public function setTrigger(WebhookTrigger $trigger): void
     {
         $this->trigger = $trigger;
     }
 
+    #[Override]
     public function setUser(User $user): void
     {
         $this->user = $user;
     }
 
+    #[Override]
     public function setWebhooks(Collection $webhooks): void
     {
         $this->webhooks = $webhooks;

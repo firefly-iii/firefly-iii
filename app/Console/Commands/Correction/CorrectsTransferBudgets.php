@@ -29,12 +29,15 @@ use FireflyIII\Enums\TransactionTypeEnum;
 use FireflyIII\Models\TransactionJournal;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class CorrectsTransferBudgets extends Command
+final class CorrectsTransferBudgets extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Removes budgets from transfers.';
+    #[Override]
     protected $signature   = 'correction:transfer-budgets';
 
     /**

@@ -33,12 +33,15 @@ use FireflyIII\Models\TransactionType;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class CorrectsTransactionTypes extends Command
+final class CorrectsTransactionTypes extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Make sure all transactions are of the correct type, based on source + dest.';
+    #[Override]
     protected $signature   = 'correction:transaction-types';
 
     /**

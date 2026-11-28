@@ -37,14 +37,17 @@ use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class UpgradesLiabilitiesEight extends Command
+final class UpgradesLiabilitiesEight extends Command
 {
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '600_upgrade_liabilities';
 
+    #[Override]
     protected $description          = 'Upgrade liabilities to new 6.0.0 structure.';
+    #[Override]
     protected $signature            = 'upgrade:600-liabilities {--F|force : Force the execution of this command.}';
 
     /**

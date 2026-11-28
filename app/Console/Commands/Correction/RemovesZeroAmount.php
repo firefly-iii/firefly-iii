@@ -28,13 +28,16 @@ use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use FireflyIII\Models\Transaction;
 use FireflyIII\Models\TransactionJournal;
 use Illuminate\Console\Command;
+use Override;
 
-class RemovesZeroAmount extends Command
+final class RemovesZeroAmount extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Delete transactions with zero amount.';
 
+    #[Override]
     protected $signature   = 'correction:zero-amounts';
 
     /**
@@ -42,7 +45,7 @@ class RemovesZeroAmount extends Command
      */
     public function handle(): int
     {
-        $set      = Transaction::query()->where('amount', 0)->get(['transaction_journal_id'])->pluck('transaction_journal_id')->toArray();
+        $set      = Transaction::query()->where('amount', 0)->get(['transaction_journal_id'])->pluck('transaction_journal_id')->toArray(); // @phpstan-ignore larastan.noUnnecessaryCollectionCall
         $set      = array_unique($set);
         $journals = TransactionJournal::query()->whereIn('id', $set)->get();
 

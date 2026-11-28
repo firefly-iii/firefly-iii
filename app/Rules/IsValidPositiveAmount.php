@@ -28,16 +28,18 @@ use Closure;
 use FireflyIII\Support\Validation\ValidatesAmountsTrait;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 use function Safe\json_encode;
 
-class IsValidPositiveAmount implements ValidationRule
+final class IsValidPositiveAmount implements ValidationRule
 {
     use ValidatesAmountsTrait;
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (is_array($value)) {

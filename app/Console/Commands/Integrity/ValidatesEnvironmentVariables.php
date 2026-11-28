@@ -26,12 +26,15 @@ namespace FireflyIII\Console\Commands\Integrity;
 
 use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use Illuminate\Console\Command;
+use Override;
 
-class ValidatesEnvironmentVariables extends Command
+final class ValidatesEnvironmentVariables extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Makes sure you use the correct variables.';
+    #[Override]
     protected $signature   = 'integrity:validates-environment-variables';
 
     /**

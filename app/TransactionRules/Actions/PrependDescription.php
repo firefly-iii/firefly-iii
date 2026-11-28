@@ -27,12 +27,13 @@ use FireflyIII\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEnt
 use FireflyIII\Models\RuleAction;
 use FireflyIII\Models\TransactionJournal;
 use Illuminate\Support\Facades\DB;
+use Override;
 
 /**
  * Class PrependDescription.
  * TODO Can be replaced (and migrated) to action "set description" with a prefilled expression
  */
-class PrependDescription implements ActionInterface
+final class PrependDescription implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
@@ -41,6 +42,7 @@ class PrependDescription implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         $before = $journal['description'];

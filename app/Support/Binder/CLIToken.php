@@ -30,12 +30,13 @@ use FireflyIII\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Log;
+use Override;
 use SensitiveParameter;
 
 /**
  * Class CLIToken
  */
-class CLIToken implements BinderInterface
+final class CLIToken implements BinderInterface
 {
     public static function findUserByToken(#[SensitiveParameter] string $token): ?User
     {
@@ -56,6 +57,7 @@ class CLIToken implements BinderInterface
         return null;
     }
 
+    #[Override]
     public static function routeBinder(#[SensitiveParameter] string $value, Route $route): string
     {
         /** @var UserRepositoryInterface $repository */

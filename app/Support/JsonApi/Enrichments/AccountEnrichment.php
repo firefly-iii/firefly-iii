@@ -51,7 +51,7 @@ use Override;
  *
  * This class "enriches" accounts and adds data from other tables and models to each account model.
  */
-class AccountEnrichment implements EnrichmentInterface
+final class AccountEnrichment implements EnrichmentInterface
 {
     private array $accountTypeIds        = [];
     private array $accountTypes          = [];
@@ -154,12 +154,14 @@ class AccountEnrichment implements EnrichmentInterface
         $this->start = $start;
     }
 
+    #[Override]
     public function setUser(User $user): void
     {
         $this->user      = $user;
         $this->userGroup = $user->userGroup;
     }
 
+    #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;

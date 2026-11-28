@@ -28,7 +28,7 @@ use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
-class WebhookDelivery extends Model
+final class WebhookDelivery extends Model
 {
     use ReturnsIntegerIdTrait;
 
@@ -37,7 +37,7 @@ class WebhookDelivery extends Model
      *
      * @SuppressWarnings("PHPMD.ShortMethodName")
      */
-    protected function key(): Attribute
+    public function key(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }

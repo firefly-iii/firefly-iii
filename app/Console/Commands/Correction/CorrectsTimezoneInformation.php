@@ -40,8 +40,9 @@ use FireflyIII\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class CorrectsTimezoneInformation extends Command
+final class CorrectsTimezoneInformation extends Command
 {
     use ShowsFriendlyMessages;
 
@@ -59,7 +60,9 @@ class CorrectsTimezoneInformation extends Command
         TransactionJournal::class   => ['date'],
     ];
 
+    #[Override]
     protected $description      = 'Make sure all dates have a timezone.';
+    #[Override]
     protected $signature        = 'correction:timezones';
 
     /**

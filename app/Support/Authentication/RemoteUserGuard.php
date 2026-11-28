@@ -32,21 +32,22 @@ use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Contracts\Auth\UserProvider;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class RemoteUserGuard
  */
-class RemoteUserGuard implements Guard
+final class RemoteUserGuard implements Guard
 {
     // protected Application $application;
-    protected ?User $user = null;
-    private bool $tried   = false;
+    private ?User $user      = null;
+    private bool      $tried = false;
 
     /**
      * Create a new authentication guard.
      */
     public function __construct(
-        protected UserProvider $provider
+        private UserProvider $provider
     ) {
         Log::debug(sprintf('Created RemoteUserGuard for %s "%s"', app()->get('request')?->getMethod(), app()->get('request')?->getRequestUri()));
     }
@@ -109,6 +110,7 @@ class RemoteUserGuard implements Guard
         $this->user    = $retrievedUser;
     }
 
+    #[Override]
     public function check(): bool
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));
@@ -116,6 +118,7 @@ class RemoteUserGuard implements Guard
         return $this->user() instanceof User;
     }
 
+    #[Override]
     public function guest(): bool
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));
@@ -123,6 +126,7 @@ class RemoteUserGuard implements Guard
         return !$this->check();
     }
 
+    #[Override]
     public function hasUser(): bool
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));
@@ -133,6 +137,7 @@ class RemoteUserGuard implements Guard
     /**
      * @SuppressWarnings("PHPMD.ShortMethodName")
      */
+    #[Override]
     public function id(): int|string|null
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));
@@ -140,6 +145,7 @@ class RemoteUserGuard implements Guard
         return $this->user?->id;
     }
 
+    #[Override]
     public function setUser(Authenticatable|User|null $user): Guard
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));
@@ -153,6 +159,7 @@ class RemoteUserGuard implements Guard
         return $this;
     }
 
+    #[Override]
     public function user(): ?User
     {
         if (App::runningInConsole()) {
@@ -181,6 +188,7 @@ class RemoteUserGuard implements Guard
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(array $credentials = []): bool
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));

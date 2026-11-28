@@ -31,23 +31,39 @@ use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Override;
 
 /**
  * @property Carbon         $date
  * @property null|PiggyBank $piggyBank
  */
 #[ObservedBy([PiggyBankEventObserver::class])]
-class PiggyBankEvent extends Model
+final class PiggyBankEvent extends Model
 {
     use ReturnsIntegerIdTrait;
 
+    #[Override]
     protected $fillable = ['piggy_bank_id', 'transaction_journal_id', 'date', 'date_tz', 'amount', 'native_amount'];
 
+    #[Override]
     protected $hidden   = ['amount_encrypted'];
+
+    /**
+     * Get the amount
+     */
+    public function amount(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): string => (string) $value);
+    }
 
     public function piggyBank(): BelongsTo
     {
         return $this->belongsTo(PiggyBank::class);
+    }
+
+    public function piggyBankId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
     /**
@@ -63,14 +79,7 @@ class PiggyBankEvent extends Model
         return $this->belongsTo(TransactionJournal::class);
     }
 
-    /**
-     * Get the amount
-     */
-    protected function amount(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): string => (string) $value);
-    }
-
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -80,10 +89,5 @@ class PiggyBankEvent extends Model
             'amount'        => 'string',
             'native_amount' => 'string',
         ];
-    }
-
-    protected function piggyBankId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

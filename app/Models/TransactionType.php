@@ -29,9 +29,10 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class TransactionType extends Model
+final class TransactionType extends Model
 {
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
@@ -57,6 +58,7 @@ class TransactionType extends Model
         throw new NotFoundHttpException();
     }
 
+    #[Override]
     protected $fillable = ['type'];
 
     public function isDeposit(): bool
@@ -84,6 +86,7 @@ class TransactionType extends Model
         return $this->hasMany(TransactionJournal::class);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];

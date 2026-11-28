@@ -64,7 +64,7 @@ use function Safe\json_encode;
  *
  * @SuppressWarnings("PHPMD.CouplingBetweenObjects")
  */
-class TransactionJournalFactory
+final class TransactionJournalFactory
 {
     use JournalServiceTrait;
 
@@ -184,22 +184,6 @@ class TransactionJournalFactory
         $this->categoryRepository->setUserGroup($userGroup);
         $this->piggyRepository->setUserGroup($userGroup);
         $this->accountRepository->setUserGroup($userGroup);
-    }
-
-    protected function storeMeta(TransactionJournal $journal, array $data, string $field): void
-    {
-        $set     = ['journal' => $journal, 'name' => $field, 'data' => (string) ($data[$field] ?? '')];
-        if (array_key_exists($field, $data) && $data[$field] instanceof Carbon) {
-            $data[$field]->setTimezone(config('app.timezone'));
-            Log::debug(sprintf('%s Date: %s (%s)', $field, $data[$field], $data[$field]->timezone->getName()));
-            $set['data'] = $data[$field]->format('Y-m-d H:i:s');
-        }
-
-        Log::debug(sprintf('Going to store meta-field "%s", with value "%s".', $set['name'], $set['data']));
-
-        /** @var TransactionJournalMetaFactory $factory */
-        $factory = app(TransactionJournalMetaFactory::class);
-        $factory->updateOrCreate($set);
     }
 
     /**
@@ -592,6 +576,22 @@ class TransactionJournalFactory
             $location->locatable()->associate($journal);
             $location->save();
         }
+    }
+
+    private function storeMeta(TransactionJournal $journal, array $data, string $field): void
+    {
+        $set     = ['journal' => $journal, 'name' => $field, 'data' => (string) ($data[$field] ?? '')];
+        if (array_key_exists($field, $data) && $data[$field] instanceof Carbon) {
+            $data[$field]->setTimezone(config('app.timezone'));
+            Log::debug(sprintf('%s Date: %s (%s)', $field, $data[$field], $data[$field]->timezone->getName()));
+            $set['data'] = $data[$field]->format('Y-m-d H:i:s');
+        }
+
+        Log::debug(sprintf('Going to store meta-field "%s", with value "%s".', $set['name'], $set['data']));
+
+        /** @var TransactionJournalMetaFactory $factory */
+        $factory = app(TransactionJournalMetaFactory::class);
+        $factory->updateOrCreate($set);
     }
 
     private function storeMetaFields(TransactionJournal $journal, NullArrayObject $transaction): void

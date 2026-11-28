@@ -35,12 +35,14 @@ use FireflyIII\Models\TransactionJournal;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class BelongsUser
  */
-class BelongsUser implements ValidationRule
+final class BelongsUser implements ValidationRule
 {
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $attribute = $this->parseAttribute($attribute);
@@ -68,7 +70,7 @@ class BelongsUser implements ValidationRule
         }
     }
 
-    protected function countField(string $class, string $field, string $value): int
+    private function countField(string $class, string $field, string $value): int
     {
         $value   = trim($value);
         $objects = [];

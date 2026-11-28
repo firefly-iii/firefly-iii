@@ -24,11 +24,13 @@ declare(strict_types=1);
 
 namespace FireflyIII\TransactionRules\Engine;
 
+use Override;
 use Symfony\Component\ExpressionLanguage\ExpressionFunction;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 
-class CustomExpressionLanguage extends ExpressionLanguage
+final class CustomExpressionLanguage extends ExpressionLanguage
 {
+    #[Override]
     protected function registerFunctions(): void
     {
         $basicPhpFunctions = ['min', 'max', 'substr', 'strlen', 'strpos', 'strtolower', 'strtoupper', 'ucfirst', 'ucwords'];

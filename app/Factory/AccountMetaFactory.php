@@ -31,9 +31,9 @@ use FireflyIII\Support\Facades\Steam;
 /**
  * Class AccountMetaFactory
  */
-class AccountMetaFactory
+final class AccountMetaFactory
 {
-    public function create(array $data): ?AccountMeta
+    public function create(array $data): AccountMeta
     {
         return AccountMeta::create($data);
     }

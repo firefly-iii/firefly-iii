@@ -34,11 +34,12 @@ use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use FireflyIII\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class SetDestinationAccount.
  */
-class SetDestinationAccount implements ActionInterface
+final class SetDestinationAccount implements ActionInterface
 {
     private AccountRepositoryInterface $repository;
 
@@ -49,6 +50,7 @@ class SetDestinationAccount implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         $accountName      = $this->action->getValue($journal);

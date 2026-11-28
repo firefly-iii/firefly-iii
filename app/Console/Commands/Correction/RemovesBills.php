@@ -29,12 +29,15 @@ use FireflyIII\Enums\TransactionTypeEnum;
 use FireflyIII\Models\TransactionJournal;
 use FireflyIII\Models\TransactionType;
 use Illuminate\Console\Command;
+use Override;
 
-class RemovesBills extends Command
+final class RemovesBills extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Remove subscriptions from transactions that shouldn\'t have one.';
+    #[Override]
     protected $signature   = 'correction:bills';
 
     /**

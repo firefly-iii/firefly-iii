@@ -25,15 +25,16 @@ namespace FireflyIII\Helpers\Fiscal;
 
 use Carbon\Carbon;
 use FireflyIII\Support\Facades\Preferences;
+use Override;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
 /**
  * Class FiscalHelper.
  */
-class FiscalHelper implements FiscalHelperInterface
+final class FiscalHelper implements FiscalHelperInterface
 {
-    protected bool $useCustomFiscalYear;
+    private bool $useCustomFiscalYear;
 
     /**
      * FiscalHelper constructor.
@@ -46,6 +47,7 @@ class FiscalHelper implements FiscalHelperInterface
     /**
      * @return Carbon date object
      */
+    #[Override]
     public function endOfFiscalYear(Carbon $date): Carbon
     {
         // Log::debug(sprintf('Now in endOfFiscalYear(%s).', $date->format('Y-m-d')));
@@ -69,6 +71,7 @@ class FiscalHelper implements FiscalHelperInterface
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
+    #[Override]
     public function startOfFiscalYear(Carbon $date): Carbon
     {
         // get start mm-dd. Then create a start date in the year passed.

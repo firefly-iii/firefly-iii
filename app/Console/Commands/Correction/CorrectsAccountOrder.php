@@ -28,12 +28,15 @@ use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use FireflyIII\User;
 use Illuminate\Console\Command;
+use Override;
 
-class CorrectsAccountOrder extends Command
+final class CorrectsAccountOrder extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Make sure account order is correct.';
+    #[Override]
     protected $signature   = 'correction:account-order';
 
     private AccountRepositoryInterface $repository;

@@ -35,6 +35,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
+use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -42,12 +43,13 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property Collection $rules
  */
 #[ObservedBy([DeletedRuleGroupObserver::class])]
-class RuleGroup extends Model
+final class RuleGroup extends Model
 {
     use ReturnsIntegerIdTrait;
     use ReturnsIntegerUserIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = ['user_id', 'user_group_id', 'stop_processing', 'order', 'title', 'description', 'active'];
 
     /**
@@ -78,6 +80,11 @@ class RuleGroup extends Model
         throw new AuthenticationException();
     }
 
+    public function order(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     public function rules(): HasMany
     {
         return $this->hasMany(Rule::class);
@@ -88,6 +95,7 @@ class RuleGroup extends Model
         return $this->belongsTo(User::class);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -100,10 +108,5 @@ class RuleGroup extends Model
             'user_id'         => 'integer',
             'user_group_id'   => 'integer',
         ];
-    }
-
-    protected function order(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

@@ -42,6 +42,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 use function Safe\json_encode;
 use function Safe\mb_regex_encoding;
@@ -51,11 +52,13 @@ use function Safe\mb_regex_encoding;
  * and their values and correct them to the correct number of decimal places. This fixes issues where
  * Firefly III would store 0.01 as 0.01000000000000000020816681711721685132943093776702880859375.
  */
-class ForcesDecimalSize extends Command
+final class ForcesDecimalSize extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'This command resizes DECIMAL columns in MySQL or PostgreSQL and correct amounts (only MySQL).';
+    #[Override]
     protected $signature   = 'firefly-iii:force-decimal-size {--force}';
     private string $cast;
     private array $classes = [

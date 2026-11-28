@@ -27,15 +27,17 @@ use Closure;
 use FireflyIII\Enums\AccountTypeEnum;
 use FireflyIII\Models\Account;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Override;
 
 /**
  * Class IsAssetAccountId
  */
-class IsAssetAccountId implements ValidationRule
+final class IsAssetAccountId implements ValidationRule
 {
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $accountId = (int) $value;

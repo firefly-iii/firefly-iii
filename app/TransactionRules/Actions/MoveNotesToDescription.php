@@ -30,6 +30,7 @@ use FireflyIII\Models\RuleAction;
 use FireflyIII\Models\TransactionJournal;
 use FireflyIII\Support\Request\ConvertsDataTypes;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class MoveNotesToDescription
@@ -39,7 +40,7 @@ use Illuminate\Support\Facades\Log;
  * Class MoveNotesToDescription
  * TODO Can be replaced (and migrated) to action "set notes" with a prefilled expression
  */
-class MoveNotesToDescription implements ActionInterface
+final class MoveNotesToDescription implements ActionInterface
 {
     use ConvertsDataTypes;
 
@@ -50,6 +51,7 @@ class MoveNotesToDescription implements ActionInterface
         private RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         /** @var null|TransactionJournal $object */
@@ -89,6 +91,7 @@ class MoveNotesToDescription implements ActionInterface
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function get(string $key, mixed $default = null): mixed
     {
         return null;
@@ -97,6 +100,7 @@ class MoveNotesToDescription implements ActionInterface
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function has(mixed $key): mixed
     {
         return null;

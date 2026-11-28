@@ -27,16 +27,18 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Exception\RequestException;
 use Illuminate\Support\Facades\Log;
+use Override;
 use SensitiveParameter;
 
 /**
  * Class PwndVerifierV2.
  */
-class PwndVerifierV2 implements Verifier
+final class PwndVerifierV2 implements Verifier
 {
     /**
      * Verify the given password against (some) service.
      */
+    #[Override]
     public function validPassword(#[SensitiveParameter] string $password): bool
     {
         // Yes SHA1 is unsafe but in this context its fine.

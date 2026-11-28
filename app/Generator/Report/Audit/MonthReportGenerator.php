@@ -35,6 +35,7 @@ use FireflyIII\Support\Facades\Amount;
 use FireflyIII\Support\Facades\Steam;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Override;
 use Throwable;
 
 /**
@@ -51,6 +52,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
      *
      * @throws FireflyException
      */
+    #[Override]
     public function generate(): string
     {
         $auditData   = [];
@@ -210,6 +212,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
     /**
      * Account collection setter.
      */
+    #[Override]
     public function setAccounts(Collection $accounts): ReportGeneratorInterface
     {
         $this->accounts = $accounts;
@@ -220,6 +223,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
     /**
      * Budget collection setter.
      */
+    #[Override]
     public function setBudgets(Collection $budgets): ReportGeneratorInterface
     {
         return $this;
@@ -228,6 +232,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
     /**
      * Category collection setter.
      */
+    #[Override]
     public function setCategories(Collection $categories): ReportGeneratorInterface
     {
         return $this;
@@ -236,6 +241,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
     /**
      * End date setter.
      */
+    #[Override]
     public function setEndDate(Carbon $date): ReportGeneratorInterface
     {
         $this->end = $date;
@@ -246,6 +252,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
     /**
      * Expenses collection setter.
      */
+    #[Override]
     public function setExpense(Collection $expense): ReportGeneratorInterface
     {
         // doesn't use expense collection.
@@ -255,6 +262,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
     /**
      * Start date collection setter.
      */
+    #[Override]
     public function setStartDate(Carbon $date): ReportGeneratorInterface
     {
         $this->start = $date;
@@ -265,6 +273,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
     /**
      * Tags collection setter.
      */
+    #[Override]
     public function setTags(Collection $tags): ReportGeneratorInterface
     {
         return $this;

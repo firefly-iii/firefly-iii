@@ -33,17 +33,19 @@ use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
 use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
+use Override;
 
 /**
  * Class JournalAPIRepository
  */
-class JournalAPIRepository implements JournalAPIRepositoryInterface, UserGroupInterface
+final class JournalAPIRepository implements JournalAPIRepositoryInterface, UserGroupInterface
 {
     use UserGroupTrait;
 
     /**
      * Returns transaction by ID. Used to validate attachments.
      */
+    #[Override]
     public function findTransaction(int $transactionId): ?Transaction
     {
         return Transaction::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
@@ -58,6 +60,7 @@ class JournalAPIRepository implements JournalAPIRepositoryInterface, UserGroupIn
      *
      * Return all attachments for journal.
      */
+    #[Override]
     public function getAttachments(TransactionJournal $journal): Collection
     {
         $set  = $journal->attachments;
@@ -73,6 +76,7 @@ class JournalAPIRepository implements JournalAPIRepositoryInterface, UserGroupIn
         });
     }
 
+    #[Override]
     public function getJournalLinks(TransactionJournal $journal): Collection
     {
         $collection = $journal->destJournalLinks()->get();
@@ -83,6 +87,7 @@ class JournalAPIRepository implements JournalAPIRepositoryInterface, UserGroupIn
     /**
      * Get all piggy bank events for a journal.
      */
+    #[Override]
     public function getPiggyBankEvents(TransactionJournal $journal): Collection
     {
         $events = $journal->piggyBankEvents()->get();

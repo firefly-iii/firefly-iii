@@ -32,15 +32,17 @@ use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\User;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class RecurringCronjob
  */
-class RecurringCronjob extends AbstractCronjob
+final class RecurringCronjob extends AbstractCronjob
 {
     /**
      * @throws FireflyException
      */
+    #[Override]
     public function fire(): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

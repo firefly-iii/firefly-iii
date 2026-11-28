@@ -27,6 +27,7 @@ namespace FireflyIII\Casts;
 use Carbon\Carbon;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 /**
  * Class SeparateTimezoneCaster
@@ -37,11 +38,12 @@ use Illuminate\Database\Eloquent\Model;
  * At some point a user's database consists entirely of UTC dates, and we won't need this anymore. However,
  * the completeness of this migration is not yet guaranteed.
  */
-class SeparateTimezoneCaster implements CastsAttributes
+final class SeparateTimezoneCaster implements CastsAttributes
 {
     /**
      * @param array<string, mixed> $attributes
      */
+    #[Override]
     public function get(Model $model, string $key, mixed $value, array $attributes): ?Carbon
     {
         if ('' === $value || null === $value) {
@@ -59,6 +61,7 @@ class SeparateTimezoneCaster implements CastsAttributes
      *
      * @param array<string, mixed> $attributes
      */
+    #[Override]
     public function set(Model $model, string $key, mixed $value, array $attributes): mixed
     {
         return $value;

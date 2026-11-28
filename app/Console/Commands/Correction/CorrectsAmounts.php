@@ -45,13 +45,16 @@ use FireflyIII\Support\Facades\Steam;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Override;
 use ValueError;
 
-class CorrectsAmounts extends Command
+final class CorrectsAmounts extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'This command makes sure positive and negative amounts are recorded correctly.';
+    #[Override]
     protected $signature   = 'correction:amounts';
     private GenericDestroyService $genericService;
     private JournalDestroyService $service;

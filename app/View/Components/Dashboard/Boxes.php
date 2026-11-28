@@ -25,11 +25,11 @@ declare(strict_types=1);
 namespace FireflyIII\View\Components\Dashboard;
 
 use Carbon\Carbon;
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Override;
 
-class Boxes extends Component
+final class Boxes extends Component
 {
     /**
      * Create a new component instance.
@@ -42,7 +42,8 @@ class Boxes extends Component
     /**
      * Get the view / contents that represent the component.
      */
-    public function render(): Closure|string|View
+    #[Override]
+    public function render(): View
     {
         return view('components.dashboard.boxes');
     }

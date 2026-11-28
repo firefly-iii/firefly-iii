@@ -28,11 +28,12 @@ use FireflyIII\Models\Note;
 use FireflyIII\Models\RuleAction;
 use FireflyIII\Models\TransactionJournal;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class SetNotes.
  */
-class SetNotes implements ActionInterface
+final class SetNotes implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
@@ -41,6 +42,7 @@ class SetNotes implements ActionInterface
         private readonly RuleAction $action
     ) {}
 
+    #[Override]
     public function actOnArray(array $journal): bool
     {
         $dbNote       = Note::query()->where('noteable_id', $journal['transaction_journal_id'])->where('noteable_type', TransactionJournal::class)->first();

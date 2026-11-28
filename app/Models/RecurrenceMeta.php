@@ -29,14 +29,17 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 
-class RecurrenceMeta extends Model
+final class RecurrenceMeta extends Model
 {
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = ['recurrence_id', 'name', 'value'];
 
+    #[Override]
     protected $table    = 'recurrences_meta';
 
     public function recurrence(): BelongsTo
@@ -44,13 +47,14 @@ class RecurrenceMeta extends Model
         return $this->belongsTo(Recurrence::class);
     }
 
+    public function recurrenceId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    #[Override]
     protected function casts(): array
     {
         return ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime', 'name' => 'string', 'value' => 'string'];
-    }
-
-    protected function recurrenceId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

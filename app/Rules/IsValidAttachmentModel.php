@@ -42,11 +42,12 @@ use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
 use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
 use FireflyIII\Repositories\Tag\TagRepositoryInterface;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Override;
 
 /**
  * Class IsValidAttachmentModel
  */
-class IsValidAttachmentModel implements ValidationRule
+final class IsValidAttachmentModel implements ValidationRule
 {
     private readonly string $model;
 
@@ -62,6 +63,7 @@ class IsValidAttachmentModel implements ValidationRule
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (!auth()->check()) {

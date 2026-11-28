@@ -36,6 +36,7 @@ use FireflyIII\Models\UserGroup;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class BelongsUserGroup
@@ -43,7 +44,7 @@ use Illuminate\Support\Facades\Log;
  * TODO that is submitted is valid. This method will not validate if the user has a valid ROLE in this
  * TODO group.
  */
-class BelongsUserGroup implements ValidationRule
+final class BelongsUserGroup implements ValidationRule
 {
     /**
      * Create a new rule instance.
@@ -52,6 +53,7 @@ class BelongsUserGroup implements ValidationRule
         private readonly UserGroup $userGroup
     ) {}
 
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $attribute = $this->parseAttribute($attribute);
@@ -79,7 +81,7 @@ class BelongsUserGroup implements ValidationRule
         }
     }
 
-    protected function countField(string $class, string $field, string $value): int
+    private function countField(string $class, string $field, string $value): int
     {
         $value   = trim($value);
         $objects = [];

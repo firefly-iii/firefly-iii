@@ -36,7 +36,7 @@ use function Safe\preg_match;
 /**
  * Class ParseDateString
  */
-class ParseDateString
+final class ParseDateString
 {
     private array $keywords = [
         'today',
@@ -165,7 +165,7 @@ class ParseDateString
     /**
      * Returns true if this matches regex for xxxx-xx-DD:
      */
-    protected function isDayRange(string $date): bool
+    private function isDayRange(string $date): bool
     {
         $pattern = '/^xxxx-xx-(0[1-9]|[12]\d|3[01])$/';
         $result  = preg_match($pattern, $date);
@@ -179,7 +179,7 @@ class ParseDateString
         return false;
     }
 
-    protected function isDayYearRange(string $date): bool
+    private function isDayYearRange(string $date): bool
     {
         // if regex for YYYY-xx-DD:
         $pattern = '/^(19|20)\d\d-xx-(0[1-9]|[12]\d|3[01])$/';
@@ -194,7 +194,7 @@ class ParseDateString
         return false;
     }
 
-    protected function isMonthDayRange(string $date): bool
+    private function isMonthDayRange(string $date): bool
     {
         // if regex for xxxx-MM-DD:
         $pattern = '/^xxxx-(0[1-9]|1[012])-(0[1-9]|[12]\d|3[01])$/';
@@ -209,7 +209,7 @@ class ParseDateString
         return false;
     }
 
-    protected function isMonthRange(string $date): bool
+    private function isMonthRange(string $date): bool
     {
         // if regex for xxxx-MM-xx:
         $pattern = '/^xxxx-(0[1-9]|1[012])-xx$/';
@@ -224,7 +224,7 @@ class ParseDateString
         return false;
     }
 
-    protected function isMonthYearRange(string $date): bool
+    private function isMonthYearRange(string $date): bool
     {
         // if regex for YYYY-MM-xx:
         $pattern = '/^(19|20)\d\d-(0[1-9]|1[012])-xx$/';
@@ -239,7 +239,7 @@ class ParseDateString
         return false;
     }
 
-    protected function isYearRange(string $date): bool
+    private function isYearRange(string $date): bool
     {
         // if regex for YYYY-xx-xx:
         $pattern = '/^(19|20)\d\d-xx-xx$/';
@@ -257,14 +257,25 @@ class ParseDateString
     /**
      * format of string is xxxx-xx-DD
      */
-    protected function parseDayRange(string $date): array
+    private function parseDayRange(string $date): array
     {
         $parts = explode('-', $date);
 
         return ['day' => $parts[2]];
     }
 
-    protected function parseDefaultDate(string $date): Carbon
+    /**
+     * format of string is YYYY-xx-DD
+     */
+    private function parseDayYearRange(string $date): array
+    {
+        Log::debug(sprintf('parseDayYearRange: Parsed "%s".', $date));
+        $parts = explode('-', $date);
+
+        return ['year' => $parts[0], 'day' => $parts[2]];
+    }
+
+    private function parseDefaultDate(string $date): Carbon
     {
         $result = false;
 
@@ -273,14 +284,14 @@ class ParseDateString
         } catch (InvalidFormatException $e) {
             Log::error(sprintf('parseDefaultDate("%s") ran into an error, but dont mind: %s', $date, $e->getMessage()));
         }
-        if (false === $result) {
+        if (null === $result || false === $result) {
             return today(config('app.timezone'))->startOfDay();
         }
 
         return $result;
     }
 
-    protected function parseKeyword(string $keyword): Carbon
+    private function parseKeyword(string $keyword): Carbon
     {
         $today = today(config('app.timezone'))->startOfDay();
 
@@ -300,9 +311,20 @@ class ParseDateString
     }
 
     /**
+     * format of string is xxxx-MM-DD
+     */
+    private function parseMonthDayRange(string $date): array
+    {
+        Log::debug(sprintf('parseMonthDayRange: Parsed "%s".', $date));
+        $parts = explode('-', $date);
+
+        return ['month' => $parts[1], 'day' => $parts[2]];
+    }
+
+    /**
      * format of string is xxxx-MM-xx
      */
-    protected function parseMonthRange(string $date): array
+    private function parseMonthRange(string $date): array
     {
         Log::debug(sprintf('parseMonthRange: Parsed "%s".', $date));
         $parts = explode('-', $date);
@@ -313,7 +335,7 @@ class ParseDateString
     /**
      * format of string is YYYY-MM-xx
      */
-    protected function parseMonthYearRange(string $date): array
+    private function parseMonthYearRange(string $date): array
     {
         Log::debug(sprintf('parseMonthYearRange: Parsed "%s".', $date));
         $parts = explode('-', $date);
@@ -321,7 +343,7 @@ class ParseDateString
         return ['year' => $parts[0], 'month' => $parts[1]];
     }
 
-    protected function parseRelativeDate(string $date): Carbon
+    private function parseRelativeDate(string $date): Carbon
     {
         Log::debug(sprintf('Now in parseRelativeDate("%s")', $date));
         $parts     = explode(' ', $date);
@@ -363,33 +385,11 @@ class ParseDateString
     /**
      * format of string is YYYY-xx-xx
      */
-    protected function parseYearRange(string $date): array
+    private function parseYearRange(string $date): array
     {
         Log::debug(sprintf('parseYearRange: Parsed "%s"', $date));
         $parts = explode('-', $date);
 
         return ['year' => $parts[0]];
-    }
-
-    /**
-     * format of string is YYYY-xx-DD
-     */
-    private function parseDayYearRange(string $date): array
-    {
-        Log::debug(sprintf('parseDayYearRange: Parsed "%s".', $date));
-        $parts = explode('-', $date);
-
-        return ['year' => $parts[0], 'day' => $parts[2]];
-    }
-
-    /**
-     * format of string is xxxx-MM-DD
-     */
-    private function parseMonthDayRange(string $date): array
-    {
-        Log::debug(sprintf('parseMonthDayRange: Parsed "%s".', $date));
-        $parts = explode('-', $date);
-
-        return ['month' => $parts[1], 'day' => $parts[2]];
     }
 }

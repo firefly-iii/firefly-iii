@@ -32,13 +32,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 
 #[ObservedBy([DeletedRecurrenceTransactionObserver::class])]
-class RecurrenceTransaction extends Model
+final class RecurrenceTransaction extends Model
 {
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
 
+    #[Override]
     protected $fillable = [
         'recurrence_id',
         'transaction_currency_id',
@@ -51,11 +53,27 @@ class RecurrenceTransaction extends Model
         'description',
     ];
 
+    #[Override]
     protected $table    = 'recurrences_transactions';
+
+    public function amount(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): string => (string) $value);
+    }
 
     public function destinationAccount(): BelongsTo
     {
         return $this->belongsTo(Account::class, 'destination_id');
+    }
+
+    public function destinationId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
+    public function foreignAmount(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
     public function foreignCurrency(): BelongsTo
@@ -68,6 +86,11 @@ class RecurrenceTransaction extends Model
         return $this->belongsTo(Recurrence::class);
     }
 
+    public function recurrenceId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     public function recurrenceTransactionMeta(): HasMany
     {
         return $this->hasMany(RecurrenceTransactionMeta::class, 'rt_id');
@@ -78,9 +101,19 @@ class RecurrenceTransaction extends Model
         return $this->belongsTo(Account::class, 'source_id');
     }
 
+    public function sourceId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
+    }
+
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
+    }
+
+    public function transactionCurrencyId(): Attribute
+    {
+        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
     public function transactionType(): BelongsTo
@@ -88,11 +121,12 @@ class RecurrenceTransaction extends Model
         return $this->belongsTo(TransactionType::class);
     }
 
-    protected function amount(): Attribute
+    public function userId(): Attribute
     {
-        return Attribute::make(get: static fn ($value): string => (string) $value);
+        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    #[Override]
     protected function casts(): array
     {
         return [
@@ -103,35 +137,5 @@ class RecurrenceTransaction extends Model
             'foreign_amount' => 'string',
             'description'    => 'string',
         ];
-    }
-
-    protected function destinationId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function foreignAmount(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): string => (string) $value);
-    }
-
-    protected function recurrenceId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function sourceId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function transactionCurrencyId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
-    }
-
-    protected function userId(): Attribute
-    {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 }

@@ -27,16 +27,19 @@ namespace FireflyIII\Console\Commands\System;
 use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use FireflyIII\Console\Commands\Tools\VerifiesDatabaseConnectionTrait;
 use Illuminate\Console\Command;
+use Override;
 use PDO;
 use PDOException;
 
-class CreatesDatabase extends Command
+final class CreatesDatabase extends Command
 {
     use ShowsFriendlyMessages;
     use VerifiesDatabaseConnectionTrait;
 
+    #[Override]
     protected $description = 'Tries to create the database if it doesn\'t exist yet.';
 
+    #[Override]
     protected $signature   = 'firefly-iii:create-database';
 
     public function handle(): int

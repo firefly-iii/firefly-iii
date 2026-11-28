@@ -26,8 +26,9 @@ namespace FireflyIII\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Override;
 
-class IsFilterValueIn implements ValidationRule
+final class IsFilterValueIn implements ValidationRule
 {
     public function __construct(
         private readonly string $key,
@@ -37,6 +38,7 @@ class IsFilterValueIn implements ValidationRule
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (!is_array($value)) {

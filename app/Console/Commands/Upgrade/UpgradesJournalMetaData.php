@@ -33,15 +33,18 @@ use FireflyIII\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Override;
 
-class UpgradesJournalMetaData extends Command
+final class UpgradesJournalMetaData extends Command
 {
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '480_back_to_journals';
 
+    #[Override]
     protected $description          = 'Move meta data back to journals, not individual transactions.';
 
+    #[Override]
     protected $signature            = 'upgrade:480-journal-meta-data {--F|force : Force the execution of this command.}';
 
     /**

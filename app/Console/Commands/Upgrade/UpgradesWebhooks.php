@@ -34,14 +34,17 @@ use FireflyIII\Models\WebhookResponse as WebhookResponseModel;
 use FireflyIII\Models\WebhookTrigger as WebhookTriggerModel;
 use FireflyIII\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
+use Override;
 
-class UpgradesWebhooks extends Command
+final class UpgradesWebhooks extends Command
 {
     use ShowsFriendlyMessages;
 
     public const string CONFIG_NAME = '640_upgrade_webhooks';
 
+    #[Override]
     protected $description          = 'Upgrade webhooks so they can handle multiple triggers.';
+    #[Override]
     protected $signature            = 'upgrade:640-upgrade-webhooks {--F|force : Force the execution of this command.}';
 
     /**

@@ -30,11 +30,12 @@ use FireflyIII\Models\Account;
 use FireflyIII\Support\Facades\Steam;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 /**
  * Class UniqueIban
  */
-class UniqueIban implements ValidationRule
+final class UniqueIban implements ValidationRule
 {
     private array $expectedTypes = [];
 
@@ -116,6 +117,7 @@ class UniqueIban implements ValidationRule
         return true;
     }
 
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (!$this->passes($attribute, $value)) {

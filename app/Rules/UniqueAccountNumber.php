@@ -30,13 +30,14 @@ use FireflyIII\Models\Account;
 use FireflyIII\Models\AccountMeta;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
+use Override;
 
 use function Safe\json_encode;
 
 /**
  * Class UniqueAccountNumber
  */
-class UniqueAccountNumber implements ValidationRule
+final class UniqueAccountNumber implements ValidationRule
 {
     /**
      * Create a new rule instance.
@@ -70,6 +71,7 @@ class UniqueAccountNumber implements ValidationRule
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (!auth()->check()) {

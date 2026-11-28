@@ -26,8 +26,9 @@ namespace FireflyIII\Models;
 use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Override;
 
-class AccountType extends Model
+final class AccountType extends Model
 {
     use ReturnsIntegerIdTrait;
 
@@ -36,8 +37,10 @@ class AccountType extends Model
         return $this->hasMany(Account::class);
     }
 
+    #[Override]
     protected $fillable = ['type'];
 
+    #[Override]
     protected function casts(): array
     {
         return ['created_at' => 'datetime', 'updated_at' => 'datetime'];

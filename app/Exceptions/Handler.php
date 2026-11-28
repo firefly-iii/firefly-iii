@@ -34,7 +34,6 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Session\TokenMismatchException;
@@ -61,13 +60,14 @@ use function Safe\parse_url;
 /**
  * Class Handler
  */
-class Handler extends ExceptionHandler
+final class Handler extends ExceptionHandler
 {
     public static ?Throwable $lastError = null;
 
     /**
      * @var array<int, class-string<Throwable>>
      */
+    #[Override]
     protected $dontReport               = [
         AuthenticationException::class,
         LaravelValidationException::class,
@@ -288,7 +288,7 @@ class Handler extends ExceptionHandler
      * @param Request $request
      */
     #[Override]
-    protected function invalid($request, LaravelValidationException $exception): \Illuminate\Http\Response|JsonResponse|RedirectResponse
+    protected function invalid($request, LaravelValidationException $exception): RedirectResponse
     {
         // protect against open redirect when submitting invalid forms.
         $previous = Steam::getSafePreviousUrl();

@@ -29,14 +29,17 @@ use FireflyIII\Support\System\OAuthKeys;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 use Laravel\Passport\Passport;
+use Override;
 
 use function Safe\chmod;
 
-class RestoresOAuthKeys extends Command
+final class RestoresOAuthKeys extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Will restore the OAuth keys generated for the system.';
+    #[Override]
     protected $signature   = 'correction:restore-oauth-keys';
 
     /**

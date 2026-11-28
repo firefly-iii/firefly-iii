@@ -28,12 +28,15 @@ use FireflyIII\Console\Commands\ShowsFriendlyMessages;
 use FireflyIII\Models\PiggyBankEvent;
 use FireflyIII\Models\TransactionJournal;
 use Illuminate\Console\Command;
+use Override;
 
-class CorrectsPiggyBanks extends Command
+final class CorrectsPiggyBanks extends Command
 {
     use ShowsFriendlyMessages;
 
+    #[Override]
     protected $description = 'Fixes common issues with piggy banks.';
+    #[Override]
     protected $signature   = 'correction:piggy-banks';
 
     /**

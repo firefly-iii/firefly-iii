@@ -24,11 +24,11 @@ declare(strict_types=1);
 
 namespace FireflyIII\View\Components\Lists;
 
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Override;
 
-class PiggyBanks extends Component
+final class PiggyBanks extends Component
 {
     /**
      * Create a new component instance.
@@ -43,7 +43,8 @@ class PiggyBanks extends Component
     /**
      * Get the view / contents that represent the component.
      */
-    public function render(): Closure|string|View
+    #[Override]
+    public function render(): View
     {
         return view('components.lists.piggy-banks');
     }

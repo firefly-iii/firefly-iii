@@ -25,8 +25,9 @@ namespace FireflyIII\Support\Facades;
 
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class Preferences extends Facade
+final class Preferences extends Facade
 {
     public function __construct()
     {
@@ -36,6 +37,7 @@ class Preferences extends Facade
     /**
      * Get the registered name of the component.
      */
+    #[Override]
     protected static function getFacadeAccessor(): string
     {
         return 'preferences';

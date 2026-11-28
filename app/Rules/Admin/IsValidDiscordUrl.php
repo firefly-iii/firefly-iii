@@ -28,14 +28,16 @@ use Closure;
 use FireflyIII\Support\Validation\ValidatesAmountsTrait;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
+use Override;
 
-class IsValidDiscordUrl implements ValidationRule
+final class IsValidDiscordUrl implements ValidationRule
 {
     use ValidatesAmountsTrait;
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
+    #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $value = (string) $value;

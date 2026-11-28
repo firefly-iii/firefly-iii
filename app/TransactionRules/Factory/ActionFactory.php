@@ -32,10 +32,10 @@ use Illuminate\Support\Facades\Log;
 /**
  * Class ActionFactory can create actions.
  */
-class ActionFactory
+final class ActionFactory
 {
     /** @var array array of action types */
-    protected static array $actionTypes = [];
+    private static array $actionTypes = [];
 
     /**
      * This method returns the actual implementation (TransactionRules/Actions/[object]) for a given
@@ -79,7 +79,7 @@ class ActionFactory
     /**
      * Returns a map with actiontypes, mapped to the class representing that type.
      */
-    protected static function getActionTypes(): array
+    private static function getActionTypes(): array
     {
         if (0 === count(self::$actionTypes)) {
             self::$actionTypes = Domain::getRuleActions();

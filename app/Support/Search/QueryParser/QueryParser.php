@@ -26,6 +26,7 @@ namespace FireflyIII\Support\Search\QueryParser;
 
 use Illuminate\Support\Facades\Log;
 use LogicException;
+use Override;
 use Safe\Exceptions\PcreException;
 use SensitiveParameter;
 
@@ -37,7 +38,7 @@ use function Safe\preg_split;
  * Scans each character once (O(n)) to build field searches, quoted strings,
  * prohibited terms and nested subqueries without backtracking.
  */
-class QueryParser implements QueryParserInterface
+final class QueryParser implements QueryParserInterface
 {
     private int $position       = 0;
     private int $depth          = 0;
@@ -48,6 +49,7 @@ class QueryParser implements QueryParserInterface
     private array $chrArray     = [];
     private int   $count        = 0;
 
+    #[Override]
     public function parse(string $query): NodeGroup
     {
         // Log::debug(sprintf('Parsing query in QueryParser: "%s"', $query));
