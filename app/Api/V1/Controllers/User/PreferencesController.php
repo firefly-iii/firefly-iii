@@ -150,10 +150,10 @@ final class PreferencesController extends Controller
         // some preferences are stored encrypted.
         $isEncrypted = config(sprintf('preferences.%s.encrypted', substr((string)$data['name'], 0, 255)), false);
 
-        if ($isEncrypted) {
+        if (true === $isEncrypted) {
             $pref = Preferences::setEncrypted($data['name'], $data['data']);
         }
-        if (!$isEncrypted) {
+        if (true !== $isEncrypted) {
             $pref = Preferences::set($data['name'], $data['data']);
 
         }
