@@ -75,7 +75,7 @@ final class PreferenceStoreRequest extends FormRequest
             if (null === $config) {
                 return;
             }
-            if (isset($config['rules'])) {
+            if (array_key_exists('rules', $config)) {
                 $rules        = $config['rules'];
                 $newValidator = ValidatorFacade::make(
                     [

@@ -57,9 +57,6 @@ final class PreferenceUpdateRequest extends FormRequest
         return $array;
     }
 
-    /**
-     * @return string[]
-     */
     public function rules(): array
     {
         return [
