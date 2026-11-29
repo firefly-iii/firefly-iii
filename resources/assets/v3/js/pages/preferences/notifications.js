@@ -25,7 +25,6 @@ import Alpine from "@alpinejs/csp";
 import Get from "../../api/configuration/get.js";
 import Post from "../../api/preferences/post.js";
 import i18next from "i18next";
-import { getVariables } from "../../store/get-variables.js";
 import { getFreshVariables } from "../../store/get-fresh-variables.js";
 
 window.enableDates = false;
