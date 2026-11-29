@@ -36,6 +36,7 @@ use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use FireflyIII\Repositories\Bill\BillRepositoryInterface;
 use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
 use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FireflyIII\Rules\Admin\IsValidSlackOrDiscordUrl;
 use FireflyIII\Services\Password\Verifier;
 use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\Support\Facades\Preferences;
@@ -496,6 +497,20 @@ final class FireflyValidator extends Validator
             }
         }
 
+        return true;
+    }
+
+    public function validateIsValidSlackOrDiscordUrl(mixed $attribute, ?string $value): bool {
+        $value = trim((string) $value);
+        if('' === $value) {
+            return false;
+        }
+        if (!str_starts_with($value, 'https://hooks.slack.com/services/') && !str_starts_with($value, 'https://discord.com/api/webhooks/')) {
+            $message = sprintf('IsValidSlackUrl: "%s" is not a discord or slack URL.', substr($value, 0, 255));
+            Log::debug($message);
+            Log::channel('audit')->info($message);
+            return false;
+        }
         return true;
     }
 
