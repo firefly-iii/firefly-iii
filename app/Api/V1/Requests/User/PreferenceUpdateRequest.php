@@ -42,7 +42,7 @@ final class PreferenceUpdateRequest extends FormRequest
     {
         $array = [
             'name' => $this->convertString('name'),
-            'data' => $this->get('data')
+            'data' => $this->get('data'),
         ];
         if ('true' === $array['data']) {
             $array['data'] = true;
@@ -60,7 +60,7 @@ final class PreferenceUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'data' => ['required','nullable']
+            'data' => ['required', 'nullable'],
         ];
     }
 }

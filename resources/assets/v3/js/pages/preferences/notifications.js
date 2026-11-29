@@ -29,7 +29,7 @@ import { getFreshVariables } from "../../store/get-fresh-variables.js";
 
 window.enableDates = false;
 
-let index = function() {
+let index = function () {
     return {
         i18next: null,
         loadingChannels: true,
@@ -40,7 +40,6 @@ let index = function() {
 
         loading_pushover_app_token: true,
         pushover_app_token: "",
-
 
         loading_pushover_user_token: true,
         pushover_user_token: "",
@@ -57,22 +56,26 @@ let index = function() {
             this.$watch("slack_webhook_url", (value) => {
                 document.querySelector('input[name="slack_webhook_url"]').classList.remove("validation", "is-invalid");
                 // remove validation is-invalid
-                (new Post()).post("slack_webhook_url", value).then(() => {
-                    this.loadChannels();
-                }).catch(() => {
-                    // add validation is-invalid
-                    document.querySelector('input[name="slack_webhook_url"]').classList.add("validation", "is-invalid");
-                });
+                new Post()
+                    .post("slack_webhook_url", value)
+                    .then(() => {
+                        this.loadChannels();
+                    })
+                    .catch(() => {
+                        // add validation is-invalid
+                        document
+                            .querySelector('input[name="slack_webhook_url"]')
+                            .classList.add("validation", "is-invalid");
+                    });
                 this.showIcon("slack_webhook_url");
             });
             this.$watch("pushover_app_token", (value) => {
-                    (new Post()).post("pushover_app_token", value);
-                    this.showIcon("pushover_app_token");
-                    this.loadChannels();
+                new Post().post("pushover_app_token", value);
+                this.showIcon("pushover_app_token");
+                this.loadChannels();
             });
             this.$watch("pushover_user_token", (value) => {
-
-                (new Post()).post("pushover_user_token", value);
+                new Post().post("pushover_user_token", value);
                 this.showIcon("pushover_user_token");
                 this.loadChannels();
             });
@@ -88,18 +91,17 @@ let index = function() {
             });
         },
         loadNotifications() {
-            new Get().getByName("notifications.notifications.user")
+            new Get()
+                .getByName("notifications.notifications.user")
                 .then((response) => {
                     let objects = response.data.data.value;
                     for (let key in objects) {
                         if (Object.hasOwn(objects, key)) {
-                            this.notifications.push(
-                                {
-                                    key: key,
-                                    enabled: true === objects[key].enabled,
-                                    configurable: true === objects[key].configurable
-                                }
-                            );
+                            this.notifications.push({
+                                key: key,
+                                enabled: true === objects[key].enabled,
+                                configurable: true === objects[key].configurable,
+                            });
                         }
                     }
                 })
@@ -121,7 +123,7 @@ let index = function() {
                                 if (newValue[i].enabled !== oldValue[i].enabled) {
                                     // show "saved" message, then fade out:
                                     const key = "notification_" + newValue[i].key;
-                                    (new Post()).post(key, newValue[i].enabled);
+                                    new Post().post(key, newValue[i].enabled);
                                     this.showIcon(newValue[i].key);
                                 }
                             }
@@ -132,10 +134,12 @@ let index = function() {
         showIcon(key) {
             document.querySelector('span.is-saved[data-item="' + key + '"]').classList.remove("invisible");
             setTimeout(() => {
-                document.querySelector("span.is-saved[data-item=\"" + key + "\"]").classList.add("fade-out-hidden", "invisible");
+                document
+                    .querySelector('span.is-saved[data-item="' + key + '"]')
+                    .classList.add("fade-out-hidden", "invisible");
             }, 500);
             setTimeout(() => {
-                document.querySelector("span.is-saved[data-item=\"" + key + "\"]").classList.remove("fade-out-hidden");
+                document.querySelector('span.is-saved[data-item="' + key + '"]').classList.remove("fade-out-hidden");
             }, 1500);
         },
         loadChannels() {
@@ -155,20 +159,25 @@ let index = function() {
             getFreshVariables(prefs).then((values) => {
                 this.channels.pushover.app_token = values.pushover_app_token;
                 this.channels.pushover.user_token = values.pushover_user_token;
-                this.channels.pushover.enabled = null !== this.channels.pushover.app_token && '' !== this.channels.pushover.app_token && null !== this.channels.pushover.user_token && '' !== this.channels.pushover.user_token;
+                this.channels.pushover.enabled =
+                    null !== this.channels.pushover.app_token &&
+                    "" !== this.channels.pushover.app_token &&
+                    null !== this.channels.pushover.user_token &&
+                    "" !== this.channels.pushover.user_token;
                 this.channels.slack.webhook_url = values.slack_webhook_url;
-                this.channels.slack.enabled = null !== this.channels.slack.webhook_url && '' !== this.channels.slack.webhook_url;
+                this.channels.slack.enabled =
+                    null !== this.channels.slack.webhook_url && "" !== this.channels.slack.webhook_url;
                 this.loadingChannels = false;
-                console.log('Channels', this.channels);
+                console.log("Channels", this.channels);
             });
-        }
+        },
     };
 };
 
 const comps = {
     index,
     sidebar,
-    dates
+    dates,
 };
 
 function loadPage(comps) {

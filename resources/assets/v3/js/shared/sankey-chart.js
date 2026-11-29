@@ -4,7 +4,7 @@ import { format } from "date-fns";
 import Get from "../api/model/transaction/get.js";
 import { Chart, LinearScale } from "chart.js";
 import { Flow, SankeyController } from "chartjs-chart-sankey";
-import formatMoney from '../util/format-money.js';
+import formatMoney from "../util/format-money.js";
 
 export default class {
     start = null;
@@ -124,10 +124,16 @@ export default class {
                             label: function (tooltipItem) {
                                 "use strict";
                                 // let flow = context.dataset.data[context.dataIndex];
-                                return tooltipItem.raw.from + " → " + tooltipItem.raw.to + ": " + formatMoney(tooltipItem.raw.flow, tooltipItem.raw.currency_code);
-                            }
-                        }
-                    }
+                                return (
+                                    tooltipItem.raw.from +
+                                    " → " +
+                                    tooltipItem.raw.to +
+                                    ": " +
+                                    formatMoney(tooltipItem.raw.flow, tooltipItem.raw.currency_code)
+                                );
+                            },
+                        },
+                    },
                 },
                 nodeMinSize: 8,
                 animations: false,
@@ -164,7 +170,12 @@ export default class {
             if (Object.hasOwn(this.processedData.amounts, i)) {
                 let amount = this.processedData.amounts[i];
                 // console.log(amount);
-                dataSet.data.push({ from: amount.from, to: amount.to, flow: amount.amount,currency_code: amount.currency_code });
+                dataSet.data.push({
+                    from: amount.from,
+                    to: amount.to,
+                    flow: amount.amount,
+                    currency_code: amount.currency_code,
+                });
             }
         }
         options.data.datasets.push(dataSet);

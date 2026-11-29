@@ -39,8 +39,6 @@ $primary: #1e6581; // original
 //$primary: #000;
 //$success: #000;
 
-
-
 @use "admin-lte/src/scss/adminlte-colors";
 @use "admin-lte/src/scss/adminlte" with (
     $color-mode-type: $color-mode-type,
@@ -667,10 +665,10 @@ td.thirty th.thirty {
 .fade-out-hidden {
     visibility: hidden;
     opacity: 0;
-    transition: visibility 0s 1s, opacity 1s linear;
+    transition:
+        visibility 0s 1s,
+        opacity 1s linear;
 }
-
-
 
 // @import "admin-lte/dist/css/adminlte.min.css";
 
