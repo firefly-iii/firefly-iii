@@ -817,7 +817,7 @@ final class JournalUpdateService
             if($dest->transaction_currency_id !== $source->transaction_currency_id) {
                 $dest->transaction_currency_id = $source->transaction_currency_id;
             }
-            
+
             $dest->foreign_amount        = null;
             $dest->save();
             $this->transactionJournal->touch();

@@ -23,26 +23,123 @@ import sidebar from "../shared/sidebar.js";
 import dates from "../shared/dates.js";
 import Alpine from "@alpinejs/csp";
 import Get from "../../api/configuration/get.js";
+import Post from "../../api/preferences/post.js";
 import i18next from "i18next";
 import { getVariables } from "../../store/get-variables.js";
+import { getFreshVariables } from "../../store/get-fresh-variables.js";
 
 window.enableDates = false;
 
-let index = function () {
+let index = function() {
     return {
         i18next: null,
         loadingChannels: true,
+        loadingNotifications: true,
+
+        loading_slack_webhook_url: true,
+        slack_webhook_url: "",
+
+        loading_pushover_app_token: true,
+        pushover_app_token: "",
+
+
+        loading_pushover_user_token: true,
+        pushover_user_token: "",
+
         channels: {},
+        notifications: [],
         init() {
             this.i18next = i18next;
             this.loadChannels();
+            this.loadNotifications();
+            this.loadPreferences();
+            // console.log('Watch notifications', value);
+            // });
+            this.$watch("slack_webhook_url", (value) => {
+                (new Post()).post("slack_webhook_url", value).then(() => {
+                    this.loadChannels();
+                });
+                this.showIcon("slack_webhook_url");
+
+            });
+            this.$watch("pushover_app_token", (value) => {
+                (new Post()).post("pushover_app_token", value);
+                this.showIcon("pushover_app_token");
+                this.loadChannels();
+            });
+            this.$watch("pushover_user_token", (value) => {
+                (new Post()).post("pushover_user_token", value);
+                this.showIcon("pushover_user_token");
+                this.loadChannels();
+            });
+        },
+        loadPreferences() {
+            getFreshVariables(["slack_webhook_url", "pushover_app_token", "pushover_user_token"]).then((values) => {
+                for (let key in values) {
+                    if (Object.hasOwn(values, key)) {
+                        this[key] = values[key];
+                        this[`loading_${key}`] = false;
+                    }
+                }
+            });
+        },
+        loadNotifications() {
+            new Get().getByName("notifications.notifications.user")
+                .then((response) => {
+                    let objects = response.data.data.value;
+                    for (let key in objects) {
+                        if (Object.hasOwn(objects, key)) {
+                            this.notifications.push(
+                                {
+                                    key: key,
+                                    enabled: true === objects[key].enabled,
+                                    configurable: true === objects[key].configurable
+                                }
+                            );
+                        }
+                    }
+                })
+                .then(() => {
+                    let keys = [];
+                    this.notifications.forEach((notification) => {
+                        const key = "notification_" + notification.key;
+                        keys.push(key);
+                    });
+                    // get preferences for all notifications, and set enabled to true or false.
+                    getFreshVariables(keys).then((values) => {
+                        this.notifications.forEach((notification) => {
+                            const key = "notification_" + notification.key;
+                            notification.enabled = true === values[key];
+                        });
+                        this.loadingNotifications = false;
+                        this.$watch("notifications", (newValue, oldValue) => {
+                            for (let i = 0; i < newValue.length; i++) {
+                                if (newValue[i].enabled !== oldValue[i].enabled) {
+                                    // show "saved" message, then fade out:
+                                    const key = "notification_" + newValue[i].key;
+                                    (new Post()).post(key, newValue[i].enabled);
+                                    this.showIcon(newValue[i].key);
+                                }
+                            }
+                        });
+                    });
+                });
+        },
+        showIcon(key) {
+            document.querySelector('span.is-saved[data-item="' + key + '"]').classList.remove("invisible");
+            setTimeout(() => {
+                document.querySelector("span.is-saved[data-item=\"" + key + "\"]").classList.add("fade-out-hidden", "invisible");
+            }, 500);
+            setTimeout(() => {
+                document.querySelector("span.is-saved[data-item=\"" + key + "\"]").classList.remove("fade-out-hidden");
+            }, 1500);
         },
         loadChannels() {
+            this.loadingChannels = true;
             new Get()
                 .getByName("notifications.channels")
                 .then((response) => {
                     this.channels = response.data.data.value;
-                    console.log(this.channels);
                 })
                 .then(() => {
                     this.getPreferences();
@@ -51,23 +148,23 @@ let index = function () {
         getPreferences() {
             // secretly we know the available channels are email, slack and pushover, and we can grab the preferences for them.
             const prefs = ["pushover_app_token", "pushover_user_token", "slack_webhook_url"];
-            getVariables(prefs).then((values) => {
+            getFreshVariables(prefs).then((values) => {
                 this.channels.pushover.app_token = values.pushover_app_token;
                 this.channels.pushover.user_token = values.pushover_user_token;
-                this.channels.pushover.enabled =
-                    this.channels.pushover.app_token !== "" && this.channels.pushover.user_token !== "";
+                this.channels.pushover.enabled = null !== this.channels.pushover.app_token && '' !== this.channels.pushover.app_token && null !== this.channels.pushover.user_token && '' !== this.channels.pushover.user_token;
                 this.channels.slack.webhook_url = values.slack_webhook_url;
-                this.channels.slack.enabled = this.channels.slack.webhook_url !== "";
+                this.channels.slack.enabled = null !== this.channels.slack.webhook_url && '' !== this.channels.slack.webhook_url;
                 this.loadingChannels = false;
+                console.log('Channels', this.channels);
             });
-        },
+        }
     };
 };
 
 const comps = {
     index,
     sidebar,
-    dates,
+    dates
 };
 
 function loadPage(comps) {

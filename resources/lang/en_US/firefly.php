@@ -1490,7 +1490,7 @@ return [
     'pref_notifications'                                  => 'Notifications',
     'pref_notifications_help'                             => 'Indicate if these are notifications you would like to get. Some notifications may contain sensitive financial information.',
     'pref_notifications_settings'                         => 'Notifications settings',
-    'pref_notifications_settings_help'                    => 'Use these settings to configure your notification channels. Please note that notifications will be sent to ALL channels. Please save your settings FIRST.',
+    'pref_notifications_settings_help'                    => 'Use these settings to configure your notification channels. Please note that notifications will be sent to ALL channels.',
     'slack_url_label'                                     => 'Slack "incoming webhook" URL',
     'discord_url_label'                                   => 'Discord webhook URL',
 
