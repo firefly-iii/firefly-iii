@@ -56,18 +56,23 @@ let index = function() {
             // console.log('Watch notifications', value);
             // });
             this.$watch("slack_webhook_url", (value) => {
+                document.querySelector('input[name="slack_webhook_url"]').classList.remove("validation", "is-invalid");
+                // remove validation is-invalid
                 (new Post()).post("slack_webhook_url", value).then(() => {
                     this.loadChannels();
+                }).catch(() => {
+                    // add validation is-invalid
+                    document.querySelector('input[name="slack_webhook_url"]').classList.add("validation", "is-invalid");
                 });
                 this.showIcon("slack_webhook_url");
-
             });
             this.$watch("pushover_app_token", (value) => {
-                (new Post()).post("pushover_app_token", value);
-                this.showIcon("pushover_app_token");
-                this.loadChannels();
+                    (new Post()).post("pushover_app_token", value);
+                    this.showIcon("pushover_app_token");
+                    this.loadChannels();
             });
             this.$watch("pushover_user_token", (value) => {
+
                 (new Post()).post("pushover_user_token", value);
                 this.showIcon("pushover_user_token");
                 this.loadChannels();
