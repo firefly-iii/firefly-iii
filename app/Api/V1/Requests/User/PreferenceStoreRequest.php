@@ -50,7 +50,7 @@ final class PreferenceStoreRequest extends FormRequest
             $array['data'] = false;
         }
         if (is_numeric($array['data'])) {
-            $array['data'] = (float)$array['data']; // intentional float.
+            $array['data'] = (float) $array['data']; // intentional float.
         }
 
         return $array;
@@ -60,7 +60,6 @@ final class PreferenceStoreRequest extends FormRequest
     {
         return ['name' => ['required', 'min:1', 'max:255'], 'data' => ['nullable']];
     }
-
 
     public function withValidator(Validator $validator): void
     {
@@ -77,12 +76,11 @@ final class PreferenceStoreRequest extends FormRequest
             }
             if (array_key_exists('rules', $config)) {
                 $rules        = $config['rules'];
-                $newValidator = ValidatorFacade::make(
-                    [
-                        'data' => $prefData,
-                    ], [
-                        'data' => $rules,
-                    ]);
+                $newValidator = ValidatorFacade::make([
+                    'data' => $prefData,
+                ], [
+                    'data' => $rules,
+                ]);
                 if ($newValidator->fails()) {
                     $validator->errors()->add('data', sprintf('Preference %s is invalid: %s', $prefName, $newValidator->errors()->first('data')));
                 }

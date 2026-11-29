@@ -814,7 +814,7 @@ final class JournalUpdateService
             $source->save();
 
             $dest->foreign_currency_id   = null;
-            if($dest->transaction_currency_id !== $source->transaction_currency_id) {
+            if ($dest->transaction_currency_id !== $source->transaction_currency_id) {
                 $dest->transaction_currency_id = $source->transaction_currency_id;
             }
 
