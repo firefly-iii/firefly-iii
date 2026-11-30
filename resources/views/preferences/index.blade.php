@@ -442,7 +442,7 @@
                                     </div>
                                     <div class="card-body">
                                         <p>{{ __('firefly.pref_notifications_settings_help') }}</p>
-                                        {!! ExpandedForm::text('slack_webhook_url', $slackUrl, ['label' => 'slack_url_label', 'helpText' => 'slack_discord_double']) !!}
+                                        {!! ExpandedForm::text('slack_webhook_url', $slackUrl, ['label' => __('firefly.slack_url_label'), 'helpText' => __('firefly.slack_discord_double')]) !!}
 
                                         {!! ExpandedForm::text('pushover_app_token', $pushoverAppToken) !!}
                                         {!! ExpandedForm::text('pushover_user_token', $pushoverUserToken) !!}

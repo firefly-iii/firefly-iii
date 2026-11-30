@@ -77,4 +77,12 @@ final class SafeDecrypter
 
         return $value;
     }
+
+    /**
+     * @throws DecryptException
+     */
+    public static function decryptValue(mixed $payload): mixed
+    {
+        return self::decrypt($payload);
+    }
 }
