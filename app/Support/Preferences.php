@@ -33,6 +33,7 @@ use Illuminate\Contracts\Encryption\EncryptException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 
@@ -202,7 +203,7 @@ final class Preferences
         }
 
         try {
-            $result->data = SafeDecrypter::decryptString($result->data);
+            $result->data = Crypt::decrypt($result->data);
         } catch (DecryptException $e) {
             if ('The MAC is invalid.' === $e->getMessage()) {
                 Log::debug('Set data to NULL');
