@@ -10427,16 +10427,16 @@
         },
         {
             "name": "carthage-software/mago",
-            "version": "1.61.0",
+            "version": "1.62.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/carthage-software/mago.git",
-                "reference": "08934a6e3925cc1c836041efc931505330911f6e"
+                "reference": "a3b664d613131d9df140c51977c1e3fc633d3baa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/carthage-software/mago/zipball/08934a6e3925cc1c836041efc931505330911f6e",
-                "reference": "08934a6e3925cc1c836041efc931505330911f6e",
+                "url": "https://api.github.com/repos/carthage-software/mago/zipball/a3b664d613131d9df140c51977c1e3fc633d3baa",
+                "reference": "a3b664d613131d9df140c51977c1e3fc633d3baa",
                 "shasum": ""
             },
             "require": {
@@ -10479,7 +10479,7 @@
             ],
             "support": {
                 "issues": "https://github.com/carthage-software/mago/issues",
-                "source": "https://github.com/carthage-software/mago/tree/1.61.0"
+                "source": "https://github.com/carthage-software/mago/tree/1.62.0"
             },
             "funding": [
                 {
@@ -10487,8 +10487,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-21T21:46:25+00:00",
-            "published-time": "2026-11-21T21:47:01+00:00"
+            "time": "2026-11-30T00:57:28+00:00",
+            "published-time": "2026-11-30T00:57:47+00:00"
         },
         {
             "name": "cloudcreativity/json-api-testing",
