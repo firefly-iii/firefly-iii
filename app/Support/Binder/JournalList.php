@@ -74,6 +74,7 @@ final class JournalList implements BinderInterface
             throw new NotFoundHttpException();
         }
 
-        return array_unique(array_map(\intval(...), explode(',', $value)));
+        $list = array_unique(array_map(\intval(...), explode(',', $value)));
+        return array_map(fn(int $n): int => clamp($n, 0, 2147483646), $list);
     }
 }

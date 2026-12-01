@@ -44,7 +44,7 @@ final class UserGroupBill implements BinderInterface
             /** @var User $user */
             $user     = auth()->user();
             $currency = Bill::query()
-                ->where('id', (int) $value)
+                ->where('id', clamp((int) $value, 0, 2147483646))
                 ->where('user_group_id', $user->user_group_id)
                 ->first()
             ;
