@@ -9,7 +9,14 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+- #13331
+- #13339
 - #13346
+- Clamp ID values so they can't overrun.
+- Webhooks were not fired after an import batch.
+
+### Changed
+- Move notifications to a new page.
 
 ## v6.7.15 - 2026-11-30
 
