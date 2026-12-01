@@ -36,8 +36,9 @@ final class NotificationsController extends Controller
 
         $this->middleware(IsDemoUser::class);
         $this->middleware(static function ($request, $next) {
-            app('view')->share('title', (string)trans('firefly.preferences_notifications'));
+            app('view')->share('title', (string) trans('firefly.preferences_notifications'));
             app('view')->share('mainTitleIcon', 'bi-bell');
+
             return $next($request);
         });
     }

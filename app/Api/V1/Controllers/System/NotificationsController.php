@@ -1,5 +1,7 @@
 <?php
+
 declare(strict_types=1);
+
 namespace FireflyIII\Api\V1\Controllers\System;
 
 use FireflyIII\Api\V1\Controllers\Controller;
@@ -19,7 +21,7 @@ final class NotificationsController extends Controller
 
         switch ($channel) {
             default:
-                session()->flash('error', (string)trans('firefly.notification_test_failed', ['channel' => $channel]));
+                session()->flash('error', (string) trans('firefly.notification_test_failed', ['channel' => $channel]));
 
                 break;
 
@@ -31,7 +33,7 @@ final class NotificationsController extends Controller
                 Log::debug(sprintf('Now in testNotification("%s") controller.', $channel));
                 event(new UserTestsNotificationChannel($channel, $user));
         }
+
         return response()->json([], 204);
     }
-
 }

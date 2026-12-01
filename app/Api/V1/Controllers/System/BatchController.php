@@ -73,10 +73,10 @@ final class BatchController extends Controller
             return response()->json([], 204);
         }
         $flags             = new TransactionGroupEventFlags();
-        $objects = new TransactionGroupEventObjects();
+        $objects           = new TransactionGroupEventObjects();
         foreach ($journals as $journal) {
             $journal->refresh();
-            if(null !== $journal->transactionGroup) {
+            if (null !== $journal->transactionGroup) {
                 $objects->appendFromTransactionGroup($journal->transactionGroup);
             }
         }
