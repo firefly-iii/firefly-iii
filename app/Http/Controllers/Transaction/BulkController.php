@@ -133,7 +133,7 @@ final class BulkController extends Controller
 
         $flags                  = new TransactionGroupEventFlags();
         $flags->skipUnify       = true;
-        event(new UserRequestedBatchProcessing($flags));
+        event(new UserRequestedBatchProcessing($flags, $objects));
 
         // redirect to previous URL:
         return redirect($this->getPreviousUrl('transactions.bulk-edit.url'));

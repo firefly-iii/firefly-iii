@@ -551,7 +551,7 @@ final class AccountController extends Controller
             // loop over the array with balances, find one that is earlier or on the same day.
             while ($carbon->lte($current) && array_key_exists($expectedIndex, $newRange)) {
                 Log::debug(sprintf(
-                    '[a] Expected index is %d, $carbon is %s, current is %s',
+                    // '[a] Expected index is %d, $carbon is %s, current is %s',
                     $expectedIndex,
                     $carbon->format('Y-m-d H:i:s'),
                     $current->format('Y-m-d H:i:s')
