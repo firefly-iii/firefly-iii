@@ -61,6 +61,8 @@ return [
                 'bad_type_destination',
             ],
             'firefly'    => [
+                'notification_test_executed_js',
+                'notification_test_failed_js',
                 'notification_channel_name_email',
                 'notification_channel_name_slack',
                 'notification_channel_name_pushover',

@@ -58,7 +58,7 @@ final class TransactionCurrency extends Model
             $value = (int) $value->id;
         }
         if (auth()->check()) {
-            $currencyId = (int) $value;
+            $currencyId = clamp((int) $value, 0, 2147483646);
             $currency   = self::find($currencyId);
             if (null !== $currency) {
                 $currency->refreshForUser(auth()->user());

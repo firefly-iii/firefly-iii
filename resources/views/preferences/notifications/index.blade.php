@@ -1,6 +1,28 @@
 @extends('layout.v3.session')
 @section('content')
     <div x-data="index">
+        <template x-if="error_message !== ''">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="alert alert-danger alert-dismissible" role="alert">
+                        <strong>{{ __("firefly.flash_error") }}</strong> <span x-text="error_message"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template x-if="success_message !== ''">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="alert alert-success alert-dismissible" role="alert">
+                        <strong>{{ __("firefly.flash_success") }}</strong> <span x-text="success_message"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
         <div class="row mt-1">
             {{-- layout settings column A --}}
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
@@ -43,13 +65,15 @@
                     </div>
                     <div class="card-footer">
                         <template x-if="false === loadingChannels">
+                            <div class="btn-group btn-group-sm">
                             <template x-for="(channel, name) in channels" :key="name">">
                                 <template x-if="channel.enabled">
-                                    <button type="button" class="btn btn-primary test-channel" :data-channel="name">
+                                    <button @click="testChannel" type="button" class="btn btn-primary test-channel" :data-channel="name">
                                         <span x-text="i18next.t('firefly.test_notification_channel_name_' + name)"></span>
                                     </button>
                                 </template>
                             </template>
+                            </div>
                         </template>
                     </div>
                 </div>

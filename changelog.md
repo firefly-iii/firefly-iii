@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.16 - 2026-12-02
+
+<!-- summary: Minor fixes from the previous release. -->
+
+### Fixed
+
+- #13346
+
 ## v6.7.15 - 2026-11-30
 
 ### Fixed

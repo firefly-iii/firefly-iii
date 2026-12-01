@@ -54,7 +54,7 @@ final class ObjectGroup extends Model
             $value = (int) $value->id;
         }
         if (auth()->check()) {
-            $objectGroupId = (int) $value;
+            $objectGroupId = clamp((int) $value, 0, 2147483646);
 
             /** @var null|ObjectGroup $objectGroup */
             $objectGroup   = self::where('object_groups.id', $objectGroupId)->where('object_groups.user_id', auth()->user()->id)->first();

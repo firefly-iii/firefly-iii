@@ -27,6 +27,7 @@ import Post from "../../api/preferences/post.js";
 import i18next from "i18next";
 import { getFreshVariables } from "../../store/get-fresh-variables.js";
 
+import Notifications from '../../api/system/notifications.js';
 window.enableDates = false;
 
 let index = function () {
@@ -46,6 +47,9 @@ let index = function () {
 
         channels: {},
         notifications: [],
+        error_message: '',
+        success_message: '',
+
         init() {
             this.i18next = i18next;
             this.loadChannels();
@@ -168,9 +172,23 @@ let index = function () {
                 this.channels.slack.enabled =
                     null !== this.channels.slack.webhook_url && "" !== this.channels.slack.webhook_url;
                 this.loadingChannels = false;
-                console.log("Channels", this.channels);
+                //console.log("Channels", this.channels);
             });
         },
+        testChannel(e) {
+            this.success_message = '';
+            this.error_message = '';
+            const channel = e.currentTarget.dataset.channel;
+            const target = e.currentTarget;
+            target.disabled = true;
+            (new Notifications()).testNotification(channel).then(() => {
+                this.success_message = i18next.t('firefly.notification_test_executed_js', {channel: channel});
+                target.disabled = false;
+            }).catch(() => {
+                this.error_message = i18next.t('firefly.notification_test_failed_js', {channel: channel});
+                target.disabled = false;
+            });
+        }
     };
 };
 
