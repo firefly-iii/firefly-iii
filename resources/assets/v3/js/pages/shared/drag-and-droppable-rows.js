@@ -18,9 +18,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function addDrag() {
+export function addDrag(tbody) {
     // TODO needs query selector ALL.
-    const tbody = document.querySelector(".sortable tbody");
+    // const tbody = document.querySelector(".sortable tbody");
     if (null === tbody) {
         console.warn('No sortable table found. Drag and drop will not work.');
         return;

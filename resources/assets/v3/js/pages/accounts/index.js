@@ -103,7 +103,6 @@ let index = function () {
             getVariable("listPageSize").then((listPageSize) => {
                 this.listPageSize = listPageSize;
                 this.downloadObjects(null);
-                addDrag();
                 document.addEventListener("firefly-iii-drag-complete", (e) => {
                     for (let i = 0; i < e.detail.length; i++) {
                         if (Object.hasOwn(e.detail, i)) {
@@ -403,6 +402,12 @@ let index = function () {
                     downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listPageSize);
                     this.launchSortableTable(downloadedObjectGroups);
                 }
+            }).then(() => {
+                const tBodies = document.querySelectorAll(".sortable tbody");
+                console.log(tBodies);
+                tBodies.forEach((tbody) => {
+                    addDrag(tbody);
+                });
             });
         },
 
