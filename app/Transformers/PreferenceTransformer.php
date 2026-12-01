@@ -25,6 +25,9 @@ declare(strict_types=1);
 namespace FireflyIII\Transformers;
 
 use FireflyIII\Models\Preference;
+use FireflyIII\Support\System\SafeDecrypter;
+use Illuminate\Contracts\Encryption\DecryptException;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Class PreferenceTransformer
@@ -37,6 +40,15 @@ final class PreferenceTransformer extends AbstractTransformer
     public function transform(Preference $preference): array
     {
         $userGroupId = 0 === $preference->user_group_id ? null : $preference->user_group_id;
+
+        try {
+            $preference->data = SafeDecrypter::decryptString($preference->data);
+        } catch (DecryptException $e) {
+            if ('The MAC is invalid.' === $e->getMessage()) {
+                Log::debug('Set data to NULL');
+                $preference->data = null;
+            }
+        }
 
         return [
             'id'            => $preference->id,

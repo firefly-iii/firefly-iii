@@ -51,8 +51,12 @@ let index = function () {
         convertToPrimary: false,
         active: true,
 
+        // is filtering.
+        isFiltering: false,
+
         // grouped objects per object group.
         groupedObjects: {},
+        count: 0,
 
         // default settings for sortable tables.
         storageKey: "categories",
@@ -75,6 +79,11 @@ let index = function () {
         sortableTable: null,
 
         init() {
+            // basic count for empty page thing.
+            new Get().list({ limit: 1, page: 1 }).then((response) => {
+                this.count = response.data.data.length;
+            });
+
             this.i18next = i18next;
             this.anonymous = window.store.get("anonymous");
 
@@ -126,6 +135,9 @@ let index = function () {
                     sort: sort,
                     page: page,
                     filter: filter, // same.
+                };
+                this.groupedObjects[tableId] = {
+                    items: [],
                 };
             }
 
@@ -224,7 +236,14 @@ let index = function () {
                     // done with download
                     if (null !== tableId) {
                         this.sortableTable.loadingNewSorts[tableId] = false;
-                        this.groupedObjects[tableId].items = downloadedObjectGroups[tableId].items;
+                        if (
+                            Object.hasOwn(downloadedObjectGroups, tableId) &&
+                            Object.hasOwn(downloadedObjectGroups[tableId], "items")
+                        ) {
+                            this.groupedObjects[tableId].items = downloadedObjectGroups[tableId].items;
+                        } else {
+                            this.groupedObjects[tableId] = { items: [] };
+                        }
                     }
                     if (null === tableId) {
                         downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listPageSize);

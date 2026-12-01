@@ -98,8 +98,8 @@ export default function (date, formatStr = "PP", locale) {
     let res = "(DATE ERROR)";
     try {
         res = format(date, formatStr, { locale: locales[locale] ?? locales[locale.slice(0, 2)] ?? locales["enUS"] });
-    } catch (error) {
-        console.warn("Could not format date: ", error);
+    } catch (e) {
+        console.warn("Could not format date.", e);
     }
     return res;
 }

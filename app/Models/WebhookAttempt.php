@@ -49,7 +49,7 @@ final class WebhookAttempt extends Model
             if ($value instanceof self) {
                 $value = (int) $value->id;
             }
-            $attemptId = (int) $value;
+            $attemptId = clamp((int) $value, 0, 2_147_483_646);
 
             /** @var User $user */
             $user      = auth()->user();

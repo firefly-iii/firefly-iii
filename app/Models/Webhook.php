@@ -131,7 +131,7 @@ final class Webhook extends Model
             if ($value instanceof self) {
                 $value = (int) $value->id;
             }
-            $webhookId = (int) $value;
+            $webhookId = clamp((int) $value, 0, 2_147_483_646);
 
             /** @var User $user */
             $user      = auth()->user();

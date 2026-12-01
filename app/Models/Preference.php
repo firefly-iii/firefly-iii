@@ -59,7 +59,7 @@ final class Preference extends Model
 
             // some preferences do not have an administration ID.
             // some need it, to make sure the correct one is selected.
-            $userGroupId = (int) $user->user_group_id;
+            $userGroupId = clamp((int) $user->user_group_id, 0, 2_147_483_646);
             $userGroupId = 0 === $userGroupId ? null : $userGroupId;
 
             /** @var null|Preference $preference */
@@ -78,7 +78,7 @@ final class Preference extends Model
             if (null === $preference) {
                 $preference = $user
                     ->preferences()
-                    ->where('id', (int) $value)
+                    ->where('id', clamp((int) $value, 0, 2_147_483_646))
                     ->first()
                 ;
             }

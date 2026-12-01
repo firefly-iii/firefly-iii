@@ -50,7 +50,7 @@ final class LinkType extends Model
             $value = (int) $value->id;
         }
         if (auth()->check()) {
-            $linkTypeId = (int) $value;
+            $linkTypeId = clamp((int) $value, 0, 2_147_483_646);
             $linkType   = self::find($linkTypeId);
             if (null !== $linkType) {
                 return $linkType;

@@ -10,6 +10,11 @@
                 </div>
             </div>
         </template>
+        <template x-if="false === loadingPage && 0 === count">
+            <div>
+                <x-empty-page :route="route('categories.create')" type="categories" object-type="default" />
+            </div>
+        </template>
         <template x-for="(data, tableId) in groupedObjects" :key="tableId">
             <div class="col-lg-12 col-md-12 col-sm-12 data-holder mb-2">
                 <div class="card categories-card" :id="'category-index-' + tableId" :data-group="tableId">

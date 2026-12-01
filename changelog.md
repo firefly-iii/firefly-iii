@@ -3,7 +3,23 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
-## v6.7.14 - 2026-11-19
+## v6.7.15 - 2026-12-02
+
+<!-- summary: Minor fixes from the previous release. -->
+
+### Fixed
+
+- [Issue 13331](https://github.com/firefly-iii/firefly-iii/issues/13331) (Unable to manually sort asset accounts) reported by @MaxMapo
+- [Issue 13339](https://github.com/firefly-iii/firefly-iii/issues/13339) (Firefly 6.7.14 category page blank) reported by @pinalgirkar
+- [Issue 13346](https://github.com/firefly-iii/firefly-iii/issues/13346) (Experimental In+Out shows 12 decimal places (with $A values)) reported by @PAS-BC
+- Clamp ID values so they can't overrun.
+- Webhooks were not fired after an import batch.
+- Restore notifications-settings on the preferences page.
+
+### Changed
+- Move notifications to a new page.
+
+## v6.7.14 - 2026-11-29
 
 ### Fixed
 

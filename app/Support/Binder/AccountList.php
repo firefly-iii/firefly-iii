@@ -64,6 +64,8 @@ final class AccountList implements BinderInterface
                 $incoming   = array_map(\intval(...), explode(',', $value));
                 $list       = array_merge(array_unique($incoming), [0]);
 
+                $list       = array_map(fn (int $n): int => clamp($n, 0, 2_147_483_646), $list);
+
                 /** @var Collection $collection */
                 $collection = auth()
                     ->user()

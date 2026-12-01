@@ -51,6 +51,7 @@ final class BudgetList implements BinderInterface
                 throw new NotFoundHttpException();
             }
             $list       = array_unique(array_map(\intval(...), explode(',', $value)));
+            $list       = array_map(fn (int $n): int => clamp($n, 0, 2_147_483_646), $list);
 
             /** @var Collection $collection */
             $collection = auth()->user()->budgets()->where('active', true)->whereIn('id', $list)->get();

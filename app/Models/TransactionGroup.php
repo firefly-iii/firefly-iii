@@ -65,7 +65,7 @@ final class TransactionGroup extends Model
         }
         Log::debug(sprintf('Now in %s("%s")', __METHOD__, $value));
         if (auth()->check()) {
-            $groupId = (int) $value;
+            $groupId = clamp((int) $value, 0, 2_147_483_646);
 
             /** @var User $user */
             $user    = auth()->user();

@@ -147,8 +147,15 @@ final class PreferencesController extends Controller
         if ('locale' === $data['name'] && 'equal' !== $data['data'] && 0 === preg_match('/^[A-Za-z0-9_.@-]+$/', $data['data'])) {
             throw new FireflyException('Invalid locale specified.');
         }
+        // some preferences are stored encrypted.
+        $isEncrypted = config(sprintf('preferences.%s.encrypted', substr((string) $data['name'], 0, 255)), false);
 
-        $pref        = Preferences::set($data['name'], $data['data']);
+        if (true === $isEncrypted) {
+            $pref = Preferences::setEncrypted($data['name'], $data['data']);
+        }
+        if (true !== $isEncrypted) {
+            $pref = Preferences::set($data['name'], $data['data']);
+        }
 
         /** @var PreferenceTransformer $transformer */
         $transformer = app(PreferenceTransformer::class);

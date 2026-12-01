@@ -26,6 +26,7 @@ namespace FireflyIII\Api\V1\Controllers\System;
 
 use FireflyIII\Api\V1\Controllers\Controller;
 use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventFlags;
+use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventObjects;
 use FireflyIII\Events\Model\TransactionGroup\UserRequestedBatchProcessing;
 use FireflyIII\Models\TransactionJournal;
 use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
@@ -53,7 +54,8 @@ final class BatchController extends Controller
 
     public function finishBatch(Request $request): JsonResponse
     {
-        Log::debug('Now in finishBatch.');
+        Log::debug('
+        Now in finishBatch.');
         $journals          = $this->repository->getUncompletedJournals();
         if (0 === count($journals)) {
             Log::debug('Counted zero journals, return.');
@@ -71,9 +73,16 @@ final class BatchController extends Controller
             return response()->json([], 204);
         }
         $flags             = new TransactionGroupEventFlags();
+        $objects           = new TransactionGroupEventObjects();
+        foreach ($journals as $journal) {
+            $journal->refresh();
+            if (null !== $journal->transactionGroup) {
+                $objects->appendFromTransactionGroup($journal->transactionGroup);
+            }
+        }
+
         $flags->applyRules = 'true' === $request->input('apply_rules');
-        event(new UserRequestedBatchProcessing($flags));
-        // event(new CreatedSingleTransactionGroup($group, $flags));
+        event(new UserRequestedBatchProcessing($flags, $objects));
 
         return response()->json([], 204);
     }

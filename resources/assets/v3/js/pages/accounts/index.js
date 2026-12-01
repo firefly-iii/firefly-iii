@@ -103,7 +103,6 @@ let index = function () {
             getVariable("listPageSize").then((listPageSize) => {
                 this.listPageSize = listPageSize;
                 this.downloadObjects(null);
-                addDrag();
                 document.addEventListener("firefly-iii-drag-complete", (e) => {
                     for (let i = 0; i < e.detail.length; i++) {
                         if (Object.hasOwn(e.detail, i)) {
@@ -244,166 +243,175 @@ let index = function () {
                     end: end,
                 };
             }
-            new Get().list(downloadParams).then((response) => {
-                // console.log("After download", downloadParams);
-                // safety catch for search.
-                if (null !== this.sortableTable) {
-                    this.sortableTable.totalPages[fallBackId] = parseInt(response.data.meta.pagination.total_pages);
-                    const length = response.data.data.length;
-                    if (
-                        this.sortableTable.totalPages[fallBackId] < this.sortableTable.pages[fallBackId] &&
-                        0 === length
-                    ) {
-                        this.sortableTable.pages[fallBackId] = this.sortableTable.totalPages[fallBackId];
-                        // console.log("Call downloadObjects again because page is too high for tableId " + tableId);
-                        this.downloadObjects(tableId);
-                    }
-                }
-                // process all accounts in this search result.
-                // console.log(
-                //     "Have " + response.data.data.length + " accounts in this search result for tableId " + tableId,
-                // );
-                for (let i = 0; i < response.data.data.length; i++) {
-                    if (Object.hasOwn(response.data.data, i)) {
-                        let current = this.filterAmounts(response.data.data[i]);
-                        let objectGroupTitle = current.attributes.object_group_title;
-                        let objectGroupId = parseInt(current.attributes.object_group_id);
-                        let group = "ungrouped";
-
-                        if (0 !== objectGroupId && null !== objectGroupTitle) {
-                            group = "group_" + objectGroupId;
-                        }
-
-                        if (!Object.hasOwn(downloadedObjectGroups, group)) {
-                            let specificSort = this.getSortInstructions(group);
-                            downloadedObjectGroups[group] = {
-                                group: group,
-                                sortInstructions: sort,
-                                specificSortInstructions: specificSort,
-                                differentSortInstructions: specificSort !== sort,
-                                id:
-                                    null === current.attributes.object_group_id
-                                        ? 0
-                                        : parseInt(current.attributes.object_group_id),
-                                title:
-                                    null === current.attributes.object_group_title
-                                        ? "ungrouped"
-                                        : current.attributes.object_group_title,
-                                order:
-                                    null === current.attributes.object_group_order
-                                        ? 0
-                                        : parseInt(current.attributes.object_group_order),
-                                items: [],
-                                total: 0,
-                            };
-                        }
-                        downloadedObjectGroups[group].total += 1;
-
-                        // we will stop adding items to this group once the list page size is reached.
-                        // unless we must do a resorting later on.
+            new Get()
+                .list(downloadParams)
+                .then((response) => {
+                    // console.log("After download", downloadParams);
+                    // safety catch for search.
+                    if (null !== this.sortableTable) {
+                        this.sortableTable.totalPages[fallBackId] = parseInt(response.data.meta.pagination.total_pages);
+                        const length = response.data.data.length;
                         if (
-                            downloadedObjectGroups[group].items.length >= this.listPageSize &&
-                            false === downloadedObjectGroups[group].differentSortInstructions
+                            this.sortableTable.totalPages[fallBackId] < this.sortableTable.pages[fallBackId] &&
+                            0 === length
                         ) {
-                            continue;
+                            this.sortableTable.pages[fallBackId] = this.sortableTable.totalPages[fallBackId];
+                            // console.log("Call downloadObjects again because page is too high for tableId " + tableId);
+                            this.downloadObjects(tableId);
                         }
-
-                        let cc = current.attributes.currency_code;
-                        let pcc = current.attributes.primary_currency_code;
-                        this.prepareSumArrays(group, cc);
-                        this.prepareSumArrays(group, pcc);
-
-                        // add formatted amount property.
-                        current = this.createParsedAndFloatingAmounts(current, cc, "");
-                        current = this.createParsedAndFloatingAmounts(current, pcc, "pc_");
-                        //console.log(current);
-
-                        if (!this.convertToPrimary) {
-                            this.sums[group][cc] += current.attributes.current_balance_float;
-                            this.debts[group][cc] += current.attributes.debt_amount_float;
-                            this.differences[group][cc] += current.attributes.balance_difference_float;
-                        }
-                        if (this.convertToPrimary) {
-                            this.sums[group][pcc] += current.attributes.pc_current_balance_float;
-                            this.debts[group][pcc] += current.attributes.pc_debt_amount_float;
-                            this.differences[group][pcc] += current.attributes.pc_balance_difference_float;
-                        }
-                        let lastActivity = formatDate(
-                            current.attributes.last_activity,
-                            i18next.t("config.date_time_fns_short", { lng: locale }),
-                            locale,
-                        );
-                        let lastActivityTimestamp = new Date(current.attributes.last_activity).getTime();
-                        let noLastActivity = false;
-                        if (null === current.attributes.last_activity) {
-                            lastActivity = i18next.t("firefly.never");
-                            noLastActivity = true;
-                            lastActivityTimestamp = 0;
-                        }
-                        // console.log('ID is', parseInt(current.id));
-                        let account = {
-                            id: parseInt(current.id),
-                            name: current.attributes.name,
-                            object_group_id: parseInt(current.attributes.object_group_id),
-                            object_group_title: current.attributes.object_group_title,
-                            location: null !== current.attributes.longitude && null !== current.attributes.latitude,
-                            has_attachments: current.attributes.has_attachments,
-                            role: current.attributes.account_role,
-                            iban: this.addSpaces(current.attributes.iban),
-                            account_number: current.attributes.account_number,
-
-                            currency_id: parseInt(current.attributes.currency_id),
-                            primary_currency_id: parseInt(current.attributes.primary_currency_id),
-
-                            active: current.attributes.active,
-                            last_activity: lastActivity,
-                            last_activity_timestamp: lastActivityTimestamp,
-                            no_last_activity: noLastActivity,
-
-                            current_balance: current.attributes.current_balance_formatted,
-                            current_balance_float: current.attributes.current_balance_float,
-                            pc_current_balance: current.attributes.pc_current_balance_formatted,
-                            pc_current_balance_float: current.attributes.pc_current_balance_float,
-
-                            // current_balance: '1',
-                            // current_balance_float: 2,
-                            // pc_current_balance: '3',
-                            // pc_current_balance_float: 4,
-
-                            balance_difference: current.attributes.balance_difference_formatted,
-                            balance_difference_float: current.attributes.balance_difference_float,
-                            pc_balance_difference: current.attributes.pc_balance_difference_formatted,
-                            pc_balance_difference_float: current.attributes.pc_balance_difference_float,
-
-                            current_debt: current.attributes.debt_amount_formatted,
-                            current_debt_float: current.attributes.debt_amount_float,
-                            pc_current_debt: current.attributes.pc_debt_amount_formatted,
-                            pc_current_debt_float: current.attributes.pc_debt_amount_float,
-
-                            liability_type: i18next.t("firefly.account_type_" + current.attributes.liability_type),
-                            liability_direction: i18next.t(
-                                "firefly.liability_direction_" + current.attributes.liability_direction + "_short",
-                            ),
-                            liability_interest: current.attributes.interest,
-                            liability_interest_period: i18next
-                                .t("firefly.interest_calc_" + current.attributes.interest_period)
-                                .toLowerCase(),
-                        };
-                        downloadedObjectGroups[group].items.push(account);
                     }
-                }
-                // after downloading and parsing, THEN do init.
-                // initialize sortable table.
-                if (null !== tableId) {
-                    this.sortableTable.loadingNewSorts[tableId] = false;
-                    this.groupedObjects[tableId].items = downloadedObjectGroups[tableId].items;
-                }
+                    // process all accounts in this search result.
+                    // console.log(
+                    //     "Have " + response.data.data.length + " accounts in this search result for tableId " + tableId,
+                    // );
+                    for (let i = 0; i < response.data.data.length; i++) {
+                        if (Object.hasOwn(response.data.data, i)) {
+                            let current = this.filterAmounts(response.data.data[i]);
+                            let objectGroupTitle = current.attributes.object_group_title;
+                            let objectGroupId = parseInt(current.attributes.object_group_id);
+                            let group = "ungrouped";
 
-                if (null === tableId) {
-                    downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listPageSize);
-                    this.launchSortableTable(downloadedObjectGroups);
-                }
-            });
+                            if (0 !== objectGroupId && null !== objectGroupTitle) {
+                                group = "group_" + objectGroupId;
+                            }
+
+                            if (!Object.hasOwn(downloadedObjectGroups, group)) {
+                                let specificSort = this.getSortInstructions(group);
+                                downloadedObjectGroups[group] = {
+                                    group: group,
+                                    sortInstructions: sort,
+                                    specificSortInstructions: specificSort,
+                                    differentSortInstructions: specificSort !== sort,
+                                    id:
+                                        null === current.attributes.object_group_id
+                                            ? 0
+                                            : parseInt(current.attributes.object_group_id),
+                                    title:
+                                        null === current.attributes.object_group_title
+                                            ? "ungrouped"
+                                            : current.attributes.object_group_title,
+                                    order:
+                                        null === current.attributes.object_group_order
+                                            ? 0
+                                            : parseInt(current.attributes.object_group_order),
+                                    items: [],
+                                    total: 0,
+                                };
+                            }
+                            downloadedObjectGroups[group].total += 1;
+
+                            // we will stop adding items to this group once the list page size is reached.
+                            // unless we must do a resorting later on.
+                            if (
+                                downloadedObjectGroups[group].items.length >= this.listPageSize &&
+                                false === downloadedObjectGroups[group].differentSortInstructions
+                            ) {
+                                continue;
+                            }
+
+                            let cc = current.attributes.currency_code;
+                            let pcc = current.attributes.primary_currency_code;
+                            this.prepareSumArrays(group, cc);
+                            this.prepareSumArrays(group, pcc);
+
+                            // add formatted amount property.
+                            current = this.createParsedAndFloatingAmounts(current, cc, "");
+                            current = this.createParsedAndFloatingAmounts(current, pcc, "pc_");
+                            //console.log(current);
+
+                            if (!this.convertToPrimary) {
+                                this.sums[group][cc] += current.attributes.current_balance_float;
+                                this.debts[group][cc] += current.attributes.debt_amount_float;
+                                this.differences[group][cc] += current.attributes.balance_difference_float;
+                            }
+                            if (this.convertToPrimary) {
+                                this.sums[group][pcc] += current.attributes.pc_current_balance_float;
+                                this.debts[group][pcc] += current.attributes.pc_debt_amount_float;
+                                this.differences[group][pcc] += current.attributes.pc_balance_difference_float;
+                            }
+                            let lastActivity = formatDate(
+                                current.attributes.last_activity,
+                                i18next.t("config.date_time_fns_short", { lng: locale }),
+                                locale,
+                            );
+                            let lastActivityTimestamp = new Date(current.attributes.last_activity).getTime();
+                            let noLastActivity = false;
+                            if (null === current.attributes.last_activity) {
+                                lastActivity = i18next.t("firefly.never");
+                                noLastActivity = true;
+                                lastActivityTimestamp = 0;
+                            }
+                            // console.log('ID is', parseInt(current.id));
+                            let account = {
+                                id: parseInt(current.id),
+                                name: current.attributes.name,
+                                object_group_id: parseInt(current.attributes.object_group_id),
+                                object_group_title: current.attributes.object_group_title,
+                                location: null !== current.attributes.longitude && null !== current.attributes.latitude,
+                                has_attachments: current.attributes.has_attachments,
+                                role: current.attributes.account_role,
+                                iban: this.addSpaces(current.attributes.iban),
+                                account_number: current.attributes.account_number,
+
+                                currency_id: parseInt(current.attributes.currency_id),
+                                primary_currency_id: parseInt(current.attributes.primary_currency_id),
+
+                                active: current.attributes.active,
+                                last_activity: lastActivity,
+                                last_activity_timestamp: lastActivityTimestamp,
+                                no_last_activity: noLastActivity,
+
+                                current_balance: current.attributes.current_balance_formatted,
+                                current_balance_float: current.attributes.current_balance_float,
+                                pc_current_balance: current.attributes.pc_current_balance_formatted,
+                                pc_current_balance_float: current.attributes.pc_current_balance_float,
+
+                                // current_balance: '1',
+                                // current_balance_float: 2,
+                                // pc_current_balance: '3',
+                                // pc_current_balance_float: 4,
+
+                                balance_difference: current.attributes.balance_difference_formatted,
+                                balance_difference_float: current.attributes.balance_difference_float,
+                                pc_balance_difference: current.attributes.pc_balance_difference_formatted,
+                                pc_balance_difference_float: current.attributes.pc_balance_difference_float,
+
+                                current_debt: current.attributes.debt_amount_formatted,
+                                current_debt_float: current.attributes.debt_amount_float,
+                                pc_current_debt: current.attributes.pc_debt_amount_formatted,
+                                pc_current_debt_float: current.attributes.pc_debt_amount_float,
+
+                                liability_type: i18next.t("firefly.account_type_" + current.attributes.liability_type),
+                                liability_direction: i18next.t(
+                                    "firefly.liability_direction_" + current.attributes.liability_direction + "_short",
+                                ),
+                                liability_interest: current.attributes.interest,
+                                liability_interest_period: i18next
+                                    .t("firefly.interest_calc_" + current.attributes.interest_period)
+                                    .toLowerCase(),
+                            };
+                            downloadedObjectGroups[group].items.push(account);
+                        }
+                    }
+                    // after downloading and parsing, THEN do init.
+                    // initialize sortable table.
+                    if (null !== tableId) {
+                        this.sortableTable.loadingNewSorts[tableId] = false;
+                        this.groupedObjects[tableId].items = downloadedObjectGroups[tableId].items;
+                    }
+
+                    if (null === tableId) {
+                        downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listPageSize);
+                        this.launchSortableTable(downloadedObjectGroups);
+                    }
+                })
+                .then(() => {
+                    const tBodies = document.querySelectorAll(".sortable tbody");
+                    console.log(tBodies);
+                    tBodies.forEach((tbody) => {
+                        addDrag(tbody);
+                    });
+                });
         },
 
         addSpaces(iban) {

@@ -661,6 +661,15 @@ td.thirty th.thirty {
     width: 100% !important;
 }
 
+// fade out animation
+.fade-out-hidden {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+        visibility 0s 1s,
+        opacity 1s linear;
+}
+
 // @import "admin-lte/dist/css/adminlte.min.css";
 
 //

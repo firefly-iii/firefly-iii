@@ -758,6 +758,19 @@ Route::group(
         Route::get('user', ['uses' => 'AboutController@user', 'as' => 'user']);
     }
 );
+
+// test notifications.
+Route::group(
+    [
+        'namespace' => 'FireflyIII\Api\V1\Controllers\System',
+        'prefix'    => 'v1/notifications',
+        'as'        => 'api.v1.notifications.',
+    ],
+    static function (): void {
+        Route::get('test/{channel}', ['uses' => 'NotificationsController@testNotification', 'as' => 'test']);
+    }
+);
+
 // Configuration API routes
 Route::group(
     [

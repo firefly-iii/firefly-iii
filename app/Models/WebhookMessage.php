@@ -55,7 +55,7 @@ final class WebhookMessage extends Model
             if ($value instanceof self) {
                 $value = (int) $value->id;
             }
-            $messageId = (int) $value;
+            $messageId = clamp((int) $value, 0, 2_147_483_646);
 
             /** @var User $user */
             $user      = auth()->user();

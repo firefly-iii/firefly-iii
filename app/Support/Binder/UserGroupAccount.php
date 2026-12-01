@@ -44,7 +44,7 @@ final class UserGroupAccount implements BinderInterface
             /** @var User $user */
             $user    = auth()->user();
             $account = Account::query()
-                ->where('id', (int) $value)
+                ->where('id', clamp((int) $value, 0, 2_147_483_646))
                 ->where('user_group_id', $user->user_group_id)
                 ->first()
             ;

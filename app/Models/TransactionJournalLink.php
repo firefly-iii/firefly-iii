@@ -51,7 +51,7 @@ final class TransactionJournalLink extends Model
         }
 
         if (auth()->check()) {
-            $linkId = (int) $value;
+            $linkId = clamp((int) $value, 0, 2_147_483_646);
             $link   = self::where('journal_links.id', $linkId)
                 ->leftJoin('transaction_journals as t_a', 't_a.id', '=', 'source_id')
                 ->leftJoin('transaction_journals as t_b', 't_b.id', '=', 'destination_id')

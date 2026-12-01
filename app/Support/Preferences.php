@@ -202,7 +202,7 @@ final class Preferences
         }
 
         try {
-            $result->data = SafeDecrypter::decryptString($result->data);
+            $result->data = SafeDecrypter::decryptValue($result->data);
         } catch (DecryptException $e) {
             if ('The MAC is invalid.' === $e->getMessage()) {
                 Log::debug('Set data to NULL');

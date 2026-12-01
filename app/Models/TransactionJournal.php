@@ -103,7 +103,7 @@ final class TransactionJournal extends Model
             $value = (int) $value->id;
         }
         if (auth()->check()) {
-            $journalId = (int) $value;
+            $journalId = clamp((int) $value, 0, 2_147_483_646);
 
             /** @var User $user */
             $user      = auth()->user();

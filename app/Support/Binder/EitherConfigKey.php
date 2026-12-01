@@ -38,7 +38,7 @@ final class EitherConfigKey
 
         // notifications
         'notifications.channels',
-        'notifications.notifications',
+        'notifications.notifications.user',
 
         // firefly iii settings
         'firefly.version',

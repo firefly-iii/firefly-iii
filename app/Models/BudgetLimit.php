@@ -63,7 +63,7 @@ final class BudgetLimit extends Model
             $value = (int) $value->id;
         }
         if (auth()->check()) {
-            $budgetLimitId = (int) $value;
+            $budgetLimitId = clamp((int) $value, 0, 2_147_483_646);
             $budgetLimit   = self::where('budget_limits.id', $budgetLimitId)
                 ->leftJoin('budgets', 'budgets.id', '=', 'budget_limits.budget_id')
                 ->where('budgets.user_id', auth()->user()->id)

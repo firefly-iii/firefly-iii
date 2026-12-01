@@ -76,7 +76,7 @@ final class PiggyBank extends Model
             $value = (int) $value->id;
         }
         if (auth()->check()) {
-            $piggyBankId = (int) $value;
+            $piggyBankId = clamp((int) $value, 0, 2_147_483_646);
             $piggyBank   = self::where('piggy_banks.id', $piggyBankId)
                 ->leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
                 ->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')

@@ -37,6 +37,14 @@
                                 type="button" role="tab" aria-controls="layout-tab-pane"
                                 aria-selected="false">{{ __('firefly.preferences_layout') }}</button>
                     </li>
+                    <!--
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="notifications-tab" data-bs-toggle="tab"
+                                data-bs-target="#notifications-tab-pane" type="button" role="tab"
+                                aria-controls="notifications-tab-pane"
+                                aria-selected="false">{{ __('firefly.preferences_notifications') }}</button>
+                    </li>
+                    -->
                 </ul>
                 <div class="tab-content" id="preferencesTabContent">
                     <div class="tab-pane fade show active" id="general-tab-pane" role="tabpanel" aria-labelledby="general-tab" tabindex="0">

@@ -60,7 +60,7 @@ final class Budget extends Model
             $value = (int) $value->id;
         }
         if (auth()->check()) {
-            $budgetId = (int) $value;
+            $budgetId = clamp((int) $value, 0, 2_147_483_646);
 
             /** @var User $user */
             $user     = auth()->user();
