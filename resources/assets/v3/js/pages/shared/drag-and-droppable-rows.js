@@ -22,6 +22,7 @@ export function addDrag() {
     // TODO needs query selector ALL.
     const tbody = document.querySelector(".sortable tbody");
     if (null === tbody) {
+        console.warn('No sortable table found. Drag and drop will not work.');
         return;
     }
     let draggedRow = null;

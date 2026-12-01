@@ -34,13 +34,13 @@ import {
     respondToSortChange,
     sortGroupedObjects,
     storeFilterAndSort,
-    updateHistory,
+    updateHistory
 } from "../shared/sortable-tables.js";
 import Get from "../../api/model/category/get.js";
 
 window.enableDates = false;
 
-let index = function () {
+let index = function() {
     return {
         // necessary for index
         listPageSize: 50,
@@ -51,8 +51,12 @@ let index = function () {
         convertToPrimary: false,
         active: true,
 
+        // is filtering.
+        isFiltering: false,
+
         // grouped objects per object group.
         groupedObjects: {},
+        count: 0,
 
         // default settings for sortable tables.
         storageKey: "categories",
@@ -75,6 +79,12 @@ let index = function () {
         sortableTable: null,
 
         init() {
+
+            // basic count for empty page thing.
+            (new Get).list({limit: 1, page: 1}).then((response) => {
+                this.count = response.data.data.length
+            });
+
             this.i18next = i18next;
             this.anonymous = window.store.get("anonymous");
 
@@ -110,7 +120,7 @@ let index = function () {
                     sort: sort,
                     limit: 1337,
                     page: page,
-                    filter: JSON.parse(JSON.stringify(this.filter))["main"],
+                    filter: JSON.parse(JSON.stringify(this.filter))["main"]
                 };
             }
 
@@ -125,7 +135,10 @@ let index = function () {
                 downloadParams = {
                     sort: sort,
                     page: page,
-                    filter: filter, // same.
+                    filter: filter // same.
+                };
+                this.groupedObjects[tableId] = {
+                    items: []
                 };
             }
 
@@ -182,7 +195,7 @@ let index = function () {
                                             ? 0
                                             : parseInt(current.attributes.object_group_order),
                                     items: [],
-                                    total: 0,
+                                    total: 0
                                 };
                                 // console.log('Will create new group "' + group + '"', downloadedObjectGroups[group]);
                             }
@@ -204,7 +217,7 @@ let index = function () {
                                 lastActivity = formatDate(
                                     current.attributes.last_activity,
                                     i18next.t("config.date_time_fns", { lng: locale }),
-                                    locale,
+                                    locale
                                 );
                                 lastActivityTimestamp = new Date(current.attributes.last_activity).getTime();
                                 noLastActivity = false;
@@ -216,7 +229,7 @@ let index = function () {
                                 active: current.attributes.active,
                                 last_activity: lastActivity,
                                 no_last_activity: noLastActivity,
-                                last_activity_timestamp: lastActivityTimestamp,
+                                last_activity_timestamp: lastActivityTimestamp
                             };
                             downloadedObjectGroups[group].items.push(category);
                         }
@@ -224,7 +237,11 @@ let index = function () {
                     // done with download
                     if (null !== tableId) {
                         this.sortableTable.loadingNewSorts[tableId] = false;
-                        this.groupedObjects[tableId].items = downloadedObjectGroups[tableId].items;
+                        if (Object.hasOwn(downloadedObjectGroups, tableId) && Object.hasOwn(downloadedObjectGroups[tableId], "items")) {
+                            this.groupedObjects[tableId].items = downloadedObjectGroups[tableId].items;
+                        } else {
+                            this.groupedObjects[tableId] = {items: []};
+                        }
                     }
                     if (null === tableId) {
                         downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listPageSize);
@@ -233,17 +250,17 @@ let index = function () {
                 })
                 .then(() => {
                     // check for collapsed boxes.
-                    document.querySelectorAll(".categories-card").forEach(function (v) {
+                    document.querySelectorAll(".categories-card").forEach(function(v) {
                         let configName = "category-card-collapse-" + v.dataset.group;
 
                         // also listen for close and open.
-                        v.addEventListener("collapsed.lte.card-widget", function (e) {
+                        v.addEventListener("collapsed.lte.card-widget", function(e) {
                             var box = e.currentTarget;
                             let configName = "category-card-collapse-" + box.dataset.group;
                             window.store.set(configName, "collapsed");
                             // console.log("Card " + box.dataset.group + " is now collapsed.");
                         });
-                        v.addEventListener("expanded.lte.card-widget", function (e) {
+                        v.addEventListener("expanded.lte.card-widget", function(e) {
                             var box = e.currentTarget;
                             let configName = "category-card-collapse-" + box.dataset.group;
                             window.store.set(configName, "expanded");
@@ -269,14 +286,14 @@ let index = function () {
                     //     console.log('Card ' + groupId + ' is not collapsed');
                     // });
                 });
-        },
+        }
     };
 };
 
 const comps = {
     index,
     sidebar,
-    dates,
+    dates
 };
 
 function loadPage(comps) {
