@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 namespace FireflyIII\Api\V1\Controllers\System;
 
 use FireflyIII\Api\V1\Controllers\Controller;
