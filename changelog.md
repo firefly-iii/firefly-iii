@@ -9,9 +9,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- #13331
-- #13339
-- #13346
+- [Issue 13331](https://github.com/firefly-iii/firefly-iii/issues/13331) (Unable to manually sort asset accounts) reported by @MaxMapo
+- [Issue 13339](https://github.com/firefly-iii/firefly-iii/issues/13339) (Firefly 6.7.14 category page blank) reported by @pinalgirkar
+- [Issue 13346](https://github.com/firefly-iii/firefly-iii/issues/13346) (Experimental In+Out shows 12 decimal places (with $A values)) reported by @PAS-BC
 - Clamp ID values so they can't overrun.
 - Webhooks were not fired after an import batch.
 

@@ -48,23 +48,23 @@ final class Preference extends Model
      *
      * @throws NotFoundHttpException
      */
-    public static function routeBinder(self | string $value): self
+    public static function routeBinder(self|string $value): self
     {
         if ($value instanceof self) {
-            $value = (int)$value->id;
+            $value = (int) $value->id;
         }
         if (auth()->check()) {
             /** @var User $user */
-            $user = auth()->user();
+            $user        = auth()->user();
 
             // some preferences do not have an administration ID.
             // some need it, to make sure the correct one is selected.
-            $userGroupId = clamp((int)$user->user_group_id, 0, 2_147_483_646);
+            $userGroupId = clamp((int) $user->user_group_id, 0, 2_147_483_646);
             $userGroupId = 0 === $userGroupId ? null : $userGroupId;
 
             /** @var null|Preference $preference */
-            $preference = null;
-            $items      = config('firefly.admin_specific_prefs');
+            $preference  = null;
+            $items       = config('firefly.admin_specific_prefs');
             if (null !== $userGroupId && in_array($value, $items, true)) {
                 // find a preference with a specific user_group_id
                 $preference = $user->preferences()->where('user_group_id', $userGroupId)->where('name', $value)->first();
@@ -79,18 +79,19 @@ final class Preference extends Model
                 $preference = $user
                     ->preferences()
                     ->where('id', clamp((int) $value, 0, 2_147_483_646))
-                    ->first();
+                    ->first()
+                ;
             }
             if (null !== $preference) {
                 /** @var Preference $preference */
                 return $preference;
             }
-            $default = config('firefly.default_preferences');
+            $default     = config('firefly.default_preferences');
             if (array_key_exists($value, $default)) {
                 $preference                = new self();
                 $preference->name          = $value;
                 $preference->data          = $default[$value];
-                $preference->user_id       = (int)$user->id;
+                $preference->user_id       = (int) $user->id;
                 $preference->user_group_id = in_array($value, $items, true) ? $userGroupId : null;
                 $preference->save();
 
