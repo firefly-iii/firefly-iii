@@ -135,34 +135,34 @@ final class PreferencesController extends Controller
         $availableDarkModes             = config('firefly.available_dark_modes');
 
         // notifications settings
-        $slackUrl                       = Preferences::getEncrypted('slack_webhook_url', '')->data;
-        $pushoverAppToken               = (string) Preferences::getEncrypted('pushover_app_token', '')->data;
-        $pushoverUserToken              = (string) Preferences::getEncrypted('pushover_user_token', '')->data;
-        $ntfyServer                     = Preferences::getEncrypted('ntfy_server', 'https://ntfy.sh')->data;
-        $ntfyTopic                      = (string) Preferences::getEncrypted('ntfy_topic', '')->data;
-        $ntfyAuth                       = '1' === Preferences::get('ntfy_auth', false)->data;
-        $ntfyUser                       = Preferences::getEncrypted('ntfy_user', '')->data;
-        $ntfyPass                       = (string) Preferences::getEncrypted('ntfy_pass', '')->data;
-        $channels                       = config('notifications.channels');
-        $forcedAvailability             = [];
+//        $slackUrl                       = Preferences::getEncrypted('slack_webhook_url', '')->data;
+//        $pushoverAppToken               = (string) Preferences::getEncrypted('pushover_app_token', '')->data;
+//        $pushoverUserToken              = (string) Preferences::getEncrypted('pushover_user_token', '')->data;
+//        $ntfyServer                     = Preferences::getEncrypted('ntfy_server', 'https://ntfy.sh')->data;
+//        $ntfyTopic                      = (string) Preferences::getEncrypted('ntfy_topic', '')->data;
+//        $ntfyAuth                       = '1' === Preferences::get('ntfy_auth', false)->data;
+//        $ntfyUser                       = Preferences::getEncrypted('ntfy_user', '')->data;
+//        $ntfyPass                       = (string) Preferences::getEncrypted('ntfy_pass', '')->data;
+//        $channels                       = config('notifications.channels');
+//        $forcedAvailability             = [];
         $anonymous                      = Steam::anonymous();
 
         // notification preferences
-        $notifications                  = [];
-        foreach (config('notifications.notifications.user') as $key => $info) {
-            if (true === $info['enabled']) {
-                $notifications[$key] = [
-                    'enabled'      => true === Preferences::get(sprintf('notification_%s', $key), true)->data,
-                    'configurable' => $info['configurable'],
-                ];
-            }
-        }
+//        $notifications                  = [];
+//        foreach (config('notifications.notifications.user') as $key => $info) {
+//            if (true === $info['enabled']) {
+//                $notifications[$key] = [
+//                    'enabled'      => true === Preferences::get(sprintf('notification_%s', $key), true)->data,
+//                    'configurable' => $info['configurable'],
+//                ];
+//            }
+//        }
         // loop all channels to see if they are available.
-        foreach ($channels as $channel => $info) {
-            $forcedAvailability[$channel] = true;
-        }
-        $forcedAvailability['ntfy']     = '' !== $ntfyTopic;
-        $forcedAvailability['pushover'] = '' !== $pushoverAppToken && '' !== $pushoverUserToken;
+//        foreach ($channels as $channel => $info) {
+//            $forcedAvailability[$channel] = true;
+//        }
+//        $forcedAvailability['ntfy']     = '' !== $ntfyTopic;
+//        $forcedAvailability['pushover'] = '' !== $pushoverAppToken && '' !== $pushoverUserToken;
 
         ksort($languages);
 
@@ -183,16 +183,16 @@ final class PreferencesController extends Controller
 
         // for the demo user, the notification settings are automatically emptied.
         // this isn't really secure, but it means that the demo site has semi-secret notification settings.
-        if (auth()->user()->hasRole('demo')) {
-            $slackUrl          = '';
-            $pushoverAppToken  = '';
-            $pushoverUserToken = '';
-            $ntfyServer        = '';
-            $ntfyTopic         = '';
-            $ntfyAuth          = false;
-            $ntfyUser          = '';
-            $ntfyPass          = '';
-        }
+//        if (auth()->user()->hasRole('demo')) {
+//            $slackUrl          = '';
+//            $pushoverAppToken  = '';
+//            $pushoverUserToken = '';
+//            $ntfyServer        = '';
+//            $ntfyTopic         = '';
+//            $ntfyAuth          = false;
+//            $ntfyUser          = '';
+//            $ntfyPass          = '';
+//        }
 
         $mapEnabled                     = true === AppConfiguration::get('enable_external_map', config('firefly.enable_external_map', false))->data;
 
@@ -200,24 +200,24 @@ final class PreferencesController extends Controller
             'anonymous'          => $anonymous,
             'language'           => $language,
             'mapEnabled'         => $mapEnabled,
-            'pushoverAppToken'   => $pushoverAppToken,
-            'pushoverUserToken'  => $pushoverUserToken,
-            'ntfyServer'         => $ntfyServer,
-            'ntfyTopic'          => $ntfyTopic,
-            'ntfyAuth'           => $ntfyAuth,
-            'channels'           => $channels,
-            'ntfyUser'           => $ntfyUser,
-            'forcedAvailability' => $forcedAvailability,
-            'ntfyPass'           => $ntfyPass,
+//            'pushoverAppToken'   => $pushoverAppToken,
+//            'pushoverUserToken'  => $pushoverUserToken,
+//            'ntfyServer'         => $ntfyServer,
+//            'ntfyTopic'          => $ntfyTopic,
+//            'ntfyAuth'           => $ntfyAuth,
+//            'channels'           => $channels,
+//            'ntfyUser'           => $ntfyUser,
+//            'forcedAvailability' => $forcedAvailability,
+//            'ntfyPass'           => $ntfyPass,
             'groupedAccounts'    => $groupedAccounts,
             'isDocker'           => $isDocker,
             'frontpageAccounts'  => $frontpageAccounts,
             'languages'          => $languages,
             'darkMode'           => $darkMode,
             'availableDarkModes' => $availableDarkModes,
-            'notifications'      => $notifications,
+//            'notifications'      => $notifications,
             'convertToPrimary'   => $convertToPrimary,
-            'slackUrl'           => $slackUrl,
+//            'slackUrl'           => $slackUrl,
             'locales'            => $locales,
             'locale'             => $locale,
             'tjOptionalFields'   => $tjOptionalFields,
@@ -250,22 +250,22 @@ final class PreferencesController extends Controller
         }
 
         // extract notifications:
-        $keys              = array_map(function (string $value): string {
-            return sprintf('notification_%s', $value);
-        }, array_keys(config('notifications.notifications.user')));
-        $all               = $request->only($keys);
-        foreach (config('notifications.notifications.user') as $key => $info) {
-            $key = sprintf('notification_%s', $key);
-            if (array_key_exists($key, $all) && false === auth()->user()->hasRole('demo')) {
-                Log::debug(sprintf('update notification to true: %s', $key));
-                Preferences::set($key, true);
-
-                continue;
-            }
-            Log::debug(sprintf('update notification to false: %s', $key));
-            Preferences::set($key, false);
-        }
-        unset($all);
+//        $keys              = array_map(function (string $value): string {
+//            return sprintf('notification_%s', $value);
+//        }, array_keys(config('notifications.notifications.user')));
+//        $all               = $request->only($keys);
+//        foreach (config('notifications.notifications.user') as $key => $info) {
+//            $key = sprintf('notification_%s', $key);
+//            if (array_key_exists($key, $all) && false === auth()->user()->hasRole('demo')) {
+//                Log::debug(sprintf('update notification to true: %s', $key));
+//                Preferences::set($key, true);
+//
+//                continue;
+//            }
+//            Log::debug(sprintf('update notification to false: %s', $key));
+//            Preferences::set($key, false);
+//        }
+//        unset($all);
 
         // view range:
         Log::debug(sprintf('Let viewRange to "%s"', $request->input('viewRange')));
@@ -276,20 +276,20 @@ final class PreferencesController extends Controller
         session()->forget('range');
 
         // notification settings, cannot be set by the demo user.
-        if (!auth()->user()->hasRole('demo')) {
-            $variables = ['slack_webhook_url', 'pushover_app_token', 'pushover_user_token', 'ntfy_server', 'ntfy_topic', 'ntfy_user', 'ntfy_pass'];
-            $all       = $request->only($variables);
-            foreach ($variables as $variable) {
-                if (!array_key_exists($variable, $all) || '' === $all[$variable]) {
-                    Preferences::delete($variable);
-                }
-                if (array_key_exists($variable, $all) && '' !== $all[$variable]) {
-                    Preferences::setEncrypted($variable, $all[$variable]);
-                }
-            }
-            Preferences::set('ntfy_auth', $all['ntfy_auth'] ?? false);
-        }
-        unset($all);
+//        if (!auth()->user()->hasRole('demo')) {
+//            $variables = ['slack_webhook_url', 'pushover_app_token', 'pushover_user_token', 'ntfy_server', 'ntfy_topic', 'ntfy_user', 'ntfy_pass'];
+//            $all       = $request->only($variables);
+//            foreach ($variables as $variable) {
+//                if (!array_key_exists($variable, $all) || '' === $all[$variable]) {
+//                    Preferences::delete($variable);
+//                }
+//                if (array_key_exists($variable, $all) && '' !== $all[$variable]) {
+//                    Preferences::setEncrypted($variable, $all[$variable]);
+//                }
+//            }
+//            Preferences::set('ntfy_auth', $all['ntfy_auth'] ?? false);
+//        }
+//        unset($all);
 
         // convert primary
         $convertToPrimary  = 1 === (int) $request->input('convertToPrimary');
@@ -326,8 +326,8 @@ final class PreferencesController extends Controller
         if (array_key_exists($lang, config('firefly.languages'))) {
             Preferences::set('language', $lang);
         }
+        // this string is untranslated on purpose.
         if ($currentLang->data !== $lang) {
-            // this string is untranslated on purpose.
             session()->flash('info', 'All translations are supplied by volunteers. There might be errors and mistakes. I appreciate your feedback.');
         }
 

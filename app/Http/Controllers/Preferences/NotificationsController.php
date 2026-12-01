@@ -25,6 +25,7 @@ declare(strict_types=1);
 namespace FireflyIII\Http\Controllers\Preferences;
 
 use FireflyIII\Http\Controllers\Controller;
+use FireflyIII\Http\Middleware\IsDemoUser;
 use Illuminate\View\View;
 
 final class NotificationsController extends Controller
@@ -34,9 +35,9 @@ final class NotificationsController extends Controller
         parent::__construct();
 
         $this->middleware(static function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.preferences_notifications'));
+            app('view')->share('title', (string)trans('firefly.preferences_notifications'));
             app('view')->share('mainTitleIcon', 'bi-bell');
-
+            $this->middleware(IsDemoUser::class);
             return $next($request);
         });
     }
