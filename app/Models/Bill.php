@@ -94,7 +94,7 @@ final class Bill extends Model
             $value = (int) $value->id;
         }
         if (auth()->check()) {
-            $billId = clamp((int) $value, 0, 2147483646);
+            $billId = clamp((int) $value, 0, 2_147_483_646);
 
             /** @var User $user */
             $user   = auth()->user();

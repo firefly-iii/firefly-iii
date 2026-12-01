@@ -55,7 +55,7 @@ final class InvitedUser extends Model
             $value = (int) $value->id;
         }
         if (auth()->check()) {
-            $attemptId = clamp((int) $value, 0, 2147483646);
+            $attemptId = clamp((int) $value, 0, 2_147_483_646);
 
             /** @var null|InvitedUser $attempt */
             $attempt   = self::find($attemptId);

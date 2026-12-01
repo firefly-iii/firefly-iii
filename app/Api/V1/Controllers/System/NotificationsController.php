@@ -9,7 +9,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 
-class NotificationsController extends Controller
+final class NotificationsController extends Controller
 {
     public function testNotification(string $channel): JsonResponse
     {

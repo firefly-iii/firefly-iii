@@ -70,7 +70,7 @@ final class Attachment extends Model
         if ($value instanceof self) {
             $value = (int) $value->id;
         }
-        $value = clamp((int) $value, 0, 2147483646);
+        $value = clamp((int) $value, 0, 2_147_483_646);
         if (auth()->check()) {
             $attachmentId = (int) $value;
 

@@ -41,7 +41,7 @@ final class UserGroupExchangeRate implements BinderInterface
             /** @var User $user */
             $user = auth()->user();
             $rate = CurrencyExchangeRate::query()
-                ->where('id', clamp((int) $value, 0, 2147483646))
+                ->where('id', clamp((int) $value, 0, 2_147_483_646))
                 ->where('user_group_id', $user->user_group_id)
                 ->first()
             ;

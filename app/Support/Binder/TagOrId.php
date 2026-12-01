@@ -45,7 +45,7 @@ final class TagOrId implements BinderInterface
 
             $result     = $repository->findByTag($value);
             if (null === $result) {
-                $result = $repository->find(clamp((int) $value, 0, 2147483646));
+                $result = $repository->find(clamp((int) $value, 0, 2_147_483_646));
             }
             if (null !== $result) {
                 return $result;

@@ -54,7 +54,7 @@ final class UserGroup extends Model
                 $value = (int) $value->id;
             }
 
-            $userGroupId = clamp((int) $value, 0, 2147483646);
+            $userGroupId = clamp((int) $value, 0, 2_147_483_646);
 
             /** @var User $user */
             $user        = auth()->user();

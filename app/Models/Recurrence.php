@@ -86,7 +86,7 @@ final class Recurrence extends Model
             $value = (int) $value->id;
         }
         if (auth()->check()) {
-            $recurrenceId = clamp((int) $value, 0, 2147483646);
+            $recurrenceId = clamp((int) $value, 0, 2_147_483_646);
 
             /** @var User $user */
             $user         = auth()->user();
