@@ -107,7 +107,7 @@ final class PiggyBankUpdateRequest extends FormRequest
                     $account   = $repository->find($accountId);
                     if (null !== $account) {
                         // check currency here.
-                        $accountCurrency = $repository->getAccountCurrency($account);
+                        $accountCurrency = $repository->getAccountCurrency($account) ?? Amount::getPrimaryCurrency();
                         $isMultiCurrency = $repository->getMetaValue($account, 'is_multi_currency');
                         if ($accountCurrency->id !== $currency->id && 'true' !== $isMultiCurrency) {
                             $validator->errors()->add('accounts', trans('validation.invalid_account_currency'));

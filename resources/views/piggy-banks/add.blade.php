@@ -9,13 +9,24 @@
                 <div class="modal-body">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
                     @foreach($accounts as $account)
-                        <div class="mb-2">
-                            <label for="basic-url" class="form-label">{{ $account['account']->name }} ({{ __('firefly.max_amount_add') }}: {!! format_amount_by_currency($piggyBank->transactionCurrency, $account['max_amount']) !!})</label>
-                            <div class="input-group">
-                                <span class="input-group-text" id="basic-addon3">{{ $piggyBank->transactionCurrency->symbol }}</span>
-                                <input step="any" min="0" class="form-control" id="amount_{{ $account['account']->id }}" autocomplete="off" name="amount[{{ $account['account']->id }}]" max="{{ round($account['max_amount'], $piggyBank->transactionCurrency->decimal_places) }}" type="number"/>
+                        @if(bccomp($account['max_amount'], '0') > -1)
+                            <div class="mb-2">
+                                <label for="basic-url" class="form-label">{{ $account['account']->name }} ({{ __('firefly.max_amount_add') }}: {!! format_amount_by_currency($piggyBank->transactionCurrency, $account['max_amount']) !!})</label>
+                                <div class="input-group">
+                                    <span class="input-group-text" id="basic-addon3">{{ $piggyBank->transactionCurrency->symbol }}</span>
+                                    <input step="any" min="0" class="form-control" id="amount_{{ $account['account']->id }}" autocomplete="off" name="amount[{{ $account['account']->id }}]" max="{{ round($account['max_amount'], $piggyBank->transactionCurrency->decimal_places) }}" type="number"/>
+                                </div>
                             </div>
-                        </div>
+                        @endif
+                            @if(bccomp($account['max_amount'], '0') <= 0)
+                                <div class="mb-2">
+                                    <label for="basic-url" class="form-label">{{ $account['account']->name }} ({{ __('firefly.max_amount_add') }}: {!! format_amount_by_currency($piggyBank->transactionCurrency, $account['max_amount']) !!})</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text" id="basic-addon3">{{ $piggyBank->transactionCurrency->symbol }}</span>
+                                        <input step="any" disabled min="0" class="form-control" id="amount_{{ $account['account']->id }}" autocomplete="off" name="amount[{{ $account['account']->id }}]" max="{{ round($account['max_amount'], $piggyBank->transactionCurrency->decimal_places) }}" type="number"/>
+                                    </div>
+                                </div>
+                            @endif
                     @endforeach
                 </div>
                 <div class="modal-footer">
