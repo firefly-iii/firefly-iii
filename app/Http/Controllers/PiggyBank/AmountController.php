@@ -78,7 +78,14 @@ final class AmountController extends Controller
             $leftToSave    = bcsub($piggyBank->target_amount, $totalSaved);
             $maxAmount     = 0 === bccomp($piggyBank->target_amount, '0') ? $leftOnAccount : min($leftOnAccount, $leftToSave);
 
-            Log::debug(sprintf('Account "%s", left on account "%s", saved so far "%s", left to save "%s", max amount "%s".', $account->name, $leftOnAccount, $totalSaved, $leftToSave, $maxAmount));
+            Log::debug(sprintf(
+                'Account "%s", left on account "%s", saved so far "%s", left to save "%s", max amount "%s".',
+                $account->name,
+                $leftOnAccount,
+                $totalSaved,
+                $leftToSave,
+                $maxAmount
+            ));
 
             $accounts[]    = [
                 'account'         => $account,
@@ -87,10 +94,9 @@ final class AmountController extends Controller
                 'left_to_save'    => $leftToSave,
                 'max_amount'      => $maxAmount,
             ];
-            $total         = bcadd($total, -1 === bccomp($leftOnAccount,'0') ? '0' : $leftOnAccount);
+            $total         = bcadd($total, -1 === bccomp($leftOnAccount, '0') ? '0' : $leftOnAccount);
         }
         $total      = (float) $total; // intentional float.
-
 
         return view('piggy-banks.add', ['piggyBank' => $piggyBank, 'accounts' => $accounts, 'total' => $total]);
     }
