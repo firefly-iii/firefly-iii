@@ -20,7 +20,7 @@
                 @foreach($report['accounts'] as $account)
                     @if(array_key_exists($account['id'], $budget['spent']))
                         @php
-                        $array = $budget['spent'][$account['id']];
+                            $array = $budget['spent'][$account['id']];
                         @endphp
                         <td class="text-end">
                             {!! format_amount_by_symbol($array['spent'], $array['currency_symbol'], $array['currency_decimal_places']) !!}
@@ -55,11 +55,11 @@
     <tr>
         <td><em>{{ __('firefly.sum') }}</em></td>
         @foreach($report['accounts'] as $account)
-            @if($account['sum'] !== '0')
-                <td class="text-end">
-                    {!! format_amount_by_symbol($account['sum'], $account['currency_symbol'], $account['currency_decimal_places']) !!}
-                </td>
-            @endif
+            <td class="text-end">
+                @if($account['sum'] !== '0')
+                {!! format_amount_by_symbol($account['sum'], $account['currency_symbol'], $account['currency_decimal_places']) !!}
+                @endif
+            </td>
         @endforeach
     </tr>
     </tfoot>
