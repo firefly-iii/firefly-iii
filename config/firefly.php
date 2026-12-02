@@ -81,7 +81,7 @@ return [
         'single_user_group'      => true,
     ],
 'version' => 'develop/2026-12-02',
-'build_time' => 1796231739,
+'build_time' => 1796241161,
     'api_version'                              => '2.1.0', // field is no longer used.
     'db_version'                               => 28, // field is no longer used.
 

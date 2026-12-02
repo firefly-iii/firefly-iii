@@ -340,9 +340,25 @@ final class BasicController extends Controller
             $currencyId                            = (int) $limit->transaction_currency_id;
             $currencies[$currencyId] ??= $this->currencyRepos->find($currencyId);
             $amount                                = (string) $limit->amount;
-            $spent                                 = $this->opsRepository->sumExpenses($limit->start_date, $limit->end_date, null, new Collection([$limit->budget]), $currencies[$currencyId], true);
-            $spentInCurrency = $spent[$currencyId]['sum'] ?? '0';
-            Log::debug(sprintf('Processing budget limit #%d (budget "%s") from %s to %s, with amount %s %s and spent %s', $limit->id, $limit->budget->name, $limit->start_date->format('Y-m-d'), $limit->end_date->format('Y-m-d'), $currencies[$currencyId]->code, $amount, $spentInCurrency));
+            $spent                                 = $this->opsRepository->sumExpenses(
+                $limit->start_date,
+                $limit->end_date,
+                null,
+                new Collection([$limit->budget]),
+                $currencies[$currencyId],
+                true
+            );
+            $spentInCurrency                       = $spent[$currencyId]['sum'] ?? '0';
+            Log::debug(sprintf(
+                'Processing budget limit #%d (budget "%s") from %s to %s, with amount %s %s and spent %s',
+                $limit->id,
+                $limit->budget->name,
+                $limit->start_date->format('Y-m-d'),
+                $limit->end_date->format('Y-m-d'),
+                $currencies[$currencyId]->code,
+                $amount,
+                $spentInCurrency
+            ));
             if ($this->convertToPrimary) {
                 $currencyId = $this->primaryCurrency->id;
                 $currencies[$currencyId] ??= $this->currencyRepos->find($currencyId);
@@ -362,8 +378,18 @@ final class BasicController extends Controller
             ];
             $return[$currencyId]['monetary_value'] = bcadd($return[$currencyId]['monetary_value'], $amount);
             $return[$currencyId]['monetary_value'] = bcadd($return[$currencyId]['monetary_value'], $spentInCurrency);
-            $return[$currencyId]['value_parsed']   = Amount::formatFlat($currencies[$currencyId]->symbol, $currencies[$currencyId]->decimal_places, $return[$currencyId]['monetary_value'], false);
-            $return[$currencyId]['sub_title']      = Amount::formatFlat($currencies[$currencyId]->symbol, $currencies[$currencyId]->decimal_places, bcdiv($return[$currencyId]['monetary_value'], (string) $days), false);
+            $return[$currencyId]['value_parsed']   = Amount::formatFlat(
+                $currencies[$currencyId]->symbol,
+                $currencies[$currencyId]->decimal_places,
+                $return[$currencyId]['monetary_value'],
+                false
+            );
+            $return[$currencyId]['sub_title']      = Amount::formatFlat(
+                $currencies[$currencyId]->symbol,
+                $currencies[$currencyId]->decimal_places,
+                bcdiv($return[$currencyId]['monetary_value'], (string) $days),
+                false
+            );
         }
         unset($spentInCurrency);
         // in this case we DO use the original start and end date.
