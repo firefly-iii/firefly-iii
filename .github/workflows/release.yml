@@ -125,7 +125,7 @@ jobs:
           composer update --no-scripts -q
           rm .env
         env:
-          APP_KEY: TestTestTestTestTestTestTestTest
+          APP_KEY: TestTestTestTestTestTestTestTesX
       - name: Run CI
         if: ${{ inputs.quick != true }}
         run: |
@@ -145,7 +145,7 @@ jobs:
           rm .env
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          APP_KEY: TestTestTestTestTestTestTestTest
+          APP_KEY: TestTestTestTestTestTestTestTesX
       - name: Lint Blade templates
         if: ${{ inputs.quick != true }}
         run: |
@@ -154,7 +154,7 @@ jobs:
           php artisan blade:lint
           rm .env
         env:
-          APP_KEY: TestTestTestTestTestTestTestTest
+          APP_KEY: TestTestTestTestTestTestTestTesX
       - name: Install Composer dependencies again
         run: |
           cp .env.example .env
@@ -166,7 +166,7 @@ jobs:
           php artisan package:discover
           rm .env
         env:
-          APP_KEY: TestTestTestTestTestTestTestTest
+          APP_KEY: TestTestTestTestTestTestTestTesX
       - name: Crowdin action
         if: ${{ inputs.quick != true }}
         uses: crowdin/github-action@v3

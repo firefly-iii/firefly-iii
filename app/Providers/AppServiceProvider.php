@@ -43,7 +43,10 @@ use function Safe\preg_match;
  */
 final class AppServiceProvider extends ServiceProvider
 {
-    private const array PUBLIC_APP_KEYS = ['SomeRandomStringOf32CharsExactly'];
+    private const array PUBLIC_APP_KEYS = [
+        'SomeRandomStringOf32CharsExactly',
+        'TestTestTestTestTestTestTestTest',
+    ];
 
     /**
      * Bootstrap any application services.
