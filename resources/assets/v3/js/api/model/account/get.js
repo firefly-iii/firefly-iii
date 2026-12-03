@@ -27,15 +27,15 @@ export default class Get {
     get(id) {
         const config = {
             headers: {
-                "X-CSRF-TOKEN": document.head.querySelector("meta[name=\"csrf-token\"]").content
-            }
+                "X-CSRF-TOKEN": document.head.querySelector('meta[name="csrf-token"]').content,
+            },
         };
         return api.get("/api/v1/accounts/" + parseInt(id), config);
     }
 
     list(params) {
         const headers = {
-            "X-CSRF-TOKEN": document.head.querySelector("meta[name=\"csrf-token\"]").content
+            "X-CSRF-TOKEN": document.head.querySelector('meta[name="csrf-token"]').content,
         };
         return api.get("/api/v1/accounts", { params: params, headers: headers });
     }
