@@ -108,9 +108,6 @@
                                             <span class="bi bi-paperclip"></span>
                                         </template>
                                         <em data-column="name" :data-id="account.id" class="edit-button bi bi-pencil"></em>
-                                        <!--
-                                        <input type="text" class="form-control form-control-sm" :value="account.name">
-                                         -->
                                         <form class="row row-cols-lg-auto g-3 align-items-center edit-form d-none">
                                             <div class="col-12">
                                                 <input type="text" :data-original-value="account.name" :value="account.name" class="form-control-sm form-control" :placeholder="i18next.t('form.name')">
