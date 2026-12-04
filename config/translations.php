@@ -40,6 +40,7 @@ return [
                 'rate',
                 'triggers',
                 'help_rate_form',
+                'name'
             ],
             'list'       => [
                 'drag_and_drop',

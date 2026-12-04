@@ -123,8 +123,6 @@ let index = function () {
         },
 
         submitInlineEdit(id, field, value) {
-            // console.log("submitInlineEdit(#" + id + ', "' + field + '", "' + value + '")');
-            // this.groupedObjects[tableId].items
             let tableId;
             for (tableId in this.groupedObjects) {
                 if (Object.hasOwn(this.groupedObjects, tableId)) {
