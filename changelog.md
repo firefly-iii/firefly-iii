@@ -7,6 +7,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 <!-- summary: This release fixes minor issues, and will be the last to support PHP 8.5 -->
 
+> [!WARNING]
+> This is the last release that requires PHP 8.5. After this one, it's PHP 8.6.
+
 ### Fixed
 
 - #13329
