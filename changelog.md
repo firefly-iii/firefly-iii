@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.16 - 2026-12-04
+
+<!-- summary: This release fixes minor issues, and will be the last to support PHP 8.5 -->
+
+### Fixed
+
+- #13329
+- #13361
+- Warn about missing authentication in the logs.
+- Fixed missing cells in default financial report.
+- Edit button is only visible on hover in the account list.
+
 ## v6.7.15 - 2026-12-02
 
 <!-- summary: Minor fixes from the previous release. -->
