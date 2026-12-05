@@ -12,7 +12,7 @@
         "bootstrap-icons": "^1.13.1",
         "bootstrap5-autocomplete": "^1",
         "bootstrap5-tags": "^1.7.17",
-        "cally": "^0.9.2",
+        "cally": "^0.10.1",
         "chart.js": "^4.5.1",
         "chartjs-chart-sankey": "^0.24.1",
         "chartjs-plugin-annotation": "^3.1.0",
