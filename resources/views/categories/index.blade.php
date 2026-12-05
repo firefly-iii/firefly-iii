@@ -109,13 +109,13 @@
                     </template>
                     </tbody>
                         <template x-if="sortableTable.totalPages[tableId] > 1">
-                        <tfoot>
+                            <tfoot>
                             <tr>
                                 <th colspan="3">
                                     <x-elements.alpine.page-navigation />
                                 </th>
                             </tr>
-                        </tfoot>
+                            </tfoot>
                         </template>
                 </table>
 

@@ -875,6 +875,10 @@ return [
             'name',
             'object_group_id',
         ],
+        'Bill' => [
+            'name',
+            'object_group_id',
+        ],
     ],
     'allowed_sort_parameters'                  => [
         'Account'  => [
@@ -906,10 +910,17 @@ return [
             'name',
             'last_activity',
         ],
+        'Bill'  => [
+            'id',
+            'order',
+            'name',
+            'active',
+            ],
     ],
     'allowed_db_sort_parameters'               => [
         'Account'  => ['id', 'order', 'name', 'iban', 'active', 'account_type_id'],
-        'Category' => ['name'],
+        'Category' => ['id', 'name'],
+        'Bill'     => ['id', 'name'],
     ],
 
 

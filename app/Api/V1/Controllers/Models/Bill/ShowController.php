@@ -27,6 +27,7 @@ namespace FireflyIII\Api\V1\Controllers\Models\Bill;
 use FireflyIII\Api\V1\Controllers\Controller;
 use FireflyIII\Api\V1\Requests\DateRangeRequest;
 use FireflyIII\Api\V1\Requests\Generic\PaginationDateRangeRequest;
+use FireflyIII\Api\V1\Requests\Models\Bill\ShowRequest;
 use FireflyIII\Models\Bill;
 use FireflyIII\Repositories\Bill\BillRepositoryInterface;
 use FireflyIII\Support\JsonApi\Enrichments\SubscriptionEnrichment;
@@ -65,12 +66,20 @@ final class ShowController extends Controller
      *
      * Display a listing of the resource.
      */
-    public function index(PaginationDateRangeRequest $request): JsonResponse
+    public function index(ShowRequest $request): JsonResponse
     {
-        ['limit' => $limit, 'offset' => $offset, 'start' => $start, 'end' => $end, 'page' => $page] = $request->attributes->all();
+        [
+            'filter' => $filter,
+            'limit' => $limit,
+            'sort'   => $sort,
+            'offset' => $offset,
+            'start' => $start,
+            'end' => $end,
+            'page' => $page
+        ] = $request->attributes->all();
 
         $this->repository->correctOrder();
-        $bills                                                                                      = $this->repository->getBills();
+        $bills                                                                                      = $this->repository->getBills(sort: $sort, filter: $filter);
         $manager                                                                                    = $this->getManager();
         $count                                                                                      = $bills->count();
         $bills                                                                                      = $bills->slice($offset, $limit);

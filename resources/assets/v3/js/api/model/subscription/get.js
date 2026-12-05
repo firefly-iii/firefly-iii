@@ -29,6 +29,12 @@ export default class Get {
     list(params) {
         return api.get("/api/v1/subscriptions", { params: params });
     }
+    attachments(id) {
+        return api.get(`/api/v1/subscriptions/${id}/attachments`);
+    }
+    rules(id) {
+        return api.get(`/api/v1/subscriptions/${id}/rules`);
+    }
 
     paid(params) {
         return api.get("/api/v1/subscriptions/sum/paid", { params: params });
