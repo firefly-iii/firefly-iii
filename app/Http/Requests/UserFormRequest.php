@@ -46,10 +46,10 @@ final class UserFormRequest extends FormRequest
     {
         return [
             'email'        => $this->convertString('email'),
-            'blocked'      => 1 === $this->convertInteger('blocked'),
+            'blocked'      => 1 === $this->convertIntegerPost('blocked'),
             'blocked_code' => $this->convertString('blocked_code'),
             'password'     => $this->convertString('password'),
-            'is_owner'     => 1 === $this->convertInteger('is_owner'),
+            'is_owner'     => 1 === $this->convertIntegerPost('is_owner'),
         ];
     }
 

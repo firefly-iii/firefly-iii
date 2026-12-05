@@ -65,13 +65,13 @@ final class RecurrenceFormRequest extends FormRequest
                 'description'       => $this->convertString('recurring_description'),
                 'first_date'        => $this->getCarbonDate('first_date'),
                 'repeat_until'      => $this->getCarbonDate('repeat_until'),
-                'nr_of_repetitions' => $this->convertInteger('repetitions'),
+                'nr_of_repetitions' => $this->convertIntegerPost('repetitions'),
                 'apply_rules'       => $this->boolean('apply_rules'),
                 'active'            => $this->boolean('active'),
                 'repetition_end'    => $this->convertString('repetition_end'),
             ],
             'transactions' => [[
-                'currency_id'           => $this->convertInteger('transaction_currency_id'),
+                'currency_id'           => $this->convertIntegerPost('transaction_currency_id'),
                 'currency_code'         => null,
                 'type'                  => $this->convertString('transaction_type'),
                 'description'           => $this->convertString('transaction_description'),
@@ -79,28 +79,28 @@ final class RecurrenceFormRequest extends FormRequest
                 'foreign_amount'        => null,
                 'foreign_currency_id'   => null,
                 'foreign_currency_code' => null,
-                'budget_id'             => $this->convertInteger('budget_id'),
+                'budget_id'             => $this->convertIntegerPost('budget_id'),
                 'budget_name'           => null,
-                'bill_id'               => $this->convertInteger('bill_id'),
+                'bill_id'               => $this->convertIntegerPost('bill_id'),
                 'bill_name'             => null,
                 'category_id'           => null,
                 'category_name'         => $this->convertString('category'),
                 'tags'                  => $this->array('tags'),
-                'piggy_bank_id'         => $this->convertInteger('piggy_bank_id'),
+                'piggy_bank_id'         => $this->convertIntegerPost('piggy_bank_id'),
                 'piggy_bank_name'       => null,
             ]],
             'repetitions'  => [[
                 'type'    => $repetitionData['type'],
                 'moment'  => $repetitionData['moment'],
-                'skip'    => $this->convertInteger('skip'),
-                'weekend' => $this->convertInteger('weekend'),
+                'skip'    => $this->convertIntegerPost('skip'),
+                'weekend' => $this->convertIntegerPost('weekend'),
             ]],
         ];
 
         // fill in foreign currency data
         if (null !== $this->convertFloat('foreign_amount')) { // intentional float, used because it defaults to null.
             $return['transactions'][0]['foreign_amount']      = $this->convertString('foreign_amount');
-            $return['transactions'][0]['foreign_currency_id'] = $this->convertInteger('foreign_currency_id');
+            $return['transactions'][0]['foreign_currency_id'] = $this->convertIntegerPost('foreign_currency_id');
         }
         // default values:
         $return['transactions'][0]['source_id']        = null;
@@ -111,18 +111,18 @@ final class RecurrenceFormRequest extends FormRequest
         $type                                          = $this->convertString('transaction_type');
         if ('withdrawal' === $type) {
             $throwError                                  = false;
-            $return['transactions'][0]['source_id']      = $this->convertInteger('source_id');
-            $return['transactions'][0]['destination_id'] = $this->convertInteger('withdrawal_destination_id');
+            $return['transactions'][0]['source_id']      = $this->convertIntegerPost('source_id');
+            $return['transactions'][0]['destination_id'] = $this->convertIntegerPost('withdrawal_destination_id');
         }
         if ('deposit' === $type) {
             $throwError                                  = false;
-            $return['transactions'][0]['source_id']      = $this->convertInteger('deposit_source_id');
-            $return['transactions'][0]['destination_id'] = $this->convertInteger('destination_id');
+            $return['transactions'][0]['source_id']      = $this->convertIntegerPost('deposit_source_id');
+            $return['transactions'][0]['destination_id'] = $this->convertIntegerPost('destination_id');
         }
         if ('transfer' === $type) {
             $throwError                                  = false;
-            $return['transactions'][0]['source_id']      = $this->convertInteger('source_id');
-            $return['transactions'][0]['destination_id'] = $this->convertInteger('destination_id');
+            $return['transactions'][0]['source_id']      = $this->convertIntegerPost('source_id');
+            $return['transactions'][0]['destination_id'] = $this->convertIntegerPost('destination_id');
         }
         if ($throwError) {
             throw new FireflyException(sprintf('Cannot handle transaction type "%s"', $this->convertString('transaction_type')));
@@ -189,7 +189,7 @@ final class RecurrenceFormRequest extends FormRequest
             'category'                => ['min:1', 'max:255', 'nullable'],
             'tags'                    => ['min:1', 'max:255', 'nullable'],
         ];
-        if ($this->convertInteger('foreign_currency_id') > 0) {
+        if ($this->convertIntegerPost('foreign_currency_id') > 0) {
             $rules['foreign_currency_id'] = 'exists:transaction_currencies,id';
         }
 
