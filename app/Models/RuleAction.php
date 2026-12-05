@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace FireflyIII\Models;
 
+use Carbon\Carbon;
 use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use FireflyIII\TransactionRules\Expressions\ActionExpression;
@@ -45,7 +46,7 @@ final class RuleAction extends Model
         if (false === AppConfiguration::get('enable_expression_engine', false)->data) {
             Log::debug('Expression engine is disabled, returning action value as string.');
 
-            return (string) $this->action_value;
+            return (string)$this->action_value;
         }
         if (true === AppConfiguration::get('enable_expression_engine', false)->data && str_starts_with($this->action_value, '\=')) {
             // return literal string.
@@ -54,20 +55,32 @@ final class RuleAction extends Model
         $expr = new ActionExpression($this->action_value);
 
         try {
-            $journal['date'] = $journal['date']->toW3cString();
-            $result          = $expr->evaluate($journal);
+            $this->sanitizeJournal($journal);
+            $result = $expr->evaluate($journal);
         } catch (SyntaxError $e) {
             Log::error(sprintf('Expression engine failed to evaluate expression "%s" with error "%s".', $this->action_value, $e->getMessage()));
-            $result = (string) $this->action_value;
+            $result = (string)$this->action_value;
         }
         Log::debug(sprintf('Expression engine is enabled, result of expression "%s" is "%s".', $this->action_value, $result));
 
         return $result;
     }
 
+    private function sanitizeJournal(array $journal): array
+    {
+        $journal['date'] = $journal['date']->toW3cString();
+        if (array_key_exists('created_at', $journal) && $journal['created_at'] instanceof Carbon) {
+            $journal['created_at'] = $journal['created_at']->toW3cString();
+        }
+        if (array_key_exists('updated_at', $journal) && $journal['updated_at'] instanceof Carbon) {
+            $journal['updated_at'] = $journal['updated_at']->toW3cString();
+        }
+        return $journal;
+    }
+
     public function order(): Attribute
     {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
+        return Attribute::make(get: static fn($value): int => (int)$value);
     }
 
     public function rule(): BelongsTo
@@ -77,7 +90,7 @@ final class RuleAction extends Model
 
     public function ruleId(): Attribute
     {
-        return Attribute::make(get: static fn ($value): int => (int) $value);
+        return Attribute::make(get: static fn($value): int => (int)$value);
     }
 
     #[Override]
