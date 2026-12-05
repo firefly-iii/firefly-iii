@@ -38,6 +38,7 @@ import {
 } from "../shared/sortable-tables.js";
 import Get from "../../api/model/subscription/get.js";
 import Put from "../../api/model/subscription/put.js";
+import { addDrag } from "../shared/drag-and-droppable-rows.js";
 
 window.enableDates = false;
 
@@ -58,12 +59,16 @@ let index = function () {
         // grouped objects per object group.
         groupedObjects: {},
         attachments: {},
+        loadingAttachments: {},
+        loadedAttachments: {},
         rules: {},
+        loadingRules: {},
+        loadedRules: {},
         count: 0,
 
         // default settings for sortable tables.
         storageKey: "subscriptions",
-        defaultSortColumns: { main: "name" },
+        defaultSortColumns: { main: "order" },
         defaultSortDirections: { main: "asc" },
         defaultPages: { main: 1 },
         pageNavUrl: "./subscriptions/",
@@ -101,6 +106,24 @@ let index = function () {
             getVariable("listPageSize").then((listPageSize) => {
                 this.listPageSize = listPageSize;
                 this.downloadObjects(null);
+
+                document.addEventListener("firefly-iii-drag-complete", (e) => {
+                    for (let i = 0; i < e.detail.length; i++) {
+                        if (Object.hasOwn(e.detail, i)) {
+                            let item = e.detail[i];
+                            if (item.order !== item.currentOrder) {
+                                // PUT new order to system.
+                                new Put().put({ order: item.order }, { id: item.id });
+
+                                // save new order as current order in the row.
+                                document
+                                    .querySelector(`tr[data-id="${item.id}"]`)
+                                    .setAttribute("data-current-order", item.order);
+                            }
+                        }
+                    }
+                });
+
             });
         },
 
@@ -210,9 +233,15 @@ let index = function () {
                             if (null !== current.attributes.extension_date) {
                                 expiredExtensionDate = new Date(current.attributes.extension_date) < new Date();
                             }
-                            this.rules[parseInt(current.id)] = [];
+                            let id = parseInt(current.id);
+                            this.rules[id] = Object.hasOwn(this.rules, id) ? this.rules[id] : [];
+                            this.attachments[id] = Object.hasOwn(this.attachments, id) ? this.attachments[id] : 0;
+                            this.loadingAttachments[id] = true;
+                            this.loadingRules[id] = true;
+                            this.loadedAttachments[id] = Object.hasOwn(this.loadedAttachments, id) ? this.loadedAttachments[id] : false;
+                            this.loadedRules[id] = Object.hasOwn(this.loadedRules, id) ? this.loadedRules[id] : false;
                             let subscription = {
-                                id: parseInt(current.id),
+                                id: id,
                                 name: current.attributes.name,
                                 active: current.attributes.active,
                                 rules: [],
@@ -267,8 +296,8 @@ let index = function () {
                                 subscription.pay_dates.push(formatDate(current.attributes.pay_dates[j], this.dateFormat, locale));
                             }
                             downloadedObjectGroups[group].items.push(subscription);
-                            this.countAttachments(subscription.id);
-                            this.getRules(subscription.id);
+                            this.countAttachments(id);
+                            this.getRules(id);
                         }
                     }
                     // done with download
@@ -286,8 +315,13 @@ let index = function () {
                     }
                 })
                 .then(() => {
-                    // collect rules for each subscription:
-                    this.collectRules();
+                    const tBodies = document.querySelectorAll(".sortable tbody");
+                    tBodies.forEach((tbody) => {
+                        addDrag(tbody);
+                    });
+                })
+                .then(() => {
+
                     // check for collapsed boxes.
                     document.querySelectorAll(".subscriptions-card").forEach(function (v) {
                         let configName = "subscription-card-collapse-" + v.dataset.group;
@@ -310,9 +344,6 @@ let index = function () {
                         }
                     });
                 });
-        },
-        collectRules() {
-
         },
         submitInlineEdit(id, field, value) {
             let tableId;
@@ -338,14 +369,30 @@ let index = function () {
             }
         },
         countAttachments(subscriptionId) {
-            (new Get).attachments(subscriptionId).then((response) => {
-                this.attachments[subscriptionId] = response.data.data.length;
-            });
+            if(false === this.loadedAttachments[subscriptionId]) {
+                (new Get).attachments(subscriptionId).then((response) => {
+                    this.attachments[subscriptionId] = response.data.data.length;
+                }).then(() => {
+                    this.loadingAttachments[subscriptionId] = false;
+                    this.loadedAttachments[subscriptionId] = true;
+                });
+                return;
+            }
+            this.loadingAttachments[subscriptionId] = false;
+            this.loadedAttachments[subscriptionId] = true;
         },
         getRules(subscriptionId) {
-            (new Get).rules(subscriptionId).then((response) => {
-                this.rules[subscriptionId] = response.data.data;
-            });
+            if(false === this.loadedRules[subscriptionId]) {
+                (new Get).rules(subscriptionId).then((response) => {
+                    this.rules[subscriptionId] = response.data.data;
+                }).then(() => {
+                    this.loadingRules[subscriptionId] = false;
+                    this.loadedRules[subscriptionId] = true;
+                });
+                return;
+            }
+            this.loadingRules[subscriptionId] = false;
+            this.loadedRules[subscriptionId] = true;
         }
     };
 };

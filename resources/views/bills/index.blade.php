@@ -53,6 +53,7 @@
                                 </tr>
                             </template>
                             <tr>
+                                <th data-sort-column="order" data-edit-column="name" class="w-5"><span class="title">&nbsp;</span></th>
                                 <th data-sort-column="name" data-filter-column="name" class="w-40"><span class="title">{{ trans('list.name') }}</span></th>
                                 <th class="w-20 d-xl-table-cell d-none"  {{-- hide on LG and smaller --}}>{{ __('list.linked_to_rules') }}</span></th>
                                 <th data-sort-column="amount" class="w-5 text-end"><span class="title">{{ trans('list.matchingAmount') }}</span></th>
@@ -64,10 +65,20 @@
                             </thead>
                             <tbody>
                             <template x-for="subscription in data.items" :key="subscription.id">
-                                <tr>
+                                <tr :data-id="subscription.id">
+                                    <td>
+                                        <template x-if="'asc' === sortableTable.sortDirections[tableId] && 'order' === sortableTable.sortColumns[tableId] && groupedObjects[tableId].items.length > 1">
+                                            <span class="btn btn-outline-secondary btn-sm bi bi-list object-handle"></span>
+                                        </template>
+                                    </td>
                                     <td>
                                         <template x-if="false === subscription.active">
                                             <span class="bi bi-ban"></span>
+                                        </template>
+                                        <template x-if="true === loadingAttachments[subscription.id]">
+                                            <span class="spinner-border spinner-border-sm" role="status">
+                                                <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                                            </span>
                                         </template>
                                         <template x-if="attachments[subscription.id] > 0">
                                             <span class="bi bi-paperclip"></span>
@@ -114,14 +125,19 @@
                                         </form>
                                     </td>
                                     <td>
-                                        <template x-if="rules[subscription.id].length > 0">
+                                        <template x-if="true === loadingRules[subscription.id]">
+                                            <span class="spinner-border spinner-border-sm" role="status">
+                                                <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                                            </span>
+                                        </template>
+                                        <template x-if="rules[subscription.id].length > 0 && false === loadingRules[subscription.id]">
                                             <template x-for="rule in rules[subscription.id]" :key="rule.id">
                                                 <span>
                                                     <a :href="'./rules/edit/' + rule.id" x-text="rule.attributes.title"></a><br>
                                                 </span>
                                             </template>
                                         </template>
-                                        <template x-if="0 === rules[subscription.id].length">
+                                        <template x-if="0 === rules[subscription.id].length && false === loadingRules[subscription.id]">
                                             <span class="text-muted">{{ __('firefly.none_in_select_list') }}</span>
                                         </template>
                                     </td>
@@ -183,8 +199,8 @@
                             </tbody>
                             <tfoot>
                             <tr>
-                                <td colspan="2" class="text-end">description</td>
-                                <td class="text-end">amount</td>
+                                <td colspan="2" class="text-end">TODO description</td>
+                                <td class="text-end">TODO amount</td>
                                 <td colspan="4">&nbsp;</td>
                             </tr>
                             <template x-if="sortableTable.totalPages[tableId] > 1">

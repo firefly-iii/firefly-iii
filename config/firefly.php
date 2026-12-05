@@ -915,12 +915,13 @@ return [
             'order',
             'name',
             'active',
+            'amount'
             ],
     ],
     'allowed_db_sort_parameters'               => [
         'Account'  => ['id', 'order', 'name', 'iban', 'active', 'account_type_id'],
         'Category' => ['id', 'name'],
-        'Bill'     => ['id', 'name'],
+        'Bill'     => ['id', 'name', 'order'],
     ],
 
 
