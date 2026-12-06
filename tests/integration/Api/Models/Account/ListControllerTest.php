@@ -24,19 +24,20 @@ declare(strict_types=1);
 
 namespace Tests\integration\Api\Models\Account;
 
+use FireflyIII\Api\V1\Controllers\Models\Account\ListController;
 use FireflyIII\Enums\AccountTypeEnum;
 use FireflyIII\Factory\AttachmentFactory;
 use FireflyIII\Models\Account;
 use FireflyIII\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Override;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Tests\integration\TestCase;
 
 /**
  * @internal
- *
- * @covers \FireflyIII\Api\V1\Controllers\Models\Account\ListController
  */
+#[CoversClass(ListController::class)]
 final class ListControllerTest extends TestCase
 {
     use RefreshDatabase;
