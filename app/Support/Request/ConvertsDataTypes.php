@@ -112,6 +112,7 @@ trait ConvertsDataTypes
      */
     abstract public function has($key);
 
+
     public function clearIban(?string $string): ?string
     {
         $string = $this->clearString($string);
@@ -183,6 +184,7 @@ trait ConvertsDataTypes
     {
         return (int) $this->get($field);
     }
+
     public function convertIntegerPost(string $field): int
     {
         return (int) $this->post($field);

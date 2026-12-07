@@ -45,6 +45,7 @@ use League\Fractal\Resource\Item;
 final class ShowController extends Controller
 {
     use ChecksSortType;
+
     private BillRepositoryInterface $repository;
 
     /**
@@ -77,43 +78,39 @@ final class ShowController extends Controller
             'start'  => $start,
             'end'    => $end,
             'page'   => $page,
-        ]
-            = $request->attributes->all();
-        $manager   = $this->getManager();
+        ]            = $request->attributes->all();
+        $manager     = $this->getManager();
 
         $this->repository->correctOrder();
-        $collection = $this->repository->getBills(sort: $sort, filter: $filter);
-        $count      = $collection->count();
-        $dbFields  = $this->isAllDatabaseSort($sort, 'Bill');
-        $bills    = $collection;
+        $collection  = $this->repository->getBills(sort: $sort, filter: $filter);
+        $count       = $collection->count();
+        $dbFields    = $this->isAllDatabaseSort($sort, 'Bill');
+        $bills       = $collection;
         if ($dbFields) {
             $bills = $collection->slice($offset, $limit);
         }
 
         // enrich
         /** @var User $admin */
-        $admin      = auth()->user();
-        $enrichment = new SubscriptionEnrichment();
+        $admin       = auth()->user();
+        $enrichment  = new SubscriptionEnrichment();
         $enrichment->setUser($admin);
         $enrichment->setSort($sort);
         $enrichment->setStart($start);
         $enrichment->setEnd($end);
-        $bills = $enrichment->enrich($bills);
-
+        $bills       = $enrichment->enrich($bills);
 
         if (!$dbFields) {
             // now do the slicing.
             $bills = $bills->slice($offset, $limit);
         }
 
-        $paginator = new LengthAwarePaginator($bills, $count, $limit, $page);
-
-
+        $paginator   = new LengthAwarePaginator($bills, $count, $limit, $page);
 
         /** @var BillTransformer $transformer */
         $transformer = app(BillTransformer::class);
 
-        $resource = new FractalCollection($bills, $transformer, 'bills');
+        $resource    = new FractalCollection($bills, $transformer, 'bills');
         $resource->setPaginator(new IlluminatePaginatorAdapter($paginator));
 
         return response()->json($manager->createData($resource)->toArray())->header('Content-Type', self::CONTENT_TYPE);
@@ -129,21 +126,21 @@ final class ShowController extends Controller
     {
         ['start' => $start, 'end' => $end] = $request->attributes->all();
 
-        $manager = $this->getManager();
+        $manager                           = $this->getManager();
 
         // enrich
         /** @var User $admin */
-        $admin      = auth()->user();
-        $enrichment = new SubscriptionEnrichment();
+        $admin                             = auth()->user();
+        $enrichment                        = new SubscriptionEnrichment();
         $enrichment->setUser($admin);
         $enrichment->setStart($start);
         $enrichment->setEnd($end);
-        $bill = $enrichment->enrichSingle($bill);
+        $bill                              = $enrichment->enrichSingle($bill);
 
         /** @var BillTransformer $transformer */
-        $transformer = app(BillTransformer::class);
+        $transformer                       = app(BillTransformer::class);
 
-        $resource = new Item($bill, $transformer, 'bills');
+        $resource                          = new Item($bill, $transformer, 'bills');
 
         return response()->json($manager->createData($resource)->toArray())->header('Content-Type', self::CONTENT_TYPE);
     }

@@ -33,8 +33,8 @@ use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
 use Override;
 use RuntimeException;
-
 use Safe\Exceptions\UrlException;
+
 use function Safe\base64_decode;
 use function Safe\preg_match;
 
@@ -100,9 +100,11 @@ final class AppServiceProvider extends ServiceProvider
         $key = (string) config('app.key');
         if (str_starts_with($key, 'base64:')) {
             try {
-                $key = (string)base64_decode(substr($key, 7), true);
+                $key = (string) base64_decode(substr($key, 7), true);
             } catch (UrlException $e) {
-                throw new RuntimeException('APP_KEY is not a valid base64 string. Set APP_KEY to a random string of exactly 32 characters, for example the output of: head /dev/urandom | LC_ALL=C tr -dc \'A-Za-z0-9\' | head -c 32');
+                throw new RuntimeException(
+                    'APP_KEY is not a valid base64 string. Set APP_KEY to a random string of exactly 32 characters, for example the output of: head /dev/urandom | LC_ALL=C tr -dc \'A-Za-z0-9\' | head -c 32'
+                );
             }
         }
         if (in_array($key, self::PUBLIC_APP_KEYS, true)) {
