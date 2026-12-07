@@ -99,7 +99,7 @@ final class Preferences
 
     public function delete(string $name, bool $overrule = false): bool
     {
-        $name = strtolower($name);
+        $name              = strtolower($name);
         $systemPreferences = config('firefly.system_preference_keys');
         if (
             false === $overrule
@@ -118,7 +118,7 @@ final class Preferences
 
     public function deleteForUser(User $user, string $name, bool $overrule = false): bool
     {
-        $name = strtolower($name);
+        $name              = strtolower($name);
         $systemPreferences = config('firefly.system_preference_keys');
         if (
             false === $overrule
@@ -324,7 +324,7 @@ final class Preferences
 
     public function set(string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
-        $name = strtolower($name);
+        $name              = strtolower($name);
         $systemPreferences = config('firefly.system_preference_keys');
         if (
             false === $overrule
@@ -349,7 +349,7 @@ final class Preferences
 
     public function setEncrypted(string $name, mixed $value, bool $overrule = false): Preference
     {
-        $name = strtolower($name);
+        $name              = strtolower($name);
         $systemPreferences = config('firefly.system_preference_keys');
         if (
             false === $overrule
@@ -371,7 +371,7 @@ final class Preferences
 
     public function setForUser(User $user, string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
-        $name = strtolower($name);
+        $name              = strtolower($name);
         $systemPreferences = config('firefly.system_preference_keys');
         if (
             false === $overrule

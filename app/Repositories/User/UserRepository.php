@@ -53,10 +53,6 @@ final class UserRepository implements UserRepositoryInterface
         return User::query()->orderBy('id', 'DESC')->get(['users.*']);
     }
 
-    public function deleteMFATokens(User $user): void {
-        DB::table('2fa_tokens')->where('user_id', (int) $user->id)->delete();
-    }
-
     #[Override]
     public function allAvailable(): Collection
     {
@@ -165,6 +161,14 @@ final class UserRepository implements UserRepositoryInterface
     {
         Log::debug(sprintf('Deleting invite #%d', $invite->id));
         $invite->delete();
+    }
+
+    public function deleteMFATokens(User $user): void
+    {
+        DB::table('2fa_tokens')
+            ->where('user_id', (int) $user->id)
+            ->delete()
+        ;
     }
 
     /**
@@ -462,8 +466,8 @@ final class UserRepository implements UserRepositoryInterface
     public function validateInviteCode(string $code, ?string $email = null): bool
     {
         $now     = today(config('app.timezone'));
-        $query = InvitedUser::query()->where('invite_code', $code)->where('expires', '>', $now->format('Y-m-d H:i:s'))->where('redeemed', 0);
-        if(null !== $email) {
+        $query   = InvitedUser::query()->where('invite_code', $code)->where('expires', '>', $now->format('Y-m-d H:i:s'))->where('redeemed', 0);
+        if (null !== $email) {
             $query->where('email', $email);
         }
         $invitee = $query->first();
