@@ -28,7 +28,6 @@ use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Carbon\Exceptions\InvalidFormatException;
 use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
 use FireflyIII\Models\Bill;
 use FireflyIII\Models\Note;
 use FireflyIII\Models\ObjectGroup;
@@ -162,6 +161,11 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     public function setEnd(?Carbon $end): void
     {
         $this->end = $end;
+    }
+
+    public function setSort(array $sort): void
+    {
+        $this->sort = $sort;
     }
 
     public function setStart(?Carbon $start): void
@@ -463,11 +467,6 @@ final class SubscriptionEnrichment implements EnrichmentInterface
 
         return $nemDiff;
     }
-    public function setSort(array $sort): void
-    {
-        $this->sort = $sort;
-    }
-
 
     /**
      * Returns the latest date in the set, or start when set is empty.
@@ -494,6 +493,7 @@ final class SubscriptionEnrichment implements EnrichmentInterface
 
         return $latest;
     }
+
     private function sortData(): void
     {
         $dbParams = config('firefly.allowed_db_sort_parameters.Bill', []);
@@ -508,15 +508,14 @@ final class SubscriptionEnrichment implements EnrichmentInterface
             switch ($field) {
                 default:
                     throw new FireflyException(sprintf('Bill enrichment cannot sort on field "%s"', $field));
+
                 case 'amount':
                     $this->collection = $this->collection->sortBy(
-                        static fn (Bill $subscription) => ((float) $subscription->amount_max + (float)$subscription->amount_min) / 2,
+                        static fn (Bill $subscription) => ((float) $subscription->amount_max + (float) $subscription->amount_min) / 2,
                         SORT_NUMERIC,
                         'desc' === $parameter[1]
                     );
-
             }
         }
     }
-
 }

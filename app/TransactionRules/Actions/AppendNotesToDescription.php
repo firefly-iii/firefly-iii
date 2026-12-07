@@ -104,7 +104,9 @@ final class AppendNotesToDescription implements ActionInterface
     {
         return null;
     }
-    public function post(?string $key = null, mixed $default = null): mixed {
+
+    public function post(?string $key = null, mixed $default = null): mixed
+    {
         return null;
     }
 }
