@@ -106,7 +106,8 @@ final class MoveNotesToDescription implements ActionInterface
         return null;
     }
 
-    public function post(mixed $key = null, mixed $default = null): mixed {
+    public function post(mixed $key = null, mixed $default = null): mixed
+    {
         return null;
     }
 }
