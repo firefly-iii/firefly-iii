@@ -148,5 +148,5 @@ interface UserRepositoryInterface
      */
     public function updateEmail(User $user, string $newEmail): bool;
 
-    public function validateInviteCode(string $code): bool;
+    public function validateInviteCode(string $code, ?string $email = null): bool;
 }

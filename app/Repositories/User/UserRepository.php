@@ -459,10 +459,14 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     #[Override]
-    public function validateInviteCode(string $code): bool
+    public function validateInviteCode(string $code, ?string $email = null): bool
     {
         $now     = today(config('app.timezone'));
-        $invitee = InvitedUser::query()->where('invite_code', $code)->where('expires', '>', $now->format('Y-m-d H:i:s'))->where('redeemed', 0)->first();
+        $query = InvitedUser::query()->where('invite_code', $code)->where('expires', '>', $now->format('Y-m-d H:i:s'))->where('redeemed', 0);
+        if(null !== $email) {
+            $query->where('email', $email);
+        }
+        $invitee = $query->first();
 
         return null !== $invitee;
     }

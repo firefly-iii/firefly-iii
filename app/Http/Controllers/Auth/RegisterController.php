@@ -77,7 +77,8 @@ final class RegisterController extends Controller
         $allowRegistration = $this->allowedToRegister();
         $inviteCode        = (string) $request->input('invite_code');
         $repository        = app(UserRepositoryInterface::class);
-        $validCode         = $repository->validateInviteCode($inviteCode);
+        $emailAddress = (string) $request->input('email');
+        $validCode         = $repository->validateInviteCode($inviteCode, $emailAddress);
 
         if (false === $allowRegistration && false === $validCode) {
             throw new FireflyException('Registration is currently not available :(');
@@ -118,7 +119,7 @@ final class RegisterController extends Controller
         $repository        = app(UserRepositoryInterface::class);
         $allowRegistration = $this->allowedToRegister();
         $inviteCode        = $code;
-        $validCode         = $repository->validateInviteCode($inviteCode);
+        $validCode         = $repository->validateInviteCode($inviteCode, null);
 
         if ($allowRegistration) {
             $message = 'You do not need an invite code on this installation.';
