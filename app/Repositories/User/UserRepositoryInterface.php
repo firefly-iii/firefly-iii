@@ -49,8 +49,6 @@ interface UserRepositoryInterface
      */
     public function all(): Collection;
 
-    public function deleteMFATokens(User $user): void;
-
     /**
      * All users that are not blocked.
      */
@@ -86,6 +84,8 @@ interface UserRepositoryInterface
     public function deleteEmptyGroups(): void;
 
     public function deleteInvite(InvitedUser $invite): void;
+
+    public function deleteMFATokens(User $user): void;
 
     public function destroy(User $user): bool;
 

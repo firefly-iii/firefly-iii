@@ -77,7 +77,7 @@ final class RegisterController extends Controller
         $allowRegistration = $this->allowedToRegister();
         $inviteCode        = (string) $request->input('invite_code');
         $repository        = app(UserRepositoryInterface::class);
-        $emailAddress = (string) $request->input('email');
+        $emailAddress      = (string) $request->input('email');
         $validCode         = $repository->validateInviteCode($inviteCode, $emailAddress);
 
         if (false === $allowRegistration || false === $validCode) {
@@ -96,8 +96,6 @@ final class RegisterController extends Controller
         session()->flash('success', (string) trans('firefly.registered'));
 
         $this->registered($request, $user);
-
-
 
         return redirect($this->redirectPath());
     }
