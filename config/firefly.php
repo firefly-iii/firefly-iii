@@ -80,8 +80,8 @@ return [
         // see cer.php for exchange rates feature flag.
         'single_user_group'      => true,
     ],
-'version' => 'develop/2026-12-03',
-'build_time' => 1796275788,
+'version' => 'develop/2026-12-07',
+'build_time' => 1796641391,
     'api_version'                              => '2.1.0', // field is no longer used.
     'db_version'                               => 28, // field is no longer used.
 
@@ -875,7 +875,7 @@ return [
             'name',
             'object_group_id',
         ],
-        'Bill' => [
+        'Bill'     => [
             'name',
             'object_group_id',
         ],
@@ -910,13 +910,13 @@ return [
             'name',
             'last_activity',
         ],
-        'Bill'  => [
+        'Bill'     => [
             'id',
             'order',
             'name',
             'active',
-            'amount'
-            ],
+            'amount',
+        ],
     ],
     'allowed_db_sort_parameters'               => [
         'Account'  => ['id', 'order', 'name', 'iban', 'active', 'account_type_id'],

@@ -12,8 +12,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- #13329
-- #13361
+- [Issue 13329](https://github.com/firefly-iii/firefly-iii/issues/13329) (Left to spend calculation is wrong for annual budgets) reported by @DireMunchkin
+- [Issue 13361](https://github.com/firefly-iii/firefly-iii/issues/13361) (Route [debug] not defined, so login page does not load) reported by @davidpgomez
 - Warn about missing authentication in the logs.
 - Fixed missing cells in default financial report.
 - Edit button is only visible on hover in the account list.

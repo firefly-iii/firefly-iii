@@ -39,9 +39,12 @@ export function autoStep() {
                     let current = data[i];
                     console.log("loaded link type", current);
                     current.id = parseInt(current.id);
-                    current.name_translated = false === current.editable ? i18next.t("firefly." + current.name + "_name") : current.name;
-                    current.inward_translation = false === current.editable ? i18next.t("firefly." + current.inward) : current.inward;
-                    current.outward_translation = false === current.editable ? i18next.t("firefly." + current.outward) : current.outward;
+                    current.name_translated =
+                        false === current.editable ? i18next.t("firefly." + current.name + "_name") : current.name;
+                    current.inward_translation =
+                        false === current.editable ? i18next.t("firefly." + current.inward) : current.inward;
+                    current.outward_translation =
+                        false === current.editable ? i18next.t("firefly." + current.outward) : current.outward;
                     this.formData.linkTypes.push(current);
                 }
             }
