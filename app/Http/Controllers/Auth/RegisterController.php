@@ -80,11 +80,12 @@ final class RegisterController extends Controller
         $emailAddress = (string) $request->input('email');
         $validCode         = $repository->validateInviteCode($inviteCode, $emailAddress);
 
-        if (false === $allowRegistration && false === $validCode) {
+        if (false === $allowRegistration || false === $validCode) {
             throw new FireflyException('Registration is currently not available :(');
         }
 
         $this->validator($request->only(['email', 'password', 'password_confirmation']))->validate();
+        $repository->redeemCode($inviteCode);
         $user              = $this->createUser($request->only(['email', 'password']));
         Log::info(sprintf('Registered new user %s', $user->email));
         $owner             = new OwnerNotifiable();
@@ -96,9 +97,7 @@ final class RegisterController extends Controller
 
         $this->registered($request, $user);
 
-        if ($validCode) {
-            $repository->redeemCode($inviteCode);
-        }
+
 
         return redirect($this->redirectPath());
     }
