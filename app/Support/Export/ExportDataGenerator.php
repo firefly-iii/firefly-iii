@@ -150,6 +150,9 @@ final class ExportDataGenerator
     {
         return null;
     }
+    public function post($key = null, $default = null) {
+        return null;
+    }
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
