@@ -36,6 +36,7 @@ use FireflyIII\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Override;
@@ -50,6 +51,10 @@ final class UserRepository implements UserRepositoryInterface
     public function all(): Collection
     {
         return User::query()->orderBy('id', 'DESC')->get(['users.*']);
+    }
+
+    public function deleteMFATokens(User $user): void {
+        DB::table('2fa_tokens')->where('user_id', (int) $user->id)->delete();
     }
 
     #[Override]

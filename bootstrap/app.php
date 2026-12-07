@@ -47,6 +47,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance;
 use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Http\Middleware\HandleCors;
 use Illuminate\Http\Middleware\ValidatePostSize;
+use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
 use PragmaRX\Google2FALaravel\Middleware as MFAMiddleware;
@@ -97,6 +98,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
                                              EncryptCookies::class,
                                              AddQueuedCookiesToResponse::class,
                                              StartFireflyIIISession::class, // this is different.
+                                             AuthenticateSession::class,
                                              ShareErrorsFromSession::class,
                                              VerifyCsrfToken::class,
                                              Binder::class, // this is also different.

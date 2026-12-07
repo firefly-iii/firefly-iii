@@ -49,6 +49,8 @@ interface UserRepositoryInterface
      */
     public function all(): Collection;
 
+    public function deleteMFATokens(User $user): void;
+
     /**
      * All users that are not blocked.
      */
