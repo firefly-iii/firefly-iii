@@ -133,6 +133,15 @@ let index = function () {
             const locale = window.store.get("locale");
             const start = window.store.get("start");
             const end = window.store.get("end");
+
+            //        // give the end some extra space when the user has last7, last30 or last90.
+            //        if ('last7' === $viewRange || 'last30' === $viewRange) {
+            //            $end->addDays(30);
+            //        }
+            //        if ('last90' === $viewRange) {
+            //            $end->addDays(90);
+            //        }
+
             console.log("Start and end are:", start, end);
             let downloadedObjectGroups = {};
             const fallBackId = null === tableId ? "ungrouped" : tableId;
