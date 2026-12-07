@@ -206,3 +206,6 @@ The Firefly III logo is made by the excellent Cherie Woo.
 [bp-url]: https://bestpractices.coreinfrastructure.org/projects/6335
 
 A final note: This readme was written entirely without the use of LLMs or other artificial text generators. All spelling errors and other mistakes are therefor my own fault.
+## Related MCP resources
+
+- [US Treasury Fiscal Data MCP](https://mcpstamp.com/free-servers/us-treasury-fiscal-data-mcp/) gives MCP clients zero-key access to official Treasury interest rates, exchange rates, and public debt series.
