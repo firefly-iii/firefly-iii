@@ -101,7 +101,7 @@ trait ConvertsDataTypes
      */
     abstract public function get(string $key, mixed $default = null): mixed;
 
-    abstract public function post($key = null, $default = null);
+    abstract public function post(?string $key = null, mixed $default = null): mixed;
 
     /**
      * Abstract method that always exists in the Request classes that use this

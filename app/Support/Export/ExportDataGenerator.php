@@ -150,7 +150,7 @@ final class ExportDataGenerator
     {
         return null;
     }
-    public function post($key = null, $default = null) {
+    public function post(mixed $key = null, mixed $default = null): mixed {
         return null;
     }
 
