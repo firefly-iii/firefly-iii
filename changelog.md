@@ -3,20 +3,34 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
-## v6.7.16 - 2026-12-04
+## v6.7.16 - 2026-12-11
 
-<!-- summary: This release fixes minor issues, and will be the last to support PHP 8.5 -->
+<!-- summary: This release some security issues, and will be one of the last to support PHP 8.5 -->
 
 > [!WARNING]
 > This is the last release that requires PHP 8.5. After this one, it's PHP 8.6.
 
+### Added
+
+- You can mark expense and revenue accounts as "payment processor". When you do, importing data should be less of a PITA. 
+
 ### Fixed
 
 - [Issue 13329](https://github.com/firefly-iii/firefly-iii/issues/13329) (Left to spend calculation is wrong for annual budgets) reported by @DireMunchkin
-- [Issue 13361](https://github.com/firefly-iii/firefly-iii/issues/13361) (Route [debug] not defined, so login page does not load) reported by @davidpgomez
+- [Issue 13361](https://github.com/firefly-iii/firefly-iii/issues/13361) (Route \[debug\] not defined, so login page does not load) reported by @davidpgomez
+- #13363
 - Warn about missing authentication in the logs.
 - Fixed missing cells in default financial report.
 - Edit button is only visible on hover in the account list.
+- Experimental overview for subscriptions.
+
+### Security
+
+- Fixed session security issues and [race conditions](https://en.wikipedia.org/wiki/Race_condition), reported by an anonymous benefactor.
+- Various users and Claude reported mentioned that secure preferences could be set by using a different CaSe.
+- Various users and Claude reported that MFA was not always honoured.
+- You can still submit a webhook that points to an internal IP. I still don't care. Please stop reporting this.
+- You can still access the `/flush` route even when you're not (completely) authenticated, and it will still clear everybody's cache. This is by design. Please stop reporting this.
 
 ## v6.7.15 - 2026-12-02
 
