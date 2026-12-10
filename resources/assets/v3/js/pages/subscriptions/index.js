@@ -66,6 +66,14 @@ let index = function () {
         loadedRules: {},
         count: 0,
 
+        // sums for in the table footer.
+        // - total of all active subscriptions
+        // - total of all active and expected this period subscriptions.
+        // - total of all active and not yet paid subscriptions.
+        totalSubscriptions: {},
+        totalExpectedSubscriptions: {},
+        totalUnpaidSubscriptions: {},
+
         // default settings for sortable tables.
         storageKey: "subscriptions",
         defaultSortColumns: { main: "order" },
@@ -85,6 +93,17 @@ let index = function () {
         launchSortableTable: launchSortableTable,
         getSortInstructions: getSortInstructions,
         sortableTable: null,
+
+        prepareSumArrays(group, code) {
+            this.totalSubscriptions[group] = this.totalSubscriptions[group] ?? {};
+            this.totalExpectedSubscriptions[group] = this.totalExpectedSubscriptions[group] ?? {};
+            this.totalUnpaidSubscriptions[group] = this.totalUnpaidSubscriptions[group] ?? {};
+
+            // now add for code:
+            this.totalSubscriptions[group][code] = this.totalSubscriptions[group][code] ?? 0;
+            this.totalExpectedSubscriptions[group][code] = this.totalExpectedSubscriptions[group][code] ?? 0;
+            this.totalUnpaidSubscriptions[group][code] = this.totalUnpaidSubscriptions[group][code] ?? 0;
+        },
 
         init() {
             // basic count for empty page thing.
@@ -141,7 +160,12 @@ let index = function () {
             let page;
 
             if (null === tableId) {
+                // reset all:
                 this.groupedObjects = {};
+                this.totalSubscriptions = {};
+                this.totalExpectedSubscriptions = {};
+                this.totalUnpaidSubscriptions = {};
+
                 page = 1;
                 if (null !== this.sortableTable) {
                     page = this.sortableTable.pages["main"];
@@ -157,6 +181,11 @@ let index = function () {
             }
 
             if (null !== tableId) {
+
+                this.totalSubscriptions[tableId] = {};
+                this.totalExpectedSubscriptions[tableId] = {};
+                this.totalUnpaidSubscriptions[tableId] = {};
+
                 // update filter:
                 let page = this.sortableTable.pages[tableId];
                 let filter = JSON.parse(JSON.stringify(this.filter))[tableId];
@@ -225,6 +254,14 @@ let index = function () {
                             if (downloadedObjectGroups[group].items.length >= this.listPageSize && false === downloadedObjectGroups[group].differentSortInstructions) {
                                 continue;
                             }
+
+                            let cc = current.attributes.currency_code;
+                            let pcc = current.attributes.primary_currency_code;
+                            this.prepareSumArrays(group, cc);
+                            this.prepareSumArrays(group, pcc);
+
+
+
                             let expiredEndDate = false;
                             let expiredExtensionDate = false;
                             if (null !== current.attributes.end_date) {
@@ -251,11 +288,15 @@ let index = function () {
                                 amount_max: current.attributes.amount_max,
                                 amount_min_formatted: formatMoney(current.attributes.amount_min, current.attributes.currency_code),
                                 amount_max_formatted: formatMoney(current.attributes.amount_max, current.attributes.currency_code),
-                                amount_formatted: formatMoney((parseFloat(current.attributes.amount_min) + parseFloat(current.attributes.amount_max)) / 2, current.attributes.currency_code),
+
                                 pc_amount_min: current.attributes.pc_amount_min,
                                 pc_amount_max: current.attributes.pc_amount_max,
                                 pc_amount_min_formatted: formatMoney(current.attributes.pc_amount_min, current.attributes.primary_currency_code),
                                 pc_amount_max_formatted: formatMoney(current.attributes.pc_amount_max, current.attributes.primary_currency_code),
+
+                                amount: (parseFloat(current.attributes.amount_min) + parseFloat(current.attributes.amount_max)) / 2,
+                                amount_formatted: formatMoney((parseFloat(current.attributes.amount_min) + parseFloat(current.attributes.amount_max)) / 2, current.attributes.currency_code),
+                                pc_amount: null === current.attributes.pc_amount_min ? 0 : (parseFloat(current.attributes.pc_amount_min) + parseFloat(current.attributes.pc_amount_max)) / 2,
                                 pc_amount_formatted: formatMoney((parseFloat(current.attributes.pc_amount_min) + parseFloat(current.attributes.pc_amount_max)) / 2, current.attributes.primary_currency_code),
 
                                 // pay dates:
@@ -276,6 +317,24 @@ let index = function () {
                                 //no_last_activity: noLastActivity,
                                 //last_activity_timestamp: lastActivityTimestamp,
                             };
+                            // console.log('Amount:', subscription.amount);
+                            // console.log('PC Amount:', subscription.pc_amount);
+
+                            if (!this.convertToPrimary) {
+                                this.totalSubscriptions[group][cc] += subscription.amount;
+                                //this.sums[group][cc] += current.attributes.current_balance_float;
+                                //this.debts[group][cc] += current.attributes.debt_amount_float;
+                                //this.differences[group][cc] += current.attributes.balance_difference_float;
+                            }
+                            if (this.convertToPrimary) {
+                                this.totalSubscriptions[group][cc] += subscription.pc_amount;
+                                //this.sums[group][pcc] += current.attributes.pc_current_balance_float;
+                                //this.debts[group][pcc] += current.attributes.pc_debt_amount_float;
+                                //this.differences[group][pcc] += current.attributes.pc_balance_difference_float;
+                            }
+
+
+                            // collect paid information
                             for(let j = 0; j < current.attributes.paid_dates.length; j++) {
                                 let currentPaid = current.attributes.paid_dates[j];
                                 let item = {
@@ -319,6 +378,7 @@ let index = function () {
                     tBodies.forEach((tbody) => {
                         addDrag(tbody);
                     });
+                    console.log('Total', this.totalSubscriptions);
                 })
                 .then(() => {
 

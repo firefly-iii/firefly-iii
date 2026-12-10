@@ -198,11 +198,15 @@
                             </template>
                             </tbody>
                             <tfoot>
-                            <tr>
-                                <td colspan="2" class="text-end">TODO description</td>
-                                <td class="text-end">TODO amount</td>
-                                <td colspan="4">&nbsp;</td>
-                            </tr>
+                            <template x-for="(entry, key) in totalSubscriptions[tableId]">
+                                <template x-if="entry > 0">
+                                <tr>
+                                    <td colspan="3">Total for all</td>
+                                    <td class="text-end"><span class="money-positive" x-text="formatMoney(entry, key)"></span></td>
+                                    <td colspan="4">&nbsp;C</td>
+                                </tr>
+                                </template>
+                            </template>
                             <template x-if="sortableTable.totalPages[tableId] > 1">
                                 <tr>
                                     <th colspan="3">
