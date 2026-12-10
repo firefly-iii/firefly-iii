@@ -81,7 +81,7 @@ return [
         'single_user_group'      => true,
     ],
 'version' => 'develop/2026-12-10',
-'build_time' => 1796929153,
+'build_time' => 1796936151,
     'api_version'                              => '2.1.0', // field is no longer used.
     'db_version'                               => 28, // field is no longer used.
 
@@ -861,7 +861,7 @@ return [
     ],
     'valid_asset_fields'                       => ['account_role', 'account_number', 'currency_id', 'BIC', 'include_net_worth'],
     'valid_cc_fields'                          => ['account_role', 'cc_monthly_payment_date', 'cc_type', 'account_number', 'currency_id', 'BIC', 'include_net_worth'],
-    'valid_account_fields'                     => ['account_number', 'currency_id', 'BIC', 'interest', 'interest_period', 'include_net_worth', 'liability_direction','is_payment_processor'],
+    'valid_account_fields'                     => ['account_number', 'currency_id', 'BIC', 'interest', 'interest_period', 'include_net_worth', 'liability_direction', 'is_payment_processor'],
 
     // dynamic date ranges are as follows:
     'dynamic_date_ranges'                      => ['last7', 'last30', 'last90', 'last365', 'MTD', 'QTD', 'YTD'],

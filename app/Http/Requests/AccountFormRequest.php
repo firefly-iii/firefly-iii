@@ -56,7 +56,7 @@ final class AccountFormRequest extends FormRequest
         $data = [
             'name'                    => $this->convertString('name'),
             'active'                  => $this->boolean('active'),
-            'is_payment_processor'                  => $this->boolean('is_payment_processor'),
+            'is_payment_processor'    => $this->boolean('is_payment_processor'),
             'account_type_name'       => $this->convertString('objectType'),
             'currency_id'             => $this->convertIntegerPost('currency_id'),
             'virtual_balance'         => $this->convertString('virtual_balance'),
@@ -117,7 +117,7 @@ final class AccountFormRequest extends FormRequest
             'account_number'                     => ['min:1', 'max:255', 'uniqueAccountNumberForUser', 'nullable'],
             'account_role'                       => 'in:'.$accountRoles,
             'active'                             => 'boolean',
-            'is_payment_processor'                             => 'boolean',
+            'is_payment_processor'               => 'boolean',
             'cc_type'                            => 'in:'.$ccPaymentTypes,
             'amount_currency_id_opening_balance' => 'exists:transaction_currencies,id',
             'amount_currency_id_virtual_balance' => 'exists:transaction_currencies,id',

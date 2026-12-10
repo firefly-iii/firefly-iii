@@ -59,7 +59,7 @@ final class UpdateRequest extends FormRequest
             'virtual_balance'         => ['virtual_balance', 'convertString'],
             'iban'                    => ['iban', 'convertIban'],
             'BIC'                     => ['bic', 'convertString'],
-            'is_payment_processor'     => ['is_payment_processor', 'boolean'],
+            'is_payment_processor'    => ['is_payment_processor', 'boolean'],
             'account_number'          => ['account_number', 'convertString'],
             'account_role'            => ['account_role', 'convertString'],
             'liability_type'          => ['liability_type', 'convertString'],
