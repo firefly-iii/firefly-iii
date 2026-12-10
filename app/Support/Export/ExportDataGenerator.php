@@ -160,6 +160,11 @@ final class ExportDataGenerator
         return null;
     }
 
+    public function post(mixed $key = null, mixed $default = null): mixed
+    {
+        return null;
+    }
+
     public function setAccounts(Collection $accounts): void
     {
         $this->accounts = $accounts;

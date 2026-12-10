@@ -207,7 +207,7 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     #[Override]
     public function getBills(array $sort = [], array $filter = [], ?bool $active = true): Collection
     {
-        $query =  $this->user->bills();
+        $query   = $this->user->bills();
 
         // add sort parameters
         $allowed = config('firefly.allowed_db_sort_parameters.Bill', []);
@@ -253,15 +253,13 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
             }
         }
 
-        if(false === $active) {
+        if (false === $active) {
             $query->where('active', false);
         }
-        if(true === $active) {
+        if (true === $active) {
             $query->where('active', true);
         }
         // sort params:
-
-
 
         return $query->get();
     }

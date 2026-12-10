@@ -101,8 +101,6 @@ trait ConvertsDataTypes
      */
     abstract public function get(string $key, mixed $default = null): mixed;
 
-    abstract public function post($key = null, $default = null);
-
     /**
      * Abstract method that always exists in the Request classes that use this
      * trait, OR a stub needs to be added by any other class that uses this train.
@@ -112,6 +110,8 @@ trait ConvertsDataTypes
      * @return mixed
      */
     abstract public function has($key);
+
+    abstract public function post($key = null, $default = null);
 
     public function clearIban(?string $string): ?string
     {
@@ -184,6 +184,7 @@ trait ConvertsDataTypes
     {
         return (int) $this->get($field);
     }
+
     public function convertIntegerPost(string $field): int
     {
         return (int) $this->post($field);

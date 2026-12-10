@@ -81,7 +81,7 @@ final class Preferences
         // still needs some filtering:
         return $set->filter(static function (Preference $preference) use ($systemPreferences): bool {
             foreach ($systemPreferences as $systemPreference) {
-                if (str_starts_with($preference->name, $systemPreference)) {
+                if (str_starts_with(strtolower($preference->name), $systemPreference)) {
                     return false;
                 }
             }
@@ -99,6 +99,7 @@ final class Preferences
 
     public function delete(string $name, bool $overrule = false): bool
     {
+        $name              = strtolower($name);
         $systemPreferences = config('firefly.system_preference_keys');
         if (
             false === $overrule
@@ -117,6 +118,7 @@ final class Preferences
 
     public function deleteForUser(User $user, string $name, bool $overrule = false): bool
     {
+        $name              = strtolower($name);
         $systemPreferences = config('firefly.system_preference_keys');
         if (
             false === $overrule
@@ -322,6 +324,7 @@ final class Preferences
 
     public function set(string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
+        $name              = strtolower($name);
         $systemPreferences = config('firefly.system_preference_keys');
         if (
             false === $overrule
@@ -346,6 +349,7 @@ final class Preferences
 
     public function setEncrypted(string $name, mixed $value, bool $overrule = false): Preference
     {
+        $name              = strtolower($name);
         $systemPreferences = config('firefly.system_preference_keys');
         if (
             false === $overrule
@@ -367,6 +371,7 @@ final class Preferences
 
     public function setForUser(User $user, string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
+        $name              = strtolower($name);
         $systemPreferences = config('firefly.system_preference_keys');
         if (
             false === $overrule
