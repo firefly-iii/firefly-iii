@@ -67,7 +67,7 @@ final class StoreRequest extends FormRequest
             'virtual_balance'         => $this->convertString('virtual_balance'),
             'iban'                    => $this->convertIban('iban'),
             'BIC'                     => $this->convertString('bic'),
-            'is_payment_processor'     => $this->boolean('is_payment_processor'),
+            'is_payment_processor'    => $this->boolean('is_payment_processor'),
             'account_number'          => $this->convertString('account_number'),
             'account_role'            => $this->convertString('account_role'),
             'opening_balance'         => $this->convertString('opening_balance'),
