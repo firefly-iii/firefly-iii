@@ -160,8 +160,6 @@ final class CreateController extends Controller
         $from      = $request->input('_from', '');
         $redirect  = redirect(route('index').$from);
 
-
-
         if (1 === (int) $request->input('create_another')) {
             $redirect = redirect(route('accounts.create', [$request->input('objectType')]).'?_from='.$from)->withInput();
         }

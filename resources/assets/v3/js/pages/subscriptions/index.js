@@ -189,7 +189,6 @@ let index = function () {
             }
 
             if (null !== tableId) {
-
                 this.totalSubscriptions[tableId] = {};
                 this.totalExpectedSubscriptions[tableId] = {};
                 this.totalUnpaidSubscriptions[tableId] = {};
@@ -282,8 +281,6 @@ let index = function () {
                             let pcc = current.attributes.primary_currency_code;
                             this.prepareSumArrays(group, cc);
                             this.prepareSumArrays(group, pcc);
-
-
 
                             let expiredEndDate = false;
                             let expiredExtensionDate = false;
@@ -386,9 +383,7 @@ let index = function () {
                                 //this.differences[group][pcc] += current.attributes.pc_balance_difference_float;
                             }
 
-
                             // collect paid information
-
 
                             for (let j = 0; j < current.attributes.paid_dates.length; j++) {
                                 let currentPaid = current.attributes.paid_dates[j];
@@ -447,7 +442,7 @@ let index = function () {
                     tBodies.forEach((tbody) => {
                         addDrag(tbody);
                     });
-                    console.log('Total', this.totalSubscriptions);
+                    console.log("Total", this.totalSubscriptions);
                 })
                 .then(() => {
                     // check for collapsed boxes.
