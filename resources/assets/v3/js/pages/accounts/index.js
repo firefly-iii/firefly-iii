@@ -350,6 +350,7 @@ let index = function () {
                                 role: current.attributes.account_role,
                                 iban: this.addSpaces(current.attributes.iban),
                                 account_number: current.attributes.account_number,
+                                is_payment_processor: current.attributes.is_payment_processor,
 
                                 currency_id: parseInt(current.attributes.currency_id),
                                 primary_currency_id: parseInt(current.attributes.primary_currency_id),

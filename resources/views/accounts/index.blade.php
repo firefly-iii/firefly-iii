@@ -104,6 +104,9 @@
                                         <template x-if="account.location">
                                             <span class="bi bi-map"></span>
                                         </template>
+                                        <template x-if="account.is_payment_processor">
+                                            <span class="bi bi-receipt-cutoff"></span>
+                                        </template>
                                         <template x-if="true === account.has_attachments">
                                             <span class="bi bi-paperclip"></span>
                                         </template>
