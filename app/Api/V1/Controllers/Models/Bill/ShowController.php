@@ -26,9 +26,10 @@ namespace FireflyIII\Api\V1\Controllers\Models\Bill;
 
 use FireflyIII\Api\V1\Controllers\Controller;
 use FireflyIII\Api\V1\Requests\DateRangeRequest;
-use FireflyIII\Api\V1\Requests\Generic\PaginationDateRangeRequest;
+use FireflyIII\Api\V1\Requests\Models\Bill\ShowRequest;
 use FireflyIII\Models\Bill;
 use FireflyIII\Repositories\Bill\BillRepositoryInterface;
+use FireflyIII\Support\Http\Api\ChecksSortType;
 use FireflyIII\Support\JsonApi\Enrichments\SubscriptionEnrichment;
 use FireflyIII\Transformers\BillTransformer;
 use FireflyIII\User;
@@ -43,6 +44,8 @@ use League\Fractal\Resource\Item;
  */
 final class ShowController extends Controller
 {
+    use ChecksSortType;
+
     private BillRepositoryInterface $repository;
 
     /**
@@ -65,30 +68,49 @@ final class ShowController extends Controller
      *
      * Display a listing of the resource.
      */
-    public function index(PaginationDateRangeRequest $request): JsonResponse
+    public function index(ShowRequest $request): JsonResponse
     {
-        ['limit' => $limit, 'offset' => $offset, 'start' => $start, 'end' => $end, 'page' => $page] = $request->attributes->all();
+        [
+            'filter' => $filter,
+            'limit'  => $limit,
+            'sort'   => $sort,
+            'offset' => $offset,
+            'start'  => $start,
+            'end'    => $end,
+            'page'   => $page,
+        ]            = $request->attributes->all();
+        $manager     = $this->getManager();
 
         $this->repository->correctOrder();
-        $bills                                                                                      = $this->repository->getBills();
-        $manager                                                                                    = $this->getManager();
-        $count                                                                                      = $bills->count();
-        $bills                                                                                      = $bills->slice($offset, $limit);
-        $paginator                                                                                  = new LengthAwarePaginator($bills, $count, $limit, $page);
+        $collection  = $this->repository->getBills(sort: $sort, filter: $filter);
+        $count       = $collection->count();
+        $dbFields    = $this->isAllDatabaseSort($sort, 'Bill');
+        $bills       = $collection;
+        if ($dbFields) {
+            $bills = $collection->slice($offset, $limit);
+        }
 
         // enrich
         /** @var User $admin */
-        $admin                                                                                      = auth()->user();
-        $enrichment                                                                                 = new SubscriptionEnrichment();
+        $admin       = auth()->user();
+        $enrichment  = new SubscriptionEnrichment();
         $enrichment->setUser($admin);
+        $enrichment->setSort($sort);
         $enrichment->setStart($start);
         $enrichment->setEnd($end);
-        $bills                                                                                      = $enrichment->enrich($bills);
+        $bills       = $enrichment->enrich($bills);
+
+        if (!$dbFields) {
+            // now do the slicing.
+            $bills = $bills->slice($offset, $limit);
+        }
+
+        $paginator   = new LengthAwarePaginator($bills, $count, $limit, $page);
 
         /** @var BillTransformer $transformer */
-        $transformer                                                                                = app(BillTransformer::class);
+        $transformer = app(BillTransformer::class);
 
-        $resource                                                                                   = new FractalCollection($bills, $transformer, 'bills');
+        $resource    = new FractalCollection($bills, $transformer, 'bills');
         $resource->setPaginator(new IlluminatePaginatorAdapter($paginator));
 
         return response()->json($manager->createData($resource)->toArray())->header('Content-Type', self::CONTENT_TYPE);

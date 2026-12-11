@@ -58,6 +58,9 @@
                             {!! ExpandedForm::checkbox('include_net_worth', 1) !!}
                         @endif
                         {!! ExpandedForm::textarea('notes',null,['helpText' => trans('firefly.field_supports_markdown')]) !!}
+                        @if(in_array($objectType, ['expense','revenue'],true))
+                            {!! ExpandedForm::checkbox('is_payment_processor', 1) !!}
+                        @endif
                         {!! ExpandedForm::file('attachments[]', ['multiple' => 'multiple','helpText' => trans('firefly.upload_max_file_size', ['size' => $uploadSize ?? $filesize])]) !!}
                         {!! ExpandedForm::objectGroup() !!}
                     </div>

@@ -82,7 +82,7 @@ interface BillRepositoryInterface
      */
     public function getAttachments(Bill $bill): Collection;
 
-    public function getBills(): Collection;
+    public function getBills(array $sort = [], array $filter = [], ?bool $active = true): Collection;
 
     /**
      * Gets the bills which have some kind of relevance to the accounts mentioned.

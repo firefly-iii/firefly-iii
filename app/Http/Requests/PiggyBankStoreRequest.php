@@ -54,7 +54,7 @@ final class PiggyBankStoreRequest extends FormRequest
             'name'                    => $this->convertString('name'),
             'start_date'              => $this->getCarbonDate('start_date'),
             'target_amount'           => $this->convertString('target_amount'),
-            'transaction_currency_id' => $this->convertInteger('transaction_currency_id'),
+            'transaction_currency_id' => $this->convertIntegerPost('transaction_currency_id'),
             'target_date'             => $this->getCarbonDate('target_date'),
             'notes'                   => $this->stringWithNewlines('notes'),
             'object_group_title'      => $this->convertString('object_group'),
@@ -103,7 +103,7 @@ final class PiggyBankStoreRequest extends FormRequest
                     $account   = $repository->find($accountId);
                     if (null !== $account) {
                         // check currency here.
-                        $accountCurrency = $repository->getAccountCurrency($account);
+                        $accountCurrency = $repository->getAccountCurrency($account) ?? Amount::getPrimaryCurrency();
                         $isMultiCurrency = $repository->getMetaValue($account, 'is_multi_currency');
                         if ($accountCurrency->id !== $currency->id && 'true' !== $isMultiCurrency) {
                             $validator->errors()->add('accounts', trans('validation.invalid_account_currency'));

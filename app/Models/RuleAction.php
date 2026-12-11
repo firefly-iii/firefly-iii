@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace FireflyIII\Models;
 
+use Carbon\Carbon;
 use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use FireflyIII\TransactionRules\Expressions\ActionExpression;
@@ -54,8 +55,8 @@ final class RuleAction extends Model
         $expr = new ActionExpression($this->action_value);
 
         try {
-            $journal['date'] = $journal['date']->toW3cString();
-            $result          = $expr->evaluate($journal);
+            $this->sanitizeJournal($journal);
+            $result = $expr->evaluate($journal);
         } catch (SyntaxError $e) {
             Log::error(sprintf('Expression engine failed to evaluate expression "%s" with error "%s".', $this->action_value, $e->getMessage()));
             $result = (string) $this->action_value;
@@ -90,5 +91,18 @@ final class RuleAction extends Model
             'order'           => 'int',
             'stop_processing' => 'boolean',
         ];
+    }
+
+    private function sanitizeJournal(array $journal): array
+    {
+        $journal['date'] = $journal['date']->toW3cString();
+        if (array_key_exists('created_at', $journal) && $journal['created_at'] instanceof Carbon) {
+            $journal['created_at'] = $journal['created_at']->toW3cString();
+        }
+        if (array_key_exists('updated_at', $journal) && $journal['updated_at'] instanceof Carbon) {
+            $journal['updated_at'] = $journal['updated_at']->toW3cString();
+        }
+
+        return $journal;
     }
 }

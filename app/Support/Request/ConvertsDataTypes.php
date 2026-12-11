@@ -111,6 +111,8 @@ trait ConvertsDataTypes
      */
     abstract public function has($key);
 
+    abstract public function post($key = null, $default = null);
+
     public function clearIban(?string $string): ?string
     {
         $string = $this->clearString($string);
@@ -183,6 +185,11 @@ trait ConvertsDataTypes
         return (int) $this->get($field);
     }
 
+    public function convertIntegerPost(string $field): int
+    {
+        return (int) $this->post($field);
+    }
+
     public function convertSortParameters(string $field, string $class): array
     {
         // assume this all works, because the validator would have caught any errors.
@@ -211,6 +218,19 @@ trait ConvertsDataTypes
     public function convertString(string $field, string $default = ''): string
     {
         $entry = $this->get($field);
+        if (true === $entry) {
+            $entry = 'true';
+        }
+        if (!is_scalar($entry)) {
+            return $default;
+        }
+
+        return (string) $this->clearString((string) $entry);
+    }
+
+    public function convertStringPost(string $field, string $default = ''): string
+    {
+        $entry = $this->post($field);
         if (true === $entry) {
             $entry = 'true';
         }

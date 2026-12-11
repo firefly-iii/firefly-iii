@@ -49,10 +49,18 @@ final class PreferenceList implements BinderInterface
             }
 
             $list              = array_unique(explode(',', $value));
+            $list              = array_map(function (mixed $val) {
+                return strtolower((string) $val);
+            }, $list);
             Log::debug('List of preferences is', $list);
             $result            = new Collection();
             $hiddenPreferences = config('firefly.api_hidden_preference_keys');
+
+            /** @var string $item */
             foreach ($list as $item) {
+                if ('' === $item) {
+                    continue;
+                }
                 if (in_array($item, $hiddenPreferences, true) || array_any($hiddenPreferences, fn (string $arrayValue) => str_starts_with($item, $arrayValue))) {
                     continue;
                 }

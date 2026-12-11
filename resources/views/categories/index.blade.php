@@ -70,13 +70,26 @@
                         <tr>
                             <td>
                                 <template x-if="0 !== category.id">
-                                <a :href="'./categories/show/' + category.id" :title="category.name"
-                                   x-text="category.name"></a>
+                                    <span>
+                                        <a :href="'./categories/show/' + category.id" :title="category.name" x-text="category.name"></a>
+                                        <em data-column="name" :data-id="category.id" class="edit-button bi bi-pencil"></em>
+                                    </span>
                                 </template>
                                 <template x-if="0 === category.id">
                                 <a href="./categories/list/no-category" :title="category.name"
                                    x-text="category.name"></a>
                                 </template>
+                                <form class="row row-cols-lg-auto g-3 align-items-center edit-form d-none">
+                                    <div class="col-12">
+                                        <input type="text" :data-original-value="category.name" :value="category.name" class="form-control-sm form-control" :placeholder="i18next.t('form.name')">
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="btn-group btn-group-sm">
+                                            <button :data-id="category.id" data-column="name" type="button" class="submit-data-button btn btn-sm btn-success"><em class="bi bi-check"></em></button>
+                                            <button data-column="name" :data-id="category.id" type="button" class="close-edit-button btn btn-sm btn-danger"><em class="bi bi-x"></em></button>
+                                        </div>
+                                    </div>
+                                </form>
                             </td>
                             <td>
                                 <span x-text="category.last_activity"></span>
@@ -96,13 +109,13 @@
                     </template>
                     </tbody>
                         <template x-if="sortableTable.totalPages[tableId] > 1">
-                        <tfoot>
+                            <tfoot>
                             <tr>
                                 <th colspan="3">
                                     <x-elements.alpine.page-navigation />
                                 </th>
                             </tr>
-                        </tfoot>
+                            </tfoot>
                         </template>
                 </table>
 

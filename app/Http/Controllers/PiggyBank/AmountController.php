@@ -94,7 +94,7 @@ final class AmountController extends Controller
                 'left_to_save'    => $leftToSave,
                 'max_amount'      => $maxAmount,
             ];
-            $total         = bcadd($total, $leftOnAccount);
+            $total         = bcadd($total, -1 === bccomp($leftOnAccount, '0') ? '0' : $leftOnAccount);
         }
         $total      = (float) $total; // intentional float.
 

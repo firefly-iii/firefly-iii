@@ -92,6 +92,8 @@ final class Authenticate
             // @noinspection PhpUndefinedMethodInspection
             $this->auth->authenticate();
             if (!$this->auth->check()) {
+                Log::warning(sprintf('Could not authenticate user with guard "%s"', get_class($this->auth)));
+
                 throw new AuthenticationException('The user is not logged in but must be.', $guards);
             }
         }

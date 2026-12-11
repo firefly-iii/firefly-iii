@@ -338,6 +338,7 @@ final class AccountEnrichment implements EnrichmentInterface
         $set                 = AccountMeta::query()
             ->whereIn('name', [
                 'is_multi_currency',
+                'is_payment_processor',
                 'include_net_worth',
                 'currency_id',
                 'account_role',

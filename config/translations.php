@@ -40,6 +40,7 @@ return [
                 'rate',
                 'triggers',
                 'help_rate_form',
+                'name',
             ],
             'list'       => [
                 'drag_and_drop',
@@ -61,6 +62,18 @@ return [
                 'bad_type_destination',
             ],
             'firefly'    => [
+
+                // repeat frequencies:
+                'repeat_freq_yearly',
+                'repeat_freq_half-year',
+                'repeat_freq_quarterly',
+                'repeat_freq_monthly',
+                'repeat_freq_weekly',
+                'repeat_freq_daily',
+                'skips_over',
+                'bill_end_index_line_js',
+                'bill_extension_index_line_js',
+
                 'notification_test_executed_js',
                 'notification_test_failed_js',
                 'notification_channel_name_email',

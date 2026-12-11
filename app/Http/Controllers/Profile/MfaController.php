@@ -166,6 +166,7 @@ final class MfaController extends Controller
         Preferences::delete('temp-mfa-secret', true);
         Preferences::delete('temp-mfa-codes', true);
         $repository->setMFACode($user, null);
+        $repository->deleteMFATokens($user);
         Preferences::mark();
 
         session()->flash('success', (string) trans('firefly.pref_two_factor_auth_disabled'));

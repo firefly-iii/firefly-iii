@@ -36,6 +36,7 @@ use FireflyIII\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Override;
@@ -160,6 +161,14 @@ final class UserRepository implements UserRepositoryInterface
     {
         Log::debug(sprintf('Deleting invite #%d', $invite->id));
         $invite->delete();
+    }
+
+    public function deleteMFATokens(User $user): void
+    {
+        DB::table('2fa_tokens')
+            ->where('user_id', (int) $user->id)
+            ->delete()
+        ;
     }
 
     /**
@@ -454,10 +463,14 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     #[Override]
-    public function validateInviteCode(string $code): bool
+    public function validateInviteCode(string $code, ?string $email = null): bool
     {
         $now     = today(config('app.timezone'));
-        $invitee = InvitedUser::query()->where('invite_code', $code)->where('expires', '>', $now->format('Y-m-d H:i:s'))->where('redeemed', 0)->first();
+        $query   = InvitedUser::query()->where('invite_code', $code)->where('expires', '>', $now->format('Y-m-d H:i:s'))->where('redeemed', 0);
+        if (null !== $email) {
+            $query->where('email', $email);
+        }
+        $invitee = $query->first();
 
         return null !== $invitee;
     }

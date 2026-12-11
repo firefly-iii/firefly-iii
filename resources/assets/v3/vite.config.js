@@ -88,6 +88,7 @@ export default defineConfig(({ command }) => {
                     "js/pages/recurring/edit.js",
 
                     // subscriptions
+                    "js/pages/subscriptions/index.js",
 
                     // transaction currencies
 

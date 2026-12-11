@@ -56,8 +56,9 @@ final class AccountFormRequest extends FormRequest
         $data = [
             'name'                    => $this->convertString('name'),
             'active'                  => $this->boolean('active'),
+            'is_payment_processor'    => $this->boolean('is_payment_processor'),
             'account_type_name'       => $this->convertString('objectType'),
-            'currency_id'             => $this->convertInteger('currency_id'),
+            'currency_id'             => $this->convertIntegerPost('currency_id'),
             'virtual_balance'         => $this->convertString('virtual_balance'),
             'iban'                    => $this->convertIban('iban'),
             'BIC'                     => $this->convertString('BIC'),
@@ -87,7 +88,7 @@ final class AccountFormRequest extends FormRequest
         // that could have been selected.
         if ('liabilities' === $data['account_type_name']) {
             $data['account_type_name'] = null;
-            $data['account_type_id']   = $this->convertInteger('liability_type_id');
+            $data['account_type_id']   = $this->convertIntegerPost('liability_type_id');
             if ('' !== $data['opening_balance']) {
                 // opening balance is always positive for liabilities
                 $data['opening_balance'] = Steam::positive($data['opening_balance']);
@@ -116,6 +117,7 @@ final class AccountFormRequest extends FormRequest
             'account_number'                     => ['min:1', 'max:255', 'uniqueAccountNumberForUser', 'nullable'],
             'account_role'                       => 'in:'.$accountRoles,
             'active'                             => 'boolean',
+            'is_payment_processor'               => 'boolean',
             'cc_type'                            => 'in:'.$ccPaymentTypes,
             'amount_currency_id_opening_balance' => 'exists:transaction_currencies,id',
             'amount_currency_id_virtual_balance' => 'exists:transaction_currencies,id',

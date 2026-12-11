@@ -141,6 +141,7 @@ final class AccountTransformer extends AbstractTransformer
             'monthly_payment_date'            => $monthlyPaymentDate,
             'credit_card_type'                => $creditCardType,
             'account_number'                  => $account->meta['account_number'],
+            'is_payment_processor'            => 1 === (int) ($account->meta['is_payment_processor'] ?? 0),
             'iban'                            => '' === $account->iban ? null : $account->iban,
             'bic'                             => $account->meta['BIC'] ?? null,
             'opening_balance_date'            => $openingBalanceDate,

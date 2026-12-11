@@ -97,8 +97,9 @@ final class CreateController extends Controller
 
         // prefill some data
         $request->session()->flash('preFilled', [
-            'currency_id'       => $this->primaryCurrency->id,
-            'include_net_worth' => !$hasOldInput || (bool) $request->old('include_net_worth'),
+            'currency_id'          => $this->primaryCurrency->id,
+            'include_net_worth'    => !$hasOldInput || (bool) $request->old('include_net_worth'),
+            'is_payment_processor' => !$hasOldInput || (bool) $request->old('is_payment_processor'),
         ]);
         // issue #8321
         $showNetWorth        = true;
@@ -159,6 +160,7 @@ final class CreateController extends Controller
         // redirect to previous URL.
         $from      = $request->input('_from', '');
         $redirect  = redirect(route('index').$from);
+
         if (1 === (int) $request->input('create_another')) {
             $redirect = redirect(route('accounts.create', [$request->input('objectType')]).'?_from='.$from)->withInput();
         }

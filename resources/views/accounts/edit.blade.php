@@ -67,6 +67,9 @@
                         @endif
                         {!! ExpandedForm::textarea('notes', $preFilled['notes'],['helpText' => trans('firefly.field_supports_markdown')]) !!}
                         {!! ExpandedForm::checkbox('active', 1) !!}
+                        @if(in_array($account->accountType->type, ['Expense account','Revenue account'],true))
+                            {!! ExpandedForm::checkbox('is_payment_processor', 1) !!}
+                        @endif
                         {!! ExpandedForm::file('attachments[]', ['multiple' => 'multiple','helpText' => trans('firefly.upload_max_file_size', ['size' => $uploadSize ?? $filesize])]) !!}
                         {!! ExpandedForm::objectGroup() !!}
 

@@ -38,6 +38,7 @@ return [
     'amount_min'                  => 'Minimum amount',
     'amount_max'                  => 'Maximum amount',
     'match'                       => 'Matches on',
+    'is_payment_processor'        => 'Is a payment processor',
     'strict'                      => 'Strict mode',
     'repeat_freq'                 => 'Repeats',
     'object_group'                => 'Group',

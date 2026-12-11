@@ -49,7 +49,7 @@ final class CurrencyFormRequest extends FormRequest
             'name'           => $this->convertString('name'),
             'code'           => $this->convertString('code'),
             'symbol'         => $this->convertString('symbol'),
-            'decimal_places' => $this->convertInteger('decimal_places'),
+            'decimal_places' => $this->convertIntegerPost('decimal_places'),
             'enabled'        => $this->boolean('enabled'),
         ];
     }

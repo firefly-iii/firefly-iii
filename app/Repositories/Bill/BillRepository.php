@@ -205,14 +205,63 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     #[Override]
-    public function getBills(): Collection
+    public function getBills(array $sort = [], array $filter = [], ?bool $active = true): Collection
     {
-        return $this->user->bills()
-            ->orderBy('order', 'ASC')
-            ->orderBy('active', 'DESC')
-            ->orderBy('name', 'ASC')
-            ->get()
-        ;
+        $query   = $this->user->bills();
+
+        // add sort parameters
+        $allowed = config('firefly.allowed_db_sort_parameters.Bill', []);
+        $sorted  = 0;
+        if (0 === count($sort)) {
+            $query->orderBy('order', 'ASC')->orderBy('active', 'DESC')->orderBy('name', 'ASC');
+        }
+        if (0 !== count($sort)) {
+            foreach ($sort as $param) {
+                // basic sort:
+                if (in_array($param[0], $allowed, true)) {
+                    $query->orderBy($param[0], $param[1]);
+                    ++$sorted;
+                }
+            }
+        }
+
+        // add filter parameters.
+        $allowed = config('firefly.allowed_filter_parameters.Bill', []);
+        if (0 !== count($filter)) {
+            foreach ($filter as $field => $search) {
+                if ('object_group_id' === $field) {
+                    $query->leftJoin('object_groupables', function (JoinClause $join): void {
+                        $join->on('bills.id', '=', 'object_groupables.object_groupable_id');
+                        $join->on('object_groupables.object_groupable_type', '=', DB::raw("'FireflyIII\\\\Models\\\\Bill'"));
+                    });
+                    $search = (int) $search;
+                    if (0 !== $search) {
+                        $query->where('object_groupables.object_group_id', $search);
+                    }
+                    if (0 === $search) {
+                        $query->whereNull('object_groupables.object_group_id');
+                    }
+
+                    continue;
+                }
+
+                if (in_array($field, $allowed, true)) {
+                    if ('' !== (string) $search) {
+                        $query->whereLike($field, sprintf('%%%s%%', $search));
+                    }
+                }
+            }
+        }
+
+        if (false === $active) {
+            $query->where('active', false);
+        }
+        if (true === $active) {
+            $query->where('active', true);
+        }
+        // sort params:
+
+        return $query->get();
     }
 
     #[Override]

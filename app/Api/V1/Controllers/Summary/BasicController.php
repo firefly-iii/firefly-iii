@@ -105,9 +105,9 @@ final class BasicController extends Controller
         $billData                                           = $this->getSubscriptionInformation($start, $end);
         $spentData                                          = $this->getLeftToSpendInfo($start, $end);
         $netWorthData                                       = $this->getNetWorthInfo($end);
-        //        $balanceData  = [];
-        //        $billData     = [];
-        //        $spentData    = [];
+        //        $balanceData = [];
+        //        $billData    = [];
+        //                $spentData    = [];
         //        $netWorthData = [];
         $total                                              = array_merge($balanceData, $billData, $spentData, $netWorthData);
 
@@ -330,12 +330,9 @@ final class BasicController extends Controller
         $range      = Navigation::getViewRange(true);
         $abStart    = Navigation::startOfPeriod($start, $range);
         $abEnd      = Navigation::endOfPeriod($abStart, $range);
-        $budgets    = $this->budgetRepository->getActiveBudgets();
-        $spent      = $this->opsRepository->sumExpenses($abStart, $abEnd, null, $budgets, null, true);
         $days       = (int) $today->diffInDays($end, true) + 1;
         $currencies = [];
         $converter  = new ExchangeRateConverter();
-
         $limits     = $this->blRepository->getAllBudgetLimits($abStart, $abEnd);
 
         /** @var BudgetLimit $limit */
@@ -343,6 +340,25 @@ final class BasicController extends Controller
             $currencyId                            = (int) $limit->transaction_currency_id;
             $currencies[$currencyId] ??= $this->currencyRepos->find($currencyId);
             $amount                                = (string) $limit->amount;
+            $spent                                 = $this->opsRepository->sumExpenses(
+                $limit->start_date,
+                $limit->end_date,
+                null,
+                new Collection([$limit->budget]),
+                $currencies[$currencyId],
+                true
+            );
+            $spentInCurrency                       = $spent[$currencyId]['sum'] ?? '0';
+            Log::debug(sprintf(
+                'Processing budget limit #%d (budget "%s") from %s to %s, with amount %s %s and spent %s',
+                $limit->id,
+                $limit->budget->name,
+                $limit->start_date->format('Y-m-d'),
+                $limit->end_date->format('Y-m-d'),
+                $currencies[$currencyId]->code,
+                $amount,
+                $spentInCurrency
+            ));
             if ($this->convertToPrimary) {
                 $currencyId = $this->primaryCurrency->id;
                 $currencies[$currencyId] ??= $this->currencyRepos->find($currencyId);
@@ -361,6 +377,7 @@ final class BasicController extends Controller
                 'sub_title'               => Amount::formatFlat($currencies[$currencyId]->symbol, $currencies[$currencyId]->decimal_places, '0', false),
             ];
             $return[$currencyId]['monetary_value'] = bcadd($return[$currencyId]['monetary_value'], $amount);
+            $return[$currencyId]['monetary_value'] = bcadd($return[$currencyId]['monetary_value'], $spentInCurrency);
             $return[$currencyId]['value_parsed']   = Amount::formatFlat(
                 $currencies[$currencyId]->symbol,
                 $currencies[$currencyId]->decimal_places,
@@ -374,38 +391,7 @@ final class BasicController extends Controller
                 false
             );
         }
-
-        foreach ($spent as $row) {
-            // either an amount was budgeted or 0 is available.
-            $currencyId          = (int) $row['currency_id'];
-            $amount              = (string) ($return[$currencyId]['monetary_value'] ?? '0');
-            if (0 === bccomp($amount, '0')) {
-                // #9858 skip over currencies with no available budget.
-                continue;
-            }
-            $spentInCurrency     = $row['sum'];
-            $leftToSpend         = bcadd($amount, (string) $spentInCurrency);
-            $perDay              = '0';
-            if (0 !== $days && bccomp($leftToSpend, '0') > -1) {
-                $perDay = bcdiv($leftToSpend, (string) $days);
-            }
-
-            Log::debug(sprintf('Spent %s %s', $row['currency_code'], $row['sum']));
-
-            $return[$currencyId] = [
-                'key'                     => sprintf('left-to-spend-in-%s', $row['currency_code']),
-                'title'                   => trans('firefly.box_left_to_spend_in_currency', ['currency' => $row['currency_symbol']]),
-                'no_available_budgets'    => false,
-                'monetary_value'          => $leftToSpend,
-                'currency_id'             => (string) $row['currency_id'],
-                'currency_code'           => $row['currency_code'],
-                'currency_symbol'         => $row['currency_symbol'],
-                'currency_decimal_places' => $row['currency_decimal_places'],
-                'value_parsed'            => Amount::formatFlat($row['currency_symbol'], $row['currency_decimal_places'], $leftToSpend, false),
-                'sub_title'               => Amount::formatFlat($row['currency_symbol'], $row['currency_decimal_places'], $perDay, false),
-            ];
-        }
-        unset($leftToSpend);
+        unset($spentInCurrency);
         // in this case we DO use the original start and end date.
         if (0 === count($return)) {
             $days  = (int) $start->diffInDays($end, true) + 1;
@@ -435,28 +421,6 @@ final class BasicController extends Controller
                     'sub_title'               => Amount::formatFlat($row['currency_symbol'], $row['currency_decimal_places'], $perDay, false),
                 ];
             }
-
-            //            $amount = '0';
-            //            // $days
-            //            // fill in by money spent, just count it.
-            //            $currency              = $this->primaryCurrency;
-            //            $return[$currency->id] = [
-            //                'key'                     => sprintf('left-to-spend-in-%s', $currency->code),
-            //                'title'                   => trans('firefly.box_left_to_spend_in_currency', ['currency' => $currency->symbol]),
-            //                'monetary_value'          => '0',
-            //                'no_available_budgets'    => true,
-            //                'currency_id'             => (string) $currency->id,
-            //                'currency_code'           => $currency->code,
-            //                'currency_symbol'         => $currency->symbol,
-            //                'currency_decimal_places' => $currency->decimal_places,
-            //                'value_parsed'            => Amount::formatFlat($currency->symbol, $currency->decimal_places, '0', false),
-            //                'sub_title'               => Amount::formatFlat(
-            //                    $currency->symbol,
-            //                    $currency->decimal_places,
-            //                    '0',
-            //                    false
-            //                ),
-            //            ];
         }
 
         return array_values($return);
