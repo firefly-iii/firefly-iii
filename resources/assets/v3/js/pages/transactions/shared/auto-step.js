@@ -26,176 +26,37 @@ import i18next from "i18next";
 
 export function autoStep() {
     // check if custom field "links" is enabled and if so, load the link types and save them in formData.
-    if (
-        null ===
-            this
-                .formStates
-                .loadingLinks &&
-        Object.hasOwn(
-            this
-                .formBehaviour
-                .customFields,
-            "links",
-        ) &&
-        true ===
-            this
-                .formBehaviour
-                .customFields
-                .links
-    ) {
+    if (null === this.formStates.loadingLinks && Object.hasOwn(this.formBehaviour.customFields, "links") && true === this.formBehaviour.customFields.links) {
         this.formStates.loadingLinks = true;
-        loadLinkTypes().then(
-            (
-                data,
-            ) => {
-                // console.log("done loadLinkTypes()");
-                for (
-                    let i = 0;
-                    i <
-                    data.length;
-                    i++
-                ) {
-                    if (
-                        Object.hasOwn(
-                            data,
-                            i,
-                        )
-                    ) {
-                        let current =
-                            data[
-                                i
-                            ];
-                        console.log(
-                            "loaded link type",
-                            current,
-                        );
-                        current.id =
-                            parseInt(
-                                current.id,
-                            );
-                        current.name_translated =
-                            false ===
-                            current.editable
-                                ? i18next.t(
-                                      "firefly." +
-                                          current.name +
-                                          "_name",
-                                  )
-                                : current.name;
-                        current.inward_translation =
-                            false ===
-                            current.editable
-                                ? i18next.t(
-                                      "firefly." +
-                                          current.inward,
-                                  )
-                                : current.inward;
-                        current.outward_translation =
-                            false ===
-                            current.editable
-                                ? i18next.t(
-                                      "firefly." +
-                                          current.outward,
-                                  )
-                                : current.outward;
-                        this.formData.linkTypes.push(
-                            current,
-                        );
-                    }
+        loadLinkTypes().then((data) => {
+            // console.log("done loadLinkTypes()");
+            for (let i = 0; i < data.length; i++) {
+                if (Object.hasOwn(data, i)) {
+                    let current = data[i];
+                    console.log("loaded link type", current);
+                    current.id = parseInt(current.id);
+                    current.name_translated = false === current.editable ? i18next.t("firefly." + current.name + "_name") : current.name;
+                    current.inward_translation = false === current.editable ? i18next.t("firefly." + current.inward) : current.inward;
+                    current.outward_translation = false === current.editable ? i18next.t("firefly." + current.outward) : current.outward;
+                    this.formData.linkTypes.push(current);
                 }
-                this.formStates.loadingLinks = false;
-                this.autoStep(); // yes, recurring.
-            },
-        );
+            }
+            this.formStates.loadingLinks = false;
+            this.autoStep(); // yes, recurring.
+        });
     }
-    if (
-        Object.hasOwn(
-            this
-                .formBehaviour
-                .customFields,
-            "links",
-        ) &&
-        false ===
-            this
-                .formBehaviour
-                .customFields
-                .links
-    ) {
+    if (Object.hasOwn(this.formBehaviour.customFields, "links") && false === this.formBehaviour.customFields.links) {
         this.formStates.storedLinks = true;
         this.formStates.loadingLinks = false;
     }
     // check if the transaction is loaded and also the transaction links AND the field is enabled, then load the autocomplete for links.
-    if (
-        false ===
-            this
-                .formStates
-                .loadingTransaction &&
-        false ===
-            this
-                .formStates
-                .loadingLinks &&
-        Object.hasOwn(
-            this
-                .formBehaviour
-                .customFields,
-            "links",
-        ) &&
-        true ===
-            this
-                .formBehaviour
-                .customFields
-                .links
-    ) {
-        for (
-            let i = 0;
-            i <
-            this
-                .entries
-                .length;
-            i++
-        ) {
-            if (
-                Object.hasOwn(
-                    this
-                        .entries,
-                    i,
-                )
-            ) {
-                this.createLinkAutocomplete(
-                    "links_modal_search_" +
-                        i,
-                    "api/v1/autocomplete/transactions-with-meta",
-                );
-                if (
-                    0 !==
-                        parseInt(
-                            this
-                                .entries[
-                                i
-                            ]
-                                .transaction_journal_id,
-                        ) &&
-                    !isNaN(
-                        parseInt(
-                            this
-                                .entries[
-                                i
-                            ]
-                                .transaction_journal_id,
-                        ),
-                    )
-                ) {
+    if (false === this.formStates.loadingTransaction && false === this.formStates.loadingLinks && Object.hasOwn(this.formBehaviour.customFields, "links") && true === this.formBehaviour.customFields.links) {
+        for (let i = 0; i < this.entries.length; i++) {
+            if (Object.hasOwn(this.entries, i)) {
+                this.createLinkAutocomplete("links_modal_search_" + i, "api/v1/autocomplete/transactions-with-meta");
+                if (0 !== parseInt(this.entries[i].transaction_journal_id) && !isNaN(parseInt(this.entries[i].transaction_journal_id))) {
                     // load the links for this transaction journal.
-                    this.loadTransactionLinks(
-                        i,
-                        parseInt(
-                            this
-                                .entries[
-                                i
-                            ]
-                                .transaction_journal_id,
-                        ),
-                    );
+                    this.loadTransactionLinks(i, parseInt(this.entries[i].transaction_journal_id));
                 }
             }
         }

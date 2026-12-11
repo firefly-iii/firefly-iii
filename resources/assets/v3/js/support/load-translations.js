@@ -25,84 +25,39 @@ import LocalStorageBackend from "i18next-localstorage-backend";
 
 let loaded = false;
 
-function loadTranslations(
-    language,
-    locale,
-) {
-    if (
-        false ===
-        loaded
-    ) {
+function loadTranslations(language, locale) {
+    if (false === loaded) {
         // console.log('Will load languages', language, locale);
         let devMode = false;
         loaded = true;
-        const expireTime =
-            devMode
-                ? 1
-                : 7 *
-                  24 *
-                  60 *
-                  60 *
-                  1000;
-        let unique =
-            [
-                ...new Set(
-                    [
-                        language,
-                        locale,
-                        "en-US",
-                    ],
-                ),
-            ];
+        const expireTime = devMode ? 1 : 7 * 24 * 60 * 60 * 1000;
+        let unique = [...new Set([language, locale, "en-US"])];
         // console.log('Set of languages', unique);
-        let options =
-            {
-                supportedLngs:
-                    unique,
-                load: "all",
-                preload:
-                    unique,
-                fallbackLng:
-                    [
-                        "en-US",
-                    ],
-                lng: language,
-                debug: devMode,
-                backend:
+        let options = {
+            supportedLngs: unique,
+            load: "all",
+            preload: unique,
+            fallbackLng: ["en-US"],
+            lng: language,
+            debug: devMode,
+            backend: {
+                backends: [LocalStorageBackend, HttpBackend],
+                backendOptions: [
                     {
-                        backends:
-                            [
-                                LocalStorageBackend,
-                                HttpBackend,
-                            ],
-                        backendOptions:
-                            [
-                                {
-                                    expirationTime:
-                                        expireTime,
-                                    loadPath:
-                                        "./v3/i18n/{{lng}}.json",
-                                },
-                                {
-                                    loadPath:
-                                        "./v3/i18n/{{lng}}.json",
-                                },
-                            ],
+                        expirationTime: expireTime,
+                        loadPath: "./v3/i18n/{{lng}}.json",
                     },
-            };
+                    {
+                        loadPath: "./v3/i18n/{{lng}}.json",
+                    },
+                ],
+            },
+        };
         // console.log(options);
 
-        return i18next
-            .use(
-                ChainedBackend,
-            )
-            .init(
-                options,
-            );
+        return i18next.use(ChainedBackend).init(options);
     }
-    return Promise.resolve(
-        null,
-    );
+    return Promise.resolve(null);
 }
 
 export { loadTranslations };

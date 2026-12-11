@@ -19,15 +19,11 @@
  */
 
 @use "bootstrap-icons/font/bootstrap-icons.css";
-@use "@fontsource/roboto/400.css"
-    as
-    roboto400;
+@use "@fontsource/roboto/400.css" as roboto400;
 
 $color-mode-type: data;
 $link-decoration: none;
-$font-family-sans-serif:
-    "Roboto",
-    sans-serif;
+$font-family-sans-serif: "Roboto", sans-serif;
 $font-size-base: 0.9rem;
 
 // colors are for light mode.
@@ -44,105 +40,72 @@ $primary: #1e6581; // original
 //$success: #000;
 
 @use "admin-lte/src/scss/adminlte-colors";
-@use "admin-lte/src/scss/adminlte"
-    with (
-    $color-mode-type:
-        $color-mode-type,
-    $link-decoration:
-        $link-decoration,
-    $font-family-sans-serif:
-        $font-family-sans-serif,
+@use "admin-lte/src/scss/adminlte" with (
+    $color-mode-type: $color-mode-type,
+    $link-decoration: $link-decoration,
+    $font-family-sans-serif: $font-family-sans-serif,
     //$danger: $danger,
-    $primary:
-        $primary,
+    $primary: $primary,
     //$success: $success,
-    $font-size-base:
-        $font-size-base
+    $font-size-base: $font-size-base
 );
 @import "shepherd.js/dist/css/shepherd.css";
 
 // btn-outline-secondary
-html[data-bs-theme="dark"]
-    .btn-outline-secondary {
-    color: rgb(
-        222,
-        226,
-        230
-    );
+html[data-bs-theme="dark"] .btn-outline-secondary {
+    color: rgb(222, 226, 230);
 }
 
 // for sortable tables
-table.sortable
-    thead
-    th[data-sort-column]
-    span {
+table.sortable thead th[data-sort-column] span {
     cursor: pointer;
 }
 .search-button {
     cursor: pointer;
 }
 // only show edit button on hover.
-td
-    .edit-button {
+td .edit-button {
     visibility: hidden;
 }
-td:hover
-    .edit-button {
+td:hover .edit-button {
     visibility: visible;
     cursor: pointer;
 }
-table.sortable
-    th[data-sort-column].sortable_sorted_asc:not(
-        th.is-searching
-    ):before {
+table.sortable th[data-sort-column].sortable_sorted_asc:not(th.is-searching):before {
     content: "\25B4 ";
 }
-table.sortable
-    th[data-sort-column].sortable_sorted_desc:not(
-        th.is-searching
-    ):before {
+table.sortable th[data-sort-column].sortable_sorted_desc:not(th.is-searching):before {
     content: "\25BE ";
 }
 
-html[data-bs-theme="dark"]
-    .btn-outline-success {
-    color: rgb(
-        31
-            160
-            98
-    ) !important;
+html[data-bs-theme="dark"] .btn-outline-success {
+    color: rgb(31 160 98) !important;
     //color: red;
 }
 
 // for light mode, different money colors are used.
-html[data-bs-theme="light"]
-    .money-negative {
+html[data-bs-theme="light"] .money-negative {
     color: #993b1e !important;
 }
 
-html[data-bs-theme="light"]
-    .money-positive {
+html[data-bs-theme="light"] .money-positive {
     color: #356114 !important;
 }
 
-html[data-bs-theme="light"]
-    .money-transfer {
+html[data-bs-theme="light"] .money-transfer {
     color: #065e6f !important;
 }
 
 // for dark mode, different money colors are used.
-html[data-bs-theme="dark"]
-    .money-negative {
+html[data-bs-theme="dark"] .money-negative {
     color: #e69f89 !important;
 }
 
-html[data-bs-theme="dark"]
-    .money-positive {
+html[data-bs-theme="dark"] .money-positive {
     color: #6bc427 !important;
 }
 
-html[data-bs-theme="dark"]
-    .money-transfer {
+html[data-bs-theme="dark"] .money-transfer {
     color: #0bc1e5 !important;
 }
 
@@ -165,77 +128,52 @@ html[data-bs-theme="dark"]
 .general-chart-error {
     min-height: 250px;
     text-align: center;
-    background-size: 32px
-        32px;
+    background-size: 32px 32px;
     background-image: url("/images/warning-sign.png");
     background-repeat: no-repeat;
-    background-position: center
-        center;
+    background-position: center center;
 }
 
 .empty-chart-error {
     min-height: 250px;
     text-align: center;
-    background-size: 32px
-        32px;
+    background-size: 32px 32px;
     background-image: url("/images/empty.png");
     background-repeat: no-repeat;
-    background-position: center
-        center;
+    background-position: center center;
 }
 
 // center navigation icons when collapsed
-.sidebar-collapse
-    #navigation
-    .nav-link {
+.sidebar-collapse #navigation .nav-link {
     display: flex;
     justify-content: center;
     align-items: center;
     padding-left: 0;
     padding-right: 0;
 }
-.sidebar-collapse
-    #navigation
-    .nav-icon,
-.sidebar-mini
-    #navigation
-    .nav-icon {
+.sidebar-collapse #navigation .nav-icon,
+.sidebar-mini #navigation .nav-icon {
     margin: 0 !important;
-    padding: 4px
-        0;
+    padding: 4px 0;
 }
 
-.sidebar-collapse
-    #navigation
-    .nav-link
-    p,
-.sidebar-mini.sidebar-collapse
-    #navigation
-    .nav-link
-    p {
+.sidebar-collapse #navigation .nav-link p,
+.sidebar-mini.sidebar-collapse #navigation .nav-link p {
     display: none !important;
 }
 
 // hide search.
-body.sidebar-collapse
-    .search-xl {
+body.sidebar-collapse .search-xl {
     display: none;
 }
 
-body.sidebar-collapse
-    .search-xs {
+body.sidebar-collapse .search-xs {
     display: block !important;
 }
 
 // show search
 
-ul.nav:nth-child(
-        1
-    )
-    > li:nth-child(
-        2
-    )
-    .piggy-handle {
+ul.nav:nth-child(1) > li:nth-child(2) .piggy-handle {
     cursor: move;
 }
 
@@ -254,8 +192,7 @@ ul.nav:nth-child(
     touch-action: none;
 }
 
-body.waiting
-    * {
+body.waiting * {
     cursor: progress;
 }
 
@@ -265,21 +202,15 @@ body.waiting
 
 /* some borders and lines */
 .top-light-border {
-    border-top: 1px
-        #aaa
-        solid;
+    border-top: 1px #aaa solid;
 }
 
 .top-dark-border {
-    border-top: 1px
-        #777
-        solid;
+    border-top: 1px #777 solid;
 }
 
 .bottom-light-border {
-    border-bottom: 1px
-        #aaa
-        solid;
+    border-bottom: 1px #aaa solid;
 }
 
 /** new classes because of CSP */
@@ -300,8 +231,7 @@ body.waiting
 
 .center-chart {
     width: 100%;
-    margin: 0
-        auto;
+    margin: 0 auto;
 }
 
 .map-size {
@@ -310,30 +240,24 @@ body.waiting
 }
 
 /* some info for tables */
-td.quarter
-    th.quarter {
+td.quarter th.quarter {
     width: 25%;
 }
 
-td.forty
-    th.forty {
+td.forty th.forty {
     width: 40%;
 }
 
-td.thirty
-    th.thirty {
+td.thirty th.thirty {
     width: 30%;
 }
 
 /* markdown stuff*/
-.markdown
-    blockquote
-    p {
+.markdown blockquote p {
     font-size: 14px;
 }
 
-.markdown
-    h1 {
+.markdown h1 {
     font-size: 24px;
 }
 
@@ -747,12 +671,8 @@ td.thirty
     visibility: hidden;
     opacity: 0;
     transition:
-        visibility
-            0s
-            1s,
-        opacity
-            1s
-            linear;
+        visibility 0s 1s,
+        opacity 1s linear;
 }
 
 // @import "admin-lte/dist/css/adminlte.min.css";

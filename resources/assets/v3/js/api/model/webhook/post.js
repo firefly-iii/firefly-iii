@@ -21,27 +21,12 @@
 import { api } from "../../../boot/axios";
 
 export default class Post {
-    triggerTransaction(
-        webhook,
-        transaction,
-    ) {
-        return api.post(
-            "./api/v1/webhooks/" +
-                webhook +
-                "/trigger-transaction/" +
-                transaction,
-            {},
-        );
+    triggerTransaction(webhook, transaction) {
+        return api.post("./api/v1/webhooks/" + webhook + "/trigger-transaction/" + transaction, {});
     }
 
-    post(
-        submission,
-    ) {
-        let url =
-            "/api/v1/webhooks/";
-        return api.post(
-            url,
-            submission,
-        );
+    post(submission) {
+        let url = "/api/v1/webhooks/";
+        return api.post(url, submission);
     }
 }

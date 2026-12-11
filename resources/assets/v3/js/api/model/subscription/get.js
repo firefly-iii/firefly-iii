@@ -26,50 +26,27 @@ export default class Get {
      * @param params
      * @returns {Promise<AxiosResponse<any>>}
      */
-    list(
-        params,
-    ) {
-        return api.get(
-            "/api/v1/subscriptions",
-            {
-                params: params,
-            },
-        );
+    list(params) {
+        return api.get("/api/v1/subscriptions", {
+            params: params,
+        });
     }
-    attachments(
-        id,
-    ) {
-        return api.get(
-            `/api/v1/subscriptions/${id}/attachments`,
-        );
+    attachments(id) {
+        return api.get(`/api/v1/subscriptions/${id}/attachments`);
     }
-    rules(
-        id,
-    ) {
-        return api.get(
-            `/api/v1/subscriptions/${id}/rules`,
-        );
+    rules(id) {
+        return api.get(`/api/v1/subscriptions/${id}/rules`);
     }
 
-    paid(
-        params,
-    ) {
-        return api.get(
-            "/api/v1/subscriptions/sum/paid",
-            {
-                params: params,
-            },
-        );
+    paid(params) {
+        return api.get("/api/v1/subscriptions/sum/paid", {
+            params: params,
+        });
     }
 
-    unpaid(
-        params,
-    ) {
-        return api.get(
-            "/api/v1/subscriptions/sum/unpaid",
-            {
-                params: params,
-            },
-        );
+    unpaid(params) {
+        return api.get("/api/v1/subscriptions/sum/unpaid", {
+            params: params,
+        });
     }
 }

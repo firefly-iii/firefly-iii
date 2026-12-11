@@ -18,19 +18,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export default function (
-    htmlElementNode,
-    tagName,
-) {
-    while (
-        htmlElementNode
-    ) {
-        htmlElementNode =
-            htmlElementNode.parentNode;
-        if (
-            tagName ===
-            htmlElementNode.tagName.toLowerCase()
-        ) {
+export default function (htmlElementNode, tagName) {
+    while (htmlElementNode) {
+        htmlElementNode = htmlElementNode.parentNode;
+        if (tagName === htmlElementNode.tagName.toLowerCase()) {
             return htmlElementNode;
         }
     }
