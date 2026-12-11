@@ -80,7 +80,6 @@ final class IndexController extends Controller
     {
         $subTitle     = (string) trans(sprintf('firefly.%s_accounts', $objectType));
         $subTitleIcon = config(sprintf('firefly.subIconsByIdentifier.%s', $objectType));
-
         return view('accounts.index', [
             'objectType'   => $objectType,
             'subTitleIcon' => $subTitleIcon,

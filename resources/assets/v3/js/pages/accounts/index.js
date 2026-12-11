@@ -46,6 +46,7 @@ let index = function () {
         sums: {},
         debts: {},
         differences: {},
+        count: 0,
 
         // grouped objects per object group.
         groupedObjects: {},
@@ -77,6 +78,7 @@ let index = function () {
         sortableTable: null,
 
         init() {
+
             // prepare some variables.
             const address = window.location.href.split("?")[0].split("/");
             this.objectType = address[address.length - 1].substring(0, 15);
@@ -91,6 +93,17 @@ let index = function () {
             this.anonymous = window.store.get("anonymous");
             this.pageNavUrl = "./accounts/" + this.objectType;
             this.active = "inactive-accounts" !== address[address.length - 2];
+
+            // basic count for empty page thing.
+            new Get()
+                .list({
+                    type: this.objectType,
+                    limit: 1,
+                    page: 1,
+                })
+                .then((response) => {
+                    this.count = response.data.data.length;
+                });
 
             this.initFromLocalStorage();
             this.initFromQueryParams();

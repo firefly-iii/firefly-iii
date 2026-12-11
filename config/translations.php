@@ -62,7 +62,6 @@ return [
                 'bad_type_destination',
             ],
             'firefly'    => [
-
                 'no_subscriptions_title_default',
                 'no_subscriptions_intro_default',
                 'no_subscriptions_imperative_default',
