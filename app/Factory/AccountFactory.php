@@ -51,8 +51,8 @@ final class AccountFactory
     use LocationServiceTrait;
 
     protected AccountRepositoryInterface $accountRepository;
-    protected array $validAssetFields;
-    protected array $validCCFields;
+    private array $validAssetFields;
+    private array $validCCFields;
     protected array $validFields;
     private array $canHaveOpeningBalance;
     private array $canHaveVirtual;
