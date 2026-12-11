@@ -52,7 +52,7 @@ final class RemoteUserGuard implements Guard
         Log::debug(sprintf('Created RemoteUserGuard for %s "%s"', app()->get('request')?->getMethod(), app()->get('request')?->getRequestUri()));
     }
 
-    public function hashPasswordForCookie(string $passwordHash): string
+    public function hashPasswordForCookie(?string $passwordHash): string
     {
         return hash_hmac(
             'sha256',
