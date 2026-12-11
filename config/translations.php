@@ -62,10 +62,13 @@ return [
                 'bad_type_destination',
             ],
             'firefly'    => [
+                // empty page block
                 'no_subscriptions_title_default',
                 'no_subscriptions_intro_default',
                 'no_subscriptions_imperative_default',
                 'no_subscriptions_create_default',
+
+
 
                 // repeat frequencies:
                 'repeat_freq_yearly',

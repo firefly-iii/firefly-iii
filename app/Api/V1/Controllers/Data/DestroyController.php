@@ -103,6 +103,7 @@ final class DestroyController extends Controller
             AccountTypeEnum::LOAN->value,
             AccountTypeEnum::MORTGAGE->value,
             AccountTypeEnum::RECONCILIATION->value,
+            AccountTypeEnum::REVENUE->value,
         ];
         $liabilities     = [AccountTypeEnum::DEBT->value, AccountTypeEnum::LOAN->value, AccountTypeEnum::MORTGAGE->value, AccountTypeEnum::CREDITCARD->value];
         $transactions    = [
