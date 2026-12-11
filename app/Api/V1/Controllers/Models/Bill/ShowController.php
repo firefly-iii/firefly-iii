@@ -82,7 +82,7 @@ final class ShowController extends Controller
         $manager     = $this->getManager();
 
         $this->repository->correctOrder();
-        $collection  = $this->repository->getBills(sort: $sort, filter: $filter);
+        $collection  = $this->repository->getBills(sort: $sort, filter: $filter, active: null);
         $count       = $collection->count();
         $dbFields    = $this->isAllDatabaseSort($sort, 'Bill');
         $bills       = $collection;
