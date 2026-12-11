@@ -31,6 +31,7 @@ return [
                 'month_and_day_fns',
                 'does_not_exist', // on purpose
                 'date_time_fns_short',
+                'month_fns',
             ],
             'form'       => [
                 'title',

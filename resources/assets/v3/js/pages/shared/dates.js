@@ -117,7 +117,15 @@ export default () => ({
             lng: locale,
         });
         let element = document.getElementsByClassName("daterange-holder")[0];
-        element.textContent = formatDate(this.range.start, formatString) + " - " + formatDate(this.range.end, formatString);
+
+        // is start to end a full month? If so, use the month format.
+        let isFullMonth = 1 === this.range.start.getDate() && this.range.end.getDate() === new Date(this.range.end.getFullYear(), this.range.end.getMonth() + 1, 0).getDate();
+        let title = formatDate(this.range.start, formatString) + " - " + formatDate(this.range.end, formatString);
+        if(isFullMonth) {
+            title = formatDate(this.range.start, i18next.t("config.month_fns", { lng: locale, }));
+        }
+
+        element.textContent = title;
         element.setAttribute("data-start", formatDate(this.range.start, this.preferredFormat, "en-US"));
         element.setAttribute("data-end", formatDate(this.range.end, this.preferredFormat, "en-US"));
 
