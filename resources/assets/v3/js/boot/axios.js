@@ -29,10 +29,19 @@ import axios from "axios";
 
 // for use inside Vue files (Options API) through this.$axios and this.$api
 
-const url = "./";
-const api = axios.create({ baseURL: url, withCredentials: true });
+const url =
+    "./";
+const api =
+    axios.create(
+        {
+            baseURL:
+                url,
+            withCredentials: true,
+        },
+    );
 
 axios.defaults.withCredentials = true;
-axios.defaults.baseURL = url;
+axios.defaults.baseURL =
+    url;
 
 export { api };

@@ -20,70 +20,150 @@
 
 import Get from "../api/preferences/index.js";
 
-export function getVariables(preferences) {
+export function getVariables(
+    preferences,
+) {
     //console.log('Now in getVariables', preferences);
-    let chain = Promise.resolve();
-    let collectable = [];
-    let result = {};
-    const validCache = window.store.get("cacheValid");
+    let chain =
+        Promise.resolve();
+    let collectable =
+        [];
+    let result =
+        {};
+    const validCache =
+        window.store.get(
+            "cacheValid",
+        );
     // let fromStore;
 
     // first, check cache if elements are present.
-    for (let i = 0; i < preferences.length; i++) {
-        let name = preferences[i];
+    for (
+        let i = 0;
+        i <
+        preferences.length;
+        i++
+    ) {
+        let name =
+            preferences[
+                i
+            ];
         // console.log('Now checking ' + name);
         // currently unused, window.X can be used by the blade template
         // to make things available quicker than if the store has to grab it through the API.
         // then again, it's not that slow.
-        if (validCache && Object.hasOwn(window, name)) {
+        if (
+            validCache &&
+            Object.hasOwn(
+                window,
+                name,
+            )
+        ) {
             // console.log('Returning "' + name + '" from window: ' + window[name]);
 
-            chain = chain.then(() => {
-                result[name] = window[name];
-                // console.log('Result is now (a) ', result);
-                return Promise.resolve(result);
-            });
+            chain =
+                chain.then(
+                    () => {
+                        result[
+                            name
+                        ] =
+                            window[
+                                name
+                            ];
+                        // console.log('Result is now (a) ', result);
+                        return Promise.resolve(
+                            result,
+                        );
+                    },
+                );
 
             //result[name] = window[name];
             continue;
         }
         // load from store2, if it's present.
-        const fromStore = window.store.get(name);
-        if (validCache && fromStore !== undefined) {
+        const fromStore =
+            window.store.get(
+                name,
+            );
+        if (
+            validCache &&
+            fromStore !==
+                undefined
+        ) {
             // console.log('Returning "' + name + '" from store: ' + fromStore);
 
-            chain = chain.then(() => {
-                result[name] = fromStore;
-                // console.log('Result is now (b) ', result);
-                return Promise.resolve(result);
-            });
+            chain =
+                chain.then(
+                    () => {
+                        result[
+                            name
+                        ] =
+                            fromStore;
+                        // console.log('Result is now (b) ', result);
+                        return Promise.resolve(
+                            result,
+                        );
+                    },
+                );
 
             // result[name] = fromStore;
             continue;
         }
         // console.log('Do not have ' + name + ', must be fresh.');
-        collectable.push(name);
+        collectable.push(
+            name,
+        );
     }
-    if (collectable.length > 0) {
-        let getter = new Get();
+    if (
+        collectable.length >
+        0
+    ) {
+        let getter =
+            new Get();
         // console.log('Have something to collect');
-        chain = chain.then(() => {
-            let names = collectable.join(",");
-            //console.log('Will collect', names);
-            return getter
-                .getList(names)
-                .then((response) => {
-                    let parsed = parseResponses(response);
-                    // console.log('Returning "' + names + '" from server: ', parsed);
-                    // add to object:
-                    result = Object.assign(result, parsed);
+        chain =
+            chain.then(
+                () => {
+                    let names =
+                        collectable.join(
+                            ",",
+                        );
+                    //console.log('Will collect', names);
+                    return getter
+                        .getList(
+                            names,
+                        )
+                        .then(
+                            (
+                                response,
+                            ) => {
+                                let parsed =
+                                    parseResponses(
+                                        response,
+                                    );
+                                // console.log('Returning "' + names + '" from server: ', parsed);
+                                // add to object:
+                                result =
+                                    Object.assign(
+                                        result,
+                                        parsed,
+                                    );
 
-                    return Promise.resolve(result);
-                })
-                .catch((error) => {
-                    console.error(error);
-                });
-        });
+                                return Promise.resolve(
+                                    result,
+                                );
+                            },
+                        )
+                        .catch(
+                            (
+                                error,
+                            ) => {
+                                console.error(
+                                    error,
+                                );
+                            },
+                        );
+                },
+            );
     }
 
     // console.log('Final result', result);
@@ -91,13 +171,40 @@ export function getVariables(preferences) {
     return chain;
 }
 
-export function parseResponses(response) {
-    let result = {};
-    for (let i in response.data.data) {
-        if (Object.hasOwn(response.data.data, i)) {
-            let current = response.data.data[i];
-            result[current.attributes.name] = current.attributes.data;
-            window.store.set(current.attributes.name, current.attributes.data);
+export function parseResponses(
+    response,
+) {
+    let result =
+        {};
+    for (let i in response
+        .data
+        .data) {
+        if (
+            Object.hasOwn(
+                response
+                    .data
+                    .data,
+                i,
+            )
+        ) {
+            let current =
+                response
+                    .data
+                    .data[
+                    i
+                ];
+            result[
+                current.attributes.name
+            ] =
+                current.attributes.data;
+            window.store.set(
+                current
+                    .attributes
+                    .name,
+                current
+                    .attributes
+                    .data,
+            );
         }
     }
     // console.log('parseResponses', result);

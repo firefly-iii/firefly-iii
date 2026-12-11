@@ -21,17 +21,41 @@
 import { api } from "../../boot/axios";
 
 export default class Preferences {
-    getByName(name) {
-        return api.get("/api/v1/preferences/" + name);
+    getByName(
+        name,
+    ) {
+        return api.get(
+            "/api/v1/preferences/" +
+                name,
+        );
     }
-    getList(names) {
-        return api.get("/api/v1/preferences-list/" + names);
+    getList(
+        names,
+    ) {
+        return api.get(
+            "/api/v1/preferences-list/" +
+                names,
+        );
     }
-    getByNameNow(name) {
-        return api.get("/api/v1/preferences/" + name);
+    getByNameNow(
+        name,
+    ) {
+        return api.get(
+            "/api/v1/preferences/" +
+                name,
+        );
     }
 
-    postByName(name, value) {
-        return api.post("/api/v1/preferences", { name: name, data: value });
+    postByName(
+        name,
+        value,
+    ) {
+        return api.post(
+            "/api/v1/preferences",
+            {
+                name: name,
+                data: value,
+            },
+        );
     }
 }

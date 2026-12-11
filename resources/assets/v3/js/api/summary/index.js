@@ -21,9 +21,20 @@
 import { api } from "../../boot/axios.js";
 
 export default class Summary {
-    get(start, end, code) {
-        return api.get("/api/v1/summary/basic", {
-            params: { start: start, end: end, code: code },
-        });
+    get(
+        start,
+        end,
+        code,
+    ) {
+        return api.get(
+            "/api/v1/summary/basic",
+            {
+                params: {
+                    start: start,
+                    end: end,
+                    code: code,
+                },
+            },
+        );
     }
 }

@@ -18,27 +18,89 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function changedAmount(e) {
-    if (null !== e) {
-        let index = parseInt(e.target.dataset.index);
-        let value = e.target.value;
-        if ("-" === value.charAt(0)) {
-            value = value.substring(1);
+export function changedAmount(
+    e,
+) {
+    if (
+        null !==
+        e
+    ) {
+        let index =
+            parseInt(
+                e
+                    .target
+                    .dataset
+                    .index,
+            );
+        let value =
+            e
+                .target
+                .value;
+        if (
+            "-" ===
+            value.charAt(
+                0,
+            )
+        ) {
+            value =
+                value.substring(
+                    1,
+                );
         }
         // switch commas for dots.
-        let len = (value.match(/,/g) || []).length;
-        if (1 === len) {
-            value = value.replace(",", ".");
+        let len =
+            (
+                value.match(
+                    /,/g,
+                ) ||
+                []
+            )
+                .length;
+        if (
+            1 ===
+            len
+        ) {
+            value =
+                value.replace(
+                    ",",
+                    ".",
+                );
         }
-        this.entries[index].amount = value;
+        this.entries[
+            index
+        ].amount =
+            value;
     }
 
     this.groupProperties.totalAmount = 0;
-    for (let i in this.entries) {
-        if (Object.hasOwn(this.entries, i)) {
-            if ("" !== this.entries[i].amount) {
+    for (let i in this
+        .entries) {
+        if (
+            Object.hasOwn(
+                this
+                    .entries,
+                i,
+            )
+        ) {
+            if (
+                "" !==
+                this
+                    .entries[
+                    i
+                ]
+                    .amount
+            ) {
                 this.groupProperties.totalAmount =
-                    this.groupProperties.totalAmount + parseFloat(this.entries[i].amount);
+                    this
+                        .groupProperties
+                        .totalAmount +
+                    parseFloat(
+                        this
+                            .entries[
+                            i
+                        ]
+                            .amount,
+                    );
             }
             // console.log("totalAmount is now", this.groupProperties.totalAmount);
         }

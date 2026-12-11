@@ -24,7 +24,8 @@ export function getAccount() {
     return {
         id: "",
         name: "",
-        alpine_name: "",
+        alpine_name:
+            "",
         disabled: false,
         loading: false,
     };
@@ -32,92 +33,138 @@ export function getAccount() {
 
 export function defaultErrorSet() {
     return {
-        description: [],
+        description:
+            [],
 
         // amount information:
         amount: [],
-        currency_code: [],
-        foreign_amount: [],
-        foreign_currency_code: [],
+        currency_code:
+            [],
+        foreign_amount:
+            [],
+        foreign_currency_code:
+            [],
 
         // source and destination
-        source_account: [],
-        destination_account: [],
+        source_account:
+            [],
+        destination_account:
+            [],
 
         // meta data information:
-        budget_id: [],
-        category_name: [],
-        piggy_bank_id: [],
-        bill_id: [],
+        budget_id:
+            [],
+        category_name:
+            [],
+        piggy_bank_id:
+            [],
+        bill_id:
+            [],
         tags: [],
         notes: [],
 
         // other meta fields:
-        internal_reference: [],
-        external_url: [],
+        internal_reference:
+            [],
+        external_url:
+            [],
 
         // map
-        latitude: [],
-        longitude: [],
-        zoom_level: [],
+        latitude:
+            [],
+        longitude:
+            [],
+        zoom_level:
+            [],
 
         // date and time
         date: [],
-        interest_date: [],
-        book_date: [],
-        process_date: [],
-        due_date: [],
-        payment_date: [],
-        invoice_date: [],
+        interest_date:
+            [],
+        book_date:
+            [],
+        process_date:
+            [],
+        due_date:
+            [],
+        payment_date:
+            [],
+        invoice_date:
+            [],
     };
 }
 
 export function createEmptySplit() {
-    let now = new Date();
-    let formatted = formatDate(now, "yyyy-MM-dd HH:mm");
+    let now =
+        new Date();
+    let formatted =
+        formatDate(
+            now,
+            "yyyy-MM-dd HH:mm",
+        );
     return {
         transaction_journal_id: 0,
-        description: "",
+        description:
+            "",
         reconciled: false,
         ogReconciled: false,
 
         // amount information:
         amount: "",
-        currency_code: "EUR",
-        foreign_amount: "",
-        foreign_currency_code: "",
+        currency_code:
+            "EUR",
+        foreign_amount:
+            "",
+        foreign_currency_code:
+            "",
 
         // source and destination
-        source_account: getAccount(),
-        destination_account: getAccount(),
+        source_account:
+            getAccount(),
+        destination_account:
+            getAccount(),
 
         // meta data information:
-        budget_id: null,
-        category_name: "",
-        piggy_bank_id: null,
+        budget_id:
+            null,
+        category_name:
+            "",
+        piggy_bank_id:
+            null,
         bill_id: 0,
         tags: [],
         notes: "",
 
         // other meta fields:
-        internal_reference: "",
-        external_url: "",
+        internal_reference:
+            "",
+        external_url:
+            "",
 
         // map
         hasLocation: false,
-        latitude: null,
-        longitude: null,
-        zoom_level: null,
+        latitude:
+            null,
+        longitude:
+            null,
+        zoom_level:
+            null,
 
         // date and time
         date: formatted,
         date_disabled: false,
-        interest_date: "",
-        book_date: "",
-        process_date: "",
-        due_date: "",
-        payment_date: "",
-        invoice_date: "",
+        interest_date:
+            "",
+        book_date:
+            "",
+        process_date:
+            "",
+        due_date:
+            "",
+        payment_date:
+            "",
+        invoice_date:
+            "",
 
         errors: defaultErrorSet(),
     };

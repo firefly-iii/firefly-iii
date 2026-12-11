@@ -20,35 +20,97 @@
 
 import Get from "../api/preferences/index.js";
 
-export function getFreshVariables(preferences) {
-    let chain = Promise.resolve();
-    let result = {};
-    if (preferences.length > 0) {
-        let getter = new Get();
-        chain = chain.then(() => {
-            let names = preferences.join(",");
-            return getter
-                .getList(names)
-                .then((response) => {
-                    let parsed = parseResponses(response);
-                    result = Object.assign(result, parsed);
-                    return Promise.resolve(result);
-                })
-                .catch((error) => {
-                    console.error(error);
-                });
-        });
+export function getFreshVariables(
+    preferences,
+) {
+    let chain =
+        Promise.resolve();
+    let result =
+        {};
+    if (
+        preferences.length >
+        0
+    ) {
+        let getter =
+            new Get();
+        chain =
+            chain.then(
+                () => {
+                    let names =
+                        preferences.join(
+                            ",",
+                        );
+                    return getter
+                        .getList(
+                            names,
+                        )
+                        .then(
+                            (
+                                response,
+                            ) => {
+                                let parsed =
+                                    parseResponses(
+                                        response,
+                                    );
+                                result =
+                                    Object.assign(
+                                        result,
+                                        parsed,
+                                    );
+                                return Promise.resolve(
+                                    result,
+                                );
+                            },
+                        )
+                        .catch(
+                            (
+                                error,
+                            ) => {
+                                console.error(
+                                    error,
+                                );
+                            },
+                        );
+                },
+            );
     }
     return chain;
 }
 
-export function parseResponses(response) {
-    let result = {};
-    for (let i in response.data.data) {
-        if (Object.hasOwn(response.data.data, i)) {
-            let current = response.data.data[i];
-            result[current.attributes.name] = current.attributes.data;
-            window.store.set(current.attributes.name, current.attributes.data);
+export function parseResponses(
+    response,
+) {
+    let result =
+        {};
+    for (let i in response
+        .data
+        .data) {
+        if (
+            Object.hasOwn(
+                response
+                    .data
+                    .data,
+                i,
+            )
+        ) {
+            let current =
+                response
+                    .data
+                    .data[
+                    i
+                ];
+            result[
+                current.attributes.name
+            ] =
+                current.attributes.data;
+            window.store.set(
+                current
+                    .attributes
+                    .name,
+                current
+                    .attributes
+                    .data,
+            );
         }
     }
     // console.log('parseResponses', result);

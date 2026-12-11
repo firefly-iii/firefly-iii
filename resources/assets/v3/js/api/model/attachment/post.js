@@ -21,17 +21,37 @@
 import { api } from "../../../boot/axios";
 
 export default class Post {
-    post(fileName, attachableType, attachableId) {
-        let url = "/api/v1/attachments";
-        return api.post(url, {
-            filename: fileName,
-            attachable_type: attachableType,
-            attachable_id: attachableId,
-        });
+    post(
+        fileName,
+        attachableType,
+        attachableId,
+    ) {
+        let url =
+            "/api/v1/attachments";
+        return api.post(
+            url,
+            {
+                filename:
+                    fileName,
+                attachable_type:
+                    attachableType,
+                attachable_id:
+                    attachableId,
+            },
+        );
     }
 
-    upload(id, data) {
-        let url = "./api/v1/attachments/" + id + "/upload";
-        return api.post(url, data);
+    upload(
+        id,
+        data,
+    ) {
+        let url =
+            "./api/v1/attachments/" +
+            id +
+            "/upload";
+        return api.post(
+            url,
+            data,
+        );
     }
 }

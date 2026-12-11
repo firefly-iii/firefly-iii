@@ -34,100 +34,247 @@ import formatDate from "../../util/format-date.js";
 
 window.enableDates = false;
 
-let show = function () {
-    return {
-        i18next: null,
-        group: {
+let show =
+    function () {
+        return {
+            i18next:
+                null,
+            group: {
+                id: 0,
+                group_title:
+                    "",
+                transactions:
+                    [],
+            },
+            loading: true,
             id: 0,
-            group_title: "",
-            transactions: [],
-        },
-        loading: true,
-        id: 0,
-        init() {
-            this.i18next = i18next;
-            const page = window.location.href.split("/");
-            this.group.id = parseInt(page[page.length - 1]);
-            this.downloadTransactionGroup();
-            this.renderMaps();
-        },
-        renderMaps() {
-            document.querySelectorAll(".map-box").forEach((container) => {
-                const lat = parseFloat(container.dataset.latitude);
-                const lng = parseFloat(container.dataset.longitude);
-                const zoom = parseFloat(container.dataset.zoomLevel);
+            init() {
+                this.i18next =
+                    i18next;
+                const page =
+                    window.location.href.split(
+                        "/",
+                    );
+                this.group.id =
+                    parseInt(
+                        page[
+                            page.length -
+                                1
+                        ],
+                    );
+                this.downloadTransactionGroup();
+                this.renderMaps();
+            },
+            renderMaps() {
+                document
+                    .querySelectorAll(
+                        ".map-box",
+                    )
+                    .forEach(
+                        (
+                            container,
+                        ) => {
+                            const lat =
+                                parseFloat(
+                                    container
+                                        .dataset
+                                        .latitude,
+                                );
+                            const lng =
+                                parseFloat(
+                                    container
+                                        .dataset
+                                        .longitude,
+                                );
+                            const zoom =
+                                parseFloat(
+                                    container
+                                        .dataset
+                                        .zoomLevel,
+                                );
 
-                const map = L.map(container).setView([lat, lng], zoom);
+                            const map =
+                                L.map(
+                                    container,
+                                ).setView(
+                                    [
+                                        lat,
+                                        lng,
+                                    ],
+                                    zoom,
+                                );
 
-                L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                    maxZoom: 19,
-                    referrerPolicy: "origin-when-cross-origin",
-                    attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-                }).addTo(map);
+                            L.tileLayer(
+                                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                                {
+                                    maxZoom: 19,
+                                    referrerPolicy:
+                                        "origin-when-cross-origin",
+                                    attribution:
+                                        '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+                                },
+                            ).addTo(
+                                map,
+                            );
 
-                L.Marker.prototype.setIcon(
-                    L.icon({
-                        iconUrl: markerIcon,
-                        iconRetinaIcon: markerRetinaIcon,
-                        shadowUrl: shadow,
-                        iconSize: [25, 41],
-                        iconAnchor: [12, 41],
-                    }),
-                );
+                            L.Marker.prototype.setIcon(
+                                L.icon(
+                                    {
+                                        iconUrl:
+                                            markerIcon,
+                                        iconRetinaIcon:
+                                            markerRetinaIcon,
+                                        shadowUrl:
+                                            shadow,
+                                        iconSize:
+                                            [
+                                                25,
+                                                41,
+                                            ],
+                                        iconAnchor:
+                                            [
+                                                12,
+                                                41,
+                                            ],
+                                    },
+                                ),
+                            );
 
-                L.marker([lat, lng]).addTo(map);
-            });
-        },
-        downloadTransactionGroup() {
-            let locale = window.store.get("locale");
+                            L.marker(
+                                [
+                                    lat,
+                                    lng,
+                                ],
+                            ).addTo(
+                                map,
+                            );
+                        },
+                    );
+            },
+            downloadTransactionGroup() {
+                let locale =
+                    window.store.get(
+                        "locale",
+                    );
 
-            new Get().show(this.group.id).then((response) => {
-                const info = response.data.data;
-                this.group.group_title = info.attributes.group_title;
-                this.group.transactions = [];
-                for (let i = 0; i < info.attributes.transactions.length; i++) {
-                    if (Object.hasOwn(info.attributes.transactions, i)) {
-                        let current = info.attributes.transactions[i];
-                        current.dateObject = new Date(current.date);
-                        current.dateFormatted = formatDate(
-                            current.dateObject,
-                            i18next.t("config.date_time_fns", { lng: locale }),
-                            locale,
-                        );
-                        // console.log("Date formatted is", current.dateFormatted);
-                        this.group.transactions.push(current);
-                    }
-                }
+                new Get()
+                    .show(
+                        this
+                            .group
+                            .id,
+                    )
+                    .then(
+                        (
+                            response,
+                        ) => {
+                            const info =
+                                response
+                                    .data
+                                    .data;
+                            this.group.group_title =
+                                info.attributes.group_title;
+                            this.group.transactions =
+                                [];
+                            for (
+                                let i = 0;
+                                i <
+                                info
+                                    .attributes
+                                    .transactions
+                                    .length;
+                                i++
+                            ) {
+                                if (
+                                    Object.hasOwn(
+                                        info
+                                            .attributes
+                                            .transactions,
+                                        i,
+                                    )
+                                ) {
+                                    let current =
+                                        info
+                                            .attributes
+                                            .transactions[
+                                            i
+                                        ];
+                                    current.dateObject =
+                                        new Date(
+                                            current.date,
+                                        );
+                                    current.dateFormatted =
+                                        formatDate(
+                                            current.dateObject,
+                                            i18next.t(
+                                                "config.date_time_fns",
+                                                {
+                                                    lng: locale,
+                                                },
+                                            ),
+                                            locale,
+                                        );
+                                    // console.log("Date formatted is", current.dateFormatted);
+                                    this.group.transactions.push(
+                                        current,
+                                    );
+                                }
+                            }
 
-                this.loading = false;
-            });
-        },
+                            this.loading = false;
+                        },
+                    );
+            },
+        };
     };
-};
 
-const comps = {
-    show,
-    sidebar,
-    dates,
-};
+const comps =
+    {
+        show,
+        sidebar,
+        dates,
+    };
 
-function loadPage(comps) {
+function loadPage(
+    comps,
+) {
     // console.log('loadPage');
-    Object.keys(comps).forEach((comp) => {
-        let data = comps[comp]();
-        Alpine.data(comp, () => data);
-        // console.log(comp);
-    });
+    Object.keys(
+        comps,
+    ).forEach(
+        (
+            comp,
+        ) => {
+            let data =
+                comps[
+                    comp
+                ]();
+            Alpine.data(
+                comp,
+                () =>
+                    data,
+            );
+            // console.log(comp);
+        },
+    );
     Alpine.start();
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
-    // console.log('Loaded through event listener.');
-    loadPage(comps);
-});
+document.addEventListener(
+    "firefly-iii-bootstrapped",
+    () => {
+        // console.log('Loaded through event listener.');
+        loadPage(
+            comps,
+        );
+    },
+);
 // or is bootstrapped before event is triggered.
-if (window.bootstrapped) {
+if (
+    window.bootstrapped
+) {
     // console.log('Loaded through window variable.');
-    loadPage(comps);
+    loadPage(
+        comps,
+    );
 }

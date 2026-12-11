@@ -20,55 +20,123 @@
 
 import { api } from "../../../boot/axios";
 
-function parseRepetitionSuggestions(response) {
-    let data = response.data;
-    let select = document.getElementById("ffInput_repetition_type");
+function parseRepetitionSuggestions(
+    response,
+) {
+    let data =
+        response.data;
+    let select =
+        document.getElementById(
+            "ffInput_repetition_type",
+        );
     // currently selected value:
-    let currentValue = select.value.split(",")[0];
+    let currentValue =
+        select.value.split(
+            ",",
+        )[0];
 
-    select.innerHTML = "";
+    select.innerHTML =
+        "";
     let opt;
     for (var k in data) {
-        if (Object.hasOwn(data, k)) {
+        if (
+            Object.hasOwn(
+                data,
+                k,
+            )
+        ) {
             // console.log(
             //     "label: " + data[k].label + ", selected: " + data[k].selected,
             // );
-            opt = document.createElement("option");
-            opt.value = k;
-            if ("" !== currentValue && k.startsWith(currentValue)) {
+            opt =
+                document.createElement(
+                    "option",
+                );
+            opt.value =
+                k;
+            if (
+                "" !==
+                    currentValue &&
+                k.startsWith(
+                    currentValue,
+                )
+            ) {
                 opt.selected = true;
             }
-            opt.label = data[k].label;
-            opt.text = data[k].label;
-            if (data[k].selected) {
+            opt.label =
+                data[
+                    k
+                ].label;
+            opt.text =
+                data[
+                    k
+                ].label;
+            if (
+                data[
+                    k
+                ]
+                    .selected
+            ) {
                 opt.selected = true;
             }
-            select.appendChild(opt);
+            select.appendChild(
+                opt,
+            );
         }
     }
     select.disabled = false;
 }
 
 function respondToFirstDateChange() {
-    let suggestUrl = "./recurring/suggest";
-    let obj = document.getElementById("ffInput_first_date");
-    let select = document.getElementById("ffInput_repetition_type");
-    let date = obj.value;
+    let suggestUrl =
+        "./recurring/suggest";
+    let obj =
+        document.getElementById(
+            "ffInput_first_date",
+        );
+    let select =
+        document.getElementById(
+            "ffInput_repetition_type",
+        );
+    let date =
+        obj.value;
     select.disabled = true;
 
     // preselected value:
-    var preSelected = this.type;
-    if (preSelected === "") {
-        preSelected = select.value;
+    var preSelected =
+        this
+            .type;
+    if (
+        preSelected ===
+        ""
+    ) {
+        preSelected =
+            select.value;
     }
-    api.get(suggestUrl, {
-        params: { date: date, pre_select: preSelected, past: "true" },
-    })
-        .then(parseRepetitionSuggestions)
-        .catch(function () {
-            console.error("Could not load repetition suggestions");
-            alert("Could not load repetition suggestions. Please enter a valid date.");
-        });
+    api.get(
+        suggestUrl,
+        {
+            params: {
+                date: date,
+                pre_select:
+                    preSelected,
+                past: "true",
+            },
+        },
+    )
+        .then(
+            parseRepetitionSuggestions,
+        )
+        .catch(
+            function () {
+                console.error(
+                    "Could not load repetition suggestions",
+                );
+                alert(
+                    "Could not load repetition suggestions. Please enter a valid date.",
+                );
+            },
+        );
 }
 
 export { respondToFirstDateChange };

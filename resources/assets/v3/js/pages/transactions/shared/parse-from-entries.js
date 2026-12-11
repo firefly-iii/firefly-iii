@@ -23,144 +23,298 @@ import formatDate from "../../../util/format-date.js";
 /**
  *
  */
-export function parseFromEntries(entries, originals, transactionType) {
-    let returnArray = [];
+export function parseFromEntries(
+    entries,
+    originals,
+    transactionType,
+) {
+    let returnArray =
+        [];
     for (let i in entries) {
-        if (Object.hasOwn(entries, i)) {
-            const entry = entries[i];
+        if (
+            Object.hasOwn(
+                entries,
+                i,
+            )
+        ) {
+            const entry =
+                entries[
+                    i
+                ];
             let compare = false;
-            let original = {};
-            if (originals !== null && Object.hasOwn(originals, i)) {
+            let original =
+                {};
+            if (
+                originals !==
+                    null &&
+                Object.hasOwn(
+                    originals,
+                    i,
+                )
+            ) {
                 compare = true;
                 // let original = originals[i];
             }
-            let current = {};
+            let current =
+                {};
 
             // fields for transaction
-            if ((compare && original.description !== entry.description) || !compare) {
-                current.description = entry.description;
+            if (
+                (compare &&
+                    original.description !==
+                        entry.description) ||
+                !compare
+            ) {
+                current.description =
+                    entry.description;
             }
 
             // original transaction journal id.
-            if (Object.hasOwn(entry, "transaction_journal_id") && parseInt(entry.transaction_journal_id) > 0) {
-                current.transaction_journal_id = parseInt(entry.transaction_journal_id);
+            if (
+                Object.hasOwn(
+                    entry,
+                    "transaction_journal_id",
+                ) &&
+                parseInt(
+                    entry.transaction_journal_id,
+                ) >
+                    0
+            ) {
+                current.transaction_journal_id =
+                    parseInt(
+                        entry.transaction_journal_id,
+                    );
             }
 
             // source and destination NAME
-            current.source_name = entry.source_account.name;
-            current.destination_name = entry.destination_account.name;
+            current.source_name =
+                entry.source_account.name;
+            current.destination_name =
+                entry.destination_account.name;
 
             // amount information:
-            current.amount = entry.amount;
-            current.currency_code = entry.currency_code;
-            if (true === entry.ogReconciled && false === entry.reconciled) {
+            current.amount =
+                entry.amount;
+            current.currency_code =
+                entry.currency_code;
+            if (
+                true ===
+                    entry.ogReconciled &&
+                false ===
+                    entry.reconciled
+            ) {
                 current.reconciled = false;
             }
-            if (true === entry.reconciled) {
+            if (
+                true ===
+                entry.reconciled
+            ) {
                 current.reconciled = true;
             }
 
             // dates
-            current.date = formatDate(new Date(entry.date), "yyyy-MM-dd'T'HH:mm:ssxxx");
+            current.date =
+                formatDate(
+                    new Date(
+                        entry.date,
+                    ),
+                    "yyyy-MM-dd'T'HH:mm:ssxxx",
+                );
             // console.log('Full date thing', current.date);
-            if (i > 0 && !!returnArray[0]) {
+            if (
+                i >
+                    0 &&
+                !!returnArray[0]
+            ) {
                 // console.log("Overrule date for entry ", i, " with ", returnArray[0].date);
-                current.date = returnArray[0].date;
+                current.date =
+                    returnArray[0].date;
             }
 
-            current.interest_date = entry.interest_date;
-            current.book_date = entry.book_date;
-            current.process_date = entry.process_date;
-            current.due_date = entry.due_date;
-            current.payment_date = entry.payment_date;
-            current.invoice_date = entry.invoice_date;
+            current.interest_date =
+                entry.interest_date;
+            current.book_date =
+                entry.book_date;
+            current.process_date =
+                entry.process_date;
+            current.due_date =
+                entry.due_date;
+            current.payment_date =
+                entry.payment_date;
+            current.invoice_date =
+                entry.invoice_date;
 
             // meta
-            current.budget_id = entry.budget_id;
-            current.category_name = entry.category_name;
-            const piggyId = parseInt(entry.piggy_bank_id);
-            if (piggyId > 0) {
-                current.piggy_bank_id = piggyId;
+            current.budget_id =
+                entry.budget_id;
+            current.category_name =
+                entry.category_name;
+            const piggyId =
+                parseInt(
+                    entry.piggy_bank_id,
+                );
+            if (
+                piggyId >
+                0
+            ) {
+                current.piggy_bank_id =
+                    piggyId;
             }
 
-            current.bill_id = entry.bill_id;
-            current.tags = entry.tags;
-            current.notes = entry.notes;
+            current.bill_id =
+                entry.bill_id;
+            current.tags =
+                entry.tags;
+            current.notes =
+                entry.notes;
 
             // more meta
-            current.internal_reference = entry.internal_reference;
-            current.external_url = entry.external_url;
+            current.internal_reference =
+                entry.internal_reference;
+            current.external_url =
+                entry.external_url;
 
             // location
-            current.longitude = null;
-            current.latitude = null;
-            current.zoom_level = null;
-            if (entry.hasLocation) {
-                current.longitude = entry.longitude.toString();
-                current.latitude = entry.latitude.toString();
-                current.zoom_level = entry.zoom_level;
+            current.longitude =
+                null;
+            current.latitude =
+                null;
+            current.zoom_level =
+                null;
+            if (
+                entry.hasLocation
+            ) {
+                current.longitude =
+                    entry.longitude.toString();
+                current.latitude =
+                    entry.latitude.toString();
+                current.zoom_level =
+                    entry.zoom_level;
             }
-            if ("__NO_CODE__" === entry.foreign_currency_code) {
-                entry.foreign_currency_code = "";
+            if (
+                "__NO_CODE__" ===
+                entry.foreign_currency_code
+            ) {
+                entry.foreign_currency_code =
+                    "";
             }
             // if foreign amount currency code is set:
-            current.foreign_amount = null;
-            current.foreign_currency_code = null;
-            if (typeof entry.foreign_currency_code !== "undefined" && "" !== entry.foreign_currency_code.toString()) {
-                current.foreign_currency_code = entry.foreign_currency_code;
+            current.foreign_amount =
+                null;
+            current.foreign_currency_code =
+                null;
+            if (
+                typeof entry.foreign_currency_code !==
+                    "undefined" &&
+                "" !==
+                    entry.foreign_currency_code.toString()
+            ) {
+                current.foreign_currency_code =
+                    entry.foreign_currency_code;
                 // console.log(
                 //     "There is a foreign currency code set, ",
                 //     current.foreign_currency_code,
                 // );
                 if (
-                    typeof entry.foreign_amount !== "undefined" &&
-                    "" !== entry.foreign_amount.toString() &&
-                    0.0 !== entry.foreign_amount
+                    typeof entry.foreign_amount !==
+                        "undefined" &&
+                    "" !==
+                        entry.foreign_amount.toString() &&
+                    0.0 !==
+                        entry.foreign_amount
                 ) {
-                    current.foreign_amount = entry.foreign_amount;
+                    current.foreign_amount =
+                        entry.foreign_amount;
                     // console.log(
                     //     "There is also a foreign amount set, ",
                     //     current.foreign_amount,
                     // );
                 }
             }
-            if (null === current.foreign_amount || null === current.foreign_currency_code) {
-                current.foreign_amount = "0";
-                current.foreign_currency_code = "";
+            if (
+                null ===
+                    current.foreign_amount ||
+                null ===
+                    current.foreign_currency_code
+            ) {
+                current.foreign_amount =
+                    "0";
+                current.foreign_currency_code =
+                    "";
             }
 
             // if ID is set:
-            if (typeof entry.source_account.id !== "undefined" && "" !== entry.source_account.id.toString()) {
-                current.source_id = entry.source_account.id;
+            if (
+                typeof entry
+                    .source_account
+                    .id !==
+                    "undefined" &&
+                "" !==
+                    entry.source_account.id.toString()
+            ) {
+                current.source_id =
+                    entry.source_account.id;
             }
-            if (typeof entry.destination_account.id !== "undefined" && "" !== entry.destination_account.id.toString()) {
-                current.destination_id = entry.destination_account.id;
+            if (
+                typeof entry
+                    .destination_account
+                    .id !==
+                    "undefined" &&
+                "" !==
+                    entry.destination_account.id.toString()
+            ) {
+                current.destination_id =
+                    entry.destination_account.id;
             }
-            if (i > 0) {
-                if ("withdrawal" === transactionType) {
+            if (
+                i >
+                0
+            ) {
+                if (
+                    "withdrawal" ===
+                    transactionType
+                ) {
                     // overrule source
-                    current.source_id = returnArray[0].source_id;
-                    current.source_name = returnArray[0].source_name;
+                    current.source_id =
+                        returnArray[0].source_id;
+                    current.source_name =
+                        returnArray[0].source_name;
                 }
-                if ("deposit" === transactionType) {
+                if (
+                    "deposit" ===
+                    transactionType
+                ) {
                     // overrule destination
-                    current.destination_id = returnArray[0].destination_id;
-                    current.destination_name = returnArray[0].destination_name;
+                    current.destination_id =
+                        returnArray[0].destination_id;
+                    current.destination_name =
+                        returnArray[0].destination_name;
                 }
-                if ("transfer" === transactionType) {
+                if (
+                    "transfer" ===
+                    transactionType
+                ) {
                     // overrule both
-                    current.source_id = returnArray[0].source_id;
-                    current.source_name = returnArray[0].source_name;
-                    current.destination_id = returnArray[0].destination_id;
-                    current.destination_name = returnArray[0].destination_name;
+                    current.source_id =
+                        returnArray[0].source_id;
+                    current.source_name =
+                        returnArray[0].source_name;
+                    current.destination_id =
+                        returnArray[0].destination_id;
+                    current.destination_name =
+                        returnArray[0].destination_name;
                 }
                 // console.log("Overrule depending on ", transactionType);
             }
 
-            current.type = transactionType;
+            current.type =
+                transactionType;
 
             // remove stuff if reconciled:
-            if (true === entry.reconciled) {
+            if (
+                true ===
+                entry.reconciled
+            ) {
                 delete current.amount;
                 delete current.currency_code;
                 delete current.foreign_amount;
@@ -171,7 +325,9 @@ export function parseFromEntries(entries, originals, transactionType) {
                 delete current.destination_name;
             }
 
-            returnArray.push(current);
+            returnArray.push(
+                current,
+            );
         }
     }
     return returnArray;

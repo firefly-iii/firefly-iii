@@ -19,7 +19,11 @@
  */
 
 import "../boot/blank-bootstrap.js";
-window.onload = function () {
-    localStorage.clear();
-    window.location = document.getElementsByTagName("base")[0].href;
-};
+window.onload =
+    function () {
+        localStorage.clear();
+        window.location =
+            document.getElementsByTagName(
+                "base",
+            )[0].href;
+    };

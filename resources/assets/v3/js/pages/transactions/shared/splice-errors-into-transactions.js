@@ -19,36 +19,91 @@
  */
 import i18next from "i18next";
 
-function cleanupErrors(fullName, shortName, errors) {
-    let newErrors = [];
+function cleanupErrors(
+    fullName,
+    shortName,
+    errors,
+) {
+    let newErrors =
+        [];
     for (let i in errors) {
-        if (Object.hasOwn(errors, i)) {
-            newErrors.push(errors[i].replace(fullName, shortName));
+        if (
+            Object.hasOwn(
+                errors,
+                i,
+            )
+        ) {
+            newErrors.push(
+                errors[
+                    i
+                ].replace(
+                    fullName,
+                    shortName,
+                ),
+            );
         }
     }
     return newErrors;
 }
 
-export function spliceErrorsIntoTransactions(errors, transactions) {
+export function spliceErrorsIntoTransactions(
+    errors,
+    transactions,
+) {
     let transactionIndex;
     let fieldName;
     let errorArray;
     for (const key in errors) {
-        if (Object.hasOwn(errors, key)) {
-            if (key === "group_title") {
-                console.error("Cannot handle error in group title.");
+        if (
+            Object.hasOwn(
+                errors,
+                key,
+            )
+        ) {
+            if (
+                key ===
+                "group_title"
+            ) {
+                console.error(
+                    "Cannot handle error in group title.",
+                );
                 // todo handle group errors.
                 //this.group_title_errors = errors.errors[key];
                 continue;
             }
-            transactionIndex = parseInt(key.split(".")[1]);
-            fieldName = key.split(".")[2];
-            errorArray = cleanupErrors(key, fieldName, errors[key]);
-            if (!Object.hasOwn(transactions, transactionIndex)) {
-                console.error("Cannot handle errors in index #" + transactionIndex);
+            transactionIndex =
+                parseInt(
+                    key.split(
+                        ".",
+                    )[1],
+                );
+            fieldName =
+                key.split(
+                    ".",
+                )[2];
+            errorArray =
+                cleanupErrors(
+                    key,
+                    fieldName,
+                    errors[
+                        key
+                    ],
+                );
+            if (
+                !Object.hasOwn(
+                    transactions,
+                    transactionIndex,
+                )
+            ) {
+                console.error(
+                    "Cannot handle errors in index #" +
+                        transactionIndex,
+                );
                 continue;
             }
-            switch (fieldName) {
+            switch (
+                fieldName
+            ) {
                 case "currency_code":
                 case "foreign_currency_code":
                 case "category_name":
@@ -71,41 +126,105 @@ export function spliceErrorsIntoTransactions(errors, transactions) {
                 case "bill_id":
                 case "description":
                 case "tags":
-                    transactions[transactionIndex].errors[fieldName] = errorArray;
+                    transactions[
+                        transactionIndex
+                    ].errors[
+                        fieldName
+                    ] =
+                        errorArray;
                     break;
                 case "source_name":
                 case "source_id":
-                    transactions[transactionIndex].errors.source_account =
-                        transactions[transactionIndex].errors.source_account.concat(errorArray);
+                    transactions[
+                        transactionIndex
+                    ].errors.source_account =
+                        transactions[
+                            transactionIndex
+                        ].errors.source_account.concat(
+                            errorArray,
+                        );
                     break;
                 case "type":
                     // add custom error to source and destination account
-                    transactions[transactionIndex].errors.source_account = transactions[
+                    transactions[
                         transactionIndex
-                    ].errors.source_account.concat([i18next.t("validation.bad_type_source")]);
-                    transactions[transactionIndex].errors.destination_account = transactions[
+                    ].errors.source_account =
+                        transactions[
+                            transactionIndex
+                        ].errors.source_account.concat(
+                            [
+                                i18next.t(
+                                    "validation.bad_type_source",
+                                ),
+                            ],
+                        );
+                    transactions[
                         transactionIndex
-                    ].errors.destination_account.concat([i18next.t("validation.bad_type_destination")]);
+                    ].errors.destination_account =
+                        transactions[
+                            transactionIndex
+                        ].errors.destination_account.concat(
+                            [
+                                i18next.t(
+                                    "validation.bad_type_destination",
+                                ),
+                            ],
+                        );
                     break;
                 case "destination_name":
                 case "destination_id":
-                    transactions[transactionIndex].errors.destination_account =
-                        transactions[transactionIndex].errors.destination_account.concat(errorArray);
+                    transactions[
+                        transactionIndex
+                    ].errors.destination_account =
+                        transactions[
+                            transactionIndex
+                        ].errors.destination_account.concat(
+                            errorArray,
+                        );
                     break;
                 case "foreign_amount":
                 case "foreign_currency_id":
-                    transactions[transactionIndex].errors.foreign_amount =
-                        transactions[transactionIndex].errors.foreign_amount.concat(errorArray);
+                    transactions[
+                        transactionIndex
+                    ].errors.foreign_amount =
+                        transactions[
+                            transactionIndex
+                        ].errors.foreign_amount.concat(
+                            errorArray,
+                        );
                     break;
             }
             // unique some errors.
-            if (typeof transactions[transactionIndex] !== "undefined") {
-                transactions[transactionIndex].errors.source_account = Array.from(
-                    new Set(transactions[transactionIndex].errors.source_account),
-                );
-                transactions[transactionIndex].errors.destination_account = Array.from(
-                    new Set(transactions[transactionIndex].errors.destination_account),
-                );
+            if (
+                typeof transactions[
+                    transactionIndex
+                ] !==
+                "undefined"
+            ) {
+                transactions[
+                    transactionIndex
+                ].errors.source_account =
+                    Array.from(
+                        new Set(
+                            transactions[
+                                transactionIndex
+                            ]
+                                .errors
+                                .source_account,
+                        ),
+                    );
+                transactions[
+                    transactionIndex
+                ].errors.destination_account =
+                    Array.from(
+                        new Set(
+                            transactions[
+                                transactionIndex
+                            ]
+                                .errors
+                                .destination_account,
+                        ),
+                    );
             }
         }
     }

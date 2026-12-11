@@ -20,22 +20,42 @@
 
 import Autocomplete from "bootstrap5-autocomplete";
 
-function createAutocomplete(fieldIdentifier, url) {
-    Autocomplete.init("#" + fieldIdentifier, {
-        server: url,
-        labelField: "name",
-        valueField: "name",
-        liveServer: true,
-        fetchOptions: {
-            method: "GET",
-            credentials: "include",
-            headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json",
-                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content"),
-            },
+function createAutocomplete(
+    fieldIdentifier,
+    url,
+) {
+    Autocomplete.init(
+        "#" +
+            fieldIdentifier,
+        {
+            server: url,
+            labelField:
+                "name",
+            valueField:
+                "name",
+            liveServer: true,
+            fetchOptions:
+                {
+                    method: "GET",
+                    credentials:
+                        "include",
+                    headers:
+                        {
+                            "Content-Type":
+                                "application/json",
+                            Accept: "application/json",
+                            "X-CSRF-TOKEN":
+                                document
+                                    .querySelector(
+                                        'meta[name="csrf-token"]',
+                                    )
+                                    .getAttribute(
+                                        "content",
+                                    ),
+                        },
+                },
         },
-    });
+    );
 }
 
 export { createAutocomplete };

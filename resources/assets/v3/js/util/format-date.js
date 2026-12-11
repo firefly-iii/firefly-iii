@@ -54,52 +54,92 @@ import {
     zhCN,
 } from "date-fns/locale";
 
-const locales = {
-    bg,
-    cs,
-    da,
-    de,
-    el,
-    enGB,
-    enUS,
-    es,
-    ca,
-    fi,
-    fr,
-    hu,
-    id,
-    it,
-    ja,
-    ko,
-    nb,
-    nn,
-    nl,
-    pl,
-    ptBR,
-    pt,
-    ro,
-    ru,
-    sk,
-    sl,
-    sv,
-    tr,
-    uk,
-    vi,
-    zhTW,
-    zhCN,
-};
+const locales =
+    {
+        bg,
+        cs,
+        da,
+        de,
+        el,
+        enGB,
+        enUS,
+        es,
+        ca,
+        fi,
+        fr,
+        hu,
+        id,
+        it,
+        ja,
+        ko,
+        nb,
+        nn,
+        nl,
+        pl,
+        ptBR,
+        pt,
+        ro,
+        ru,
+        sk,
+        sl,
+        sv,
+        tr,
+        uk,
+        vi,
+        zhTW,
+        zhCN,
+    };
 
 // by providing a default string of 'PP' or any of its variants for `formatStr`
 // it will format dates in whichever way is appropriate to the locale
-export default function (date, formatStr = "PP", locale) {
-    if (typeof locale === "undefined") {
-        locale = window.__localeId__.replace("_", "").replace("-", "");
+export default function (
+    date,
+    formatStr = "PP",
+    locale,
+) {
+    if (
+        typeof locale ===
+        "undefined"
+    ) {
+        locale =
+            window.__localeId__
+                .replace(
+                    "_",
+                    "",
+                )
+                .replace(
+                    "-",
+                    "",
+                );
     }
-    let res = "(DATE ERROR)";
+    let res =
+        "(DATE ERROR)";
     try {
-        res = format(date, formatStr, { locale: locales[locale] ?? locales[locale.slice(0, 2)] ?? locales["enUS"] });
+        res =
+            format(
+                date,
+                formatStr,
+                {
+                    locale:
+                        locales[
+                            locale
+                        ] ??
+                        locales[
+                            locale.slice(
+                                0,
+                                2,
+                            )
+                        ] ??
+                        locales[
+                            "enUS"
+                        ],
+                },
+            );
     } catch (e) {
-        console.warn("Could not format date.", e);
+        console.warn(
+            "Could not format date.",
+            e,
+        );
     }
     return res;
 }

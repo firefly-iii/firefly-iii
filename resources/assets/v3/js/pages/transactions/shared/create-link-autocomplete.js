@@ -23,38 +23,75 @@ import formatMoney from "../../../util/format-money.js";
 import i18next from "i18next";
 import formatDate from "../../../util/format-date.js";
 
-export function createLinkAutocomplete(fieldIdentifier, url) {
-    const renderJournal = function (item) {
-        let locale = window.store.get("locale");
-        // return item.description;
-        return (
-            item.description +
-            '<br><small class="text-muted">#' +
-            item.transaction_group_id +
-            ", " +
-            formatMoney(item.amount, item.currency_code) +
-            " @ " +
-            formatDate(new Date(item.date), i18next.t("config.date_time_fns", { lng: locale }), locale) +
-            "</small>"
-        );
-    };
+export function createLinkAutocomplete(
+    fieldIdentifier,
+    url,
+) {
+    const renderJournal =
+        function (
+            item,
+        ) {
+            let locale =
+                window.store.get(
+                    "locale",
+                );
+            // return item.description;
+            return (
+                item.description +
+                '<br><small class="text-muted">#' +
+                item.transaction_group_id +
+                ", " +
+                formatMoney(
+                    item.amount,
+                    item.currency_code,
+                ) +
+                " @ " +
+                formatDate(
+                    new Date(
+                        item.date,
+                    ),
+                    i18next.t(
+                        "config.date_time_fns",
+                        {
+                            lng: locale,
+                        },
+                    ),
+                    locale,
+                ) +
+                "</small>"
+            );
+        };
     // console.log("Created link AC", fieldIdentifier);
-    Autocomplete.init("#" + fieldIdentifier, {
-        server: url,
-        labelField: "name",
-        hiddenInput: true,
-        valueField: "id",
-        liveServer: true,
-        // fixed: true,
-        showAllSuggestions: true,
-        onRenderItem: renderJournal,
-        fetchOptions: {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json",
-                "X-CSRF-TOKEN": document.head.querySelector('meta[name="csrf-token"]').content,
-            },
+    Autocomplete.init(
+        "#" +
+            fieldIdentifier,
+        {
+            server: url,
+            labelField:
+                "name",
+            hiddenInput: true,
+            valueField:
+                "id",
+            liveServer: true,
+            // fixed: true,
+            showAllSuggestions: true,
+            onRenderItem:
+                renderJournal,
+            fetchOptions:
+                {
+                    method: "GET",
+                    headers:
+                        {
+                            "Content-Type":
+                                "application/json",
+                            Accept: "application/json",
+                            "X-CSRF-TOKEN":
+                                document.head.querySelector(
+                                    'meta[name="csrf-token"]',
+                                )
+                                    .content,
+                        },
+                },
         },
-    });
+    );
 }

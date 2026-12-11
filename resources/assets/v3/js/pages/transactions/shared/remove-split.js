@@ -18,12 +18,25 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function removeSplit(index) {
-    this.entries.splice(index, 1);
-    this.links.splice(index, 1);
+export function removeSplit(
+    index,
+) {
+    this.entries.splice(
+        index,
+        1,
+    );
+    this.links.splice(
+        index,
+        1,
+    );
     this.disableSplitInputs();
     // fall back to index 0
-    const triggerFirstTabEl = document.querySelector("#split-0-tab");
+    const triggerFirstTabEl =
+        document.querySelector(
+            "#split-0-tab",
+        );
     triggerFirstTabEl.click();
-    this.changedAmount(null);
+    this.changedAmount(
+        null,
+    );
 }

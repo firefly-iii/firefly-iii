@@ -52,15 +52,6 @@ final class RemoteUserGuard implements Guard
         Log::debug(sprintf('Created RemoteUserGuard for %s "%s"', app()->get('request')?->getMethod(), app()->get('request')?->getRequestUri()));
     }
 
-    public function hashPasswordForCookie(?string $passwordHash): string
-    {
-        return hash_hmac(
-            'sha256',
-            $passwordHash ?? '',
-            $this->hashKey ?? 'base-key-for-password-hash-mac'
-        );
-    }
-
     public function authenticate(): void
     {
         $this->tried   = true;
@@ -133,6 +124,11 @@ final class RemoteUserGuard implements Guard
         // Log::debug(sprintf('Now at %s', __METHOD__));
 
         return !$this->check();
+    }
+
+    public function hashPasswordForCookie(?string $passwordHash): string
+    {
+        return hash_hmac('sha256', $passwordHash ?? '', $this->hashKey ?? 'base-key-for-password-hash-mac');
     }
 
     #[Override]

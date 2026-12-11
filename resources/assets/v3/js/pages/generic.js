@@ -25,42 +25,74 @@ import Alpine from "@alpinejs/csp";
 
 window.enableDates = true;
 
-let index = function () {
-    return {
-        init() {
-            (function () {
-                let list = document.querySelectorAll('div.app-content form input[type="text"]:enabled');
-                if (list.length > 0) {
-                    list[0].focus();
-                }
-            })();
-        },
+let index =
+    function () {
+        return {
+            init() {
+                (function () {
+                    let list =
+                        document.querySelectorAll(
+                            'div.app-content form input[type="text"]:enabled',
+                        );
+                    if (
+                        list.length >
+                        0
+                    ) {
+                        list[0].focus();
+                    }
+                })();
+            },
+        };
     };
-};
 
-const comps = {
-    index,
-    sidebar,
-    dates,
-};
+const comps =
+    {
+        index,
+        sidebar,
+        dates,
+    };
 
-function loadPage(comps) {
+function loadPage(
+    comps,
+) {
     // console.log('loadPage');
-    Object.keys(comps).forEach((comp) => {
-        let data = comps[comp]();
-        Alpine.data(comp, () => data);
-        // console.log(comp);
-    });
+    Object.keys(
+        comps,
+    ).forEach(
+        (
+            comp,
+        ) => {
+            let data =
+                comps[
+                    comp
+                ]();
+            Alpine.data(
+                comp,
+                () =>
+                    data,
+            );
+            // console.log(comp);
+        },
+    );
     Alpine.start();
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
-    // console.log('Loaded through event listener.');
-    loadPage(comps);
-});
+document.addEventListener(
+    "firefly-iii-bootstrapped",
+    () => {
+        // console.log('Loaded through event listener.');
+        loadPage(
+            comps,
+        );
+    },
+);
 // or is bootstrapped before event is triggered.
-if (window.bootstrapped) {
+if (
+    window.bootstrapped
+) {
     // console.log('Loaded through window variable.');
-    loadPage(comps);
+    loadPage(
+        comps,
+    );
 }
