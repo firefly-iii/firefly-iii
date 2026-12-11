@@ -46,41 +46,20 @@
     {# Material Icons Outlined: framework-agnostic, also loaded by layout/v2/session.blade.php. #}
     <link href="v1/css/material-icons.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
           nonce="{{ JS_NONCE }}">
-    {% if 'browser' == darkMode %}
-        <script nonce="{{ JS_NONCE }}">
-            // If `prefers-color-scheme` is not supported, fall back to light mode.
-            // In this case, light.css will be downloaded with `highest` priority.
-            if (window.matchMedia('(prefers-color-scheme: dark)').media === 'not all') {
-                document.documentElement.style.display = 'none';
-                document.head.insertAdjacentHTML(
-                    'beforeend',
-                    '<link rel="stylesheet" href="v1/lib/adminlte/css/skins/skin-light.min.css?v={{ FF_VERSION }}" nonce="{{ JS_NONCE }}" onload="document.documentElement.style.display = \'\'">',
-                );
-            }
-        </script>
-        <link href="v1/css/daterangepicker-default.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
-              nonce="{{ JS_NONCE }}">
-        <link href="v1/lib/adminlte/css/skins/skin-dark.min.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
-              nonce="{{ JS_NONCE }}" media="(prefers-color-scheme: dark)">
-        <link href="v1/lib/adminlte/css/skins/skin-light.min.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
-              nonce="{{ JS_NONCE }}" media="(prefers-color-scheme: light)">
-        <link href="v1/css/instrument-panel-dark.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
-              nonce="{{ JS_NONCE }}" media="(prefers-color-scheme: dark)">
-    {% endif %}
-    {% if 'dark' == darkMode %}
-        <link href="v1/css/daterangepicker-dark.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
-              nonce="{{ JS_NONCE }}">
-        <link href="v1/lib/adminlte/css/skins/skin-dark.min.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
-              nonce="{{ JS_NONCE }}">
-        <link href="v1/css/instrument-panel-dark.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
-              nonce="{{ JS_NONCE }}">
-    {% endif %}
-    {% if 'light' == darkMode %}
-        <link href="v1/css/daterangepicker-light.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
-              nonce="{{ JS_NONCE }}">
-        <link href="v1/lib/adminlte/css/skins/skin-light.min.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
-              nonce="{{ JS_NONCE }}">
-    {% endif %}
+    {# Keep both palettes available so the header can switch without navigation.
+       Media queries also keep System mode in sync with the OS automatically. #}
+    {% set lightMedia = darkMode == 'light' ? 'all' : (darkMode == 'dark' ? 'not all' : '(prefers-color-scheme: light)') %}
+    {% set darkMedia = darkMode == 'dark' ? 'all' : (darkMode == 'light' ? 'not all' : '(prefers-color-scheme: dark)') %}
+    <link href="v1/css/daterangepicker-light.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
+          nonce="{{ JS_NONCE }}" data-theme="light" media="{{ lightMedia }}">
+    <link href="v1/css/daterangepicker-dark.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
+          nonce="{{ JS_NONCE }}" data-theme="dark" media="{{ darkMedia }}">
+    <link href="v1/lib/adminlte/css/skins/skin-light.min.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
+          nonce="{{ JS_NONCE }}" data-theme="light" media="{{ lightMedia }}">
+    <link href="v1/lib/adminlte/css/skins/skin-dark.min.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
+          nonce="{{ JS_NONCE }}" data-theme="dark" media="{{ darkMedia }}">
+    <link href="v1/css/instrument-panel-dark.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
+          nonce="{{ JS_NONCE }}" data-theme="dark" media="{{ darkMedia }}">
     {# Firefly III customisations #}
     <link href="v1/css/firefly.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css" nonce="{{ JS_NONCE }}">
     <link href="v1/css/instrument-panel.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css" nonce="{{ JS_NONCE }}">
@@ -105,7 +84,7 @@
     {% include 'partials.favicons' %}
 
 </head>
-<body class="skin-firefly-iii sidebar-mini hold-transition fixed{% if sidebarCollapse %} sidebar-collapse{% endif %}">
+<body class="skin-firefly-iii sidebar-mini hold-transition fixed {% block body_class %}{% endblock %}{% if sidebarCollapse %} sidebar-collapse{% endif %}">
 <!--
 THESIS: financial data as an operator's instrument panel, not a consumer budgeting toy -- refuses the soft-gradient fintech-app default this category always ships.
 OWN-WORLD: near-black graphite surfaces, one hairline border, amber accent for action/state, Geist Sans/Mono paired throughout (swapped in from IBM Plex for a sharper, more current dashboard face), tabular monospace numerals on every amount, dark by default (light available).
@@ -246,7 +225,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
     <div class="content-wrapper">
         <section class="content-header">
-            {% include('partials.page-header') %}
+            {% block page_header %}{% include('partials.page-header') %}{% endblock %}
             {% block header_actions %}{% endblock %}
         </section>
 

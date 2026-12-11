@@ -67,14 +67,30 @@ $(function () {
     // when you click on a currency, this happens:
     $('.currency-option').on('click', currencySelect);
 
-    // header theme switcher: a 3-way Light/Dark/System segmented control. Each
-    // button sets its own mode explicitly -- no "current state" to read/flip.
-    $('.theme-switcher__option').on('click', function (e) {
+    // Apply the palette immediately, while persisting the preference in the background.
+    var themeButtons = $('.theme-switcher__option');
+    function applyTheme(mode) {
+        $('link[data-theme]').each(function () {
+            var palette = this.getAttribute('data-theme');
+            this.media = mode === 'browser' ? '(prefers-color-scheme: ' + palette + ')' :
+                (mode === palette ? 'all' : 'not all');
+        });
+        themeButtons.each(function () {
+            var selected = $(this).data('mode') === mode;
+            $(this).toggleClass('active', selected).attr('aria-checked', String(selected));
+        });
+    }
+
+    themeButtons.on('click', function (e) {
         e.preventDefault();
         var mode = $(this).data('mode');
         if ($(this).hasClass('active')) {
             return false;
         }
+        var previousMode = themeButtons.filter('.active').data('mode');
+        applyTheme(mode);
+        // Serialize saves so a slower request cannot overwrite a newer choice.
+        themeButtons.prop('disabled', true);
         $.ajax({
             url: darkModeToggleUrl,
             data: {darkMode: mode},
@@ -83,10 +99,11 @@ $(function () {
                 'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content'),
                 'Content-Type': 'application/x-www-form-urlencoded'
             }
-        }).done(function () {
-            window.location.reload(true);
         }).fail(function () {
+            applyTheme(previousMode);
             console.error('Could not change theme');
+        }).always(function () {
+            themeButtons.prop('disabled', false);
         });
         return false;
     });
