@@ -21,7 +21,12 @@
 import { api } from "../../boot/axios.js";
 
 export default class Notifications {
-    testNotification(channel) {
-        return api.get("/api/v1/notifications/test/" + channel);
+    testNotification(
+        channel,
+    ) {
+        return api.get(
+            "/api/v1/notifications/test/" +
+                channel,
+        );
     }
 }

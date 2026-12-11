@@ -23,8 +23,14 @@ export default () => ({
     init() {
         //console.log('init on sidebar')
     },
-    logoutUser(e) {
+    logoutUser(
+        e,
+    ) {
         e.preventDefault();
-        document.getElementById("logout-form").submit();
+        document
+            .getElementById(
+                "logout-form",
+            )
+            .submit();
     },
 });

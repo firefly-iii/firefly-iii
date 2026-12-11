@@ -18,38 +18,94 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export default function filterForeignCurrencies(code) {
+export default function filterForeignCurrencies(
+    code,
+) {
     // console.log('filterForeignCurrencies("' + code + '")');
     // console.log("Source currency code is ", this.entries[0].source_account.currency_code);
-    let list = [];
-    let currency = null;
-    for (let i in this.formData.enabledCurrencies) {
-        if (Object.hasOwn(this.formData.enabledCurrencies, i)) {
-            let current = this.formData.enabledCurrencies[i];
-            if (current.code === code) {
-                currency = current;
+    let list =
+        [];
+    let currency =
+        null;
+    for (let i in this
+        .formData
+        .enabledCurrencies) {
+        if (
+            Object.hasOwn(
+                this
+                    .formData
+                    .enabledCurrencies,
+                i,
+            )
+        ) {
+            let current =
+                this
+                    .formData
+                    .enabledCurrencies[
+                    i
+                ];
+            if (
+                current.code ===
+                code
+            ) {
+                currency =
+                    current;
             }
         }
     }
-    if (null !== currency) {
-        list.push(currency);
+    if (
+        null !==
+        currency
+    ) {
+        list.push(
+            currency,
+        );
         // console.log("Add currency to list", currency);
     }
-    this.formData.foreignCurrencies = list;
+    this.formData.foreignCurrencies =
+        list;
     // is he source account currency anyway:
-    if (1 === list.length && list[0].code === this.entries[0].source_account.currency_code) {
+    if (
+        1 ===
+            list.length &&
+        list[0]
+            .code ===
+            this
+                .entries[0]
+                .source_account
+                .currency_code
+    ) {
         // console.log("Foreign currency is same as source currency. Disable foreign amount.",);
         this.formBehaviour.foreignCurrencyEnabled = false;
     }
-    if (1 === list.length && list[0].code !== this.entries[0].source_account.currency_code) {
+    if (
+        1 ===
+            list.length &&
+        list[0]
+            .code !==
+            this
+                .entries[0]
+                .source_account
+                .currency_code
+    ) {
         // console.log("Foreign currency is NOT same as source currency. Enable foreign amount.",);
         this.formBehaviour.foreignCurrencyEnabled = true;
     }
 
     // this also forces the currency_code on ALL entries.
-    for (let i in this.entries) {
-        if (Object.hasOwn(this.entries, i)) {
-            this.entries[i].foreign_currency_code = code;
+    for (let i in this
+        .entries) {
+        if (
+            Object.hasOwn(
+                this
+                    .entries,
+                i,
+            )
+        ) {
+            this.entries[
+                i
+            ].foreign_currency_code =
+                code;
         }
     }
 }

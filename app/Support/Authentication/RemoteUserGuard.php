@@ -126,6 +126,11 @@ final class RemoteUserGuard implements Guard
         return !$this->check();
     }
 
+    public function hashPasswordForCookie(?string $passwordHash): string
+    {
+        return hash_hmac('sha256', $passwordHash ?? '', $this->hashKey ?? 'base-key-for-password-hash-mac');
+    }
+
     #[Override]
     public function hasUser(): bool
     {

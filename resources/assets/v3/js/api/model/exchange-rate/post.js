@@ -21,8 +21,14 @@
 import { api } from "../../../boot/axios";
 
 export default class Post {
-    post(submission) {
-        let url = "/api/v1/exchange-rates";
-        return api.post(url, submission);
+    post(
+        submission,
+    ) {
+        let url =
+            "/api/v1/exchange-rates";
+        return api.post(
+            url,
+            submission,
+        );
     }
 }

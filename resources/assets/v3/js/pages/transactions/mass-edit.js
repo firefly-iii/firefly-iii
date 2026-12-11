@@ -26,69 +26,119 @@ import Alpine from "@alpinejs/csp";
 
 window.enableDates = false;
 
-let edit = function () {
-    return {
-        init() {
-            // console.log('Generic JS for page with few features.');
+let edit =
+    function () {
+        return {
+            init() {
+                // console.log('Generic JS for page with few features.');
 
-            // AC for description
-            addAutocomplete({
-                selector: "input.ac-description",
-                serverUrl: "/api/v1/autocomplete/transactions",
-                valueField: "description",
-                labelField: "description",
-            });
+                // AC for description
+                addAutocomplete(
+                    {
+                        selector:
+                            "input.ac-description",
+                        serverUrl:
+                            "/api/v1/autocomplete/transactions",
+                        valueField:
+                            "description",
+                        labelField:
+                            "description",
+                    },
+                );
 
-            // AC for destination account
-            addAutocomplete({
-                selector: "input.ac-destination",
-                serverUrl: "/api/v1/autocomplete/accounts",
-                valueField: "name",
-                labelField: "name",
-            });
+                // AC for destination account
+                addAutocomplete(
+                    {
+                        selector:
+                            "input.ac-destination",
+                        serverUrl:
+                            "/api/v1/autocomplete/accounts",
+                        valueField:
+                            "name",
+                        labelField:
+                            "name",
+                    },
+                );
 
-            // AC for source account
-            addAutocomplete({
-                selector: "input.ac-source",
-                serverUrl: "/api/v1/autocomplete/accounts",
-                valueField: "name",
-                labelField: "name",
-            });
+                // AC for source account
+                addAutocomplete(
+                    {
+                        selector:
+                            "input.ac-source",
+                        serverUrl:
+                            "/api/v1/autocomplete/accounts",
+                        valueField:
+                            "name",
+                        labelField:
+                            "name",
+                    },
+                );
 
-            // AC for category
-            addAutocomplete({
-                selector: "input.ac-category",
-                serverUrl: "/api/v1/autocomplete/categories",
-                valueField: "name",
-                labelField: "name",
-            });
-        },
+                // AC for category
+                addAutocomplete(
+                    {
+                        selector:
+                            "input.ac-category",
+                        serverUrl:
+                            "/api/v1/autocomplete/categories",
+                        valueField:
+                            "name",
+                        labelField:
+                            "name",
+                    },
+                );
+            },
+        };
     };
-};
 
-const comps = {
-    edit,
-    sidebar,
-    dates,
-};
+const comps =
+    {
+        edit,
+        sidebar,
+        dates,
+    };
 
-function loadPage(comps) {
+function loadPage(
+    comps,
+) {
     // console.log('loadPage');
-    Object.keys(comps).forEach((comp) => {
-        let data = comps[comp]();
-        Alpine.data(comp, () => data);
-        // console.log(comp);
-    });
+    Object.keys(
+        comps,
+    ).forEach(
+        (
+            comp,
+        ) => {
+            let data =
+                comps[
+                    comp
+                ]();
+            Alpine.data(
+                comp,
+                () =>
+                    data,
+            );
+            // console.log(comp);
+        },
+    );
     Alpine.start();
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
-    // console.log('Loaded through event listener.');
-    loadPage(comps);
-});
+document.addEventListener(
+    "firefly-iii-bootstrapped",
+    () => {
+        // console.log('Loaded through event listener.');
+        loadPage(
+            comps,
+        );
+    },
+);
 // or is bootstrapped before event is triggered.
-if (window.bootstrapped) {
+if (
+    window.bootstrapped
+) {
     // console.log('Loaded through window variable.');
-    loadPage(comps);
+    loadPage(
+        comps,
+    );
 }

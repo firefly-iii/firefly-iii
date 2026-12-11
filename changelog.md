@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
-## v6.7.16 - 2026-12-11
+## v6.7.17 - 2026-12-11
 
 <!-- summary: This release some security issues, and will be one of the last to support PHP 8.5 -->
 
@@ -12,17 +12,24 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 
-- You can mark expense and revenue accounts as "payment processor". When you do, importing data should be less of a PITA. 
+- You can mark expense and revenue accounts as "payment processor". When you do, importing data should be less of a PITA.
 
 ### Fixed
 
 - [Issue 13329](https://github.com/firefly-iii/firefly-iii/issues/13329) (Left to spend calculation is wrong for annual budgets) reported by @DireMunchkin
 - [Issue 13361](https://github.com/firefly-iii/firefly-iii/issues/13361) (Route \[debug\] not defined, so login page does not load) reported by @davidpgomez
 - [Issue 13363](https://github.com/firefly-iii/firefly-iii/issues/13363) (Missing localizations in transaction link edit form) reported by @pvieira84
+- [Discussion 13998](https://github.com/orgs/firefly-iii/discussions/13998) () started by @
+- [Discussion 13999](https://github.com/orgs/firefly-iii/discussions/13999) () started by @
+- [Issue 13402](https://github.com/firefly-iii/firefly-iii/issues/13402) (Firefly III 6.7.17 - 500 Internal Server Error : Firefly III broke. The error is:  Registration is currently not available) reported by @pinalgirkar
 - Warn about missing authentication in the logs.
 - Fixed missing cells in default financial report.
 - Edit button is only visible on hover in the account list.
 - Experimental overview for subscriptions.
+
+## v6.7.16 - 2026-12-11
+
+See v6.7.17.
 
 ### Security
 

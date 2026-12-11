@@ -28,49 +28,106 @@ import Alpine from "@alpinejs/csp";
 
 window.enableDates = false;
 
-let show = function () {
-    return {
-        init() {
-            // console.log('Generic JS for page with few features.');
-            //const ctx = document.getElementById('piggy-bank-history');
-            getVariable("anonymous").then((value) => {
-                const page = window.location.href.split("/");
-                const piggyBankID = parseInt(page[page.length - 1]);
-                drawSingleCurrencyChart("line", "chart/piggy-bank/" + piggyBankID, "piggy-bank-history", value);
-            });
-        },
-        confirmHistoryRemoval() {
-            if (confirm(i18next.t("firefly.reset_history_confirm"))) {
-                document.getElementById("reset-form").submit();
-            }
-            return false;
-        },
+let show =
+    function () {
+        return {
+            init() {
+                // console.log('Generic JS for page with few features.');
+                //const ctx = document.getElementById('piggy-bank-history');
+                getVariable(
+                    "anonymous",
+                ).then(
+                    (
+                        value,
+                    ) => {
+                        const page =
+                            window.location.href.split(
+                                "/",
+                            );
+                        const piggyBankID =
+                            parseInt(
+                                page[
+                                    page.length -
+                                        1
+                                ],
+                            );
+                        drawSingleCurrencyChart(
+                            "line",
+                            "chart/piggy-bank/" +
+                                piggyBankID,
+                            "piggy-bank-history",
+                            value,
+                        );
+                    },
+                );
+            },
+            confirmHistoryRemoval() {
+                if (
+                    confirm(
+                        i18next.t(
+                            "firefly.reset_history_confirm",
+                        ),
+                    )
+                ) {
+                    document
+                        .getElementById(
+                            "reset-form",
+                        )
+                        .submit();
+                }
+                return false;
+            },
+        };
     };
-};
 
-const comps = {
-    show,
-    sidebar,
-    dates,
-};
+const comps =
+    {
+        show,
+        sidebar,
+        dates,
+    };
 
-function loadPage(comps) {
+function loadPage(
+    comps,
+) {
     // console.log('loadPage');
-    Object.keys(comps).forEach((comp) => {
-        let data = comps[comp]();
-        Alpine.data(comp, () => data);
-        // console.log(comp);
-    });
+    Object.keys(
+        comps,
+    ).forEach(
+        (
+            comp,
+        ) => {
+            let data =
+                comps[
+                    comp
+                ]();
+            Alpine.data(
+                comp,
+                () =>
+                    data,
+            );
+            // console.log(comp);
+        },
+    );
     Alpine.start();
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
-    // console.log('Loaded through event listener.');
-    loadPage(comps);
-});
+document.addEventListener(
+    "firefly-iii-bootstrapped",
+    () => {
+        // console.log('Loaded through event listener.');
+        loadPage(
+            comps,
+        );
+    },
+);
 // or is bootstrapped before event is triggered.
-if (window.bootstrapped) {
+if (
+    window.bootstrapped
+) {
     // console.log('Loaded through window variable.');
-    loadPage(comps);
+    loadPage(
+        comps,
+    );
 }

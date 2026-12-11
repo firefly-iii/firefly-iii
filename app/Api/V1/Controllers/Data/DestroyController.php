@@ -60,6 +60,7 @@ final class DestroyController extends Controller
     #[Override]
     protected array $acceptedRoles = [UserRoleEnum::FULL];
     private bool $unused;
+    private AccountRepositoryInterface $accountRepository;
 
     public function __construct()
     {
@@ -143,15 +144,13 @@ final class DestroyController extends Controller
      */
     private function destroyAccounts(array $types): void
     {
-        /** @var AccountRepositoryInterface $repository */
-        $repository = app(AccountRepositoryInterface::class);
-        $collection = $repository->getAccountsByType($types);
-        $service    = app(AccountDestroyService::class);
+        $this->accountRepository = app(AccountRepositoryInterface::class);
+        $collection              = $this->accountRepository->getAccountsByType($types);
+        $service                 = app(AccountDestroyService::class);
 
         /** @var Account $account */
         foreach ($collection as $account) {
-            $count = $account->transactions()->count();
-            if ($this->unused && 0 === $count) {
+            if ($this->unused && 0 === $account->transactions()->count() && !$this->isPaymentProcessor($account)) {
                 Log::info(sprintf('Deleted unused account #%d "%s"', $account->id, $account->name));
                 Log::channel('audit')->info(sprintf('Deleted unused account #%d "%s"', $account->id, $account->name));
                 $service->destroy($account, null);
@@ -246,5 +245,15 @@ final class DestroyController extends Controller
         foreach ($journals as $journal) {
             $service->destroy($journal);
         }
+    }
+
+    private function isPaymentProcessor(Account $account): bool
+    {
+        $entry = $this->accountRepository->getMetaValue($account, 'is_payment_processor');
+        if (null === $entry) {
+            return false;
+        }
+
+        return '1' === $entry;
     }
 }

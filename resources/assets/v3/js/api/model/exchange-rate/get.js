@@ -21,9 +21,19 @@
 import { api } from "../../../boot/axios";
 
 export default class Get {
-    get(from, to, params) {
-        return api.get("/api/v1/exchange-rates/" + from + "/" + to, {
-            params: params,
-        });
+    get(
+        from,
+        to,
+        params,
+    ) {
+        return api.get(
+            "/api/v1/exchange-rates/" +
+                from +
+                "/" +
+                to,
+            {
+                params: params,
+            },
+        );
     }
 }

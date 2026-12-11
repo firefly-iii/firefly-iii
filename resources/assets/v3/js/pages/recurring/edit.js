@@ -39,80 +39,203 @@ import "fullcalendar/skeleton.css"; // ALWAYS NEED SKELETON
 import "fullcalendar/themes/monarch/theme.css"; // YOUR THEME
 import "fullcalendar/themes/monarch/palettes/purple.css"; // YOUR THEME'S PALETTE
 
-let edit = function () {
-    return {
-        type: null,
-        respondToFirstDateChange: respondToFirstDateChange,
-        init() {
-            createTagField("ffInput_tags");
-            createAutocomplete("ffInput_category", "./api/v1/autocomplete/categories");
-            createButtonSwitcher();
-            switchTransactionType(document.getElementsByName("transaction_type")[0].value);
-            this.type = document.getElementById("repetitionType").value;
-            this.respondToFirstDateChange();
-            respondToRepetitionEnd();
-            document.getElementById("ffInput_first_date").addEventListener("change", this.respondToFirstDateChange);
-            document
-                .getElementById("ffInput_repetition_end")
-                .addEventListener("change", respondToRepetitionEnd.bind(this));
+let edit =
+    function () {
+        return {
+            type: null,
+            respondToFirstDateChange:
+                respondToFirstDateChange,
+            init() {
+                createTagField(
+                    "ffInput_tags",
+                );
+                createAutocomplete(
+                    "ffInput_category",
+                    "./api/v1/autocomplete/categories",
+                );
+                createButtonSwitcher();
+                switchTransactionType(
+                    document.getElementsByName(
+                        "transaction_type",
+                    )[0]
+                        .value,
+                );
+                this.type =
+                    document.getElementById(
+                        "repetitionType",
+                    ).value;
+                this.respondToFirstDateChange();
+                respondToRepetitionEnd();
+                document
+                    .getElementById(
+                        "ffInput_first_date",
+                    )
+                    .addEventListener(
+                        "change",
+                        this
+                            .respondToFirstDateChange,
+                    );
+                document
+                    .getElementById(
+                        "ffInput_repetition_end",
+                    )
+                    .addEventListener(
+                        "change",
+                        respondToRepetitionEnd.bind(
+                            this,
+                        ),
+                    );
 
-            let calendarEl = document.getElementById("recurring_calendar");
-            this.calendar = new Calendar(calendarEl, {
-                plugins: [themePlugin, dayGridPlugin, timeGridPlugin, listPlugin],
-                initialView: "dayGridMonth",
-                headerToolbar: {
-                    left: "prev,next today",
-                    center: "title",
-                },
-            });
-            this.calendar.render();
-            document.getElementById("calendar-link").addEventListener("click", this.showRepCalendar.bind(this));
-        },
+                let calendarEl =
+                    document.getElementById(
+                        "recurring_calendar",
+                    );
+                this.calendar =
+                    new Calendar(
+                        calendarEl,
+                        {
+                            plugins:
+                                [
+                                    themePlugin,
+                                    dayGridPlugin,
+                                    timeGridPlugin,
+                                    listPlugin,
+                                ],
+                            initialView:
+                                "dayGridMonth",
+                            headerToolbar:
+                                {
+                                    left: "prev,next today",
+                                    center: "title",
+                                },
+                        },
+                    );
+                this.calendar.render();
+                document
+                    .getElementById(
+                        "calendar-link",
+                    )
+                    .addEventListener(
+                        "click",
+                        this.showRepCalendar.bind(
+                            this,
+                        ),
+                    );
+            },
 
-        showRepCalendar() {
-            let eventsUrl = document.getElementById("eventsUrl").value;
-            // pre-append URL with repetition info:
-            let newEventsUrl = eventsUrl + "?type=" + document.getElementById("ffInput_repetition_type").value;
-            newEventsUrl += "&skip=" + document.getElementById("ffInput_skip").value;
-            newEventsUrl += "&ends=" + document.getElementById("ffInput_repetition_end").value;
-            newEventsUrl += "&end_date=" + document.getElementById("ffInput_repeat_until").value;
-            newEventsUrl += "&reps=" + document.getElementById("ffInput_repetitions").value;
-            newEventsUrl += "&first_date=" + document.getElementById("ffInput_first_date").value;
-            newEventsUrl += "&weekend=" + document.getElementById("ffInput_weekend").value;
+            showRepCalendar() {
+                let eventsUrl =
+                    document.getElementById(
+                        "eventsUrl",
+                    ).value;
+                // pre-append URL with repetition info:
+                let newEventsUrl =
+                    eventsUrl +
+                    "?type=" +
+                    document.getElementById(
+                        "ffInput_repetition_type",
+                    )
+                        .value;
+                newEventsUrl +=
+                    "&skip=" +
+                    document.getElementById(
+                        "ffInput_skip",
+                    )
+                        .value;
+                newEventsUrl +=
+                    "&ends=" +
+                    document.getElementById(
+                        "ffInput_repetition_end",
+                    )
+                        .value;
+                newEventsUrl +=
+                    "&end_date=" +
+                    document.getElementById(
+                        "ffInput_repeat_until",
+                    )
+                        .value;
+                newEventsUrl +=
+                    "&reps=" +
+                    document.getElementById(
+                        "ffInput_repetitions",
+                    )
+                        .value;
+                newEventsUrl +=
+                    "&first_date=" +
+                    document.getElementById(
+                        "ffInput_first_date",
+                    )
+                        .value;
+                newEventsUrl +=
+                    "&weekend=" +
+                    document.getElementById(
+                        "ffInput_weekend",
+                    )
+                        .value;
 
-            let eventSource = new EventSource(newEventsUrl);
-            this.calendar.removeAllEventSources();
-            this.calendar.addEventSource(eventSource);
-            //$('#calendarModal').modal('show');
+                let eventSource =
+                    new EventSource(
+                        newEventsUrl,
+                    );
+                this.calendar.removeAllEventSources();
+                this.calendar.addEventSource(
+                    eventSource,
+                );
+                //$('#calendarModal').modal('show');
 
-            return false;
-        },
+                return false;
+            },
+        };
     };
-};
 
-const comps = {
-    edit,
-    sidebar,
-    dates,
-};
+const comps =
+    {
+        edit,
+        sidebar,
+        dates,
+    };
 
-function loadPage(comps) {
+function loadPage(
+    comps,
+) {
     // console.log('loadPage');
-    Object.keys(comps).forEach((comp) => {
-        let data = comps[comp]();
-        Alpine.data(comp, () => data);
-        // console.log(comp);
-    });
+    Object.keys(
+        comps,
+    ).forEach(
+        (
+            comp,
+        ) => {
+            let data =
+                comps[
+                    comp
+                ]();
+            Alpine.data(
+                comp,
+                () =>
+                    data,
+            );
+            // console.log(comp);
+        },
+    );
     Alpine.start();
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
-    // console.log('Loaded through event listener.');
-    loadPage(comps);
-});
+document.addEventListener(
+    "firefly-iii-bootstrapped",
+    () => {
+        // console.log('Loaded through event listener.');
+        loadPage(
+            comps,
+        );
+    },
+);
 // or is bootstrapped before event is triggered.
-if (window.bootstrapped) {
+if (
+    window.bootstrapped
+) {
     // console.log('Loaded through window variable.');
-    loadPage(comps);
+    loadPage(
+        comps,
+    );
 }
