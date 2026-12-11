@@ -80,7 +80,7 @@ final class RegisterController extends Controller
         $emailAddress      = (string) $request->input('email');
         $validCode         = $repository->validateInviteCode($inviteCode, $emailAddress);
 
-        if (false === $allowRegistration || false === $validCode) {
+        if (false === $allowRegistration && false === $validCode) {
             throw new FireflyException('Registration is currently not available :(');
         }
 
