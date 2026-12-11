@@ -22,24 +22,53 @@ import i18next from "i18next";
 import Get from "../../../api/configuration/get.js";
 
 function loadResponses() {
-    let result = [];
+    let result =
+        [];
     return new Get()
-        .getByName("webhook.responses")
-        .then((response) => {
-            for (let key in response.data.data.value) {
-                if (Object.hasOwn(response.data.data.value, key)) {
-                    result.push({
-                        id: key,
-                        name: i18next.t("firefly.webhook_response_" + key),
-                    });
+        .getByName(
+            "webhook.responses",
+        )
+        .then(
+            (
+                response,
+            ) => {
+                for (let key in response
+                    .data
+                    .data
+                    .value) {
+                    if (
+                        Object.hasOwn(
+                            response
+                                .data
+                                .data
+                                .value,
+                            key,
+                        )
+                    ) {
+                        result.push(
+                            {
+                                id: key,
+                                name: i18next.t(
+                                    "firefly.webhook_response_" +
+                                        key,
+                                ),
+                            },
+                        );
+                    }
                 }
-            }
-            return result;
-        })
-        .catch((error) => {
-            console.error(error);
-            return result;
-        });
+                return result;
+            },
+        )
+        .catch(
+            (
+                error,
+            ) => {
+                console.error(
+                    error,
+                );
+                return result;
+            },
+        );
 }
 
 export { loadResponses };

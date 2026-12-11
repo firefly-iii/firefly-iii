@@ -18,14 +18,47 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function clearLocation(e) {
-    let index = parseInt(e.currentTarget.dataset.index);
-    this.entries[index].hasLocation = false;
-    this.entries[index].latitude = null;
-    this.entries[index].longitude = null;
-    this.entries[index].zoom_level = null;
+export function clearLocation(
+    e,
+) {
+    let index =
+        parseInt(
+            e
+                .currentTarget
+                .dataset
+                .index,
+        );
+    this.entries[
+        index
+    ].hasLocation =
+        false;
+    this.entries[
+        index
+    ].latitude =
+        null;
+    this.entries[
+        index
+    ].longitude =
+        null;
+    this.entries[
+        index
+    ].zoom_level =
+        null;
 
-    if (Object.hasOwn(this.markers, index)) {
-        this.maps[index].removeLayer(this.markers[index]);
+    if (
+        Object.hasOwn(
+            this
+                .markers,
+            index,
+        )
+    ) {
+        this.maps[
+            index
+        ].removeLayer(
+            this
+                .markers[
+                index
+            ],
+        );
     }
 }

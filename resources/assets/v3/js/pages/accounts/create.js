@@ -26,64 +26,139 @@ import Alpine from "@alpinejs/csp";
 
 window.enableDates = false;
 
-let create = function () {
-    return {
-        init() {
-            let list = document.querySelectorAll('div.app-content form input[type="text"]:enabled');
-            if (list.length > 0) {
-                list[0].focus();
-            }
-            let el = document.getElementById("ffInput_liability_direction");
-            if (null !== el) {
-                el.addEventListener("change", (event) => {
-                    let direction = event.target.value;
-                    if ("credit" === direction) {
-                        document.querySelector('label[for="ffInput_opening_balance"]').textContent =
-                            i18next.t("firefly.i_am_owed_amount");
-                    }
-                    if ("debit" === direction) {
-                        document.querySelector('label[for="ffInput_opening_balance"]').textContent =
-                            i18next.t("firefly.i_owe_amount");
-                    }
-                });
-                // also change it the first time around
-                let direction = el.value;
-                if ("credit" === direction) {
-                    document.querySelector('label[for="ffInput_opening_balance"]').textContent =
-                        i18next.t("firefly.i_am_owed_amount");
+let create =
+    function () {
+        return {
+            init() {
+                let list =
+                    document.querySelectorAll(
+                        'div.app-content form input[type="text"]:enabled',
+                    );
+                if (
+                    list.length >
+                    0
+                ) {
+                    list[0].focus();
                 }
-                if ("debit" === direction) {
-                    document.querySelector('label[for="ffInput_opening_balance"]').textContent =
-                        i18next.t("firefly.i_owe_amount");
+                let el =
+                    document.getElementById(
+                        "ffInput_liability_direction",
+                    );
+                if (
+                    null !==
+                    el
+                ) {
+                    el.addEventListener(
+                        "change",
+                        (
+                            event,
+                        ) => {
+                            let direction =
+                                event
+                                    .target
+                                    .value;
+                            if (
+                                "credit" ===
+                                direction
+                            ) {
+                                document.querySelector(
+                                    'label[for="ffInput_opening_balance"]',
+                                ).textContent =
+                                    i18next.t(
+                                        "firefly.i_am_owed_amount",
+                                    );
+                            }
+                            if (
+                                "debit" ===
+                                direction
+                            ) {
+                                document.querySelector(
+                                    'label[for="ffInput_opening_balance"]',
+                                ).textContent =
+                                    i18next.t(
+                                        "firefly.i_owe_amount",
+                                    );
+                            }
+                        },
+                    );
+                    // also change it the first time around
+                    let direction =
+                        el.value;
+                    if (
+                        "credit" ===
+                        direction
+                    ) {
+                        document.querySelector(
+                            'label[for="ffInput_opening_balance"]',
+                        ).textContent =
+                            i18next.t(
+                                "firefly.i_am_owed_amount",
+                            );
+                    }
+                    if (
+                        "debit" ===
+                        direction
+                    ) {
+                        document.querySelector(
+                            'label[for="ffInput_opening_balance"]',
+                        ).textContent =
+                            i18next.t(
+                                "firefly.i_owe_amount",
+                            );
+                    }
                 }
-            }
-        },
+            },
+        };
     };
-};
 
-const comps = {
-    create,
-    sidebar,
-    dates,
-};
+const comps =
+    {
+        create,
+        sidebar,
+        dates,
+    };
 
-function loadPage(comps) {
+function loadPage(
+    comps,
+) {
     // console.log('loadPage');
-    Object.keys(comps).forEach((comp) => {
-        let data = comps[comp]();
-        Alpine.data(comp, () => data);
-        // console.log(comp);
-    });
+    Object.keys(
+        comps,
+    ).forEach(
+        (
+            comp,
+        ) => {
+            let data =
+                comps[
+                    comp
+                ]();
+            Alpine.data(
+                comp,
+                () =>
+                    data,
+            );
+            // console.log(comp);
+        },
+    );
     Alpine.start();
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
-    // console.log('Loaded through event listener.');
-    loadPage(comps);
-});
+document.addEventListener(
+    "firefly-iii-bootstrapped",
+    () => {
+        // console.log('Loaded through event listener.');
+        loadPage(
+            comps,
+        );
+    },
+);
 // or is bootstrapped before event is triggered.
-if (window.bootstrapped) {
+if (
+    window.bootstrapped
+) {
     // console.log('Loaded through window variable.');
-    loadPage(comps);
+    loadPage(
+        comps,
+    );
 }

@@ -18,13 +18,29 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function respondToTabSwitch(event) {
+export function respondToTabSwitch(
+    event,
+) {
     // event.target // newly activated tab
     // event.relatedTarget // previous active tab
-    let index = parseInt(event.currentTarget.dataset.index);
+    let index =
+        parseInt(
+            event
+                .currentTarget
+                .dataset
+                .index,
+        );
     // console.log(this);
-    if (Object.hasOwn(this.maps, index)) {
-        this.maps[index].invalidateSize();
+    if (
+        Object.hasOwn(
+            this
+                .maps,
+            index,
+        )
+    ) {
+        this.maps[
+            index
+        ].invalidateSize();
     }
     //console.log('Switched to new tab!', event.target.dataset.index);
 }

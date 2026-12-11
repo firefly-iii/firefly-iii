@@ -21,8 +21,16 @@
 import { api } from "../../../boot/axios";
 
 export default class Delete {
-    delete(id) {
-        let url = "/api/v1/exchange-rates/" + parseInt(id);
-        return api.delete(url);
+    delete(
+        id,
+    ) {
+        let url =
+            "/api/v1/exchange-rates/" +
+            parseInt(
+                id,
+            );
+        return api.delete(
+            url,
+        );
     }
 }

@@ -22,16 +22,37 @@ import i18next from "i18next";
 import Tags from "bootstrap5-tags";
 
 export function showMessageOrRedirectUser() {
-    if (false === this.formStates.storedGroup) {
-        console.warn("The transaction group is not yet stored, return and do nothing.");
+    if (
+        false ===
+        this
+            .formStates
+            .storedGroup
+    ) {
+        console.warn(
+            "The transaction group is not yet stored, return and do nothing.",
+        );
         return;
     }
-    if (false === this.formStates.storedAttachments) {
-        console.warn("Attachment(s) is/are not yet stored, return and do nothing.");
+    if (
+        false ===
+        this
+            .formStates
+            .storedAttachments
+    ) {
+        console.warn(
+            "Attachment(s) is/are not yet stored, return and do nothing.",
+        );
         return;
     }
-    if (false === this.formStates.storedLinks) {
-        console.warn("The transaction link(s) is/are not yet stored, return and do nothing.");
+    if (
+        false ===
+        this
+            .formStates
+            .storedLinks
+    ) {
+        console.warn(
+            "The transaction link(s) is/are not yet stored, return and do nothing.",
+        );
         return;
     }
     // disable all messages:
@@ -39,101 +60,276 @@ export function showMessageOrRedirectUser() {
     this.notifications.success.show = false;
     this.notifications.wait.show = false;
 
-    if (this.formStates.returnHereButton) {
+    if (
+        this
+            .formStates
+            .returnHereButton
+    ) {
         this.formStates.isSubmitting = false;
         this.notifications.success.show = true;
-        this.notifications.success.url = "transactions/show/" + parseInt(this.groupProperties.id);
+        this.notifications.success.url =
+            "transactions/show/" +
+            parseInt(
+                this
+                    .groupProperties
+                    .id,
+            );
 
         // title depends on form role.
-        if ("create" === this.formBehaviour.formType || true === this.formStates.saveAsNewButton) {
-            this.notifications.success.text = i18next.t("firefly.stored_journal_js", {
-                description: this.groupProperties.title,
-                interpolation: { escapeValue: false },
-            });
-            this.groupProperties.title = null;
+        if (
+            "create" ===
+                this
+                    .formBehaviour
+                    .formType ||
+            true ===
+                this
+                    .formStates
+                    .saveAsNewButton
+        ) {
+            this.notifications.success.text =
+                i18next.t(
+                    "firefly.stored_journal_js",
+                    {
+                        description:
+                            this
+                                .groupProperties
+                                .title,
+                        interpolation:
+                            {
+                                escapeValue: false,
+                            },
+                    },
+                );
+            this.groupProperties.title =
+                null;
 
             // reset the form.
-            if (this.formStates.resetButton) {
-                this.entries = [];
+            if (
+                this
+                    .formStates
+                    .resetButton
+            ) {
+                this.entries =
+                    [];
                 // make sure tags is empty.
-                document.querySelectorAll(".ac-tags").forEach(function (el) {
-                    Tags.getInstance(el).clear();
-                    //console.log('el', el);
-                    //el.innerHTML = '';
-                });
+                document
+                    .querySelectorAll(
+                        ".ac-tags",
+                    )
+                    .forEach(
+                        function (
+                            el,
+                        ) {
+                            Tags.getInstance(
+                                el,
+                            ).clear();
+                            //console.log('el', el);
+                            //el.innerHTML = '';
+                        },
+                    );
                 this.addSplit();
                 this.groupProperties.totalAmount = 0;
             }
         }
-        if ("edit" === this.formBehaviour.formType) {
-            let title = this.groupProperties.title;
-            if ("" === title) {
-                title = this.entries[0].description;
+        if (
+            "edit" ===
+            this
+                .formBehaviour
+                .formType
+        ) {
+            let title =
+                this
+                    .groupProperties
+                    .title;
+            if (
+                "" ===
+                title
+            ) {
+                title =
+                    this
+                        .entries[0]
+                        .description;
             }
-            this.notifications.success.text = i18next.t("firefly.updated_journal_js", { description: title });
+            this.notifications.success.text =
+                i18next.t(
+                    "firefly.updated_journal_js",
+                    {
+                        description:
+                            title,
+                    },
+                );
         }
 
         return;
     }
     // the redirect also depends on the "from" in the query param, which is validated by Firefly III on the server side.
     // get from parameter from query
-    const urlParams = new URLSearchParams(window.location.search);
-    let params = urlParams.get("_from");
+    const urlParams =
+        new URLSearchParams(
+            window
+                .location
+                .search,
+        );
+    let params =
+        urlParams.get(
+            "_from",
+        );
 
     // find parts
-    let parts = URL.parse(params, "https://example.com/");
-    let from = "";
-    let separator = "?";
-    if ("" === parts.search) {
-        let fromParam = urlParams.get("_from");
-        if (null !== fromParam) {
-            from = fromParam.toString();
+    let parts =
+        URL.parse(
+            params,
+            "https://example.com/",
+        );
+    let from =
+        "";
+    let separator =
+        "?";
+    if (
+        "" ===
+        parts.search
+    ) {
+        let fromParam =
+            urlParams.get(
+                "_from",
+            );
+        if (
+            null !==
+            fromParam
+        ) {
+            from =
+                fromParam.toString();
         }
     }
-    if ("" !== parts.search) {
-        if (parts.search.includes("&amp;")) {
-            parts.search = parts.search.replaceAll("&amp;", "&");
+    if (
+        "" !==
+        parts.search
+    ) {
+        if (
+            parts.search.includes(
+                "&amp;",
+            )
+        ) {
+            parts.search =
+                parts.search.replaceAll(
+                    "&amp;",
+                    "&",
+                );
         }
-        let obj = new URLSearchParams(parts.search);
-        let pathName = parts.pathname; // we redirect here!
-        obj.delete("message");
-        obj.delete("transaction_group_id");
-        if (0 === obj.size) {
-            from = pathName;
+        let obj =
+            new URLSearchParams(
+                parts.search,
+            );
+        let pathName =
+            parts.pathname; // we redirect here!
+        obj.delete(
+            "message",
+        );
+        obj.delete(
+            "transaction_group_id",
+        );
+        if (
+            0 ===
+            obj.size
+        ) {
+            from =
+                pathName;
         }
-        if (obj.size > 0) {
-            separator = "&";
-            from = pathName + "?" + obj.toString();
+        if (
+            obj.size >
+            0
+        ) {
+            separator =
+                "&";
+            from =
+                pathName +
+                "?" +
+                obj.toString();
         }
     }
     // grab base href
-    let baseHref = document.querySelector("base").getAttribute("href");
-    baseHref = baseHref.substring(0, baseHref.length - 1);
-    let finalFrom = baseHref + from;
+    let baseHref =
+        document
+            .querySelector(
+                "base",
+            )
+            .getAttribute(
+                "href",
+            );
+    baseHref =
+        baseHref.substring(
+            0,
+            baseHref.length -
+                1,
+        );
+    let finalFrom =
+        baseHref +
+        from;
 
-    if ("" !== from) {
-        if ("edit" === this.formBehaviour.formType && false === this.formStates.saveAsNewButton) {
+    if (
+        "" !==
+        from
+    ) {
+        if (
+            "edit" ===
+                this
+                    .formBehaviour
+                    .formType &&
+            false ===
+                this
+                    .formStates
+                    .saveAsNewButton
+        ) {
             window.location =
-                finalFrom + separator + "transaction_group_id=" + this.groupProperties.id + "&message=updated";
+                finalFrom +
+                separator +
+                "transaction_group_id=" +
+                this
+                    .groupProperties
+                    .id +
+                "&message=updated";
             return;
         }
         window.location =
-            finalFrom + separator + "transaction_group_id=" + this.groupProperties.id + "&message=created";
+            finalFrom +
+            separator +
+            "transaction_group_id=" +
+            this
+                .groupProperties
+                .id +
+            "&message=created";
         return;
     }
-    if ("edit" === this.formBehaviour.formType && false === this.formStates.saveAsNewButton) {
+    if (
+        "edit" ===
+            this
+                .formBehaviour
+                .formType &&
+        false ===
+            this
+                .formStates
+                .saveAsNewButton
+    ) {
         window.location =
             "transactions/show/" +
-            this.groupProperties.id +
+            this
+                .groupProperties
+                .id +
             "?transaction_group_id=" +
-            this.groupProperties.id +
+            this
+                .groupProperties
+                .id +
             "&message=updated";
         return;
     }
     window.location =
         "transactions/show/" +
-        this.groupProperties.id +
+        this
+            .groupProperties
+            .id +
         "?transaction_group_id=" +
-        this.groupProperties.id +
+        this
+            .groupProperties
+            .id +
         "&message=created";
 }

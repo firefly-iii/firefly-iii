@@ -22,4 +22,7 @@ import engine from "store/src/store-engine";
 import plugins from "store/plugins/observe";
 import localStorage from "store/storages/localStorage";
 
-export default engine.createStore(localStorage, plugins);
+export default engine.createStore(
+    localStorage,
+    plugins,
+);

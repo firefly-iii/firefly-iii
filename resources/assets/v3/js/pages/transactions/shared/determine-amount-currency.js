@@ -18,24 +18,61 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function determineAmountCurrency(code) {
-    let list = [];
+export function determineAmountCurrency(
+    code,
+) {
+    let list =
+        [];
     let currency;
-    for (let i in this.formData.enabledCurrencies) {
-        if (Object.hasOwn(this.formData.enabledCurrencies, i)) {
-            let current = this.formData.enabledCurrencies[i];
-            if (current.code === code) {
-                currency = current;
+    for (let i in this
+        .formData
+        .enabledCurrencies) {
+        if (
+            Object.hasOwn(
+                this
+                    .formData
+                    .enabledCurrencies,
+                i,
+            )
+        ) {
+            let current =
+                this
+                    .formData
+                    .enabledCurrencies[
+                    i
+                ];
+            if (
+                current.code ===
+                code
+            ) {
+                currency =
+                    current;
             }
         }
     }
-    list.push(currency);
-    if (1 === list.length) {
-        this.formData.amountCurrency = list[0];
+    list.push(
+        currency,
+    );
+    if (
+        1 ===
+        list.length
+    ) {
+        this.formData.amountCurrency =
+            list[0];
         // this also forces the currency_code on ALL entries.
-        for (let i in this.entries) {
-            if (Object.hasOwn(this.entries, i)) {
-                this.entries[i].currency_code = code;
+        for (let i in this
+            .entries) {
+            if (
+                Object.hasOwn(
+                    this
+                        .entries,
+                    i,
+                )
+            ) {
+                this.entries[
+                    i
+                ].currency_code =
+                    code;
             }
         }
     }

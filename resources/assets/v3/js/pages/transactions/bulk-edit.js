@@ -28,86 +28,183 @@ import Alpine from "@alpinejs/csp";
 
 window.enableDates = false;
 
-let edit = function () {
-    return {
-        detectCategoryChange(e) {
-            if ("" !== e.target.value) {
-                // tags_action_do_nothing
-                document.querySelector('input[name="ignore_category"]').checked = false;
-            }
-        },
-        detectBudgetChange(e) {
-            if (0 !== parseInt(e.target.value)) {
-                // tags_action_do_nothing
-                document.querySelector('input[name="ignore_budget"]').checked = false;
-            }
-        },
-        detectTagChange() {
-            let count = 0;
-            let options = document.querySelector('select[name="tags"]').options;
-            for (let i = 0; i < options.length; i++) {
-                if (true === options[i].selected) {
-                    count++;
+let edit =
+    function () {
+        return {
+            detectCategoryChange(
+                e,
+            ) {
+                if (
+                    "" !==
+                    e
+                        .target
+                        .value
+                ) {
+                    // tags_action_do_nothing
+                    document.querySelector(
+                        'input[name="ignore_category"]',
+                    ).checked =
+                        false;
                 }
-            }
-            if (count > 0 && true === document.getElementById("tags_action_do_nothing").checked) {
-                document.getElementById("tags_action_do_nothing").checked = false;
-                document.getElementById("tags_action_do_replace").checked = true;
-            }
-        },
-        init() {
-            addAutocomplete({
-                selector: "input.ac-category",
-                serverUrl: "/api/v1/autocomplete/categories",
-                valueField: "name",
-                labelField: "name",
-            });
-
-            Tags.init("select.ac-tags", {
-                allowClear: true,
-                server: "/api/v1/autocomplete/tags",
-                liveServer: true,
-                clearEnd: true,
-                labelField: "tag",
-                valueField: "tag",
-                queryParam: "query",
-                allowNew: true,
-                //serverDataKey: 'data',
-                notFoundMessage: i18next.t("firefly.nothing_found"),
-                noCache: true,
-                fetchOptions: {
-                    headers: {
-                        "X-CSRF-TOKEN": document.head.querySelector('meta[name="csrf-token"]').content,
+            },
+            detectBudgetChange(
+                e,
+            ) {
+                if (
+                    0 !==
+                    parseInt(
+                        e
+                            .target
+                            .value,
+                    )
+                ) {
+                    // tags_action_do_nothing
+                    document.querySelector(
+                        'input[name="ignore_budget"]',
+                    ).checked =
+                        false;
+                }
+            },
+            detectTagChange() {
+                let count = 0;
+                let options =
+                    document.querySelector(
+                        'select[name="tags"]',
+                    ).options;
+                for (
+                    let i = 0;
+                    i <
+                    options.length;
+                    i++
+                ) {
+                    if (
+                        true ===
+                        options[
+                            i
+                        ]
+                            .selected
+                    ) {
+                        count++;
+                    }
+                }
+                if (
+                    count >
+                        0 &&
+                    true ===
+                        document.getElementById(
+                            "tags_action_do_nothing",
+                        )
+                            .checked
+                ) {
+                    document.getElementById(
+                        "tags_action_do_nothing",
+                    ).checked =
+                        false;
+                    document.getElementById(
+                        "tags_action_do_replace",
+                    ).checked =
+                        true;
+                }
+            },
+            init() {
+                addAutocomplete(
+                    {
+                        selector:
+                            "input.ac-category",
+                        serverUrl:
+                            "/api/v1/autocomplete/categories",
+                        valueField:
+                            "name",
+                        labelField:
+                            "name",
                     },
-                },
-            });
-        },
+                );
+
+                Tags.init(
+                    "select.ac-tags",
+                    {
+                        allowClear: true,
+                        server: "/api/v1/autocomplete/tags",
+                        liveServer: true,
+                        clearEnd: true,
+                        labelField:
+                            "tag",
+                        valueField:
+                            "tag",
+                        queryParam:
+                            "query",
+                        allowNew: true,
+                        //serverDataKey: 'data',
+                        notFoundMessage:
+                            i18next.t(
+                                "firefly.nothing_found",
+                            ),
+                        noCache: true,
+                        fetchOptions:
+                            {
+                                headers:
+                                    {
+                                        "X-CSRF-TOKEN":
+                                            document.head.querySelector(
+                                                'meta[name="csrf-token"]',
+                                            )
+                                                .content,
+                                    },
+                            },
+                    },
+                );
+            },
+        };
     };
-};
 
-const comps = {
-    edit,
-    sidebar,
-    dates,
-};
+const comps =
+    {
+        edit,
+        sidebar,
+        dates,
+    };
 
-function loadPage(comps) {
+function loadPage(
+    comps,
+) {
     // console.log('loadPage');
-    Object.keys(comps).forEach((comp) => {
-        let data = comps[comp]();
-        Alpine.data(comp, () => data);
-        // console.log(comp);
-    });
+    Object.keys(
+        comps,
+    ).forEach(
+        (
+            comp,
+        ) => {
+            let data =
+                comps[
+                    comp
+                ]();
+            Alpine.data(
+                comp,
+                () =>
+                    data,
+            );
+            // console.log(comp);
+        },
+    );
     Alpine.start();
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
-    // console.log('Loaded through event listener.');
-    loadPage(comps);
-});
+document.addEventListener(
+    "firefly-iii-bootstrapped",
+    () => {
+        // console.log('Loaded through event listener.');
+        loadPage(
+            comps,
+        );
+    },
+);
 // or is bootstrapped before event is triggered.
-if (window.bootstrapped) {
+if (
+    window.bootstrapped
+) {
     // console.log('Loaded through window variable.');
-    loadPage(comps);
+    loadPage(
+        comps,
+    );
 }

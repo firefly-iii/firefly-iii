@@ -21,7 +21,12 @@
 import { api } from "../../boot/axios";
 
 export default class Get {
-    getByName(name) {
-        return api.get("/api/v1/configuration/" + name);
+    getByName(
+        name,
+    ) {
+        return api.get(
+            "/api/v1/configuration/" +
+                name,
+        );
     }
 }

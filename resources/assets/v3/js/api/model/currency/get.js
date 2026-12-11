@@ -26,10 +26,22 @@ export default class Get {
      * @param params
      * @returns {Promise<AxiosResponse<any>>}
      */
-    list(params) {
-        return api.get("/api/v1/currencies", { params: params });
+    list(
+        params,
+    ) {
+        return api.get(
+            "/api/v1/currencies",
+            {
+                params: params,
+            },
+        );
     }
-    get(code) {
-        return api.get("/api/v1/currencies/" + code);
+    get(
+        code,
+    ) {
+        return api.get(
+            "/api/v1/currencies/" +
+                code,
+        );
     }
 }

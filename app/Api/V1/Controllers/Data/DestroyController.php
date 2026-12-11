@@ -145,8 +145,8 @@ final class DestroyController extends Controller
     private function destroyAccounts(array $types): void
     {
         $this->accountRepository = app(AccountRepositoryInterface::class);
-        $collection = $this->accountRepository->getAccountsByType($types);
-        $service    = app(AccountDestroyService::class);
+        $collection              = $this->accountRepository->getAccountsByType($types);
+        $service                 = app(AccountDestroyService::class);
 
         /** @var Account $account */
         foreach ($collection as $account) {
@@ -247,11 +247,13 @@ final class DestroyController extends Controller
         }
     }
 
-    private function isPaymentProcessor(Account $account): bool {
+    private function isPaymentProcessor(Account $account): bool
+    {
         $entry = $this->accountRepository->getMetaValue($account, 'is_payment_processor');
         if (null === $entry) {
             return false;
         }
+
         return '1' === $entry;
     }
 }

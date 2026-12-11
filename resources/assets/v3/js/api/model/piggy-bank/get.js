@@ -26,7 +26,14 @@ export default class Get {
      * @param params
      * @returns {Promise<AxiosResponse<any>>}
      */
-    list(params) {
-        return api.get("/api/v1/piggy-banks", { params: params });
+    list(
+        params,
+    ) {
+        return api.get(
+            "/api/v1/piggy-banks",
+            {
+                params: params,
+            },
+        );
     }
 }

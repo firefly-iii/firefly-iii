@@ -21,42 +21,102 @@
 import Get from "../../../api/model/budget/get.js";
 import i18next from "i18next";
 
-export function loadBudgets(includeInactive) {
-    let params = {
-        page: 1,
-        limit: 1337,
-    };
-    let getter = new Get();
-    return getter.list(params).then((response) => {
-        let returnData = [
-            {
-                id: 0,
-                name: "(no budget)",
-            },
-        ];
+export function loadBudgets(
+    includeInactive,
+) {
+    let params =
+        {
+            page: 1,
+            limit: 1337,
+        };
+    let getter =
+        new Get();
+    return getter
+        .list(
+            params,
+        )
+        .then(
+            (
+                response,
+            ) => {
+                let returnData =
+                    [
+                        {
+                            id: 0,
+                            name: "(no budget)",
+                        },
+                    ];
 
-        for (let i in response.data.data) {
-            if (Object.hasOwn(response.data.data, i)) {
-                let current = response.data.data[i];
-                if (true === current.attributes.active) {
-                    let obj = {
-                        id: current.id,
-                        name: current.attributes.name,
-                        active: current.attributes.active,
-                    };
-                    returnData.push(obj);
-                    continue;
+                for (let i in response
+                    .data
+                    .data) {
+                    if (
+                        Object.hasOwn(
+                            response
+                                .data
+                                .data,
+                            i,
+                        )
+                    ) {
+                        let current =
+                            response
+                                .data
+                                .data[
+                                i
+                            ];
+                        if (
+                            true ===
+                            current
+                                .attributes
+                                .active
+                        ) {
+                            let obj =
+                                {
+                                    id: current.id,
+                                    name: current
+                                        .attributes
+                                        .name,
+                                    active: current
+                                        .attributes
+                                        .active,
+                                };
+                            returnData.push(
+                                obj,
+                            );
+                            continue;
+                        }
+                        if (
+                            includeInactive &&
+                            false ===
+                                current
+                                    .attributes
+                                    .active
+                        ) {
+                            let obj =
+                                {
+                                    id: current.id,
+                                    name:
+                                        current
+                                            .attributes
+                                            .name +
+                                        " (" +
+                                        i18next
+                                            .t(
+                                                "firefly.inactive",
+                                            )
+                                            .toLowerCase() +
+                                        ")",
+                                    active: current
+                                        .attributes
+                                        .active,
+                                };
+                            returnData.push(
+                                obj,
+                            );
+                        }
+                    }
                 }
-                if (includeInactive && false === current.attributes.active) {
-                    let obj = {
-                        id: current.id,
-                        name: current.attributes.name + " (" + i18next.t("firefly.inactive").toLowerCase() + ")",
-                        active: current.attributes.active,
-                    };
-                    returnData.push(obj);
-                }
-            }
-        }
-        return returnData;
-    });
+                return returnData;
+            },
+        );
 }
