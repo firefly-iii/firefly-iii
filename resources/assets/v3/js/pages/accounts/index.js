@@ -99,6 +99,7 @@ let index = function () {
             document.addEventListener("sortable-table-sort-change", this.respondToSortChange.bind(this));
 
             // respond to drag and drop.
+            this.loadingPage = true;
             getVariable("listPageSize").then((listPageSize) => {
                 this.listPageSize = listPageSize;
                 this.downloadObjects(null);
@@ -122,6 +123,7 @@ let index = function () {
                             }
                         }
                     }
+                    this.loadingPage = false;
                 });
             });
         },
@@ -243,6 +245,7 @@ let index = function () {
                     end: end,
                 };
             }
+            this.loadingPage = true;
             new Get()
                 .list(downloadParams)
                 .then((response) => {
@@ -395,6 +398,7 @@ let index = function () {
                     tBodies.forEach((tbody) => {
                         addDrag(tbody);
                     });
+                    this.loadingPage = false;
                 });
         },
 
