@@ -20,8 +20,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - [Issue 13361](https://github.com/firefly-iii/firefly-iii/issues/13361) (Route \[debug\] not defined, so login page does not load) reported by @davidpgomez
 - [Issue 13363](https://github.com/firefly-iii/firefly-iii/issues/13363) (Missing localizations in transaction link edit form) reported by @pvieira84
 - [Issue 13402](https://github.com/firefly-iii/firefly-iii/issues/13402) (Firefly III 6.7.17 - 500 Internal Server Error : Firefly III broke. The error is:  Registration is currently not available) reported by @pinalgirkar
-- #13398
-- #13399
+- [Issue 13398](https://github.com/firefly-iii/firefly-iii/issues/13398) (Non-active subscriptions are not displayed in the new view) reported by @absdjfh
+- [Issue 13399](https://github.com/firefly-iii/firefly-iii/issues/13399) (Remote User Guard Auth broken) reported by @edbingo
 - Warn about missing authentication in the logs.
 - Fixed missing cells in default financial report.
 - Edit button is only visible on hover in the account list.
