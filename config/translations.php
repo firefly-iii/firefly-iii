@@ -63,6 +63,11 @@ return [
             ],
             'firefly'    => [
 
+                'no_subscriptions_title_default',
+                'no_subscriptions_intro_default',
+                'no_subscriptions_imperative_default',
+                'no_subscriptions_create_default',
+
                 // repeat frequencies:
                 'repeat_freq_yearly',
                 'repeat_freq_half-year',
