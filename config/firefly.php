@@ -80,8 +80,8 @@ return [
         // see cer.php for exchange rates feature flag.
         'single_user_group'      => true,
     ],
-'version' => '6.7.16',
-'build_time' => 1796957953,
+'version' => 'develop/2026-12-11',
+'build_time' => 1796958978,
     'api_version'                              => '2.1.0', // field is no longer used.
     'db_version'                               => 28, // field is no longer used.
 
