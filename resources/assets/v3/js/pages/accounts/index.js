@@ -40,7 +40,7 @@ let index = function () {
         objectType: "invalid",
         i18next: null,
         anonymous: false,
-        loadingPage: false,
+        loadingPage: true,
         convertToPrimary: false,
         active: true,
         sums: {},
@@ -99,7 +99,6 @@ let index = function () {
             document.addEventListener("sortable-table-sort-change", this.respondToSortChange.bind(this));
 
             // respond to drag and drop.
-            this.loadingPage = true;
             getVariable("listPageSize").then((listPageSize) => {
                 this.listPageSize = listPageSize;
                 this.downloadObjects(null);
@@ -245,7 +244,6 @@ let index = function () {
                     end: end,
                 };
             }
-            this.loadingPage = true;
             new Get()
                 .list(downloadParams)
                 .then((response) => {
