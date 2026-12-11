@@ -147,6 +147,7 @@ class ProfileController extends Controller
         $count          = DB::table('oauth_clients')->where('personal_access_client', true)->whereNull('user_id')->count();
         $subTitle       = $user->email;
         $userId         = $user->id;
+        $profileName    = app('preferences')->get('display_name')?->data;
         $enabled2FA     = null !== $user->mfa_secret;
         $recoveryData   = app('preferences')->get('mfa_recovery', [])->data;
         if (!is_array($recoveryData)) {
@@ -170,7 +171,7 @@ class ProfileController extends Controller
 
         return view(
             'profile.index',
-            compact('subTitle', 'mfaBackupCount', 'userId', 'accessToken', 'enabled2FA', 'isInternalAuth')
+            compact('subTitle', 'profileName', 'mfaBackupCount', 'userId', 'accessToken', 'enabled2FA', 'isInternalAuth')
         );
     }
 
