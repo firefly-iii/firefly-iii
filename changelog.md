@@ -19,9 +19,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - [Issue 13329](https://github.com/firefly-iii/firefly-iii/issues/13329) (Left to spend calculation is wrong for annual budgets) reported by @DireMunchkin
 - [Issue 13361](https://github.com/firefly-iii/firefly-iii/issues/13361) (Route \[debug\] not defined, so login page does not load) reported by @davidpgomez
 - [Issue 13363](https://github.com/firefly-iii/firefly-iii/issues/13363) (Missing localizations in transaction link edit form) reported by @pvieira84
-- [Discussion 13998](https://github.com/orgs/firefly-iii/discussions/13998) () started by @
-- [Discussion 13999](https://github.com/orgs/firefly-iii/discussions/13999) () started by @
 - [Issue 13402](https://github.com/firefly-iii/firefly-iii/issues/13402) (Firefly III 6.7.17 - 500 Internal Server Error : Firefly III broke. The error is:  Registration is currently not available) reported by @pinalgirkar
+- #13398
+- #13399
 - Warn about missing authentication in the logs.
 - Fixed missing cells in default financial report.
 - Edit button is only visible on hover in the account list.

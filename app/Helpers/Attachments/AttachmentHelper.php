@@ -273,7 +273,7 @@ final class AttachmentHelper implements AttachmentHelperInterface
      *
      * @throws StringsException
      */
-    private function processFile(UploadedFile $file, Model $model): ?Attachment
+    private function processFile(UploadedFile $file, Model $model): void
     {
         Log::debug('Now in processFile()');
         $validation = $this->validateUpload($file, $model);
@@ -302,7 +302,7 @@ final class AttachmentHelper implements AttachmentHelperInterface
             if (0 === $file->getSize()) {
                 $this->errors->add('attachments', trans('validation.file_zero_length'));
 
-                return null;
+                return;
             }
 
             $content              = (string) $fileObject->fread($file->getSize());
@@ -318,8 +318,6 @@ final class AttachmentHelper implements AttachmentHelperInterface
             $msg                  = (string) trans('validation.file_attached', ['name' => $name]);
             $this->messages->add('attachments', $msg);
         }
-
-        return $attachment;
     }
 
     /**
