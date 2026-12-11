@@ -58,7 +58,7 @@
                     <div class="box-body">
                         <div class="row">
                             {# info about the amount budgeted #}
-                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
                                 <small>{{ 'budgeted'|_ }} ({{ 'see_below'|_ }}):
                                     <span class="budgeted_amount" data-value="{{ budgeted }}" data-id="0" data-currency="{{ primaryCurrency.id }}">
                                         {{ formatAmountBySymbol(budgeted, primaryCurrency.symbol, primaryCurrency.decimal_places) }}
@@ -66,12 +66,12 @@
                                 </small>
                             </div>
                             {# info about the amount spent #}
-                            <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9" style="text-align:right;margin-bottom:3px;">
+                            <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12 budget-summary-available">
                                 <small class="available_bar"
                                        data-id="0">{{ trans('firefly.available_between', {start: start.isoFormat(monthAndDayFormat), end: end.isoFormat(monthAndDayFormat) }) }}
                                     :
-                                    <span class="available_amount" data-id="0" data-value="0" data-currency="{{ primaryCurrency.id }}"
-                                          data-value="0">{{ formatAmountBySymbol(0, primaryCurrency.symbol, primaryCurrency.decimal_places, true) }}</span>
+                                    <span>{{ 'available_budget_not_configured'|_ }}</span>
+                                    <span class="available_amount" data-id="0" data-value="0" data-currency="{{ primaryCurrency.id }}" hidden></span>
                                 </small>
                             </div>
                         </div>
@@ -107,7 +107,7 @@
                         <div class="box-body">
                             <div class="row">
                                 {# info about the amount budgeted #}
-                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
                                     <small>{{ 'budgeted'|_ }}:
                                         <span class="text-success money-positive budgeted_amount" data-id="{{ budget.id }}" data-currency="{{ budget.transaction_currency.id }}">
                                         {{ formatAmountBySymbol(budget.budgeted, budget.transaction_currency.symbol, budget.transaction_currency.decimal_places, false) }}
@@ -118,7 +118,7 @@
                                     </small>
                                 </div>
                                 {# info about the amount spent #}
-                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9" style="text-align:right;margin-bottom:3px;">
+                                <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12 budget-summary-available">
                                     <small class="available_bar"
                                            data-id="{{ budget.id }}">{{ trans('firefly.available_between', {start: budget.start_date.isoFormat(monthAndDayFormat), end: budget.end_date.isoFormat(monthAndDayFormat) }) }}
                                         :
@@ -259,6 +259,7 @@
                                                 <input type="hidden" name="balance_currency_id" value="{{ primaryCurrency.id }}"/>
                                                 <input class="form-control budget_amount" data-original="0" data-id="{{ budget.id }}"
                                                        data-currency="{{ primaryCurrency.id }}" data-limit="0" value="0" autocomplete="off" min="0" name="amount"
+                                                       aria-label="{{ 'budgeted'|_ }}: {{ budget.name }} ({{ primaryCurrency.name }})"
                                                        type="number">
                                             </div>
                                             <span class="text-danger budget_warning" data-id="{{ budget.id }}" data-budgetLimit="{{ budgetLimit.id }}"
@@ -275,6 +276,7 @@
                                                     <div class="input-group-addon">{{ budgetLimit.currency_symbol }}</div>
                                                     <input class="form-control budget_amount" data-original="{{ budgetLimit.amount }}"
                                                            data-id="{{ budget.id }}" data-limit="{{ budgetLimit.id }}" value="{{ budgetLimit.amount }}"
+                                                           aria-label="{{ 'budgeted'|_ }}: {{ budget.name }} ({{ budgetLimit.currency_name }})"
                                                            autocomplete="off"
                                                            min="0" name="amount" type="number">
                                                     <div class="input-group-btn">

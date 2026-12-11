@@ -1,0 +1,412 @@
+/*
+ * instrument-panel-glass.css
+ *
+ * Liquid Glass material layer for Firefly III v1. Orthogonal to the
+ * Light/Dark/System brightness mode:
+ *   - Light Liquid Glass tokens live here (default when body.theme-liquid-glass
+ *     is active).
+ *   - Dark Liquid Glass token overrides live in instrument-panel-glass-dark.css,
+ *     loaded in the data-theme="dark" media group so both explicit Dark mode and
+ *     System (browser) dark mode automatically render Dark Liquid Glass.
+ */
+
+/* ============================= HEADER GLASS TOGGLE ============================= */
+/* Always styled regardless of whether Liquid Glass is currently active. */
+
+.theme-switcher-item {
+    gap: 8px;
+}
+
+.glass-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: var(--ip-header-bg-active);
+    color: var(--ip-fg-on-header);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease-out;
+}
+
+.glass-toggle .material-icons-outlined {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.glass-toggle:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.glass-toggle.active,
+.glass-toggle[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ip-header-bg);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
+}
+
+.glass-toggle:active,
+.theme-switcher__option:active {
+    transform: scale(0.94);
+}
+
+/* ============================= LIGHT GLASS TOKENS ============================= */
+
+body.theme-liquid-glass {
+    --ip-bg: #e8eef6;
+    --ip-bg-alt: #dde5f0;
+    --ip-surface: rgba(245, 250, 255, 0.36);
+    --ip-surface-raised: rgba(255, 255, 255, 0.55);
+    --ip-border: rgba(255, 255, 255, 0.72);
+    --ip-border-strong: rgba(23, 34, 44, 0.14);
+
+    --ip-fg: #131d27;
+    --ip-fg-muted: #42505d;
+    --ip-fg-faint: #6f7d8b;
+
+    --ip-glass-canvas:
+        radial-gradient(900px 540px at 12% -6%, rgba(125, 178, 232, 0.34), transparent 62%),
+        radial-gradient(760px 500px at 88% 8%, rgba(240, 185, 110, 0.24), transparent 58%),
+        radial-gradient(840px 620px at 52% 96%, rgba(145, 206, 185, 0.24), transparent 64%),
+        linear-gradient(160deg, #edf2f8 0%, #e1e8f2 52%, #e9eef5 100%);
+
+    --ip-glass-chrome-bg: rgba(248, 251, 255, 0.68);
+    --ip-glass-header-bg: rgba(20, 26, 34, 0.76);
+    --ip-glass-nav-fg: #172432;
+    --ip-glass-nav-muted: #435464;
+    --ip-glass-nav-control: rgba(255, 255, 255, 0.48);
+    --ip-glass-nav-hover: rgba(255, 255, 255, 0.68);
+    --ip-glass-overlay-bg: rgba(245, 250, 255, 0.55);
+    --ip-glass-menu-bg: rgba(245, 250, 255, 0.32);
+    --ip-glass-header-prism: rgba(245, 251, 255, 0.20);
+    --ip-glass-header-sheen: linear-gradient(115deg, rgba(255, 255, 255, 0.32), rgba(205, 235, 255, 0.06) 38%, rgba(228, 208, 255, 0.12) 72%, rgba(255, 255, 255, 0.20));
+    --ip-prism-highlight: linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 42%, rgba(164, 215, 255, 0.10) 75%, rgba(235, 190, 255, 0.12));
+    --ip-glass-specular: rgba(255, 255, 255, 0.90);
+    --ip-glass-blur: blur(12px) saturate(165%);
+    --ip-glass-blur-heavy: blur(16px) saturate(165%);
+    --ip-glass-fallback-surface: #f7f9fc;
+    --ip-glass-fallback-raised: #ffffff;
+
+    --ip-shadow-panel:
+        inset 0 1px 0 var(--ip-glass-specular),
+        inset 1px 0 0 rgba(185, 229, 255, 0.35),
+        inset -1px -1px 0 rgba(220, 191, 255, 0.22),
+        0 8px 28px rgba(18, 30, 44, 0.08),
+        0 1px 3px rgba(18, 30, 44, 0.06);
+    --ip-shadow-overlay:
+        inset 0 1px 0 var(--ip-glass-specular),
+        0 18px 44px rgba(18, 30, 44, 0.16),
+        0 2px 8px rgba(18, 30, 44, 0.08);
+
+    --ip-sidebar-bg: rgba(255, 255, 255, 0.38);
+    --ip-sidebar-bg-active: rgba(255, 255, 255, 0.78);
+    --ip-sidebar-border: rgba(255, 255, 255, 0.65);
+}
+
+/* ============================= AMBIENT CANVAS ============================= */
+
+body.theme-liquid-glass,
+body.theme-liquid-glass .wrapper,
+body.theme-liquid-glass .content-wrapper,
+body.theme-liquid-glass.login-page,
+body.theme-liquid-glass.register-page {
+    background: var(--ip-glass-canvas) !important;
+    background-attachment: fixed !important;
+}
+
+/* ============================= CHROME: HEADER & SIDEBAR ============================= */
+
+body.theme-liquid-glass .main-header { background: transparent; border-bottom: 0; }
+body.theme-liquid-glass .main-header .logo {
+    background: var(--ip-glass-header-sheen), var(--ip-glass-header-prism) !important;
+    backdrop-filter: blur(10px) saturate(175%);
+    -webkit-backdrop-filter: blur(10px) saturate(175%);
+}
+.logo-img--glass-light { display: none; }
+body.theme-liquid-glass .main-header .logo-img--default { display: none; }
+body.theme-liquid-glass .main-header .logo-img--glass-light { display: inline; }
+
+body.theme-liquid-glass .main-header .navbar {
+    background: transparent !important;
+    isolation: isolate;
+    border-bottom: 0;
+    box-shadow: none;
+}
+
+/* Blur the bar on a separate layer so nested menus can blur their own backdrop. */
+body.theme-liquid-glass .main-header .navbar::before {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--ip-glass-header-sheen), var(--ip-glass-header-prism);
+    backdrop-filter: blur(10px) saturate(175%);
+    -webkit-backdrop-filter: blur(10px) saturate(175%);
+}
+
+body.theme-liquid-glass .main-header .navbar .sidebar-toggle,
+body.theme-liquid-glass .main-header .navbar .nav > li > a,
+body.theme-liquid-glass .appearance-menu__trigger,
+body.theme-liquid-glass .header-date-range > span { color: var(--ip-glass-nav-fg) !important; }
+body.theme-liquid-glass .main-header .navbar .sidebar-toggle:hover,
+body.theme-liquid-glass .main-header .navbar .nav > li > a:hover,
+body.theme-liquid-glass .main-header .navbar .nav > li > a:focus,
+body.theme-liquid-glass .appearance-menu__trigger:hover,
+body.theme-liquid-glass .appearance-menu__trigger:focus-visible { background: var(--ip-glass-nav-hover); color: var(--ip-glass-nav-fg); }
+body.theme-liquid-glass .main-header .header-search .form-control,
+body.theme-liquid-glass .main-header .header-search .btn {
+    background: var(--ip-glass-nav-control);
+    color: var(--ip-glass-nav-fg);
+}
+body.theme-liquid-glass .main-header .header-search .form-control::placeholder { color: var(--ip-glass-nav-muted); opacity: 1; }
+body.theme-liquid-glass .main-header .header-search .btn:hover { background: var(--ip-glass-nav-hover); color: var(--ip-glass-nav-fg); }
+
+body.theme-liquid-glass .main-sidebar {
+    background: transparent !important;
+    isolation: isolate;
+    border-right: 1px solid var(--ip-sidebar-border);
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+body.theme-liquid-glass .main-sidebar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--ip-glass-header-sheen), var(--ip-sidebar-bg);
+    backdrop-filter: blur(12px) saturate(175%);
+    -webkit-backdrop-filter: blur(12px) saturate(175%);
+}
+
+body.theme-liquid-glass .sidebar-menu > li > a {
+    transition: background-color 140ms ease, color 140ms ease, transform 100ms ease-out;
+}
+
+@media (min-width: 768px) {
+    body.theme-liquid-glass:not(.sidebar-collapse) .sidebar-menu > .treeview > .treeview-menu {
+        background: var(--ip-prism-highlight), var(--ip-glass-menu-bg) !important;
+        border-color: var(--ip-border);
+        backdrop-filter: var(--ip-glass-blur-heavy);
+        -webkit-backdrop-filter: var(--ip-glass-blur-heavy);
+        box-shadow: var(--ip-shadow-overlay);
+    }
+}
+
+body.theme-liquid-glass:not(.sidebar-collapse) .sidebar-menu > li > a {
+    border-radius: 10px;
+    margin: 2px 8px;
+}
+
+body.theme-liquid-glass .sidebar-menu > li.active > a,
+body.theme-liquid-glass .sidebar-menu > li > a:hover {
+    background: var(--ip-sidebar-bg-active);
+    box-shadow: inset 0 1px 0 var(--ip-glass-specular);
+}
+
+@media (min-width: 768px) {
+    body.theme-liquid-glass.sidebar-mini.sidebar-collapse .sidebar-menu > li > a {
+        border-radius: 0;
+        margin: 0;
+    }
+
+    body.theme-liquid-glass.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not(.pull-right),
+    body.theme-liquid-glass.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {
+        background: var(--ip-prism-highlight), var(--ip-glass-menu-bg) !important;
+        backdrop-filter: var(--ip-glass-blur-heavy);
+        -webkit-backdrop-filter: var(--ip-glass-blur-heavy);
+        border: 1px solid var(--ip-border);
+        box-shadow: var(--ip-shadow-overlay);
+    }
+
+    body.theme-liquid-glass.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not(.pull-right) {
+        border-radius: 0 10px 10px 0;
+    }
+
+    body.theme-liquid-glass.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {
+        border-radius: 0 12px 12px 12px;
+    }
+}
+
+/* ============================= CARDS & PANELS ============================= */
+
+body.theme-liquid-glass .content-wrapper > .content-header {
+    background: transparent !important;
+}
+
+body.theme-liquid-glass .content-wrapper > .content-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -30px;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--ip-glass-header-sheen), var(--ip-glass-header-prism) !important;
+    backdrop-filter: blur(10px) saturate(175%);
+    -webkit-backdrop-filter: blur(10px) saturate(175%);
+    box-shadow: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 30px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 30px), transparent);
+}
+
+body.theme-liquid-glass .box,
+body.theme-liquid-glass .info-box,
+body.theme-liquid-glass .small-box,
+body.theme-liquid-glass .nav-tabs-custom,
+body.theme-liquid-glass .login-box-body,
+body.theme-liquid-glass .register-box-body {
+    background: var(--ip-prism-highlight), var(--ip-surface) !important;
+    backdrop-filter: var(--ip-glass-blur);
+    -webkit-backdrop-filter: var(--ip-glass-blur);
+    border: 1px solid var(--ip-border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--ip-shadow-panel) !important;
+}
+
+body.theme-liquid-glass .box-header,
+body.theme-liquid-glass .box-footer {
+    background: transparent !important;
+    border-color: var(--ip-border-strong) !important;
+}
+
+/* The blur makes each box a stacking context; lift the active box above its siblings. */
+body.theme-liquid-glass .box:has(.btn-group.open) {
+    z-index: 2;
+    /* Let the dropdown blur content outside the card, not just its own backdrop. */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.theme-liquid-glass .info-box,
+body.theme-liquid-glass .small-box {
+    border-radius: 14px !important;
+}
+
+/* ============================= FLOATING OVERLAYS ============================= */
+
+body.theme-liquid-glass .dropdown-menu,
+body.theme-liquid-glass .modal-content,
+body.theme-liquid-glass .daterangepicker {
+    background: var(--ip-prism-highlight), var(--ip-glass-overlay-bg) !important;
+    backdrop-filter: var(--ip-glass-blur-heavy);
+    -webkit-backdrop-filter: var(--ip-glass-blur-heavy);
+    border: 1px solid var(--ip-border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--ip-shadow-overlay) !important;
+}
+
+body.theme-liquid-glass .daterangepicker .ranges,
+body.theme-liquid-glass .daterangepicker .calendar-table {
+    background: transparent !important;
+}
+
+body.theme-liquid-glass .dropdown-menu {
+    background: var(--ip-prism-highlight), var(--ip-glass-menu-bg) !important;
+    backdrop-filter: blur(12px) saturate(165%);
+    -webkit-backdrop-filter: blur(12px) saturate(165%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 1px 0 0 rgba(185, 229, 255, 0.45), inset -1px -1px 0 rgba(220, 191, 255, 0.3), 0 14px 32px rgba(18, 30, 44, 0.18) !important;
+}
+
+body.theme-liquid-glass .dropdown-menu > li > a {
+    border-radius: 8px;
+    margin: 2px 6px;
+}
+
+/* ============================= CONTROLS & PRESS FEEDBACK ============================= */
+
+body.theme-liquid-glass .form-control,
+body.theme-liquid-glass .select2-container--default .select2-selection--single,
+body.theme-liquid-glass .select2-container--default .select2-selection--multiple {
+    background: var(--ip-surface-raised);
+    border-color: var(--ip-border-strong);
+    border-radius: 10px;
+}
+
+body.theme-liquid-glass .btn {
+    border-radius: 10px;
+    transition: transform 100ms ease-out, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+body.theme-liquid-glass .btn:active {
+    transform: scale(0.97);
+}
+
+/* ============================= FALLBACKS & ACCESSIBILITY ============================= */
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    body.theme-liquid-glass .content-wrapper > .content-header::before {
+        display: none;
+    }
+    body.theme-liquid-glass .box,
+    body.theme-liquid-glass .info-box,
+    body.theme-liquid-glass .small-box,
+    body.theme-liquid-glass .nav-tabs-custom,
+    body.theme-liquid-glass .main-sidebar,
+    body.theme-liquid-glass .content-wrapper > .content-header,
+    body.theme-liquid-glass .dropdown-menu,
+    body.theme-liquid-glass .modal-content,
+    body.theme-liquid-glass .daterangepicker,
+    body.theme-liquid-glass .login-box-body,
+    body.theme-liquid-glass .register-box-body {
+        background: var(--ip-glass-fallback-surface) !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    body.theme-liquid-glass .content-wrapper > .content-header::before {
+        display: none;
+    }
+    body.theme-liquid-glass .main-header .navbar,
+    body.theme-liquid-glass .main-header .logo,
+    body.theme-liquid-glass .main-sidebar,
+    body.theme-liquid-glass .content-wrapper > .content-header,
+    body.theme-liquid-glass .box,
+    body.theme-liquid-glass .info-box,
+    body.theme-liquid-glass .small-box,
+    body.theme-liquid-glass .nav-tabs-custom,
+    body.theme-liquid-glass .dropdown-menu,
+    body.theme-liquid-glass .modal-content,
+    body.theme-liquid-glass .daterangepicker,
+    body.theme-liquid-glass .login-box-body,
+    body.theme-liquid-glass .register-box-body {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: var(--ip-glass-fallback-raised) !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    body.theme-liquid-glass .content-wrapper > .content-header::before {
+        display: none;
+    }
+    body.theme-liquid-glass .box,
+    body.theme-liquid-glass .info-box,
+    body.theme-liquid-glass .small-box,
+    body.theme-liquid-glass .main-sidebar,
+    body.theme-liquid-glass .content-wrapper > .content-header,
+    body.theme-liquid-glass .dropdown-menu,
+    body.theme-liquid-glass .modal-content {
+        background: var(--ip-glass-fallback-raised) !important;
+        border-color: var(--ip-border-strong) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glass-toggle,
+    .theme-switcher__option,
+    body.theme-liquid-glass .btn,
+    body.theme-liquid-glass .sidebar-menu > li > a {
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease !important;
+    }
+
+    .glass-toggle:active,
+    .theme-switcher__option:active,
+    body.theme-liquid-glass .btn:active {
+        transform: none !important;
+    }
+}

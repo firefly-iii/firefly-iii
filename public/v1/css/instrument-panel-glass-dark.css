@@ -1,0 +1,60 @@
+/*
+ * instrument-panel-glass-dark.css
+ *
+ * Dark Liquid Glass token overrides for Firefly III v1. Loaded inside the
+ * data-theme="dark" media group (after instrument-panel-dark.css) so it
+ * activates automatically when darkMode is "dark" OR when darkMode is "browser"
+ * and the OS prefers dark mode.
+ */
+
+body.theme-liquid-glass {
+    --ip-bg: #080c12;
+    --ip-bg-alt: #0c121b;
+    --ip-surface: rgba(18, 26, 36, 0.44);
+    --ip-surface-raised: rgba(27, 38, 52, 0.62);
+    --ip-border: rgba(255, 255, 255, 0.14);
+    --ip-border-strong: rgba(255, 255, 255, 0.22);
+
+    --ip-fg: #eef3f8;
+    --ip-fg-muted: #9eb0c2;
+    --ip-fg-faint: #67788a;
+
+    --ip-glass-canvas:
+        radial-gradient(920px 560px at 14% -4%, rgba(56, 118, 190, 0.22), transparent 62%),
+        radial-gradient(760px 500px at 88% 10%, rgba(240, 166, 58, 0.14), transparent 58%),
+        radial-gradient(840px 620px at 48% 96%, rgba(44, 150, 125, 0.14), transparent 64%),
+        linear-gradient(160deg, #070b11 0%, #0b111a 52%, #080d14 100%);
+
+    --ip-glass-chrome-bg: rgba(14, 20, 28, 0.74);
+    --ip-glass-header-bg: rgba(10, 15, 22, 0.74);
+    --ip-glass-nav-fg: #eef3f8;
+    --ip-glass-nav-muted: #b7c7d6;
+    --ip-glass-nav-control: rgba(255, 255, 255, 0.08);
+    --ip-glass-nav-hover: rgba(255, 255, 255, 0.14);
+    --ip-glass-overlay-bg: rgba(20, 29, 40, 0.68);
+    --ip-glass-menu-bg: rgba(20, 29, 40, 0.56);
+    --ip-glass-header-prism: rgba(17, 27, 40, 0.38);
+    --ip-glass-header-sheen: linear-gradient(115deg, rgba(255, 255, 255, 0.08), rgba(100, 180, 255, 0.04) 38%, rgba(192, 145, 255, 0.08) 72%, rgba(255, 255, 255, 0.06));
+    --ip-prism-highlight: linear-gradient(135deg, rgba(255, 255, 255, 0.09), transparent 42%, rgba(90, 170, 255, 0.08) 75%, rgba(205, 145, 255, 0.08));
+    --ip-glass-specular: rgba(255, 255, 255, 0.18);
+    --ip-glass-fallback-surface: #131a24;
+    --ip-glass-fallback-raised: #19222f;
+
+    --ip-shadow-panel:
+        inset 0 1px 0 var(--ip-glass-specular),
+        inset 1px 0 0 rgba(150, 210, 255, 0.16),
+        inset -1px -1px 0 rgba(205, 165, 255, 0.12),
+        0 10px 32px rgba(0, 0, 0, 0.36),
+        0 1px 3px rgba(0, 0, 0, 0.25);
+    --ip-shadow-overlay:
+        inset 0 1px 0 var(--ip-glass-specular),
+        0 20px 48px rgba(0, 0, 0, 0.52),
+        0 2px 10px rgba(0, 0, 0, 0.32);
+
+    --ip-sidebar-bg: rgba(13, 19, 27, 0.52);
+    --ip-sidebar-bg-active: rgba(255, 255, 255, 0.10);
+    --ip-sidebar-border: rgba(255, 255, 255, 0.10);
+}
+
+body.theme-liquid-glass .main-header .logo-img--default { display: inline; }
+body.theme-liquid-glass .main-header .logo-img--glass-light { display: none; }

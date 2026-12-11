@@ -27,7 +27,7 @@
         Firefly III
 
     </title>
-    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+    <meta content='width=device-width, initial-scale=1' name='viewport'>
     {# CSS things #}
     <link href="v1/lib/bs/css/bootstrap.min.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
           nonce="{{ JS_NONCE }}">
@@ -63,6 +63,9 @@
     {# Firefly III customisations #}
     <link href="v1/css/firefly.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css" nonce="{{ JS_NONCE }}">
     <link href="v1/css/instrument-panel.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css" nonce="{{ JS_NONCE }}">
+    <link href="v1/css/instrument-panel-glass.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css" nonce="{{ JS_NONCE }}">
+    <link href="v1/css/instrument-panel-glass-dark.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
+          nonce="{{ JS_NONCE }}" data-theme="dark" media="{{ darkMedia }}">
 
     {# Extra CSS for the demo: #}
     {% if not shownDemo %}
@@ -84,7 +87,8 @@
     {% include 'partials.favicons' %}
 
 </head>
-<body class="skin-firefly-iii sidebar-mini hold-transition fixed {% block body_class %}{% endblock %}{% if sidebarCollapse %} sidebar-collapse{% endif %}">
+<body class="skin-firefly-iii sidebar-mini hold-transition fixed {% block body_class %}{% endblock %}{% if sidebarCollapse %} sidebar-collapse{% endif %}{% if liquidGlass %} theme-liquid-glass{% endif %}">
+<a class="skip-to-content" href="#main-content">{{ 'skip_to_content'|_ }}</a>
 <!--
 THESIS: financial data as an operator's instrument panel, not a consumer budgeting toy -- refuses the soft-gradient fintech-app default this category always ships.
 OWN-WORLD: near-black graphite surfaces, one hairline border, amber accent for action/state, Geist Sans/Mono paired throughout (swapped in from IBM Plex for a sharper, more current dashboard face), tabular monospace numerals on every amount, dark by default (light available).
@@ -102,11 +106,15 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             {# mini logo for sidebar mini 50x50 pixels #}
             <span class="logo-mini"><img src="images/logo-firefly-mini.png" alt="Firefly III" class="logo-img logo-img--mini"></span>
             {# logo for regular state and mobile devices #}
-            <span class="logo-lg"><img src="images/logo-firefly-full.png" alt="Firefly III" class="logo-img logo-img--full"></span>
+            <span class="logo-lg"><img src="images/logo-firefly-full.png" alt="Firefly III" class="logo-img logo-img--full logo-img--default"><img src="images/logo-firefly-full-glass-light.png" alt="Firefly III" class="logo-img logo-img--full logo-img--glass-light"></span>
         </a>
 
         <nav class="navbar navbar-static-top" role="navigation">
             <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
+                <svg class="sidebar-toggle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M9 4v16" stroke="currentColor" stroke-width="1.7"/>
+                </svg>
                 <span class="sr-only">{{ 'toggleNavigation'|_ }}</span>
             </a>
 
@@ -137,27 +145,42 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                        config('firefly.available_dark_modes')) -- "system" here means
                        "follow browser", same option preferences/index.twig calls
                        dark_mode_option_browser. #}
-                    <li class="hidden-sm hidden-xs theme-switcher-item">
+                    <li class="dropdown appearance-menu">
+                        <button type="button" class="appearance-menu__trigger dropdown-toggle" data-toggle="dropdown"
+                                aria-haspopup="true" aria-expanded="false" aria-label="{{ 'toggle_theme'|_ }}"
+                                title="{{ 'toggle_theme'|_ }}">
+                            <span class="material-icons-outlined" aria-hidden="true">palette</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-right appearance-menu__panel">
+                        <div class="appearance-menu__heading">{{ 'appearance'|_ }}</div>
+                        <p class="appearance-menu__description">{{ 'appearance_choose_theme'|_ }}</p>
                         <div class="theme-switcher" role="radiogroup" aria-label="{{ 'toggle_theme'|_ }}">
                             <button type="button" class="theme-switcher__option{% if darkMode == 'light' %} active{% endif %}"
                                     data-mode="light" role="radio" aria-checked="{% if darkMode == 'light' %}true{% else %}false{% endif %}"
-                                    title="{{ 'dark_mode_option_light'|_ }}">
-                                <span class="material-icons-outlined">light_mode</span>
+                                    tabindex="{% if darkMode == 'light' %}0{% else %}-1{% endif %}" title="{{ 'dark_mode_option_light'|_ }}">
+                                <span class="theme-preview theme-preview--light" aria-hidden="true"><span class="theme-preview__sidebar"></span><span class="theme-preview__content"><i></i><i></i><i></i></span></span><span class="theme-switcher__label">{{ 'appearance_light'|_ }}</span>
                             </button>
                             <button type="button" class="theme-switcher__option{% if darkMode == 'dark' %} active{% endif %}"
                                     data-mode="dark" role="radio" aria-checked="{% if darkMode == 'dark' %}true{% else %}false{% endif %}"
-                                    title="{{ 'dark_mode_option_dark'|_ }}">
-                                <span class="material-icons-outlined">dark_mode</span>
+                                    tabindex="{% if darkMode == 'dark' %}0{% else %}-1{% endif %}" title="{{ 'dark_mode_option_dark'|_ }}">
+                                <span class="theme-preview theme-preview--dark" aria-hidden="true"><span class="theme-preview__sidebar"></span><span class="theme-preview__content"><i></i><i></i><i></i></span></span><span class="theme-switcher__label">{{ 'appearance_dark'|_ }}</span>
                             </button>
                             <button type="button" class="theme-switcher__option{% if darkMode == 'browser' %} active{% endif %}"
                                     data-mode="browser" role="radio" aria-checked="{% if darkMode == 'browser' %}true{% else %}false{% endif %}"
-                                    title="{{ 'dark_mode_option_browser'|_ }}">
-                                <span class="material-icons-outlined">computer</span>
+                                    tabindex="{% if darkMode == 'browser' %}0{% else %}-1{% endif %}" title="{{ 'dark_mode_option_browser'|_ }}">
+                                <span class="theme-preview theme-preview--system" aria-hidden="true"><span class="theme-preview__sidebar"></span><span class="theme-preview__content"><i></i><i></i><i></i></span></span><span class="theme-switcher__label">{{ 'appearance_system'|_ }}</span>
                             </button>
+                        </div>
+                        <button type="button" class="glass-toggle{% if liquidGlass %} active{% endif %}"
+                                aria-pressed="{% if liquidGlass %}true{% else %}false{% endif %}"
+                                title="{{ 'toggle_liquid_glass'|_ }}">
+                            <span class="glass-toggle__text"><span class="material-icons-outlined" aria-hidden="true">water_drop</span><span>{{ 'liquid_glass'|_ }}</span></span><span class="glass-toggle__switch" aria-hidden="true"></span>
+                        </button>
+                        <p class="appearance-menu__status" role="status" aria-live="polite" data-error="{{ 'appearance_save_error'|_ }}"></p>
                         </div>
                     </li>
 
-                    <li>
+                    <li class="header-date-range">
                         <span style="color:#fff;padding: 15px;display: block;line-height: 20px;">
                             <span id="daterange"></span>
                         </span>
@@ -170,7 +193,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                        (owner-only settings, exchange-rates feature flag, auth-guard-specific
                        logout) as the sidebar version they replaced. #}
                     <li class="dropdown user user-menu">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false" style="padding: 15px; line-height: 20px;">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false" aria-label="{{ 'profile'|_ }}" style="padding: 15px; line-height: 20px;">
                             <span class="hidden-xs">{{ headerGreeting }}</span>
                             <span class="caret"></span>
                         </a>
@@ -218,7 +241,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         </nav>
     </header>
     <aside class="main-sidebar">
-        <section class="sidebar">
+        <section class="sidebar" role="navigation" aria-label="{{ 'main_navigation'|_ }}">
             {% include('partials.menu-sidebar') %}
         </section>
     </aside>
@@ -229,7 +252,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             {% block header_actions %}{% endblock %}
         </section>
 
-        <section class="content">
+        <section class="content" id="main-content" role="main" tabindex="-1">
             {% if IS_DEMO_SITE %}
                 <div class="row no-print">
                     <div class="col-lg-12">
@@ -242,7 +265,15 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
             {% include('partials.flashes') %}
 
+            {% set settingsSection = Route.getCurrentRoute.getName|split('.')|first %}
+            {% set showSettingsNav = settingsSection in ['profile', 'preferences', 'currencies', 'exchange-rates', 'settings', 'export'] %}
+            {% if showSettingsNav %}
+                <div class="settings-shell">
+                    {% include 'partials.settings-nav' %}
+                    <div class="settings-shell__content">
+            {% endif %}
             {% block content %}{% endblock %}
+            {% if showSettingsNav %}</div></div>{% endif %}
         </section>
     </div>
     <footer class="main-footer">

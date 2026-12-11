@@ -47,6 +47,40 @@ function parseToLocalDates() {
 $(function () {
     "use strict";
 
+    // The document has a base URL, so handle this fragment without navigating away.
+    $('.skip-to-content').on('click', function (event) {
+        event.preventDefault();
+        document.getElementById('main-content').focus();
+    });
+
+    // Retain meaningful names when AdminLTE visually hides labels in the mini sidebar.
+    $('.sidebar-menu > li > a').each(function () {
+        var label = $(this).children('span').not('.pull-right-container').first().text().trim();
+        if (label) $(this).attr('aria-label', label);
+    });
+    function syncSidebarDisclosures() {
+        $('.sidebar-menu > .treeview').each(function (index) {
+            var submenu = $(this).children('.treeview-menu');
+            if (!submenu.attr('id')) submenu.attr('id', 'sidebar-submenu-' + index);
+            $(this).children('a').attr({role: 'button', 'aria-controls': submenu.attr('id'), 'aria-expanded': String($(this).hasClass('menu-open'))});
+        });
+    }
+    syncSidebarDisclosures();
+    $('.sidebar-menu > .treeview > a').on('keydown', function (event) {
+        if (event.key === ' ') {
+            event.preventDefault();
+            $(this).trigger('click');
+        }
+    });
+    $('.sidebar-menu').on('expanded.tree collapsed.tree', syncSidebarDisclosures);
+    $(window).on('load', syncSidebarDisclosures);
+    $(document).on('keydown', function (event) {
+        if (event.key === 'Escape' && window.innerWidth < 768 && $('body').hasClass('sidebar-open')) {
+            event.preventDefault();
+            $('.sidebar-toggle').trigger('click').trigger('focus');
+        }
+    });
+
 
     configAccounting(currencySymbol);
 
@@ -67,8 +101,70 @@ $(function () {
     // when you click on a currency, this happens:
     $('.currency-option').on('click', currencySelect);
 
+    // Close desktop sidebar flyouts when focus moves elsewhere or Escape is pressed.
+    $(document).on('click keydown', function (event) {
+        if (window.innerWidth < 768 || $('body').hasClass('sidebar-collapse')) return;
+        if (event.type === 'keydown' && event.key !== 'Escape') return;
+        if (event.type === 'click' && $(event.target).closest('.sidebar-menu .treeview').length) return;
+        $('.sidebar-menu > .treeview > .treeview-menu:visible').stop(true, true).slideUp(150).removeClass('menu-open').parent().removeClass('menu-open');
+        syncSidebarDisclosures();
+    });
+
     // Apply the palette immediately, while persisting the preference in the background.
     var themeButtons = $('.theme-switcher__option');
+    var appearanceStatus = $('.appearance-menu__status');
+    // Keep controls usable while saves are in flight, but send changes in order.
+    function preferenceSaver(url, field, initial, apply, serialize) {
+        var saved = initial;
+        var desired = initial;
+        var saving = false;
+        function flush() {
+            if (saving || desired === saved) return;
+            var value = desired;
+            var data = {};
+            data[field] = serialize(value);
+            saving = true;
+            $.ajax({
+                url: url, data: data, type: 'POST',
+                headers: {'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')}
+            }).done(function () {
+                saved = value;
+            }).fail(function () {
+                if (desired === value) {
+                    desired = saved;
+                    apply(saved);
+                    appearanceStatus.text(appearanceStatus.data('error'));
+                }
+                console.error('Could not save appearance preference');
+            }).always(function () {
+                saving = false;
+                flush();
+            });
+        }
+        return function (value) {
+            desired = value;
+            appearanceStatus.empty();
+            apply(value);
+            flush();
+        };
+    }
+    $(document).on('keydown', function (event) {
+        var menu = $('.appearance-menu.open');
+        if (event.key === 'Escape' && menu.length) {
+            event.preventDefault();
+            event.stopPropagation();
+            menu.removeClass('open').find('.appearance-menu__trigger')
+                .attr('aria-expanded', 'false').trigger('focus');
+        }
+    });
+    themeButtons.on('keydown', function (event) {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        var direction = (event.key === 'ArrowLeft' || event.key === 'ArrowUp') ? -1 : 1;
+        var next = event.key === 'Home' ? 0 : event.key === 'End' ? themeButtons.length - 1 :
+            (themeButtons.index(this) + direction + themeButtons.length) % themeButtons.length;
+        themeButtons.eq(next).trigger('focus').trigger('click');
+    });
     function applyTheme(mode) {
         $('link[data-theme]').each(function () {
             var palette = this.getAttribute('data-theme');
@@ -77,9 +173,27 @@ $(function () {
         });
         themeButtons.each(function () {
             var selected = $(this).data('mode') === mode;
-            $(this).toggleClass('active', selected).attr('aria-checked', String(selected));
+            $(this).toggleClass('active', selected).attr('aria-checked', String(selected)).attr('tabindex', selected ? '0' : '-1');
         });
+        if (typeof refreshChartTheme === 'function') {
+            requestAnimationFrame(refreshChartTheme);
+        }
     }
+
+    // A stylesheet that was previously inactive can finish loading after the
+    // first paint. Refresh charts again once its actual palette is available.
+    $('link[data-theme]').on('load', function () {
+        if (typeof refreshChartTheme === 'function') requestAnimationFrame(refreshChartTheme);
+    });
+    var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    function refreshSystemCharts() {
+        if (themeButtons.filter('.active').data('mode') === 'browser' && typeof refreshChartTheme === 'function') {
+            requestAnimationFrame(refreshChartTheme);
+        }
+    }
+    if (systemTheme.addEventListener) systemTheme.addEventListener('change', refreshSystemCharts);
+    else if (systemTheme.addListener) systemTheme.addListener(refreshSystemCharts);
+    var saveTheme = preferenceSaver(darkModeToggleUrl, 'darkMode', themeButtons.filter('.active').data('mode'), applyTheme, function (value) { return value; });
 
     themeButtons.on('click', function (e) {
         e.preventDefault();
@@ -87,24 +201,22 @@ $(function () {
         if ($(this).hasClass('active')) {
             return false;
         }
-        var previousMode = themeButtons.filter('.active').data('mode');
-        applyTheme(mode);
-        // Serialize saves so a slower request cannot overwrite a newer choice.
-        themeButtons.prop('disabled', true);
-        $.ajax({
-            url: darkModeToggleUrl,
-            data: {darkMode: mode},
-            type: 'POST',
-            headers: {
-                'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content'),
-                'Content-Type': 'application/x-www-form-urlencoded'
-            }
-        }).fail(function () {
-            applyTheme(previousMode);
-            console.error('Could not change theme');
-        }).always(function () {
-            themeButtons.prop('disabled', false);
-        });
+        saveTheme(mode);
+        return false;
+    });
+
+    // Liquid Glass material toggle: orthogonal to Light/Dark/System so it layers
+    // onto whichever brightness palette is currently active.
+    var glassButton = $('.glass-toggle');
+    function applyLiquidGlass(enabled) {
+        $('body').toggleClass('theme-liquid-glass', enabled);
+        glassButton.toggleClass('active', enabled).attr('aria-pressed', String(enabled));
+    }
+    var saveGlass = preferenceSaver(liquidGlassToggleUrl, 'liquidGlass', $('body').hasClass('theme-liquid-glass'), applyLiquidGlass, function (value) { return value ? 1 : 0; });
+
+    glassButton.on('click', function (e) {
+        e.preventDefault();
+        saveGlass(!$('body').hasClass('theme-liquid-glass'));
         return false;
     });
 

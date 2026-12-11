@@ -43,6 +43,11 @@ function drawChart() {
     getAllBoxes();
 
     function getAllBoxes() {
+        function renderSummary(selector, values) {
+            var target = $(selector);
+            if (values.length) target.html(values.join(', '));
+            else target.text(summaryUnavailableText);
+        }
         // get summary.
         $.getJSON('api/v1/summary/basic?start=' + sessionStart + '&end=' + sessionEnd).done(function (data) {
             var key;
@@ -50,6 +55,8 @@ function drawChart() {
             // balance.
             var balance_top = [];
             var balance_bottom = [];
+            var income = [];
+            var expenses = [];
 
             // bills
             var unpaid = [];
@@ -70,6 +77,8 @@ function drawChart() {
                     balance_top.push(data[key].value_parsed);
                     balance_bottom.push(data[key].sub_title);
                 }
+                if (key.substring(0, 10) === 'earned-in-') income.push(data[key].value_parsed);
+                if (key.substring(0, 9) === 'spent-in-') expenses.push(data[key].value_parsed);
 
                 // bills
                 if (key.substring(0, 16) === 'bills-unpaid-in-') {
@@ -100,25 +109,31 @@ function drawChart() {
             if(!keepGreen) {
                 $('#box-left-to-spend-box').removeClass('bg-green-gradient').addClass('bg-red-gradient')
             }
-            if(makeBlue) {
+            if(makeBlue || left_to_spend_top.length === 0) {
                 $('#box-left-to-spend-box').removeClass('bg-red-gradient').removeClass('bg-green-gradient').addClass('bg-blue-gradient')
             }
 
             // balance
-            $('#box-balance-sums').html(balance_top.join(', '));
+            renderSummary('#box-balance-sums', balance_top);
+            renderSummary('#box-income', income);
+            renderSummary('#box-expenses', expenses);
             $('#box-balance-list').html(balance_bottom.join(', '));
 
             // bills
-            $('#box-bills-unpaid').html(unpaid.join(', '));
+            renderSummary('#box-bills-unpaid', unpaid);
             $('#box-bills-paid').html(paid.join(', '));
 
             // left to spend
-            $('#box-left-to-spend').html(left_to_spend_top.join(', '));
-            $('#box-left-per-day').html(left_to_spend_bottom.join(', '));
+            renderSummary('#box-left-to-spend', left_to_spend_top);
+            renderSummary('#box-left-per-day', left_to_spend_bottom);
 
             // net worth
-            $('#box-net-worth').html(net_worth.join(', '));
+            renderSummary('#box-net-worth', net_worth);
 
+        }).fail(function () {
+            $('#box-balance-sums, #box-income, #box-expenses, #box-bills-unpaid, #box-left-to-spend, #box-left-per-day, #box-net-worth').text(summaryUnavailableText);
+            $('#box-balance-list, #box-bills-paid').empty();
+            $('#box-left-to-spend-box').removeClass('bg-red-gradient bg-green-gradient').addClass('bg-blue-gradient');
         });
     }
 

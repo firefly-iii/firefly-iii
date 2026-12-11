@@ -81,7 +81,17 @@
                         <a href="{{ route('transactions.create', [objectType]) }}" class="btn btn-success"><span class="material-icons-outlined">add</span> {{ 'create_new_transaction'|_ }}</a>
                     </div>
                     {# actual list #}
-                    {% include 'list.groups' %}
+                    {% if groups.total() == 0 %}
+                        <div class="empty-state" role="status">
+                            {% if periods|length > 0 %}
+                                {{ 'no_transactions_period'|_ }}
+                            {% else %}
+                                {{ 'no_transactions_found'|_ }}
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        {% include 'list.groups' %}
+                    {% endif %}
                 </div>
                 <div class="box-footer">
                     {# links for other views #}

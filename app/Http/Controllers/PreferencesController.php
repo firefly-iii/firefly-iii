@@ -111,6 +111,7 @@ class PreferencesController extends Controller
         $locale                         = Preferences::get('locale', config('firefly.default_locale', 'equal'))->data;
         $listPageSize                   = Preferences::get('listPageSize', 50)->data;
         $darkMode                       = Preferences::get('darkMode', 'browser')->data;
+        $liquidGlass                    = true === Preferences::get('liquidGlass', false)->data;
         $customFiscalYear               = Preferences::get('customFiscalYear', 0)->data;
         $fiscalYearStartStr             = Preferences::get('fiscalYearStart', '01-01')->data;
         $convertToPrimary               = $this->convertToPrimary;
@@ -197,6 +198,7 @@ class PreferencesController extends Controller
             'frontpageAccounts',
             'languages',
             'darkMode',
+            'liquidGlass',
             'availableDarkModes',
             'notifications',
             'convertToPrimary',
@@ -337,6 +339,9 @@ class PreferencesController extends Controller
             Preferences::set('darkMode', $darkMode);
         }
 
+        // liquid glass
+        Preferences::set('liquidGlass', $request->boolean('liquidGlass'));
+
         session()->flash('success', (string) trans('firefly.saved_preferences'));
         Preferences::mark();
 
@@ -354,6 +359,17 @@ class PreferencesController extends Controller
             return response()->json(['ok' => 'error'], 422);
         }
         Preferences::set('darkMode', $mode);
+
+        return response()->json(['ok' => 'ok']);
+    }
+
+    /**
+     * Quick Liquid Glass toggle from the header button, orthogonal to the
+     * Light/Dark/System brightness mode.
+     */
+    public function setLiquidGlass(Request $request): JsonResponse
+    {
+        Preferences::set('liquidGlass', $request->boolean('liquidGlass'));
 
         return response()->json(['ok' => 'ok']);
     }

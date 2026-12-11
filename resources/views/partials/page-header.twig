@@ -1,12 +1,20 @@
 <h1>
     {% if mainTitleIcon %}
-        <span class="hidden-xs material-icons-outlined">{{ mainTitleIcon }}</span>
+        {% if mainTitleIcon starts with 'fa-' %}
+            <span class="hidden-xs fa {{ mainTitleIcon }}" aria-hidden="true"></span>
+        {% else %}
+            <span class="hidden-xs material-icons-outlined" aria-hidden="true">{{ mainTitleIcon }}</span>
+        {% endif %}
     {% endif %}
     {{ title }}
     {% if subTitle %}
         <small id="subTitle">
             {% if subTitleIcon %}
-                <span class="hidden-xs material-icons-outlined">{{ subTitleIcon }}</span>
+                {% if subTitleIcon starts with 'fa-' %}
+                    <span class="hidden-xs fa {{ subTitleIcon }}" aria-hidden="true"></span>
+                {% else %}
+                    <span class="hidden-xs material-icons-outlined" aria-hidden="true">{{ subTitleIcon }}</span>
+                {% endif %}
             {% endif %}
             {{ subTitle }}
         </small>

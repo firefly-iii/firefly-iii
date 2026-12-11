@@ -127,6 +127,7 @@ abstract class Controller extends BaseController
                 $this->monthAndDayFormat = (string) trans('config.month_and_day_js', [], $locale);
                 $this->dateTimeFormat    = (string) trans('config.date_time_js', [], $locale);
                 $darkMode                = 'browser';
+                $liquidGlass             = false;
                 $sidebarCollapse         = false;
                 $this->primaryCurrency   = null;
                 // get shown-intro-preference:
@@ -135,6 +136,7 @@ abstract class Controller extends BaseController
                     $language               = Steam::getLanguage();
                     $locale                 = Steam::getLocale();
                     $darkMode               = app('preferences')->get('darkMode', 'browser')->data;
+                    $liquidGlass            = true === app('preferences')->get('liquidGlass', false)->data;
                     $sidebarCollapse        = true === app('preferences')->get('sidebarCollapse', false)->data;
                     $this->convertToPrimary = Amount::convertToPrimary();
                     $page                   = $this->getPageName();
@@ -160,6 +162,7 @@ abstract class Controller extends BaseController
 
                 }
                 View::share('darkMode', $darkMode);
+                View::share('liquidGlass', $liquidGlass);
                 View::share('sidebarCollapse', $sidebarCollapse);
 
                 return $next($request);

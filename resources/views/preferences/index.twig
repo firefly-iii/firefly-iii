@@ -306,6 +306,15 @@
                                                 </label>
                                             </div>
                                         {% endfor %}
+                                        <hr>
+                                        <h4>{{ 'liquid_glass_preference'|_ }}</h4>
+                                        <p class="text-info">{{ 'liquid_glass_preference_help'|_ }}</p>
+                                        <div class="checkbox">
+                                            <label>
+                                                <input type="checkbox" name="liquidGlass" value="1" {% if liquidGlass %} checked {% endif %}>
+                                                {{ 'liquid_glass_option_label'|_ }}
+                                            </label>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

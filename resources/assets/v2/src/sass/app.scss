@@ -96,4 +96,116 @@ td:not(:hover) .hidden-edit-button {
 
 // hover buttons
 
+// Liquid Glass material layer (orthogonal to data-bs-theme light/dark)
+[data-ff-glass="true"] {
+    --ff-glass-canvas:
+        radial-gradient(900px 540px at 12% -6%, rgba(125, 178, 232, 0.34), transparent 62%),
+        radial-gradient(760px 500px at 88% 8%, rgba(240, 185, 110, 0.24), transparent 58%),
+        radial-gradient(840px 620px at 52% 96%, rgba(145, 206, 185, 0.24), transparent 64%),
+        linear-gradient(160deg, #edf2f8 0%, #e1e8f2 52%, #e9eef5 100%);
+    --ff-glass-surface: rgba(245, 250, 255, 0.36);
+    --ff-glass-overlay: rgba(245, 250, 255, 0.55);
+    --ff-glass-prism: linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 42%, rgba(164, 215, 255, 0.10) 75%, rgba(235, 190, 255, 0.12));
+    --ff-glass-menu: rgba(245, 250, 255, 0.32);
+    --ff-glass-chrome: rgba(255, 255, 255, 0.38);
+    --ff-glass-border: rgba(255, 255, 255, 0.72);
+    --ff-glass-specular: rgba(255, 255, 255, 0.90);
+    --ff-glass-shadow:
+        inset 0 1px 0 var(--ff-glass-specular),
+        inset 1px 0 0 rgba(185, 229, 255, 0.35),
+        inset -1px -1px 0 rgba(220, 191, 255, 0.22),
+        0 8px 28px rgba(18, 30, 44, 0.08),
+        0 1px 3px rgba(18, 30, 44, 0.06);
 
+    &[data-bs-theme="dark"] {
+        --ff-glass-canvas:
+            radial-gradient(920px 560px at 14% -4%, rgba(56, 118, 190, 0.22), transparent 62%),
+            radial-gradient(760px 500px at 88% 10%, rgba(240, 166, 58, 0.14), transparent 58%),
+            radial-gradient(840px 620px at 48% 96%, rgba(44, 150, 125, 0.14), transparent 64%),
+            linear-gradient(160deg, #070b11 0%, #0b111a 52%, #080d14 100%);
+        --ff-glass-surface: rgba(18, 26, 36, 0.44);
+        --ff-glass-overlay: rgba(20, 29, 40, 0.68);
+        --ff-glass-prism: linear-gradient(135deg, rgba(255, 255, 255, 0.09), transparent 42%, rgba(90, 170, 255, 0.08) 75%, rgba(205, 145, 255, 0.08));
+        --ff-glass-menu: rgba(20, 29, 40, 0.56);
+        --ff-glass-chrome: rgba(13, 19, 27, 0.52);
+        --ff-glass-border: rgba(255, 255, 255, 0.14);
+        --ff-glass-specular: rgba(255, 255, 255, 0.18);
+        --ff-glass-shadow:
+            inset 0 1px 0 var(--ff-glass-specular),
+            0 10px 32px rgba(0, 0, 0, 0.36),
+            0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    body,
+    .app-wrapper,
+    .app-main {
+        background: var(--ff-glass-canvas) !important;
+        background-attachment: fixed !important;
+    }
+
+    .app-header,
+    .app-sidebar {
+        background: var(--ff-glass-chrome) !important;
+        backdrop-filter: blur(24px) saturate(185%);
+        -webkit-backdrop-filter: blur(24px) saturate(185%);
+        border-color: var(--ff-glass-border) !important;
+    }
+
+    .card,
+    .info-box,
+    .small-box {
+        background: var(--ff-glass-prism), var(--ff-glass-surface) !important;
+        backdrop-filter: blur(12px) saturate(165%);
+        -webkit-backdrop-filter: blur(12px) saturate(165%);
+        border: 1px solid var(--ff-glass-border) !important;
+        border-radius: 16px !important;
+        box-shadow: var(--ff-glass-shadow) !important;
+    }
+
+    .dropdown-menu,
+    .modal-content {
+        background: var(--ff-glass-prism), var(--ff-glass-overlay) !important;
+        backdrop-filter: blur(16px) saturate(165%);
+        -webkit-backdrop-filter: blur(16px) saturate(165%);
+        border: 1px solid var(--ff-glass-border) !important;
+        border-radius: 16px !important;
+    }
+
+    .dropdown-menu {
+        background: var(--ff-glass-prism), var(--ff-glass-menu) !important;
+        backdrop-filter: blur(12px) saturate(165%);
+        -webkit-backdrop-filter: blur(12px) saturate(165%);
+    }
+
+    .card:has(.dropdown-menu.show) {
+        z-index: 2;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    [data-ff-glass="true"] {
+        .app-header,
+        .app-sidebar,
+        .card,
+        .info-box,
+        .small-box,
+        .dropdown-menu,
+        .modal-content {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            background: var(--bs-body-bg) !important;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-ff-glass="true"] .btn:active {
+        transform: none !important;
+    }
+}

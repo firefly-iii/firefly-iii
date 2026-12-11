@@ -52,11 +52,13 @@
             }
 
             setTheme(getPreferredTheme())
+            document.documentElement.setAttribute('data-ff-glass', '{{ ($liquidGlass ?? false) ? 'true' : 'false' }}')
 
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
                 const storedTheme = getStoredTheme()
                 if (storedTheme !== 'light' && storedTheme !== 'dark') {
                     setTheme(getPreferredTheme())
+            document.documentElement.setAttribute('data-ff-glass', '{{ ($liquidGlass ?? false) ? 'true' : 'false' }}')
                 }
             })
         })()

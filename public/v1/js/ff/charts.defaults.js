@@ -20,6 +20,32 @@
 
 /** global: accounting */
 
+function refreshChartTheme() {
+    if (typeof Chart === 'undefined') return;
+    var styles = getComputedStyle(document.documentElement);
+    Chart.defaults.global.defaultFontColor = styles.getPropertyValue('--ip-fg-muted').trim() || '#666';
+    Chart.defaults.scale.gridLines.color = styles.getPropertyValue('--ip-border-strong').trim() || 'rgba(0,0,0,0.1)';
+    if (typeof lineTextColor !== 'undefined') {
+        lineTextColor = styles.getPropertyValue('--ip-chart-marker-fg').trim() || '#000';
+        lineColor = styles.getPropertyValue('--ip-chart-marker').trim() || 'red';
+    }
+    if (typeof allCharts !== 'undefined') {
+        Object.keys(allCharts).forEach(function (key) {
+            var chart = allCharts[key];
+            var annotations = chart.options.annotation && chart.options.annotation.annotations;
+            if (annotations) annotations.forEach(function (annotation) {
+                if (annotation.id === 'a-line-1') {
+                    annotation.borderColor = lineColor;
+                    annotation.label.fontColor = lineTextColor;
+                }
+            });
+            chart.update();
+        });
+    }
+}
+
+refreshChartTheme();
+
 
 /**
  * Takes a string phrase and breaks it into separate phrases no bigger than 'maxwidth', breaks are made at complete words.

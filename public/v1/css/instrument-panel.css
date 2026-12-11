@@ -174,6 +174,33 @@ textarea:focus-visible,
     background: var(--ip-header-bg-active);
 }
 
+.main-header .sidebar-toggle::before { content: none; }
+.sidebar-toggle-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+@media (min-width: 768px) {
+    .skin-firefly-iii .main-header .navbar .sidebar-toggle {
+        position: absolute;
+        left: -230px;
+        top: 0;
+        width: 50px;
+        height: 50px;
+        text-align: center;
+        z-index: 2;
+    }
+
+    .sidebar-mini.sidebar-collapse .main-header .navbar .sidebar-toggle { left: -50px; }
+
+    .sidebar-mini.sidebar-collapse .main-header .sidebar-toggle { opacity: 0; }
+    .sidebar-mini.sidebar-collapse .main-header .sidebar-toggle:hover,
+    .sidebar-mini.sidebar-collapse .main-header .sidebar-toggle:focus-visible { opacity: 1; }
+    .sidebar-mini.sidebar-collapse .main-header:has(.sidebar-toggle:hover) .logo-mini,
+    .sidebar-mini.sidebar-collapse .main-header:has(.sidebar-toggle:focus-visible) .logo-mini { visibility: hidden; }
+}
+
 /* Theme switcher: a 3-segment Light/Dark/System pill in the dark header,
    modeled on Geist's ThemeSwitcher (a recessed track with a solid pill on
    the active segment) rather than the single click-to-flip icon this
@@ -233,6 +260,84 @@ textarea:focus-visible,
    icons stay whatever color their segment already is. */
 .theme-switcher__option .fa-sun-o {
     color: #f5c518;
+}
+
+.appearance-menu__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 50px;
+    border: 0;
+    background: transparent;
+    color: var(--ip-fg-on-header);
+}
+
+.appearance-menu__trigger:hover,
+.appearance-menu__trigger:focus-visible {
+    background: var(--ip-header-bg-active);
+    color: #fff;
+}
+
+.appearance-menu__panel {
+    width: 380px;
+    max-width: calc(100vw - 20px);
+    padding: 20px;
+}
+
+.appearance-menu__heading { color: var(--ip-fg); font-size: 16px; font-weight: 700; }
+.appearance-menu__description { color: var(--ip-fg-muted); font-size: 13px; margin: 4px 0 16px; }
+.appearance-menu__panel .theme-switcher {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+    padding: 0;
+    background: transparent;
+}
+
+.appearance-menu__panel .theme-switcher__option {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ip-fg-muted);
+    font-size: 12px;
+}
+.appearance-menu__panel .theme-switcher__option.active { background: transparent; box-shadow: none; color: var(--ip-fg); font-weight: 700; }
+.theme-preview { --preview-bg: #f4f6f8; --preview-side: #e4e9ef; --preview-card: #fff; --preview-line: #c4cdd7; display: flex; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 3px solid transparent; border-radius: 9px; background: var(--preview-bg); box-shadow: 0 0 0 1px var(--ip-border); transition: box-shadow .16s ease, transform .16s ease; }
+.theme-preview--dark { --preview-bg: #17202c; --preview-side: #0c131d; --preview-card: #263345; --preview-line: #64758a; }
+.theme-preview--system { --preview-bg: #f4f6f8; --preview-side: #101923; --preview-card: #fff; --preview-line: #a8b5c4; background: linear-gradient(135deg, #17202c 0 50%, #f4f6f8 50% 100%); }
+.theme-preview__sidebar { width: 25%; flex: none; background: var(--preview-side); border-right: 1px solid rgba(128,145,163,.2); }
+.theme-preview__content { flex: 1; margin: 11% 8%; display: flex; flex-direction: column; gap: 6%; }
+.theme-preview__content i { display: block; height: 24%; border-radius: 3px; background: var(--preview-card); box-shadow: inset 0 2px var(--preview-line); opacity: .9; }
+.theme-preview__content i:first-child { height: 10%; width: 65%; background: var(--preview-line); box-shadow: none; }
+.appearance-menu__panel .theme-switcher__option:hover .theme-preview { box-shadow: 0 0 0 2px var(--ip-border-strong); }
+.appearance-menu__panel .theme-switcher__option.active .theme-preview { box-shadow: 0 0 0 2px var(--ip-accent); }
+.appearance-menu__panel .theme-switcher__option:focus-visible { outline: 2px solid var(--ip-accent); outline-offset: 5px; }
+.appearance-menu__panel .glass-toggle, .appearance-menu__panel .glass-toggle.active,
+.appearance-menu__panel .glass-toggle:hover, .appearance-menu__panel .glass-toggle[aria-pressed="true"] {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; min-height: 48px; margin-top: 16px; padding: 12px 0 0;
+    border: 0; border-top: 1px solid var(--ip-border); border-radius: 0;
+    background: transparent; box-shadow: none; color: var(--ip-fg); font-size: 14px; text-align: left;
+}
+.appearance-menu__panel .glass-toggle:focus-visible { outline: 2px solid var(--ip-accent); outline-offset: 3px; }
+.glass-toggle__text { display: flex; align-items: center; gap: 8px; }
+.glass-toggle__switch { position: relative; width: 36px; height: 21px; flex: none; border-radius: 99px; background: var(--ip-border-strong); transition: background .16s ease; }
+.glass-toggle__switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 15px; height: 15px; border-radius: 50%; background: #fff; transition: transform .16s ease; }
+.glass-toggle.active .glass-toggle__switch { background: var(--ip-accent); }
+.glass-toggle.active .glass-toggle__switch::after { transform: translateX(15px); }
+
+.appearance-menu__status:not(:empty) {
+    padding: 8px 10px;
+    margin: 0;
+    color: var(--ip-negative);
 }
 
 /* Search: a flex child of .main-header .navbar, sandwiched between the
@@ -303,9 +408,73 @@ textarea:focus-visible,
     .header-search .form-control::placeholder {
         color: transparent;
     }
+
+    .header-date-range > span {
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+    }
+
+    .header-date-range #daterange {
+        display: inline-block;
+        max-width: 50px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
 }
 
 /* ============================ CHROME: SIDEBAR ============================ */
+
+.skip-to-content {
+    position: fixed;
+    left: 12px;
+    top: 8px;
+    z-index: 2000;
+    padding: 10px 14px;
+    background: var(--ip-surface-raised);
+    color: var(--ip-fg);
+    border: 2px solid var(--ip-accent);
+    border-radius: 8px;
+    transform: translateY(-150%);
+}
+
+.skip-to-content:focus {
+    transform: translateY(0);
+    color: var(--ip-fg);
+}
+
+.settings-shell {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.settings-shell__content { min-width: 0; }
+.settings-nav { display: flex; flex-direction: column; gap: 4px; }
+.settings-nav a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--ip-fg);
+}
+.settings-nav a:hover,
+.settings-nav a[aria-current] {
+    background: var(--ip-surface-raised);
+    color: var(--ip-fg);
+}
+.settings-nav a[aria-current] { box-shadow: inset 3px 0 var(--ip-accent); font-weight: 600; }
+
+@media (max-width: 767px) {
+    .settings-shell { display: block; }
+    .settings-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        margin-bottom: 16px;
+    }
+    .settings-nav a { flex: 0 0 auto; }
+}
 
 .skin-firefly-iii .main-sidebar,
 .skin-firefly-iii .left-side {
@@ -333,6 +502,34 @@ textarea:focus-visible,
 .skin-firefly-iii .sidebar-menu .treeview-menu > li.active > a,
 .skin-firefly-iii .sidebar-menu .treeview-menu > li > a:hover {
     color: var(--ip-fg-on-sidebar-strong);
+}
+
+@media (min-width: 768px) {
+    body:not(.sidebar-collapse) .main-sidebar:has(.treeview > .treeview-menu[style*="display: block"]) {
+        overflow: visible;
+    }
+    body:not(.sidebar-collapse) .sidebar-menu { overflow: visible; }
+    body:not(.sidebar-collapse) .sidebar-menu > .treeview > .treeview-menu {
+        position: absolute;
+        top: 0;
+        left: 100%;
+        min-width: 210px;
+        padding: 6px;
+        background: var(--ip-surface-raised);
+        border: 1px solid var(--ip-border-strong);
+        border-radius: 10px;
+        box-shadow: var(--ip-shadow-panel);
+        z-index: 10;
+    }
+    body:not(.sidebar-collapse) .sidebar-menu > .treeview > .treeview-menu > li > a {
+        border-radius: 6px;
+    }
+}
+
+@media (max-width: 767px) {
+    .sidebar-menu > .treeview:has(> .treeview-menu.menu-open) > a .pull-right {
+        transform: rotate(90deg);
+    }
 }
 
 /*
@@ -375,6 +572,7 @@ textarea:focus-visible,
 
 .content-header {
     background-color: var(--ip-bg);
+    padding-bottom: 15px;
 }
 
 .content-header > h1 {
@@ -383,6 +581,20 @@ textarea:focus-visible,
 }
 
 /* ============================== PANELS ============================== */
+
+.empty-state {
+    padding: 24px 16px;
+    color: var(--ip-fg-muted);
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .transaction-table-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
 
 /* !important: skin-dark.min.css's `.skin-firefly-iii .box` rules (background
    AND border, both 2 classes) were beating this -- same fight as
@@ -715,6 +927,8 @@ label {
 }
 
 /* ============================== DASHBOARD KPI STRIP ============================== */
+
+.dashboard-summary { display: flex; flex-wrap: wrap; }
 /* .info-box and its bg-*-gradient state classes are functional: JS toggles
    bg-green-gradient / bg-red-gradient / bg-blue-gradient on the "left to
    spend" box to signal under/over/no-budget (public/v1/js/ff/index.js).
@@ -767,6 +981,35 @@ label {
 
 .info-box .progress-description {
     color: var(--ip-fg-muted);
+}
+
+@media (max-width: 767px) {
+    .info-box {
+        display: flex;
+    }
+
+    .info-box .info-box-icon {
+        float: none;
+        flex: 0 0 60px;
+        width: 60px;
+        height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .info-box .info-box-content {
+        min-width: 0;
+        flex: 1;
+        margin-left: 0;
+    }
+
+    .info-box .info-box-text,
+    .info-box .progress-description,
+    .info-box .info-box-number {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
 }
 
 .info-box.bg-aqua-gradient .info-box-icon,
@@ -922,6 +1165,18 @@ label {
 }
 
 /* ============================== BUDGET CREATE FORM ============================== */
+
+.budget-summary-available {
+    text-align: right;
+    margin-bottom: 3px;
+}
+
+@media (max-width: 767px) {
+    .budget-summary-available {
+        text-align: start;
+        margin-top: 8px;
+    }
+}
 
 .budget-create-another {
     display: none;

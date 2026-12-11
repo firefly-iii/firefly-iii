@@ -41,6 +41,7 @@ var token = '{{ csrf_token() }}';
 var sessionStart = '{{ session('start').format('Y-m-d') }}';
 var sessionEnd = '{{ session('end').format('Y-m-d') }}';
 var todayText = ' {{ trans('firefly.today')|escape('js') }}';
+var summaryUnavailableText = '{{ trans('firefly.summary_unavailable')|escape('js') }}';
 
 // some formatting stuff:
 var month_and_day_js = "{{ trans('config.month_and_day_js') }}";
@@ -60,6 +61,7 @@ var bulk_edit_url   = '{{ route('transactions.bulk.edit', ['']) }}';
 var mass_delete_url = '{{ route('transactions.mass.delete', ['']) }}';
 
 var darkModeToggleUrl = '{{ route('preferences.dark-mode') }}';
+var liquidGlassToggleUrl = '{{ route('preferences.liquid-glass') }}';
 var sidebarCollapseToggleUrl = '{{ route('preferences.sidebar-collapse') }}';
 
 // for demo:

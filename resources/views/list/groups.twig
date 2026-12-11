@@ -1,3 +1,4 @@
+<div class="transaction-table-scroll" role="region" aria-label="{{ 'transactions'|_ }}" tabindex="0">
 <table class="table table-condensed table-hover table-responsive">
     <thead>
     <tr>
@@ -416,6 +417,7 @@
     </tr>
     </tfoot>
 </table>
+</div>
 <script type="text/javascript" nonce="{{ JS_NONCE }}">
     var cloneGroupUrl = '{{ route('transactions.clone') }}';
     var cloneAndEditUrl = '{{ route('transactions.clone') }}?redirect=edit';

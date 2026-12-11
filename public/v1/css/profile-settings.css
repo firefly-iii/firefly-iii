@@ -21,11 +21,18 @@
     padding-bottom: 0;
 }
 .profile-settings-page .content > .row,
+.profile-settings-page .settings-shell__content,
+.profile-settings-page .settings-shell__content > .row,
 .profile-settings-page .profile-settings {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
+}
+.profile-settings-page .settings-shell {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
 }
 .profile-settings-page .tab-content {
     flex: 1;
@@ -59,7 +66,7 @@
     top: auto;
     width: 100%;
     flex: none;
-    padding-bottom: 14px;
+    padding-bottom: 24px;
     background: var(--ip-surface);
 }
 .profile-settings-page .content { padding-bottom: 0; }

@@ -1,0 +1,14 @@
+<nav class="settings-nav" aria-label="{{ 'profile_settings'|_ }}">
+    <a href="{{ route('profile.index') }}"{% if settingsSection == 'profile' %} aria-current="location"{% endif %}>{{ 'profile'|_ }}</a>
+    <a href="{{ route('preferences.index') }}"{% if settingsSection == 'preferences' %} aria-current="location"{% endif %}>{{ 'preferences'|_ }}</a>
+    <a href="{{ route('currencies.index') }}"{% if settingsSection == 'currencies' %} aria-current="location"{% endif %}>{{ 'currencies'|_ }}</a>
+    {% if config('cer.enabled') %}
+        <a href="{{ route('exchange-rates.index') }}"{% if settingsSection == 'exchange-rates' %} aria-current="location"{% endif %}>{{ 'menu_exchange_rates_index'|_ }}</a>
+    {% endif %}
+    {% if config('firefly.feature_flags.export') %}
+        <a href="{{ route('export.index') }}"{% if settingsSection == 'export' %} aria-current="location"{% endif %}>{{ 'export_data_menu'|_ }}</a>
+    {% endif %}
+    {% if hasRole('owner') %}
+        <a href="{{ route('settings.index') }}"{% if settingsSection == 'settings' %} aria-current="location"{% endif %}>{{ 'system_settings'|_ }}</a>
+    {% endif %}
+</nav>

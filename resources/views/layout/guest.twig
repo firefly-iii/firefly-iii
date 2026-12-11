@@ -19,7 +19,7 @@
     </title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+    <meta content='width=device-width, initial-scale=1' name='viewport'>
 
     {# CSS things #}
 
@@ -53,6 +53,12 @@
 
     {# Firefly III customisations #}
     <link href="v1/css/firefly.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css" nonce="{{ JS_NONCE }}">
+    <link href="v1/css/instrument-panel-glass.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css" nonce="{{ JS_NONCE }}">
+    {% if 'browser' == darkMode %}
+        <link href="v1/css/instrument-panel-glass-dark.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css" nonce="{{ JS_NONCE }}" media="(prefers-color-scheme: dark)">
+    {% elseif 'dark' == darkMode %}
+        <link href="v1/css/instrument-panel-glass-dark.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css" nonce="{{ JS_NONCE }}">
+    {% endif %}
 
     <!--[if lt IE 9]>
     <script src="v1/js/lib/html5shiv.min.js?v={{ FF_VERSION }}" nonce="{{ JS_NONCE }}"></script>
@@ -63,7 +69,7 @@
     {% include('partials.favicons') %}
 
 </head>
-<body class="login-page">
+<body class="login-page{% if liquidGlass %} theme-liquid-glass{% endif %}">
 <div class="login-box">
     <div class="login-logo">
         <a href="{{ route('index') }}"><strong>Firefly</strong>III</a>
