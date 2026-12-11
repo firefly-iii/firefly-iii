@@ -201,7 +201,7 @@
                             <template x-for="(entry, key) in totalSubscriptions[tableId]">
                                 <template x-if="entry > 0">
                                 <tr>
-                                    <td class="text-end" colspan="3">Total for all</td>
+                                    <td class="text-end" colspan="3">{{ __('firefly.sum') }} (<span x-text="key"></span>) ({{ __('firefly.active_bills_only') }})</td>
                                     <td class="text-end"><span class="money-positive" x-text="formatMoney(entry, key)"></span></td>
                                     <td colspan="4">&nbsp;</td>
                                 </tr>
@@ -210,7 +210,7 @@
                             <template x-for="(entry, key) in totalExpectedSubscriptions[tableId]">
                                 <template x-if="entry > 0">
                                     <tr>
-                                        <td class="text-end" colspan="3">Total expected still</td>
+                                        <td class="text-end" colspan="3">{{ __('firefly.sum') }} (<span x-text="key"></span>) ({{ __('firefly.active_exp_bills_only') }})</td>
                                         <td class="text-end"><span class="money-positive" x-text="formatMoney(entry, key)"></span></td>
                                         <td colspan="4">&nbsp;</td>
                                     </tr>
