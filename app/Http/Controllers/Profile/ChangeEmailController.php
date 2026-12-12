@@ -1,6 +1,5 @@
 <?php
 
-
 /*
  * ChangeEmailController.php
  * Copyright (c) 2026 james@firefly-iii.org
@@ -59,12 +58,11 @@ final class ChangeEmailController extends Controller
      */
     public function __construct(
         protected ValidationFactory $validation
-    )
-    {
+    ) {
         parent::__construct();
 
         $this->middleware(static function ($request, $next) {
-            app('view')->share('title', (string)trans('firefly.profile'));
+            app('view')->share('title', (string) trans('firefly.profile'));
             app('view')->share('mainTitleIcon', 'bi-person');
 
             return $next($request);
@@ -79,7 +77,7 @@ final class ChangeEmailController extends Controller
     /**
      * Change your email address.
      */
-    public function changeEmail(Request $request): Factory | RedirectResponse | View
+    public function changeEmail(Request $request): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {
             $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
@@ -89,86 +87,10 @@ final class ChangeEmailController extends Controller
 
         $title        = auth()->user()->email;
         $email        = auth()->user()->email;
-        $subTitle     = (string)trans('firefly.change_your_email');
+        $subTitle     = (string) trans('firefly.change_your_email');
         $subTitleIcon = 'bi-envelope';
 
         return view('profile.change-email', ['title' => $title, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'email' => $email]);
-    }
-
-    /**
-     * Submit the change email form.
-     */
-    public function postChangeEmail(EmailFormRequest $request, UserRepositoryInterface $repository): Factory | Redirector | RedirectResponse
-    {
-        if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
-
-            return redirect(route('profile.index'));
-        }
-
-        /** @var User $user */
-        $user     = auth()->user();
-        $newEmail = $request->convertString('email');
-        $oldEmail = $user->email;
-        if ($newEmail === $user->email) {
-            session()->flash('error', (string)trans('firefly.email_not_changed'));
-
-            return redirect(route('profile.change-email'))->withInput();
-        }
-
-        // validate user password before continuing:
-        // the request has already validated both new passwords must be equal.
-        $current = (string)$request->post('password');
-
-        /** @var User $user */
-        $user = auth()->user();
-
-        try {
-            $this->validateCurrentPassword($user, $current);
-        } catch (ValidationException $e) {
-            session()->flash('error', $e->getMessage());
-
-            return redirect(route('profile.change-email'))->withInput();
-        }
-
-
-        $existing = $repository->findByEmail($newEmail);
-        if ($existing instanceof User) {
-            // force user logout.
-            Auth::guard()->logout();
-            $request->session()->invalidate();
-
-            session()->flash('success', (string)trans('firefly.email_changed'));
-
-            return redirect(route('index'));
-        }
-
-        // now actually update user:
-        $repository->changeEmail($user, $newEmail);
-
-        event(new UserChangedEmailAddress($user, $newEmail, $oldEmail));
-
-        // force user logout.
-        Auth::guard()->logout();
-        $request->session()->invalidate();
-        session()->flash('success', (string)trans('firefly.email_changed'));
-
-        return redirect(route('index'));
-    }
-
-
-    /**
-     * Validate users new password.
-     *
-     * @throws ValidationException
-     */
-    private function validateCurrentPassword(User $user, string $current): bool
-    {
-        if (!Hash::check($current, $user->password)) {
-            throw new ValidationException((string)trans('firefly.invalid_current_password'));
-        }
-
-        return true;
     }
 
     /**
@@ -184,10 +106,10 @@ final class ChangeEmailController extends Controller
 
         // find preference with this token value.
         /** @var Collection $set */
-        $set = Preferences::findByName('email_change_confirm_token');
+        $set       = Preferences::findByName('email_change_confirm_token');
 
         /** @var null|User $user */
-        $user = null;
+        $user      = null;
 
         /** @var Preference $preference */
         foreach ($set as $preference) {
@@ -202,27 +124,87 @@ final class ChangeEmailController extends Controller
         if ('email_changed' !== $user->blocked_code) {
             throw new FireflyException('[b] Invalid token.');
         }
-        $pageTitle = (string)trans('firefly.change_your_email');
+        $pageTitle = (string) trans('firefly.change_your_email');
+
         return view('auth.email.confirm-email-change', [
             'token'     => $token,
             'pageTitle' => $pageTitle,
         ]);
     }
 
+    /**
+     * Submit the change email form.
+     */
+    public function postChangeEmail(EmailFormRequest $request, UserRepositoryInterface $repository): Factory|Redirector|RedirectResponse
+    {
+        if (!$this->internalAuth) {
+            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+
+            return redirect(route('profile.index'));
+        }
+
+        /** @var User $user */
+        $user     = auth()->user();
+        $newEmail = $request->convertString('email');
+        $oldEmail = $user->email;
+        if ($newEmail === $user->email) {
+            session()->flash('error', (string) trans('firefly.email_not_changed'));
+
+            return redirect(route('profile.change-email'))->withInput();
+        }
+
+        // validate user password before continuing:
+        // the request has already validated both new passwords must be equal.
+        $current  = (string) $request->post('password');
+
+        /** @var User $user */
+        $user     = auth()->user();
+
+        try {
+            $this->validateCurrentPassword($user, $current);
+        } catch (ValidationException $e) {
+            session()->flash('error', $e->getMessage());
+
+            return redirect(route('profile.change-email'))->withInput();
+        }
+
+        $existing = $repository->findByEmail($newEmail);
+        if ($existing instanceof User) {
+            // force user logout.
+            Auth::guard()->logout();
+            $request->session()->invalidate();
+
+            session()->flash('success', (string) trans('firefly.email_changed'));
+
+            return redirect(route('index'));
+        }
+
+        // now actually update user:
+        $repository->changeEmail($user, $newEmail);
+
+        event(new UserChangedEmailAddress($user, $newEmail, $oldEmail));
+
+        // force user logout.
+        Auth::guard()->logout();
+        $request->session()->invalidate();
+        session()->flash('success', (string) trans('firefly.email_changed'));
+
+        return redirect(route('index'));
+    }
+
     public function postConfirmEmailChange(Request $request, UserRepositoryInterface $repository): RedirectResponse
     {
-
         if (!$this->internalAuth) {
             throw new FireflyException(trans('firefly.external_user_mgt_disabled'));
         }
-        $token = (string)$request->post('token');
+        $token = (string) $request->post('token');
 
         // find preference with this token value.
         /** @var Collection $set */
-        $set = Preferences::findByName('email_change_confirm_token');
+        $set   = Preferences::findByName('email_change_confirm_token');
 
         /** @var null|User $user */
-        $user = null;
+        $user  = null;
 
         /** @var Preference $preference */
         foreach ($set as $preference) {
@@ -237,8 +219,9 @@ final class ChangeEmailController extends Controller
         if ('email_changed' !== $user->blocked_code) {
             throw new FireflyException('[b] Invalid token.');
         }
+
         try {
-            $this->validateCurrentPassword($user, (string)$request->post('password'));
+            $this->validateCurrentPassword($user, (string) $request->post('password'));
         } catch (ValidationException $e) {
             session()->flash('error', $e->getMessage());
 
@@ -253,8 +236,22 @@ final class ChangeEmailController extends Controller
         Preferences::deleteForUser($user, 'email_change_undo_token', true);
 
         // return to log in.
-        session()->flash('success', (string)trans('firefly.login_with_new_email'));
+        session()->flash('success', (string) trans('firefly.login_with_new_email'));
 
         return redirect(route('login'));
+    }
+
+    /**
+     * Validate users new password.
+     *
+     * @throws ValidationException
+     */
+    private function validateCurrentPassword(User $user, string $current): bool
+    {
+        if (!Hash::check($current, $user->password)) {
+            throw new ValidationException((string) trans('firefly.invalid_current_password'));
+        }
+
+        return true;
     }
 }
