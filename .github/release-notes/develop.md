@@ -1,4 +1,8 @@
-Welcome to the latest development release of Firefly III. This test release contains the absolute latest fixes, translations and features. It is probably buggy and may not work as expected. You can download the release below, and adventurous Docker users can find this release under the `develop` tag.
+Welcome to the latest development release of Firefly III. 
+
+"Firefly III" is a (self-hosted) manager for your personal finances. It can help you keep track of your expenses and income, so you can spend less and save more. It runs as a web app, so it needs a web server or a Docker installation.
+
+This test release contains the absolute latest fixes, translations and features. It is probably buggy and may not work as expected. You can download the release below, and adventurous Docker users can find this release under the `develop` tag.
 
 > [!WARNING]
 > Please be careful with this pre-release, as it may not work as expected.
