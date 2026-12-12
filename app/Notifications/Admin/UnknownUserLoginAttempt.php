@@ -64,8 +64,6 @@ final class UnknownUserLoginAttempt extends Notification
         $time      = now(config('app.timezone'))->isoFormat((string) trans('config.date_time_js'));
         $link      = route('index');
 
-
-
         return new MailMessage()
             ->markdown('emails.owner.unknown-user', [
                 'address'   => $this->address,

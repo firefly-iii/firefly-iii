@@ -38,6 +38,7 @@ use Illuminate\Support\Facades\Mail;
 final class HandlesChangeOfUserEmailAddress implements ShouldQueue
 {
     use ValidatesHost;
+
     public function handle(UserChangedEmailAddress $event): void
     {
         $this->sendEmailChangeConfirmMail($event);

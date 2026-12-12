@@ -37,9 +37,6 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
-use Safe\Exceptions\UrlException;
-
-use function Safe\parse_url;
 
 /**
  * Class ForgotPasswordController
@@ -137,6 +134,4 @@ final class ForgotPasswordController extends Controller
 
         return view('auth.passwords.email')->with(['allowRegistration' => $allowRegistration, 'pageTitle' => $pageTitle]);
     }
-
-
 }
