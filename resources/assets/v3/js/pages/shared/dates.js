@@ -101,12 +101,12 @@ export default () => ({
 
     getTitle(start, end) {
         const locale = window.store.get("locale");
-        const formatString = i18next.t("config.month_and_day_fns", { lng: locale, });
+        const formatString = i18next.t("config.month_and_day_fns", { lng: locale });
         // is start to end a full month? If so, use the month format.
         let isFullMonth = 1 === start.getDate() && end.getDate() === new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate();
         let title = formatDate(start, formatString) + " - " + formatDate(end, formatString);
-        if(isFullMonth) {
-            title = formatDate(start, i18next.t("config.month_fns", { lng: locale, }));
+        if (isFullMonth) {
+            title = formatDate(start, i18next.t("config.month_fns", { lng: locale }));
         }
         return title;
     },

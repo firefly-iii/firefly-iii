@@ -27,7 +27,7 @@ return [
     'locale'                   => 'en, English, en_US.utf8, en_US.UTF-8',
     // 'month'                   => '%B %Y',
     'month_js'                 => 'MMMM YYYY',
-    'month_fns' => 'MMMM yyyy',
+    'month_fns'                => 'MMMM yyyy',
 
     // 'month_and_day'           => '%B %e, %Y',
     'month_and_day_moment_js'  => 'MMM D, YYYY',
