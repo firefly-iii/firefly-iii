@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.18 - 2026-12-xx
+
+### Security
+
+- Fixed an issue reported by [AssistSec](https://assistsec.ai/) where the rule engine could inadvertently lead to system access (yes really).
+- Fixed issues in user registration and validation, found by AWS Security.
+
 ## v6.7.17 - 2026-12-11
 
 <!-- summary: This release some security issues, and will be one of the last to support PHP 8.5 -->
