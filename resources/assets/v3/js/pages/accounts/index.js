@@ -78,7 +78,6 @@ let index = function () {
         sortableTable: null,
 
         init() {
-
             // prepare some variables.
             const address = window.location.href.split("?")[0].split("/");
             this.objectType = address[address.length - 1].substring(0, 15);
