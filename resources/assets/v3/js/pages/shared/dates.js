@@ -123,8 +123,6 @@ export default () => ({
         let ytd = this.ytd();
 
         // set the title:
-        let locale = window.store.get("locale");
-        let formatString = i18next.t("config.month_and_day_fns", { lng: locale, });
         let element = document.getElementsByClassName("daterange-holder")[0];
         element.textContent = this.getTitle(this.range.start, this.range.end);
         element.setAttribute("data-start", formatDate(this.range.start, this.preferredFormat, "en-US"));
