@@ -19,7 +19,12 @@
 
                         @endif
 
-
+                            <div class="form-group">
+                                <label for="password" class="col-sm-4 control-label">{{ trans('form.password') }}</label>
+                                <div class="col-sm-8">
+                                    <input type="password" class="form-control" id="password" placeholder="{{ __('form.password') }}" spellcheck="false" value="" name="password" autocomplete="current-password">
+                                </div>
+                            </div>
                         <div class="form-group">
                             <label for="email" class="col-sm-4 control-label">{{ trans('form.new_email_address') }}</label>
                             <div class="col-sm-8">

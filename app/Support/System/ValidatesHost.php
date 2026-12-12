@@ -12,7 +12,7 @@ trait ValidatesHost
     /**
      * @throws FireflyException
      */
-    protected function validateHost(): void
+    protected function validateHost(?string $url = null): void
     {
         try {
             $configuredHost = parse_url((string) config('app.url'), PHP_URL_HOST);
@@ -32,7 +32,10 @@ trait ValidatesHost
 
             throw new FireflyException('The Host-header does not match the host in the APP_URL environment variable. Please make sure these match. See also: https://bit.ly/FF3-host-header');
         }
-        $url = route('index');
+        if(null === $url) {
+            $url = route('password.reset', ['test']);
+        }
+
         try {
             $parts = parse_url($url);
         } catch (UrlException $e) {

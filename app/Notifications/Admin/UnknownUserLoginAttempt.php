@@ -28,6 +28,7 @@ use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
 use FireflyIII\Notifications\ReturnsAvailableChannels;
 use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\Support\Facades\Steam;
+use FireflyIII\Support\System\ValidatesHost;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Messages\SlackMessage;
@@ -38,6 +39,7 @@ use NotificationChannels\Pushover\PushoverMessage;
 final class UnknownUserLoginAttempt extends Notification
 {
     use Queueable;
+    use ValidatesHost;
 
     public function __construct(
         private string $address
@@ -61,6 +63,8 @@ final class UnknownUserLoginAttempt extends Notification
         $userAgent = Request::userAgent();
         $time      = now(config('app.timezone'))->isoFormat((string) trans('config.date_time_js'));
         $link      = route('index');
+
+
 
         return new MailMessage()
             ->markdown('emails.owner.unknown-user', [
