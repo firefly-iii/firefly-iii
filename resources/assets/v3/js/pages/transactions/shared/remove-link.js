@@ -21,11 +21,11 @@
 import Delete from "../../../api/model/transaction-link/delete.js";
 
 export function removeLink(e) {
-    let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
-    let index = parseInt(e.currentTarget.dataset.index);
-    if (0 !== this.links[index][rowIndex].id) {
-        // also actually delete it.
-        new Delete().delete(this.links[index][rowIndex].id);
-    }
-    this.links[index].splice(rowIndex, 1);
+  let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
+  let index = parseInt(e.currentTarget.dataset.index);
+  if (0 !== this.links[index][rowIndex].id) {
+    // also actually delete it.
+    new Delete().delete(this.links[index][rowIndex].id);
+  }
+  this.links[index].splice(rowIndex, 1);
 }
