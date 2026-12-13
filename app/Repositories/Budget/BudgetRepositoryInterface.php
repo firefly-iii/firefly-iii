@@ -86,6 +86,7 @@ interface BudgetRepositoryInterface
     public function firstUseDate(Budget $budget): ?Carbon;
 
     public function getActiveBudgets(): Collection;
+    public function groupGetActiveBudgets(): Collection;
 
     public function getAttachments(Budget $budget): Collection;
 

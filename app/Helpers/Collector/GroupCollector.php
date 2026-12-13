@@ -698,7 +698,7 @@ final class GroupCollector implements GroupCollectorInterface
     {
         if (!$this->userGroup instanceof UserGroup) {
             $this->userGroup = $userGroup;
-            $this->startQueryForGroup();
+            $this->groupStartQuery();
         }
 
         return $this;
@@ -1128,7 +1128,7 @@ final class GroupCollector implements GroupCollectorInterface
     /**
      * Build the query.
      */
-    private function startQueryForGroup(): void
+    private function groupStartQuery(): void
     {
         // Log::debug('GroupCollector::startQuery');
         $this->query = $this->userGroup->transactionJournals()

@@ -184,7 +184,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     }
 
     #[Override]
-    public function findForGroup(int $accountId): ?Account
+    public function groupFindById(int $accountId): ?Account
     {
         /** @var null|Account */
         return $this->userGroup->accounts()->find($accountId);
@@ -224,7 +224,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     }
 
     #[Override]
-    public function getAccountsByIdForGroup(array $accountIds): Collection
+    public function groupGetAccountsById(array $accountIds): Collection
     {
         $query = $this->userGroup->accounts();
 
@@ -328,27 +328,75 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     }
 
     #[Override]
-    public function getAccountsByTypeForGroup(array $types, ?array $sort = []): Collection
+    public function groupGetAccountsByType(array $types, ?array $sort = [], ?array $filter = [], ?bool $filterActive = null): Collection
     {
         $res     = array_intersect([
-            AccountTypeEnum::ASSET->value,
-            AccountTypeEnum::MORTGAGE->value,
-            AccountTypeEnum::LOAN->value,
-            AccountTypeEnum::DEBT->value,
-        ], $types);
+                                       AccountTypeEnum::ASSET->value,
+                                       AccountTypeEnum::MORTGAGE->value,
+                                       AccountTypeEnum::LOAN->value,
+                                       AccountTypeEnum::DEBT->value,
+                                   ], $types);
         $query   = $this->userGroup->accounts();
         if (0 !== count($types)) {
             $query->accountTypeIn($types);
+        }
+        if (null !== $filterActive) {
+            $query->where('accounts.active', $filterActive);
         }
 
         // add sort parameters
         $allowed = config('firefly.allowed_db_sort_parameters.Account', []);
         $sorted  = 0;
+        $sort   ??= [];
+        $filter ??= [];
         if (0 !== count($sort)) {
             foreach ($sort as $param) {
+                // basic sort:
                 if (in_array($param[0], $allowed, true)) {
                     $query->orderBy($param[0], $param[1]);
                     ++$sorted;
+                }
+            }
+        }
+        // add filter parameters.
+        $allowed = config('firefly.allowed_filter_parameters.Account', []);
+        if (0 !== count($filter)) {
+            foreach ($filter as $field => $search) {
+                if ('object_group_id' === $field) {
+                    // left join object_groupables ON object_groupables.object_groupable_id = accounts.id AND object_groupables.object_groupable_type = "FireflyIII\\Models\\Account"
+                    // where object_groupables.object_group_id=1
+                    $query->leftJoin('object_groupables', function (JoinClause $join): void {
+                        $join->on('accounts.id', '=', 'object_groupables.object_groupable_id');
+                        $join->on('object_groupables.object_groupable_type', '=', DB::raw("'FireflyIII\\\\Models\\\\Account'"));
+                    });
+                    $search = (int) $search;
+                    if (0 !== $search) {
+                        $query->where('object_groupables.object_group_id', $search);
+                    }
+                    if (0 === $search) {
+                        $query->whereNull('object_groupables.object_group_id');
+                    }
+
+                    continue;
+                }
+
+                if ('account_number_and_iban' === $field) {
+                    $query->leftJoin('account_meta', function (JoinClause $join): void {
+                        $join->on('accounts.id', '=', 'account_meta.account_id');
+                        $join->on('account_meta.name', '=', DB::raw("'account_number'"));
+                    });
+
+                    $query->where(function (EloquentBuilder $q1) use ($search): void {
+                        $q1->whereLike('account_meta.data', sprintf('%%%s%%', $search));
+                        $q1->orWhereLike('accounts.iban', sprintf('%%%s%%', $search));
+                    });
+
+                    continue;
+                }
+                if (in_array($field, $allowed, true)) {
+                    if ('' !== (string) $search) {
+                        $query->whereLike(sprintf('accounts.%s', $field), sprintf('%%%s%%', $search));
+                    }
                 }
             }
         }
@@ -362,6 +410,8 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
             $query->orderBy('accounts.account_type_id', 'ASC');
             $query->orderBy('accounts.id', 'ASC');
         }
+
+        // add post-db filter:
 
         return $query->get(['accounts.*']);
     }

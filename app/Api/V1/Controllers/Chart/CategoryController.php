@@ -88,7 +88,7 @@ final class CategoryController extends Controller
 
         /** @var Carbon $end */
         $end        = $request->attributes->get('end');
-        $accounts   = $this->accountRepos->getAccountsByType([
+        $accounts   = $this->accountRepos->groupGetAccountsByType([
             AccountTypeEnum::DEBT->value,
             AccountTypeEnum::LOAN->value,
             AccountTypeEnum::MORTGAGE->value,

@@ -337,6 +337,16 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
             ->get()
         ;
     }
+    #[Override]
+    public function groupGetActiveBudgets(): Collection
+    {
+        return $this->userGroup->budgets()
+                          ->where('active', true)
+                          ->orderBy('order', 'ASC')
+                          ->orderBy('name', 'ASC')
+                          ->get()
+            ;
+    }
 
     #[Override]
     public function getAttachments(Budget $budget): Collection

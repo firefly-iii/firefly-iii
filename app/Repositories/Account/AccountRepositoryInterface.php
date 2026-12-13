@@ -74,7 +74,7 @@ interface AccountRepositoryInterface
 
     public function findByName(string $name, array $types): ?Account;
 
-    public function findForGroup(int $accountId): ?Account;
+    public function groupFindById(int $accountId): ?Account;
 
     public function getAccountCurrency(Account $account): ?TransactionCurrency;
 
@@ -83,16 +83,11 @@ interface AccountRepositoryInterface
      */
     public function getAccountsById(array $accountIds): Collection;
 
-    public function getAccountsByIdForGroup(array $accountIds): Collection;
+    public function groupGetAccountsById(array $accountIds): Collection;
 
-    /**
-     * @param array<int, int|string> $types
-     *
-     * @deprecated
-     */
     public function getAccountsByType(array $types, ?array $sort = [], ?array $filter = [], ?bool $filterActive = null): Collection;
 
-    public function getAccountsByTypeForGroup(array $types, ?array $sort = []): Collection;
+    public function groupGetAccountsByType(array $types, ?array $sort = [], ?array $filter = [], ?bool $filterActive = null): Collection;
 
     /**
      * Return account type or null if not found.

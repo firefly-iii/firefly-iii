@@ -93,7 +93,7 @@ final class BudgetController extends Controller
         $end     = $request->attributes->get('end');
 
         // code from FrontpageChartGenerator, but not in separate class
-        $budgets = $this->repository->getActiveBudgets();
+        $budgets = $this->repository->groupGetActiveBudgets();
         $data    = [];
 
         /** @var Budget $budget */
@@ -117,7 +117,7 @@ final class BudgetController extends Controller
         $end     = $request->attributes->get('end');
 
         // code from FrontpageChartGenerator, but not in separate class
-        $budgets = $this->repository->getActiveBudgets();
+        $budgets = $this->repository->groupGetActiveBudgets();
         $data    = [];
 
         /** @var Budget $budget */

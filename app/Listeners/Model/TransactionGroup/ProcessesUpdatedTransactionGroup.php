@@ -87,14 +87,14 @@ final class ProcessesUpdatedTransactionGroup
 
         /** @var TransactionGroup $group */
         foreach ($updatedGroupEvent->objects->transactionGroups as $group) {
-            $effect += $this->unifyAccountsForGroup($group);
+            $effect += $this->groupUnifyAccounts($group);
         }
         Log::debug(sprintf('Done with unifyAccounts(%d)', $effect));
 
         return $effect;
     }
 
-    private function unifyAccountsForGroup(TransactionGroup $group): int
+    private function groupUnifyAccounts(TransactionGroup $group): int
     {
         if (1 === $group->transactionJournals->count()) {
             // Log::debug('Nothing to do in unifyAccounts()');
