@@ -41,6 +41,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int $id
+ */
 #[ObservedBy([DeletedWebhookObserver::class])]
 final class Webhook extends Model
 {

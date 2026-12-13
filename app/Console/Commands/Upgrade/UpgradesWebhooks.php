@@ -109,7 +109,6 @@ final class UpgradesWebhooks extends Command
     {
         $set = Webhook::query()->where('delivery', '>', 1)->orWhere('trigger', '>', 1)->orWhere('response', '>', 1)->get();
 
-        /** @var Webhook $webhook */
         foreach ($set as $webhook) {
             $this->upgradeWebhook($webhook);
         }
