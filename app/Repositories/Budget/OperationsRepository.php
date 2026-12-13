@@ -309,15 +309,8 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
     #[Override]
-    public function sumExpenses(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $budgets = null,
-        ?TransactionCurrency $currency = null,
-        bool $convertToPrimary = false
-    ): array {
-        //        Log::debug(sprintf('Start of %s(date, date, array, array, "%s", %s).', __METHOD__, $currency?->code, var_export($convertToPrimary, true)));
+    public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $budgets = null, ?TransactionCurrency $currency = null, bool $convertToPrimary = false): array {
+        Log::debug(sprintf('Start of %s(%s, %s, array, array, "%s", %s).', __METHOD__, $start->toDateString(), $end->toDateString(), $currency?->code, var_export($convertToPrimary, true)));
         // this collector excludes all transfers TO liabilities (which are also withdrawals)
         // because those expenses only become expenses once they move from the liability to the friend.
         // 2024-12-24 disable the exclusion for now.
@@ -357,11 +350,12 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
             $collector->setBudgets($budgets);
         }
         $journals   = $collector->getExtractedJournals();
+        Log::debug(sprintf('Found %d journal(s)', count($journals)));
 
         // same but for transactions in the foreign currency:
-        if ($currency instanceof TransactionCurrency) {
-            Log::debug('STOP looking for transactions in the foreign currency.');
-        }
+//        if ($currency instanceof TransactionCurrency) {
+//            Log::debug('STOP looking for transactions in the foreign currency.');
+//        }
         $summarizer = new TransactionSummarizer($this->user);
         // 2025-04-21 overrule "convertToPrimary" because in this particular view, we never want to do this.
         $summarizer->setConvertToPrimary($convertToPrimary);
