@@ -74,12 +74,7 @@ final class UpgradesBudgetLimits extends Command
                         $currency                             = Amount::getPrimaryCurrencyByUserGroup($user->userGroup);
                         $budgetLimit->transaction_currency_id = $currency->id;
                         $budgetLimit->saveQuietly();
-                        $this->friendlyInfo(sprintf(
-                            'Budget limit #%d (part of budget "%s") now has a currency setting (%s).',
-                            $budgetLimit->id,
-                            $budget->name,
-                            $currency->name
-                        ));
+                        $this->friendlyInfo(sprintf('Budget limit #%d (part of budget "%s") now has a currency setting (%s).', $budgetLimit->id, $budget->name, $currency->name));
                         ++$count;
                     }
                 }

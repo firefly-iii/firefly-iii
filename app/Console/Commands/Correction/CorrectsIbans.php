@@ -82,13 +82,7 @@ final class CorrectsIbans extends Command
                 }
             }
             if ($showWarningAndCorrect) {
-                $this->friendlyWarning(sprintf(
-                    'IBAN "%s" is used more than once and will be removed from %s #%d ("%s")',
-                    $iban,
-                    $account->accountType->type,
-                    $account->id,
-                    $account->name
-                ));
+                $this->friendlyWarning(sprintf('IBAN "%s" is used more than once and will be removed from %s #%d ("%s")', $iban, $account->accountType->type, $account->id, $account->name));
                 $account->iban = null;
                 $account->save();
                 ++$this->count;

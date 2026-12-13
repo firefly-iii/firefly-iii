@@ -30,18 +30,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property string $name
- * @property string $outward
- * @property string $inward
- * @property bool $editable
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournalLink> $transactionJournalLinks
- * @property-read int|null $transaction_journal_links_count
+ * @property int                                     $id
+ * @property null|Carbon                             $created_at
+ * @property null|Carbon                             $updated_at
+ * @property null|Carbon                             $deleted_at
+ * @property string                                  $name
+ * @property string                                  $outward
+ * @property string                                  $inward
+ * @property bool                                    $editable
+ * @property Collection<int, TransactionJournalLink> $transactionJournalLinks
+ * @property null|int                                $transaction_journal_links_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType onlyTrashed()

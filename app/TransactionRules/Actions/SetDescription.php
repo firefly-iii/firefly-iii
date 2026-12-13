@@ -42,7 +42,7 @@ final class SetDescription implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private RuleAction $action
+        private RuleAction $action,
     ) {}
 
     #[Override]
@@ -65,12 +65,7 @@ final class SetDescription implements ActionInterface
 
         DB::table('transaction_journals')->where('id', '=', $journal['transaction_journal_id'])->update(['description' => $after]);
 
-        Log::debug(sprintf(
-            'RuleAction SetDescription changed the description of journal #%d from "%s" to "%s".',
-            $journal['transaction_journal_id'],
-            $journal['description'],
-            $after
-        ));
+        Log::debug(sprintf('RuleAction SetDescription changed the description of journal #%d from "%s" to "%s".', $journal['transaction_journal_id'], $journal['description'], $after));
         $object->refresh();
         event(new TransactionGroupRequestsAuditLogEntry($this->action->rule, $object, 'update_description', $before, $after));
 

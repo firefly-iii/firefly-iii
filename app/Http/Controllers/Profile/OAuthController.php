@@ -46,7 +46,7 @@ final class OAuthController extends Controller
 
     public function __construct(
         protected ClientRepository $clients,
-        protected ValidationFactory $validation
+        protected ValidationFactory $validation,
     ) {
         parent::__construct();
 
@@ -175,12 +175,7 @@ final class OAuthController extends Controller
         ])->validate();
 
         // Creating an OAuth app client that belongs to the given user...
-        $client             = app(ClientRepository::class)->createAuthorizationCodeGrantClient(
-            name: $request->input('name'),
-            redirectUris: [$request->input('redirect_uris')],
-            confidential: $request->input('confidential'),
-            user: auth()->user()
-        );
+        $client             = app(ClientRepository::class)->createAuthorizationCodeGrantClient(name: $request->input('name'), redirectUris: [$request->input('redirect_uris')], confidential: $request->input('confidential'), user: auth()->user());
         $arr                = $client->toArray();
         $arr['plainSecret'] = $client->plainSecret;
 

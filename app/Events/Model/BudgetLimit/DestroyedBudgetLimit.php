@@ -40,7 +40,7 @@ final class DestroyedBudgetLimit extends Event
         public Budget $budget,
         public Carbon $start,
         public Carbon $end,
-        public bool $createWebhookMessages
+        public bool $createWebhookMessages,
     ) {
         Log::debug(sprintf('DestroyedBudgetLimit(#%d) Event', $budget->id));
     }

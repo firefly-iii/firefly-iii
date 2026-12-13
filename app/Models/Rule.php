@@ -37,28 +37,30 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Support\Carbon;
 
 /**
- * @property User                    $user
- * @property Collection<RuleTrigger> $ruleTriggers
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $user_id
- * @property int $user_group_id
- * @property int $rule_group_id
- * @property string $title
- * @property string|null $description
- * @property int $order
- * @property bool $active
- * @property bool $stop_processing
- * @property bool $strict
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\RuleAction> $ruleActions
- * @property-read int|null $rule_actions_count
- * @property-read \FireflyIII\Models\RuleGroup|null $ruleGroup
- * @property-read int|null $rule_triggers_count
- * @property-read \FireflyIII\Models\UserGroup|null $userGroup
+ * @property User                                                      $user
+ * @property Collection<RuleTrigger>                                   $ruleTriggers
+ * @property int                                                       $id
+ * @property null|Carbon                                               $created_at
+ * @property null|Carbon                                               $updated_at
+ * @property null|Carbon                                               $deleted_at
+ * @property int                                                       $user_id
+ * @property int                                                       $user_group_id
+ * @property int                                                       $rule_group_id
+ * @property string                                                    $title
+ * @property null|string                                               $description
+ * @property int                                                       $order
+ * @property bool                                                      $active
+ * @property bool                                                      $stop_processing
+ * @property bool                                                      $strict
+ * @property \Illuminate\Database\Eloquent\Collection<int, RuleAction> $ruleActions
+ * @property null|int                                                  $rule_actions_count
+ * @property null|RuleGroup                                            $ruleGroup
+ * @property null|int                                                  $rule_triggers_count
+ * @property null|UserGroup                                            $userGroup
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule onlyTrashed()

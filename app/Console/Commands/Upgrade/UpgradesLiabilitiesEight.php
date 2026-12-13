@@ -69,11 +69,7 @@ final class UpgradesLiabilitiesEight extends Command
     private function deleteCreditTransaction(Account $account): void
     {
         $liabilityType    = TransactionType::whereType(TransactionTypeEnum::LIABILITY_CREDIT->value)->first();
-        $liabilityJournal = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->where('transactions.account_id', $account->id)
-            ->where('transaction_journals.transaction_type_id', $liabilityType->id)
-            ->first(['transaction_journals.*'])
-        ;
+        $liabilityJournal = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->where('transactions.account_id', $account->id)->where('transaction_journals.transaction_type_id', $liabilityType->id)->first(['transaction_journals.*']);
         if (null !== $liabilityJournal && null !== $liabilityJournal->transactionGroup) {
             $group   = $liabilityJournal->transactionGroup;
             $service = new TransactionGroupDestroyService();
@@ -84,10 +80,7 @@ final class UpgradesLiabilitiesEight extends Command
     private function deleteTransactions(Account $account): int
     {
         $count    = 0;
-        $journals = TransactionJournal::leftJoin('transactions', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')->where(
-            'transactions.account_id',
-            $account->id
-        )->get(['transaction_journals.*']);
+        $journals = TransactionJournal::leftJoin('transactions', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')->where('transactions.account_id', $account->id)->get(['transaction_journals.*']);
 
         $service  = app(TransactionGroupDestroyService::class);
 
@@ -111,21 +104,13 @@ final class UpgradesLiabilitiesEight extends Command
         $liabilityType      = TransactionType::whereType(TransactionTypeEnum::LIABILITY_CREDIT->value)->first();
 
         /** @var null|TransactionJournal $openingJournal */
-        $openingJournal     = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->where('transactions.account_id', $account->id)
-            ->where('transaction_journals.transaction_type_id', $openingBalanceType->id)
-            ->first(['transaction_journals.*'])
-        ;
+        $openingJournal     = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->where('transactions.account_id', $account->id)->where('transaction_journals.transaction_type_id', $openingBalanceType->id)->first(['transaction_journals.*']);
         if (null === $openingJournal) {
             return false;
         }
 
         /** @var null|TransactionJournal $liabilityJournal */
-        $liabilityJournal   = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->where('transactions.account_id', $account->id)
-            ->where('transaction_journals.transaction_type_id', $liabilityType->id)
-            ->first(['transaction_journals.*'])
-        ;
+        $liabilityJournal   = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->where('transactions.account_id', $account->id)->where('transaction_journals.transaction_type_id', $liabilityType->id)->first(['transaction_journals.*']);
         if (null === $liabilityJournal) {
             return false;
         }
@@ -150,11 +135,7 @@ final class UpgradesLiabilitiesEight extends Command
         $openingBalanceType = TransactionType::whereType(TransactionTypeEnum::OPENING_BALANCE->value)->first();
 
         /** @var TransactionJournal $openingJournal */
-        $openingJournal     = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->where('transactions.account_id', $account->id)
-            ->where('transaction_journals.transaction_type_id', $openingBalanceType->id)
-            ->first(['transaction_journals.*'])
-        ;
+        $openingJournal     = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->where('transactions.account_id', $account->id)->where('transaction_journals.transaction_type_id', $openingBalanceType->id)->first(['transaction_journals.*']);
 
         /** @var null|Transaction $source */
         $source             = $openingJournal->transactions()->where('amount', '<', 0)->first();
@@ -176,12 +157,7 @@ final class UpgradesLiabilitiesEight extends Command
 
     private function upgradeForUser(User $user): void
     {
-        $accounts = $user
-            ->accounts()
-            ->leftJoin('account_types', 'account_types.id', '=', 'accounts.account_type_id')
-            ->whereIn('account_types.type', config('firefly.valid_liabilities'))
-            ->get(['accounts.*'])
-        ;
+        $accounts = $user->accounts()->leftJoin('account_types', 'account_types.id', '=', 'accounts.account_type_id')->whereIn('account_types.type', config('firefly.valid_liabilities'))->get(['accounts.*']);
 
         /** @var Account $account */
         foreach ($accounts as $account) {

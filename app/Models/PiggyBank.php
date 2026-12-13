@@ -38,38 +38,40 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
- * @property null|Carbon         $target_date
- * @property null|Carbon         $start_date
- * @property TransactionCurrency $transactionCurrency
- * @property string              $target_amount
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int|null $account_id
- * @property int|null $transaction_currency_id
- * @property string $name
- * @property string|null $start_date_tz
- * @property string|null $target_date_tz
- * @property int $order
- * @property bool $active
- * @property bool $encrypted
- * @property string|null $native_target_amount
- * @property-read \FireflyIII\Models\Account|null $account
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Account> $accounts
- * @property-read int|null $accounts_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
- * @property-read int|null $attachments_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
- * @property-read int|null $notes_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\ObjectGroup> $objectGroups
- * @property-read int|null $object_groups_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PiggyBankEvent> $piggyBankEvents
- * @property-read int|null $piggy_bank_events_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PiggyBankRepetition> $piggyBankRepetitions
- * @property-read int|null $piggy_bank_repetitions_count
+ * @property null|Carbon                          $target_date
+ * @property null|Carbon                          $start_date
+ * @property TransactionCurrency                  $transactionCurrency
+ * @property string                               $target_amount
+ * @property int                                  $id
+ * @property null|\Illuminate\Support\Carbon      $created_at
+ * @property null|\Illuminate\Support\Carbon      $updated_at
+ * @property null|\Illuminate\Support\Carbon      $deleted_at
+ * @property null|int                             $account_id
+ * @property null|int                             $transaction_currency_id
+ * @property string                               $name
+ * @property null|string                          $start_date_tz
+ * @property null|string                          $target_date_tz
+ * @property int                                  $order
+ * @property bool                                 $active
+ * @property bool                                 $encrypted
+ * @property null|string                          $native_target_amount
+ * @property null|Account                         $account
+ * @property Collection<int, Account>             $accounts
+ * @property null|int                             $accounts_count
+ * @property Collection<int, Attachment>          $attachments
+ * @property null|int                             $attachments_count
+ * @property Collection<int, Note>                $notes
+ * @property null|int                             $notes_count
+ * @property Collection<int, ObjectGroup>         $objectGroups
+ * @property null|int                             $object_groups_count
+ * @property Collection<int, PiggyBankEvent>      $piggyBankEvents
+ * @property null|int                             $piggy_bank_events_count
+ * @property Collection<int, PiggyBankRepetition> $piggyBankRepetitions
+ * @property null|int                             $piggy_bank_repetitions_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank onlyTrashed()
@@ -125,12 +127,7 @@ final class PiggyBank extends Model
         }
         if (auth()->check()) {
             $piggyBankId = clamp((int) $value, 0, 2_147_483_646);
-            $piggyBank   = self::where('piggy_banks.id', $piggyBankId)
-                ->leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
-                ->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')
-                ->where('accounts.user_id', auth()->user()->id)
-                ->first(['piggy_banks.*'])
-            ;
+            $piggyBank   = self::where('piggy_banks.id', $piggyBankId)->leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')->where('accounts.user_id', auth()->user()->id)->first(['piggy_banks.*']);
             if (null !== $piggyBank) {
                 return $piggyBank;
             }

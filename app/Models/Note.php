@@ -29,17 +29,20 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $noteable_id
- * @property string $noteable_type
- * @property string|null $title
- * @property string|null $text
- * @property-read Model|\Illuminate\Database\Eloquent\Builder $noteable
+ * @property int           $id
+ * @property null|Carbon   $created_at
+ * @property null|Carbon   $updated_at
+ * @property null|Carbon   $deleted_at
+ * @property int           $noteable_id
+ * @property string        $noteable_type
+ * @property null|string   $title
+ * @property null|string   $text
+ * @property Builder|Model $noteable
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Note newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Note newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Note onlyTrashed()

@@ -34,6 +34,6 @@ final class UpdatedBudget extends Event
 
     public function __construct(
         public Budget $budget,
-        public bool $createWebhookMessages
+        public bool $createWebhookMessages,
     ) {}
 }

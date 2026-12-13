@@ -412,12 +412,7 @@ final class CreditRecalculateService
         //        Log::debug(sprintf('Debt direction is "%s"', $direction));
 
         // now loop all transactions (except opening balance and credit thing)
-        $transactions   = $account
-            ->transactions()
-            ->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
-            ->orderBy('transaction_journals.date', 'ASC')
-            ->get(['transactions.*'])
-        ;
+        $transactions   = $account->transactions()->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')->orderBy('transaction_journals.date', 'ASC')->get(['transactions.*']);
         // $transactions->count();
         //        Log::debug(sprintf('Found %d transaction(s) to process.', $total));
 

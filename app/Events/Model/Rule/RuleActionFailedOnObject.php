@@ -39,7 +39,7 @@ final class RuleActionFailedOnObject
     public function __construct(
         public RuleAction $ruleAction,
         public TransactionJournal $journal,
-        public string $error
+        public string $error,
     ) {
         Log::debug('Created new RuleActionFailedOnObject');
     }

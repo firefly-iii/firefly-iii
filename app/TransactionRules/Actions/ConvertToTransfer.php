@@ -50,7 +50,7 @@ final class ConvertToTransfer implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     /**
@@ -112,13 +112,7 @@ final class ConvertToTransfer implements ActionInterface
         $opposing     = $repository->findByName($accountName, [$expectedType]);
 
         if (null === $opposing) {
-            Log::error(sprintf(
-                'Journal #%d cannot be converted because no valid %s account with name "%s" exists (rule #%d).',
-                $expectedType,
-                $journalId,
-                $accountName,
-                $this->action->rule_id
-            ));
+            Log::error(sprintf('Journal #%d cannot be converted because no valid %s account with name "%s" exists (rule #%d).', $expectedType, $journalId, $accountName, $this->action->rule_id));
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.no_valid_opposing', ['name' => $accountName])));
 
             return false;
@@ -137,15 +131,7 @@ final class ConvertToTransfer implements ActionInterface
                 return false;
             }
             if ($res) {
-                event(
-                    new TransactionGroupRequestsAuditLogEntry(
-                        $this->action->rule,
-                        $object,
-                        'update_transaction_type',
-                        TransactionTypeEnum::WITHDRAWAL->value,
-                        TransactionTypeEnum::TRANSFER->value
-                    )
-                );
+                event(new TransactionGroupRequestsAuditLogEntry($this->action->rule, $object, 'update_transaction_type', TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::TRANSFER->value));
             }
 
             return $res;
@@ -163,15 +149,7 @@ final class ConvertToTransfer implements ActionInterface
             return false;
         }
         if ($res) {
-            event(
-                new TransactionGroupRequestsAuditLogEntry(
-                    $this->action->rule,
-                    $object,
-                    'update_transaction_type',
-                    TransactionTypeEnum::DEPOSIT->value,
-                    TransactionTypeEnum::TRANSFER->value
-                )
-            );
+            event(new TransactionGroupRequestsAuditLogEntry($this->action->rule, $object, 'update_transaction_type', TransactionTypeEnum::DEPOSIT->value, TransactionTypeEnum::TRANSFER->value));
         }
 
         return $res;
@@ -262,12 +240,7 @@ final class ConvertToTransfer implements ActionInterface
             $sourceTransaction->foreign_currency_id   = $destCurrency->id;
             $sourceTransaction->foreign_amount        = Steam::negative($foreignAmount);
             $sourceTransaction->save();
-            Log::debug(sprintf(
-                'Set source transaction #%d foreign currency ID to #%d (amount: %s)',
-                $sourceTransaction->id,
-                $destCurrency->id,
-                $foreignAmount
-            ));
+            Log::debug(sprintf('Set source transaction #%d foreign currency ID to #%d (amount: %s)', $sourceTransaction->id, $destCurrency->id, $foreignAmount));
 
             // dest transaction: set reverse amounts and currency IDs from source transaction.
             $destTransaction->foreign_currency_id     = $sourceCurrency->transaction_currency_id;
@@ -275,14 +248,7 @@ final class ConvertToTransfer implements ActionInterface
             $destTransaction->amount                  = Steam::positive($foreignAmount);
             $destTransaction->foreign_amount          = Steam::positive($sourceTransaction->amount);
             $destTransaction->save();
-            Log::debug(sprintf(
-                'Set dest transaction #%d to #%d %s and foreign #%d %s',
-                $destTransaction->id,
-                $destTransaction->transaction_currency_id,
-                $destTransaction->amount,
-                $destTransaction->foreign_currency_id,
-                $destTransaction->foreign_amount
-            ));
+            Log::debug(sprintf('Set dest transaction #%d to #%d %s and foreign #%d %s', $destTransaction->id, $destTransaction->transaction_currency_id, $destTransaction->amount, $destTransaction->foreign_currency_id, $destTransaction->foreign_amount));
         }
 
         // change transaction type of journal:

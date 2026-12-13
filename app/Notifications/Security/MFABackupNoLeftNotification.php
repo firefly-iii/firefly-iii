@@ -39,7 +39,7 @@ final class MFABackupNoLeftNotification extends Notification
     use Queueable;
 
     public function __construct(
-        private User $user
+        private User $user,
     ) {}
 
     /**
@@ -89,9 +89,7 @@ final class MFABackupNoLeftNotification extends Notification
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
-        return PushoverMessage::create((string) trans('email.mfa_few_backups_left_slack', ['email' => $this->user->email]))->title((string) trans(
-            'email.mfa_no_backups_left_slack'
-        ));
+        return PushoverMessage::create((string) trans('email.mfa_few_backups_left_slack', ['email' => $this->user->email]))->title((string) trans('email.mfa_no_backups_left_slack'));
     }
 
     /**

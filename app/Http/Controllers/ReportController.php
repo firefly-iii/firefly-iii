@@ -277,7 +277,7 @@ final class ReportController extends Controller
             'category' => $this->categoryReportOptions(),
             'budget'   => $this->budgetReportOptions(),
             'tag'      => $this->tagReportOptions(),
-            'double'   => $this->doubleReportOptions()
+            'double'   => $this->doubleReportOptions(),
         };
 
         return response()->json(['html' => $result]);
@@ -341,7 +341,7 @@ final class ReportController extends Controller
             'audit'    => route('reports.report.audit', [$accounts, $start, $end]),
             'budget'   => route('reports.report.budget', [$accounts, $budgets, $start, $end]),
             'tag'      => route('reports.report.tag', [$accounts, $tags, $start, $end]),
-            'double'   => route('reports.report.double', [$accounts, $double, $start, $end])
+            'double'   => route('reports.report.double', [$accounts, $double, $start, $end]),
         };
 
         return redirect($url);

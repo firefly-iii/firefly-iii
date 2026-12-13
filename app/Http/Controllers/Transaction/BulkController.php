@@ -136,7 +136,8 @@ final class BulkController extends Controller
         event(new UserRequestedBatchProcessing($flags, $objects));
 
         // multi-tab redirect
-        $from     = $request->input('_from', '');
+        $from                   = $request->input('_from', '');
+
         return redirect(route('index').$from);
     }
 

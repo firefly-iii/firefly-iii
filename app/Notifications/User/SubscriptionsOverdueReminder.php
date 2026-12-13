@@ -38,7 +38,7 @@ final class SubscriptionsOverdueReminder extends Notification
     use Queueable;
 
     public function __construct(
-        private array $overdue
+        private array $overdue,
     ) {}
 
     /**
@@ -59,9 +59,7 @@ final class SubscriptionsOverdueReminder extends Notification
         $count = 0;
         foreach ($this->overdue as $item) {
             $current              = ['bill' => $item['bill']];
-            $current['pay_dates'] = array_map(static fn (string $date): string => new Carbon($date)->isoFormat((string) trans(
-                'config.month_and_day_moment_js'
-            )), $item['dates']['pay_dates']);
+            $current['pay_dates'] = array_map(static fn (string $date): string => new Carbon($date)->isoFormat((string) trans('config.month_and_day_moment_js')), $item['dates']['pay_dates']);
             $info[]               = $current;
             ++$count;
         }

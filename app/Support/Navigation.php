@@ -245,12 +245,7 @@ final class Navigation
 
             // add sanity check.
             if ($currentEnd->lt($end)) {
-                throw new FireflyException(sprintf(
-                    '[a] endOfPeriod(%s, %s) failed, because it resulted in %s.',
-                    $end->toW3cString(),
-                    $repeatFreq,
-                    $currentEnd->toW3cString()
-                ));
+                throw new FireflyException(sprintf('[a] endOfPeriod(%s, %s) failed, because it resulted in %s.', $end->toW3cString(), $repeatFreq, $currentEnd->toW3cString()));
             }
 
             return $currentEnd;
@@ -261,12 +256,7 @@ final class Navigation
                 $res = $today->endOfDay()->milli(0);
                 // add sanity check.
                 if ($res->lt($end)) {
-                    throw new FireflyException(sprintf(
-                        '[b] endOfPeriod(%s, %s) failed, because it resulted in %s.',
-                        $end->toW3cString(),
-                        $repeatFreq,
-                        $res->toW3cString()
-                    ));
+                    throw new FireflyException(sprintf('[b] endOfPeriod(%s, %s) failed, because it resulted in %s.', $end->toW3cString(), $repeatFreq, $res->toW3cString()));
                 }
 
                 return $res;
@@ -274,12 +264,7 @@ final class Navigation
 
             // add sanity check.
             if ($currentEnd->lt($end)) {
-                throw new FireflyException(sprintf(
-                    '[c] endOfPeriod(%s, %s) failed, because it resulted in %s.',
-                    $end->toW3cString(),
-                    $repeatFreq,
-                    $currentEnd->toW3cString()
-                ));
+                throw new FireflyException(sprintf('[c] endOfPeriod(%s, %s) failed, because it resulted in %s.', $end->toW3cString(), $repeatFreq, $currentEnd->toW3cString()));
             }
 
             return $end->endOfMonth();
@@ -293,7 +278,7 @@ final class Navigation
             'MTD'     => $currentEnd->startOfMonth()->startOfDay(),
             'QTD'     => $currentEnd->firstOfQuarter()->startOfDay(),
             'YTD'     => $currentEnd->startOfYear()->startOfDay(),
-            default   => null
+            default   => null,
         };
         if (null !== $result) {
             // add sanity check.
@@ -315,12 +300,7 @@ final class Navigation
                         break;
                 }
                 if ($currentEnd->lt($end)) {
-                    throw new FireflyException(sprintf(
-                        '[d] endOfPeriod(%s, %s) failed, because it resulted in %s.',
-                        $end->toW3cString(),
-                        $repeatFreq,
-                        $currentEnd->toW3cString()
-                    ));
+                    throw new FireflyException(sprintf('[d] endOfPeriod(%s, %s) failed, because it resulted in %s.', $end->toW3cString(), $repeatFreq, $currentEnd->toW3cString()));
                 }
             }
 
@@ -333,12 +313,7 @@ final class Navigation
 
             // add sanity check.
             if ($currentEnd->lt($end)) {
-                throw new FireflyException(sprintf(
-                    '[e] endOfPeriod(%s, %s) failed, because it resulted in %s.',
-                    $end->toW3cString(),
-                    $repeatFreq,
-                    $currentEnd->toW3cString()
-                ));
+                throw new FireflyException(sprintf('[e] endOfPeriod(%s, %s) failed, because it resulted in %s.', $end->toW3cString(), $repeatFreq, $currentEnd->toW3cString()));
             }
 
             return $end;
@@ -355,12 +330,7 @@ final class Navigation
 
             // add sanity check.
             if ($currentEnd->lt($end)) {
-                throw new FireflyException(sprintf(
-                    '[f] endOfPeriod(%s, %s) failed, because it resulted in %s.',
-                    $end->toW3cString(),
-                    $repeatFreq,
-                    $currentEnd->toW3cString()
-                ));
+                throw new FireflyException(sprintf('[f] endOfPeriod(%s, %s) failed, because it resulted in %s.', $end->toW3cString(), $repeatFreq, $currentEnd->toW3cString()));
             }
 
             return $currentEnd;
@@ -374,12 +344,7 @@ final class Navigation
 
         // add sanity check.
         if ($currentEnd->lt($end)) {
-            throw new FireflyException(sprintf(
-                '[g] endOfPeriod(%s, %s) failed, because it resulted in %s.',
-                $end->toW3cString(),
-                $repeatFreq,
-                $currentEnd->toW3cString()
-            ));
+            throw new FireflyException(sprintf('[g] endOfPeriod(%s, %s) failed, because it resulted in %s.', $end->toW3cString(), $repeatFreq, $currentEnd->toW3cString()));
         }
 
         return $currentEnd;
@@ -438,7 +403,7 @@ final class Navigation
             'last30', 'MTD'  => '1M',
             'last90', 'QTD'  => '3M',
             'last365', 'YTD' => '1Y',
-            default          => $range
+            default          => $range,
         };
     }
 
@@ -572,7 +537,7 @@ final class Navigation
             '1W'       => '\WW,Y',
             '1M'       => 'Y-m',
             '3M', '6M' => '\QQ,Y',
-            '1Y'       => 'Y'
+            '1Y'       => 'Y',
         };
     }
 
@@ -707,7 +672,7 @@ final class Navigation
             'MTD'     => $date->startOfMonth()->startOfDay(),
             'QTD'     => $date->firstOfQuarter()->startOfDay(),
             'YTD'     => $date->startOfYear()->startOfDay(),
-            default   => null
+            default   => null,
         };
         if (null !== $result) {
             //            Log::debug(sprintf('Result is "%s"', $date->toIso8601String()));

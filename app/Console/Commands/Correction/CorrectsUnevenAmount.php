@@ -62,10 +62,7 @@ final class CorrectsUnevenAmount extends Command
         // convert old-style transactions between assets and liabilities.
         $this->convertOldStyleTransactions();
 
-        if (
-            ($this->fixUnevenAmounts() > 0 || $this->matchCurrencies() > 0)
-            && true === AppConfiguration::get('use_running_balance', config('firefly.feature_flags.running_balance_column'))->data
-        ) {
+        if (($this->fixUnevenAmounts() > 0 || $this->matchCurrencies() > 0) && true === AppConfiguration::get('use_running_balance', config('firefly.feature_flags.running_balance_column'))->data) {
             $this->friendlyInfo('Will recalculate transaction running balance columns. This may take a LONG time. Please be patient.');
             AccountBalanceCalculator::recalculateAll(false);
             $this->friendlyInfo('Done recalculating transaction running balance columns.');
@@ -124,10 +121,7 @@ final class CorrectsUnevenAmount extends Command
 
                 continue;
             }
-            if (
-                0 === bccomp((string) $source->amount, (string) $source->foreign_amount)
-                && 0 === bccomp((string) $source->foreign_amount, (string) $source->amount)
-            ) {
+            if (0 === bccomp((string) $source->amount, (string) $source->foreign_amount) && 0 === bccomp((string) $source->foreign_amount, (string) $source->amount)) {
                 Log::debug('Already fixed, continue.');
 
                 continue;
@@ -263,11 +257,7 @@ final class CorrectsUnevenAmount extends Command
         $source              = $journal->transactions()->where('amount', '<', 0)->first();
 
         if (null === $source) {
-            $this->friendlyError(sprintf(
-                'Journal #%d ("%s") has no source transaction. It will be deleted to maintain database consistency.',
-                $journal->id ?? 0,
-                $journal->description ?? ''
-            ));
+            $this->friendlyError(sprintf('Journal #%d ("%s") has no source transaction. It will be deleted to maintain database consistency.', $journal->id ?? 0, $journal->description ?? ''));
             Transaction::query()
                 ->where('transaction_journal_id', $journal->id ?? 0)
                 ->forceDelete()
@@ -288,11 +278,7 @@ final class CorrectsUnevenAmount extends Command
         $destination         = $journal->transactions()->where('amount', '>', 0)->first();
 
         if (null === $destination) {
-            $this->friendlyError(sprintf(
-                'Journal #%d ("%s") has no destination transaction. It will be deleted to maintain database consistency.',
-                $journal->id ?? 0,
-                $journal->description ?? ''
-            ));
+            $this->friendlyError(sprintf('Journal #%d ("%s") has no destination transaction. It will be deleted to maintain database consistency.', $journal->id ?? 0, $journal->description ?? ''));
 
             Transaction::query()
                 ->where('transaction_journal_id', $journal->id ?? 0)
@@ -436,20 +422,12 @@ final class CorrectsUnevenAmount extends Command
         //        Log::debug(sprintf('[b] %s', bccomp(\FireflyIII\Support\Facades\Steam::positive($destination->amount), \FireflyIII\Support\Facades\Steam::positive($source->foreign_amount))));
         //        Log::debug(sprintf('[c] %s', var_export($source->transaction_currency_id === $destination->foreign_currency_id,true)));
         //        Log::debug(sprintf('[d] %s', var_export((int) $destination->transaction_currency_id ===(int)  $source->foreign_currency_id, true)));
-        return
-            0 === bccomp(Steam::positive($source->amount), Steam::positive($destination->foreign_amount))
-            && $source->transaction_currency_id === $destination->foreign_currency_id
-            && 0 === bccomp(Steam::positive($destination->amount), Steam::positive($source->foreign_amount))
-            && (int) $destination->transaction_currency_id === (int) $source->foreign_currency_id;
+        return 0 === bccomp(Steam::positive($source->amount), Steam::positive($destination->foreign_amount)) && $source->transaction_currency_id === $destination->foreign_currency_id && 0 === bccomp(Steam::positive($destination->amount), Steam::positive($source->foreign_amount)) && (int) $destination->transaction_currency_id === (int) $source->foreign_currency_id;
     }
 
     private function matchCurrencies(): int
     {
-        $journals = TransactionJournal::leftJoin('transactions', 'transaction_journals.id', 'transactions.transaction_journal_id')->where(
-            'transactions.transaction_currency_id',
-            '!=',
-            DB::raw('transaction_journals.transaction_currency_id')
-        )->get(['transaction_journals.*']);
+        $journals = TransactionJournal::leftJoin('transactions', 'transaction_journals.id', 'transactions.transaction_journal_id')->where('transactions.transaction_currency_id', '!=', DB::raw('transaction_journals.transaction_currency_id'))->get(['transaction_journals.*']);
 
         $count    = 0;
 

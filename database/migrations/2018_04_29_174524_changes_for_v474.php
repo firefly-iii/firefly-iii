@@ -30,15 +30,15 @@ use Illuminate\Database\Migrations\Migration;
  * @codeCoverageIgnore
  */
 return new class extends Migration {
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void {}
+  /**
+   * Reverse the migrations.
+   */
+  public function down(): void {}
 
-    /**
-     * Run the migrations.
-     *
-     * @SuppressWarnings("PHPMD.ShortMethodName")
-     */
-    public function up(): void {}
+  /**
+   * Run the migrations.
+   *
+   * @SuppressWarnings("PHPMD.ShortMethodName")
+   */
+  public function up(): void {}
 };

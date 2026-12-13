@@ -78,14 +78,7 @@ final class AmountController extends Controller
             $leftToSave    = bcsub($piggyBank->target_amount, $totalSaved);
             $maxAmount     = 0 === bccomp($piggyBank->target_amount, '0') ? $leftOnAccount : min($leftOnAccount, $leftToSave);
 
-            Log::debug(sprintf(
-                'Account "%s", left on account "%s", saved so far "%s", left to save "%s", max amount "%s".',
-                $account->name,
-                $leftOnAccount,
-                $totalSaved,
-                $leftToSave,
-                $maxAmount
-            ));
+            Log::debug(sprintf('Account "%s", left on account "%s", saved so far "%s", left to save "%s", max amount "%s".', $account->name, $leftOnAccount, $totalSaved, $leftToSave, $maxAmount));
 
             $accounts[]    = [
                 'account'         => $account,
@@ -171,7 +164,7 @@ final class AmountController extends Controller
                 (string) trans('firefly.added_amount_to_piggy', [
                     'amount' => Amount::formatAnything($piggyBank->transactionCurrency, $total, false),
                     'name'   => $piggyBank->name,
-                ])
+                ]),
             );
             Preferences::mark();
 
@@ -183,7 +176,7 @@ final class AmountController extends Controller
             (string) trans('firefly.cannot_add_amount_piggy', [
                 'amount' => Amount::formatAnything($piggyBank->transactionCurrency, $total, false),
                 'name'   => e($piggyBank->name),
-            ])
+            ]),
         );
 
         return redirect(route('piggy-banks.index'));
@@ -220,7 +213,7 @@ final class AmountController extends Controller
                 (string) trans('firefly.removed_amount_from_piggy', [
                     'amount' => Amount::formatAnything($piggyBank->transactionCurrency, $total, false),
                     'name'   => $piggyBank->name,
-                ])
+                ]),
             );
             Preferences::mark();
 
@@ -232,7 +225,7 @@ final class AmountController extends Controller
             (string) trans('firefly.cannot_remove_from_piggy', [
                 'amount' => Amount::formatAnything($piggyBank->transactionCurrency, $total, false),
                 'name'   => e($piggyBank->name),
-            ])
+            ]),
         );
 
         return redirect(route('piggy-banks.index'));

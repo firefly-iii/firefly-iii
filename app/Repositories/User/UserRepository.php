@@ -310,11 +310,7 @@ final class UserRepository implements UserRepositoryInterface
     #[Override]
     public function getUsersByRole(string $role): Collection
     {
-        return User::leftJoin('role_user', 'role_user.user_id', '=', 'users.id')
-            ->leftJoin('roles', 'roles.id', 'role_user.role_id')
-            ->where('roles.name', $role)
-            ->get()
-        ;
+        return User::leftJoin('role_user', 'role_user.user_id', '=', 'users.id')->leftJoin('roles', 'roles.id', 'role_user.role_id')->where('roles.name', $role)->get();
     }
 
     #[Override]

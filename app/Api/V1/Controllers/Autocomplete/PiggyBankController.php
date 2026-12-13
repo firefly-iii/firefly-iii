@@ -79,12 +79,7 @@ final class PiggyBankController extends Controller
             $response[]    = [
                 'id'                      => (string) $piggy->id,
                 'name'                    => $piggy->name,
-                'name_with_balance'       => sprintf(
-                    '%s (%s / %s)',
-                    $piggy->name,
-                    Amount::formatAnything($currency, $currentAmount, false),
-                    Amount::formatAnything($currency, $piggy->target_amount, false)
-                ),
+                'name_with_balance'       => sprintf('%s (%s / %s)', $piggy->name, Amount::formatAnything($currency, $currentAmount, false), Amount::formatAnything($currency, $piggy->target_amount, false)),
                 'currency_id'             => (string) $currency->id,
                 'currency_name'           => $currency->name,
                 'currency_code'           => $currency->code,

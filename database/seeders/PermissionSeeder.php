@@ -33,20 +33,20 @@ use PDOException;
  */
 final class PermissionSeeder extends Seeder
 {
-    public function run(): void
-    {
-        $roles = [
-            ['name' => 'owner', 'display_name' => 'Site Owner', 'description' => 'User runs this instance of FF3'],
-            ['name' => 'demo', 'display_name' => 'Demo User', 'description' => 'User is a demo user']
-        ];
-        foreach ($roles as $role) {
-            if (null === Role::query()->where('name', $role['name'])->first()) {
-                try {
-                    Role::create($role);
-                } catch (PDOException) {
-                    Log::debug(sprintf('User role with name "%s" already exists and that is OK.', $role['name']));
-                }
-            }
+  public function run(): void
+  {
+    $roles = [
+      ['name' => 'owner', 'display_name' => 'Site Owner', 'description' => 'User runs this instance of FF3'],
+      ['name' => 'demo', 'display_name' => 'Demo User', 'description' => 'User is a demo user'],
+    ];
+    foreach ($roles as $role) {
+      if (null === Role::query()->where('name', $role['name'])->first()) {
+        try {
+          Role::create($role);
+        } catch (PDOException) {
+          Log::debug(sprintf('User role with name "%s" already exists and that is OK.', $role['name']));
         }
+      }
     }
+  }
 }

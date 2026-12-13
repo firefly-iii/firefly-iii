@@ -35,7 +35,7 @@ final class IsValidZeroOrMoreAmount implements ValidationRule
     use ValidatesAmountsTrait;
 
     public function __construct(
-        private bool $nullable = false
+        private bool $nullable = false,
     ) {}
 
     /**

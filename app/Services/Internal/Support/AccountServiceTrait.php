@@ -85,11 +85,7 @@ trait AccountServiceTrait
         }
 
         // if is set, but is empty:
-        return
-            array_key_exists('opening_balance', $data)
-            && '' === $data['opening_balance']
-            || array_key_exists('opening_balance_date', $data)
-            && '' === $data['opening_balance_date'];
+        return array_key_exists('opening_balance', $data) && '' === $data['opening_balance'] || array_key_exists('opening_balance_date', $data) && '' === $data['opening_balance_date'];
     }
 
     /**
@@ -182,12 +178,7 @@ trait AccountServiceTrait
         if ('' !== $data['opening_balance'] && 0 === bccomp($data['opening_balance'], '0')) {
             $data['opening_balance'] = '';
         }
-        if (
-            '' !== $data['opening_balance']
-            && array_key_exists('opening_balance_date', $data)
-            && '' !== $data['opening_balance_date']
-            && $data['opening_balance_date'] instanceof Carbon
-        ) {
+        if ('' !== $data['opening_balance'] && array_key_exists('opening_balance_date', $data) && '' !== $data['opening_balance_date'] && $data['opening_balance_date'] instanceof Carbon) {
             Log::debug('Array has valid opening balance data.');
 
             return true;

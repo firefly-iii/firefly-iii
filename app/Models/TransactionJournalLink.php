@@ -31,20 +31,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int $link_type_id
- * @property int $source_id
- * @property int $destination_id
- * @property string|null $comment
- * @property-read \FireflyIII\Models\TransactionJournal|null $destination
- * @property-read \FireflyIII\Models\LinkType|null $linkType
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
- * @property-read int|null $notes_count
- * @property-read \FireflyIII\Models\TransactionJournal|null $source
+ * @property int                     $id
+ * @property null|Carbon             $created_at
+ * @property null|Carbon             $updated_at
+ * @property int                     $link_type_id
+ * @property int                     $source_id
+ * @property int                     $destination_id
+ * @property null|string             $comment
+ * @property null|TransactionJournal $destination
+ * @property null|LinkType           $linkType
+ * @property Collection<int, Note>   $notes
+ * @property null|int                $notes_count
+ * @property null|TransactionJournal $source
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink query()

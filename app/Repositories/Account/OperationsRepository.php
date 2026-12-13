@@ -72,13 +72,8 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
     #[Override]
-    public function sumExpenses(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $expense = null,
-        ?TransactionCurrency $currency = null
-    ): array {
+    public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $expense = null, ?TransactionCurrency $currency = null): array
+    {
         $journals = $this->getTransactionsForSum(TransactionTypeEnum::WITHDRAWAL->value, $start, $end, $accounts, $expense, $currency);
 
         return $this->groupByCurrency($journals, 'negative');
@@ -88,13 +83,8 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
     #[Override]
-    public function sumExpensesByDestination(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $expense = null,
-        ?TransactionCurrency $currency = null
-    ): array {
+    public function sumExpensesByDestination(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $expense = null, ?TransactionCurrency $currency = null): array
+    {
         $journals = $this->getTransactionsForSum(TransactionTypeEnum::WITHDRAWAL->value, $start, $end, $accounts, $expense, $currency);
 
         return $this->groupByDirection($journals, 'destination', 'negative');
@@ -104,13 +94,8 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
     #[Override]
-    public function sumExpensesBySource(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $expense = null,
-        ?TransactionCurrency $currency = null
-    ): array {
+    public function sumExpensesBySource(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $expense = null, ?TransactionCurrency $currency = null): array
+    {
         $journals = $this->getTransactionsForSum(TransactionTypeEnum::WITHDRAWAL->value, $start, $end, $accounts, $expense, $currency);
 
         return $this->groupByDirection($journals, 'source', 'negative');
@@ -120,13 +105,8 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
     #[Override]
-    public function sumIncome(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $revenue = null,
-        ?TransactionCurrency $currency = null
-    ): array {
+    public function sumIncome(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $revenue = null, ?TransactionCurrency $currency = null): array
+    {
         $journals = $this->getTransactionsForSum(TransactionTypeEnum::DEPOSIT->value, $start, $end, $accounts, $revenue, $currency);
 
         return $this->groupByCurrency($journals, 'positive');
@@ -136,13 +116,8 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
     #[Override]
-    public function sumIncomeByDestination(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $revenue = null,
-        ?TransactionCurrency $currency = null
-    ): array {
+    public function sumIncomeByDestination(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $revenue = null, ?TransactionCurrency $currency = null): array
+    {
         $journals = $this->getTransactionsForSum(TransactionTypeEnum::DEPOSIT->value, $start, $end, $accounts, $revenue, $currency);
 
         return $this->groupByDirection($journals, 'destination', 'positive');
@@ -152,13 +127,8 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
     #[Override]
-    public function sumIncomeBySource(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $revenue = null,
-        ?TransactionCurrency $currency = null
-    ): array {
+    public function sumIncomeBySource(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $revenue = null, ?TransactionCurrency $currency = null): array
+    {
         $journals = $this->getTransactionsForSum(TransactionTypeEnum::DEPOSIT->value, $start, $end, $accounts, $revenue, $currency);
 
         return $this->groupByDirection($journals, 'source', 'positive');
@@ -190,14 +160,8 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      * @SuppressWarnings("PHPMD.NPathComplexity")
      */
-    private function getTransactionsForSum(
-        string $type,
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $opposing = null,
-        ?TransactionCurrency $currency = null
-    ): array {
+    private function getTransactionsForSum(string $type, Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $opposing = null, ?TransactionCurrency $currency = null): array
+    {
         $start->startOfDay();
         $end->endOfDay();
 

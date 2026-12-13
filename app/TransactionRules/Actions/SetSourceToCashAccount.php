@@ -45,7 +45,7 @@ final class SetSourceToCashAccount implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -93,11 +93,7 @@ final class SetSourceToCashAccount implements ActionInterface
             return false;
         }
         if ($cashAccount->id === $destination->account_id) {
-            Log::error(sprintf(
-                'New source account ID #%d and current destination account ID #%d are the same. Do nothing.',
-                $cashAccount->id,
-                $destination->account_id
-            ));
+            Log::error(sprintf('New source account ID #%d and current destination account ID #%d are the same. Do nothing.', $cashAccount->id, $destination->account_id));
 
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.already_has_source', ['name' => $cashAccount->name])));
 

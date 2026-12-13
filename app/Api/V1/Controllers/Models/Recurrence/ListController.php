@@ -88,15 +88,15 @@ final class ListController extends Controller
         }
         $collector
             ->setUser($admin)
-            // filter on journal IDs.
+          // filter on journal IDs.
             ->setJournalIds($journalIds)
-            // all info needed for the API:
+          // all info needed for the API:
             ->withAPIInformation()
-            // set page size:
+          // set page size:
             ->setLimit($pageSize)
-            // set page to retrieve
+          // set page to retrieve
             ->setPage($this->parameters->get('page'))
-            // set types of transactions to return.
+          // set types of transactions to return.
             ->setTypes($types)
         ;
 

@@ -113,13 +113,7 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         /** @var ObjectGroup $objectGroup */
         foreach ($list as $objectGroup) {
             if ($index !== $objectGroup->order) {
-                Log::debug(sprintf(
-                    'objectGroup #%d ("%s"): order should %d be but is %d.',
-                    $objectGroup->id,
-                    $objectGroup->title,
-                    $index,
-                    $objectGroup->order
-                ));
+                Log::debug(sprintf('objectGroup #%d ("%s"): order should %d be but is %d.', $objectGroup->id, $objectGroup->title, $index, $objectGroup->order));
                 $objectGroup->order = $index;
                 $objectGroup->save();
             }

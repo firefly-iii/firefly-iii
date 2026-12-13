@@ -35,34 +35,36 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
- * @property null|Account             $account
- * @property TransactionCurrency      $transactionCurrency
- * @property null|TransactionCurrency $foreignCurrency
- * @property null|string              $balance_before
- * @property null|string              $balance_after
- * @property null|string              $foreign_amount
- * @property string                   $amount
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property bool $reconciled
- * @property int $account_id
- * @property int $transaction_journal_id
- * @property string|null $description
- * @property int|null $transaction_currency_id
- * @property bool $balance_dirty
- * @property int|null $foreign_currency_id
- * @property int $identifier
- * @property string|null $native_amount
- * @property string|null $native_foreign_amount
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Budget> $budgets
- * @property-read int|null $budgets_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Category> $categories
- * @property-read int|null $categories_count
- * @property-read \FireflyIII\Models\TransactionJournal|null $transactionJournal
+ * @property null|Account                    $account
+ * @property TransactionCurrency             $transactionCurrency
+ * @property null|TransactionCurrency        $foreignCurrency
+ * @property null|string                     $balance_before
+ * @property null|string                     $balance_after
+ * @property null|string                     $foreign_amount
+ * @property string                          $amount
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property null|\Illuminate\Support\Carbon $deleted_at
+ * @property bool                            $reconciled
+ * @property int                             $account_id
+ * @property int                             $transaction_journal_id
+ * @property null|string                     $description
+ * @property null|int                        $transaction_currency_id
+ * @property bool                            $balance_dirty
+ * @property null|int                        $foreign_currency_id
+ * @property int                             $identifier
+ * @property null|string                     $native_amount
+ * @property null|string                     $native_foreign_amount
+ * @property Collection<int, Budget>         $budgets
+ * @property null|int                        $budgets_count
+ * @property Collection<int, Category>       $categories
+ * @property null|int                        $categories_count
+ * @property null|TransactionJournal         $transactionJournal
+ *
  * @method static Builder<static>|Transaction after(\Carbon\Carbon $date)
  * @method static Builder<static>|Transaction before(\Carbon\Carbon $date)
  * @method static Builder<static>|Transaction newModelQuery()

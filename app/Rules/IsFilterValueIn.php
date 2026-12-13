@@ -32,7 +32,7 @@ final class IsFilterValueIn implements ValidationRule
 {
     public function __construct(
         private readonly string $key,
-        private readonly array $values
+        private readonly array $values,
     ) {}
 
     /**

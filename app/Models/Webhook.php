@@ -40,30 +40,33 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $user_id
- * @property int $user_group_id
- * @property string $title
- * @property string $secret
- * @property bool $active
- * @property int $trigger
- * @property int $response
- * @property int $delivery
- * @property string $url
- * @property-read User $user
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\WebhookDelivery> $webhookDeliveries
- * @property-read int|null $webhook_deliveries_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\WebhookMessage> $webhookMessages
- * @property-read int|null $webhook_messages_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\WebhookResponse> $webhookResponses
- * @property-read int|null $webhook_responses_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\WebhookTrigger> $webhookTriggers
- * @property-read int|null $webhook_triggers_count
+ * @property int                              $id
+ * @property null|Carbon                      $created_at
+ * @property null|Carbon                      $updated_at
+ * @property null|Carbon                      $deleted_at
+ * @property int                              $user_id
+ * @property int                              $user_group_id
+ * @property string                           $title
+ * @property string                           $secret
+ * @property bool                             $active
+ * @property int                              $trigger
+ * @property int                              $response
+ * @property int                              $delivery
+ * @property string                           $url
+ * @property User                             $user
+ * @property Collection<int, WebhookDelivery> $webhookDeliveries
+ * @property null|int                         $webhook_deliveries_count
+ * @property Collection<int, WebhookMessage>  $webhookMessages
+ * @property null|int                         $webhook_messages_count
+ * @property Collection<int, WebhookResponse> $webhookResponses
+ * @property null|int                         $webhook_responses_count
+ * @property Collection<int, WebhookTrigger>  $webhookTriggers
+ * @property null|int                         $webhook_triggers_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook onlyTrashed()

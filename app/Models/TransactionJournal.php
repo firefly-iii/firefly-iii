@@ -43,61 +43,64 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
- * @method EloquentBuilder|static before()
- * @method EloquentBuilder|static after()
+ * @method        EloquentBuilder|static before()
+ * @method        EloquentBuilder|static after()
  * @method static EloquentBuilder|static query()
- * @property null|TransactionGroup $transactionGroup
- * @property Carbon                $date
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $user_id
- * @property int $user_group_id
- * @property int $transaction_type_id
- * @property int|null $transaction_group_id
- * @property int|null $bill_id
- * @property int|null $transaction_currency_id
- * @property string $description
- * @property string|null $date_tz
- * @property \Illuminate\Support\Carbon|null $interest_date
- * @property \Illuminate\Support\Carbon|null $book_date
- * @property \Illuminate\Support\Carbon|null $process_date
- * @property int $order
- * @property int $tag_count
- * @property bool $encrypted
- * @property bool $completed
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
- * @property-read int|null $attachments_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\AuditLogEntry> $auditLogEntries
- * @property-read int|null $audit_log_entries_count
- * @property-read \FireflyIII\Models\Bill|null $bill
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Budget> $budgets
- * @property-read int|null $budgets_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Category> $categories
- * @property-read int|null $categories_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournalLink> $destJournalLinks
- * @property-read int|null $dest_journal_links_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Location> $locations
- * @property-read int|null $locations_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
- * @property-read int|null $notes_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PiggyBankEvent> $piggyBankEvents
- * @property-read int|null $piggy_bank_events_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournalLink> $sourceJournalLinks
- * @property-read int|null $source_journal_links_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Tag> $tags
- * @property-read int|null $tags_count
- * @property-read \FireflyIII\Models\TransactionCurrency|null $transactionCurrency
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournalMeta> $transactionJournalMeta
- * @property-read int|null $transaction_journal_meta_count
- * @property-read \FireflyIII\Models\TransactionType|null $transactionType
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Transaction> $transactions
- * @property-read int|null $transactions_count
- * @property-read User $user
- * @property-read \FireflyIII\Models\UserGroup|null $userGroup
+ *
+ * @property null|TransactionGroup                   $transactionGroup
+ * @property Carbon                                  $date
+ * @property int                                     $id
+ * @property null|\Illuminate\Support\Carbon         $created_at
+ * @property null|\Illuminate\Support\Carbon         $updated_at
+ * @property null|\Illuminate\Support\Carbon         $deleted_at
+ * @property int                                     $user_id
+ * @property int                                     $user_group_id
+ * @property int                                     $transaction_type_id
+ * @property null|int                                $transaction_group_id
+ * @property null|int                                $bill_id
+ * @property null|int                                $transaction_currency_id
+ * @property string                                  $description
+ * @property null|string                             $date_tz
+ * @property null|\Illuminate\Support\Carbon         $interest_date
+ * @property null|\Illuminate\Support\Carbon         $book_date
+ * @property null|\Illuminate\Support\Carbon         $process_date
+ * @property int                                     $order
+ * @property int                                     $tag_count
+ * @property bool                                    $encrypted
+ * @property bool                                    $completed
+ * @property Collection<int, Attachment>             $attachments
+ * @property null|int                                $attachments_count
+ * @property Collection<int, AuditLogEntry>          $auditLogEntries
+ * @property null|int                                $audit_log_entries_count
+ * @property null|Bill                               $bill
+ * @property Collection<int, Budget>                 $budgets
+ * @property null|int                                $budgets_count
+ * @property Collection<int, Category>               $categories
+ * @property null|int                                $categories_count
+ * @property Collection<int, TransactionJournalLink> $destJournalLinks
+ * @property null|int                                $dest_journal_links_count
+ * @property Collection<int, Location>               $locations
+ * @property null|int                                $locations_count
+ * @property Collection<int, Note>                   $notes
+ * @property null|int                                $notes_count
+ * @property Collection<int, PiggyBankEvent>         $piggyBankEvents
+ * @property null|int                                $piggy_bank_events_count
+ * @property Collection<int, TransactionJournalLink> $sourceJournalLinks
+ * @property null|int                                $source_journal_links_count
+ * @property Collection<int, Tag>                    $tags
+ * @property null|int                                $tags_count
+ * @property null|TransactionCurrency                $transactionCurrency
+ * @property Collection<int, TransactionJournalMeta> $transactionJournalMeta
+ * @property null|int                                $transaction_journal_meta_count
+ * @property null|TransactionType                    $transactionType
+ * @property Collection<int, Transaction>            $transactions
+ * @property null|int                                $transactions_count
+ * @property User                                    $user
+ * @property null|UserGroup                          $userGroup
+ *
  * @method static EloquentBuilder<static>|TransactionJournal newModelQuery()
  * @method static EloquentBuilder<static>|TransactionJournal newQuery()
  * @method static EloquentBuilder<static>|TransactionJournal onlyTrashed()

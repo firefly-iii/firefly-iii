@@ -89,9 +89,7 @@ final class BoxController extends Controller
 
         /** @var array $journal */
         foreach ($set as $journal) {
-            $currencyId           = $this->convertToPrimary && $this->primaryCurrency->id !== (int) $journal['currency_id']
-                ? $this->primaryCurrency->id
-                : (int) $journal['currency_id'];
+            $currencyId           = $this->convertToPrimary && $this->primaryCurrency->id !== (int) $journal['currency_id'] ? $this->primaryCurrency->id : (int) $journal['currency_id'];
             $amount               = Amount::getAmountFromJournal($journal);
             $incomes[$currencyId] ??= '0';
             $incomes[$currencyId] = bcadd($incomes[$currencyId], Steam::positive($amount));

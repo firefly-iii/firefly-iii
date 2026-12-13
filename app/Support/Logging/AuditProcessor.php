@@ -34,14 +34,7 @@ final class AuditProcessor
     public function __invoke(LogRecord $record): LogRecord
     {
         if (auth()->check()) {
-            $message = sprintf(
-                'AUDIT: %s (%s (%s) -> %s:%s)',
-                $record['message'],
-                app('request')->ip(),
-                auth()->user()->email,
-                request()->method(),
-                request()->url()
-            );
+            $message = sprintf('AUDIT: %s (%s (%s) -> %s:%s)', $record['message'], app('request')->ip(), auth()->user()->email, request()->method(), request()->url());
 
             return new LogRecord($record->datetime, $record->channel, $record->level, $message, $record->context, $record->extra, $record->formatted);
         }

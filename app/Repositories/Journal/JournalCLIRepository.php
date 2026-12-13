@@ -48,11 +48,7 @@ final class JournalCLIRepository implements JournalCLIRepositoryInterface, UserG
     #[Override]
     public function getAllJournals(array $types): Collection
     {
-        return TransactionJournal::leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id')
-            ->whereIn('transaction_types.type', $types)
-            ->with(['user', 'transactionType', 'transactionCurrency', 'transactions', 'transactions.account'])
-            ->get(['transaction_journals.*'])
-        ;
+        return TransactionJournal::leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id')->whereIn('transaction_types.type', $types)->with(['user', 'transactionType', 'transactionCurrency', 'transactions', 'transactions.account'])->get(['transaction_journals.*']);
     }
 
     /**
@@ -185,9 +181,7 @@ final class JournalCLIRepository implements JournalCLIRepositoryInterface, UserG
     #[Override]
     public function getSplitJournals(): Collection
     {
-        $query      = TransactionJournal::leftJoin('transactions', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')->groupBy(
-            'transaction_journals.id'
-        );
+        $query      = TransactionJournal::leftJoin('transactions', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')->groupBy('transaction_journals.id');
         $result     = $query->get(['transaction_journals.id as id', DB::raw('count(transactions.id) as transaction_count')]);
         $journalIds = [];
 

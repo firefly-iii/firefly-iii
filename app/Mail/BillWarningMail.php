@@ -43,7 +43,7 @@ final class BillWarningMail extends Mailable
     public function __construct(
         public Bill $bill,
         public string $field,
-        public int $diff
+        public int $diff,
     ) {}
 
     /**

@@ -39,7 +39,7 @@ final class NullArrayObject extends ArrayObject
      */
     public function __construct(
         array $array,
-        public $default = null
+        public $default = null,
     ) {
         parent::__construct($array);
     }

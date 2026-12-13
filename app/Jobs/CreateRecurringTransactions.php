@@ -221,9 +221,7 @@ final class CreateRecurringTransactions implements ShouldQueue
         /** @var RecurrenceTransaction $transaction */
         foreach ($transactions as $index => $transaction) {
             $single   = [
-                'type'                  => null === $transaction->transactionType?->type
-                    ? strtolower((string) $recurrence->transactionType->type)
-                    : strtolower($transaction->transactionType->type),
+                'type'                  => null === $transaction->transactionType?->type ? strtolower((string) $recurrence->transactionType->type) : strtolower($transaction->transactionType->type),
                 'date'                  => $date,
                 'user'                  => $recurrence->user,
                 'user_group'            => $recurrence->user->userGroup,
@@ -363,12 +361,7 @@ final class CreateRecurringTransactions implements ShouldQueue
 
         /** @var RecurrenceRepetition $repetition */
         foreach ($recurrence->recurrenceRepetitions as $repetition) {
-            Log::debug(sprintf(
-                'Now repeating %s with value "%s", skips every %d time(s)',
-                $repetition->repetition_type,
-                $repetition->repetition_moment,
-                $repetition->repetition_skip
-            ));
+            Log::debug(sprintf('Now repeating %s with value "%s", skips every %d time(s)', $repetition->repetition_type, $repetition->repetition_moment, $repetition->repetition_skip));
 
             // start looping from $startDate to today perhaps we have a hit?
             // add two days to $this->date, so we always include the weekend.
@@ -438,24 +431,14 @@ final class CreateRecurringTransactions implements ShouldQueue
 
         // is no longer running
         if ($this->repeatUntilHasPassed($recurrence)) {
-            Log::info(sprintf(
-                'Recurrence #%d was set to run until %s, and today\'s date is %s. Skipped.',
-                $recurrence->id,
-                $recurrence->repeat_until->format('Y-m-d'),
-                $this->date->format('Y-m-d')
-            ));
+            Log::info(sprintf('Recurrence #%d was set to run until %s, and today\'s date is %s. Skipped.', $recurrence->id, $recurrence->repeat_until->format('Y-m-d'), $this->date->format('Y-m-d')));
 
             return false;
         }
 
         // first_date is in the future
         if ($this->hasNotStartedYet($recurrence)) {
-            Log::info(sprintf(
-                'Recurrence #%d is set to run on %s, and today\'s date is %s. Skipped.',
-                $recurrence->id,
-                $recurrence->first_date->format('Y-m-d H:i:s'),
-                $this->date->format('Y-m-d H:i:s')
-            ));
+            Log::info(sprintf('Recurrence #%d is set to run on %s, and today\'s date is %s. Skipped.', $recurrence->id, $recurrence->first_date->format('Y-m-d H:i:s'), $this->date->format('Y-m-d H:i:s')));
 
             return false;
         }

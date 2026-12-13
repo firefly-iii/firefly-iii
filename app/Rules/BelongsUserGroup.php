@@ -50,7 +50,7 @@ final class BelongsUserGroup implements ValidationRule
      * Create a new rule instance.
      */
     public function __construct(
-        private readonly UserGroup $userGroup
+        private readonly UserGroup $userGroup,
     ) {}
 
     #[Override]
@@ -74,7 +74,7 @@ final class BelongsUserGroup implements ValidationRule
             'category_id'                 => $this->validateCategoryId((int) $value),
             'budget_name'                 => $this->validateBudgetName($value),
             'source_id', 'destination_id' => $this->validateAccountId((int) $value),
-            default                       => throw new FireflyException(sprintf('Rule BelongsUser cannot handle "%s"', $attribute))
+            default                       => throw new FireflyException(sprintf('Rule BelongsUser cannot handle "%s"', $attribute)),
         };
         if (false === $result) {
             $fail('validation.belongs_user_or_user_group')->translate();
@@ -87,11 +87,7 @@ final class BelongsUserGroup implements ValidationRule
         $objects = [];
         // get all objects belonging to user:
         if (PiggyBank::class === $class) {
-            $objects = PiggyBank::leftJoin('accounts', 'accounts.id', '=', 'piggy_banks.account_id')->where(
-                'accounts.user_group_id',
-                '=',
-                $this->userGroup->id
-            )->get(['piggy_banks.*']);
+            $objects = PiggyBank::leftJoin('accounts', 'accounts.id', '=', 'piggy_banks.account_id')->where('accounts.user_group_id', '=', $this->userGroup->id)->get(['piggy_banks.*']);
         }
         if (PiggyBank::class !== $class) {
             $objects = $class::where('user_group_id', '=', $this->userGroup->id)->get();
@@ -189,11 +185,7 @@ final class BelongsUserGroup implements ValidationRule
 
     private function validatePiggyBankId(int $value): bool
     {
-        $count = PiggyBank::leftJoin('accounts', 'accounts.id', '=', 'piggy_banks.account_id')
-            ->where('piggy_banks.id', '=', $value)
-            ->where('accounts.user_group_id', '=', $this->userGroup->id)
-            ->count()
-        ;
+        $count = PiggyBank::leftJoin('accounts', 'accounts.id', '=', 'piggy_banks.account_id')->where('piggy_banks.id', '=', $value)->where('accounts.user_group_id', '=', $this->userGroup->id)->count();
 
         return 1 === $count;
     }

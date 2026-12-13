@@ -27,13 +27,15 @@ namespace FireflyIII\Models;
 use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int $key
- * @property string $title
+ * @property int         $id
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
+ * @property int         $key
+ * @property string      $title
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookDelivery newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookDelivery newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookDelivery query()

@@ -34,17 +34,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * @property Carbon         $date
- * @property null|PiggyBank $piggyBank
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int $piggy_bank_id
- * @property int|null $transaction_journal_id
- * @property string|null $date_tz
- * @property string $amount
- * @property string|null $native_amount
- * @property-read \FireflyIII\Models\TransactionJournal|null $transactionJournal
+ * @property Carbon                          $date
+ * @property null|PiggyBank                  $piggyBank
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property int                             $piggy_bank_id
+ * @property null|int                        $transaction_journal_id
+ * @property null|string                     $date_tz
+ * @property string                          $amount
+ * @property null|string                     $native_amount
+ * @property null|TransactionJournal         $transactionJournal
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent query()

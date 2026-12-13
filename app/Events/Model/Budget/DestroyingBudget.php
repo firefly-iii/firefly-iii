@@ -34,7 +34,7 @@ final class DestroyingBudget extends Event
     use SerializesModels;
 
     public function __construct(
-        public Budget $budget
+        public Budget $budget,
     ) {
         Log::debug(sprintf('Created event DestroyingBudget(#%d)', $budget->id));
     }

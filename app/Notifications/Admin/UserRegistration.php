@@ -44,7 +44,7 @@ final class UserRegistration extends Notification
     use Queueable;
 
     public function __construct(
-        private User $user
+        private User $user,
     ) {}
 
     /**

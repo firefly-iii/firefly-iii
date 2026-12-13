@@ -44,7 +44,7 @@ final class UniqueIban implements ValidationRule
      */
     public function __construct(
         private readonly ?Account $account,
-        ?string $expectedType
+        ?string $expectedType,
     ) {
         if (null === $expectedType) {
             return;
@@ -102,13 +102,7 @@ final class UniqueIban implements ValidationRule
             $count = $this->countHits($type, $value);
             Log::debug(sprintf('Count for "%s" and IBAN "%s" is %d', $type, $value, $count));
             if ($count > $max) {
-                Log::debug(sprintf(
-                    'IBAN "%s" is in use with %d account(s) of type "%s", which is too much for expected types "%s"',
-                    $value,
-                    $count,
-                    $type,
-                    implode(', ', $this->expectedTypes)
-                ));
+                Log::debug(sprintf('IBAN "%s" is in use with %d account(s) of type "%s", which is too much for expected types "%s"', $value, $count, $type, implode(', ', $this->expectedTypes)));
 
                 return false;
             }
@@ -131,13 +125,7 @@ final class UniqueIban implements ValidationRule
         if ('liabilities' === $type) {
             $typesArray = [AccountTypeEnum::LOAN->value, AccountTypeEnum::DEBT->value, AccountTypeEnum::MORTGAGE->value];
         }
-        $query      = auth()
-            ->user()
-            ->accounts()
-            ->leftJoin('account_types', 'account_types.id', '=', 'accounts.account_type_id')
-            ->where('accounts.iban', $iban)
-            ->whereIn('account_types.type', $typesArray)
-        ;
+        $query      = auth()->user()->accounts()->leftJoin('account_types', 'account_types.id', '=', 'accounts.account_type_id')->where('accounts.iban', $iban)->whereIn('account_types.type', $typesArray);
 
         if ($this->account instanceof Account) {
             $query->where('accounts.id', '!=', $this->account->id);

@@ -77,11 +77,7 @@ final class StandardMessageGenerator implements MessageGeneratorInterface
         }
 
         // do some debugging
-        Log::debug(sprintf(
-            'StandardMessageGenerator will generate messages for %d object(s) and %d webhook(s).',
-            $this->objects->count(),
-            $this->webhooks->count()
-        ));
+        Log::debug(sprintf('StandardMessageGenerator will generate messages for %d object(s) and %d webhook(s).', $this->objects->count(), $this->webhooks->count()));
         $this->run();
     }
 
@@ -187,11 +183,7 @@ final class StandardMessageGenerator implements MessageGeneratorInterface
 
         switch ($responseTitle) {
             default:
-                Log::error(sprintf(
-                    'The response code for webhook #%d is "%s" and the message generator cant handle it. Soft fail.',
-                    $webhook->id,
-                    $webhook->response
-                ));
+                Log::error(sprintf('The response code for webhook #%d is "%s" and the message generator cant handle it. Soft fail.', $webhook->id, $webhook->response));
 
                 return;
 
@@ -240,11 +232,7 @@ final class StandardMessageGenerator implements MessageGeneratorInterface
                 try {
                     $basicMessage['content'] = $transformer->transformObject($model);
                 } catch (FireflyException $e) {
-                    Log::error(sprintf(
-                        'The transformer could not include the requested transaction group for webhook #%d: %s',
-                        $webhook->id,
-                        $e->getMessage()
-                    ));
+                    Log::error(sprintf('The transformer could not include the requested transaction group for webhook #%d: %s', $webhook->id, $e->getMessage()));
                     Log::error($e->getTraceAsString());
 
                     return;

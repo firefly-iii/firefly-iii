@@ -40,39 +40,41 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
- * @property null|Carbon $first_date
- * @property null|Carbon $latest_date
- * @property null|Carbon $repeat_until
- * @property User        $user
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $user_id
- * @property int $user_group_id
- * @property int $transaction_type_id
- * @property string $title
- * @property string $description
- * @property string|null $first_date_tz
- * @property string|null $repeat_until_tz
- * @property string|null $latest_date_tz
- * @property int $repetitions
- * @property bool $apply_rules
- * @property bool $active
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
- * @property-read int|null $attachments_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
- * @property-read int|null $notes_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\RecurrenceMeta> $recurrenceMeta
- * @property-read int|null $recurrence_meta_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\RecurrenceRepetition> $recurrenceRepetitions
- * @property-read int|null $recurrence_repetitions_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\RecurrenceTransaction> $recurrenceTransactions
- * @property-read int|null $recurrence_transactions_count
- * @property-read \FireflyIII\Models\TransactionCurrency|null $transactionCurrency
- * @property-read \FireflyIII\Models\TransactionType|null $transactionType
+ * @property null|Carbon                            $first_date
+ * @property null|Carbon                            $latest_date
+ * @property null|Carbon                            $repeat_until
+ * @property User                                   $user
+ * @property int                                    $id
+ * @property null|\Illuminate\Support\Carbon        $created_at
+ * @property null|\Illuminate\Support\Carbon        $updated_at
+ * @property null|\Illuminate\Support\Carbon        $deleted_at
+ * @property int                                    $user_id
+ * @property int                                    $user_group_id
+ * @property int                                    $transaction_type_id
+ * @property string                                 $title
+ * @property string                                 $description
+ * @property null|string                            $first_date_tz
+ * @property null|string                            $repeat_until_tz
+ * @property null|string                            $latest_date_tz
+ * @property int                                    $repetitions
+ * @property bool                                   $apply_rules
+ * @property bool                                   $active
+ * @property Collection<int, Attachment>            $attachments
+ * @property null|int                               $attachments_count
+ * @property Collection<int, Note>                  $notes
+ * @property null|int                               $notes_count
+ * @property Collection<int, RecurrenceMeta>        $recurrenceMeta
+ * @property null|int                               $recurrence_meta_count
+ * @property Collection<int, RecurrenceRepetition>  $recurrenceRepetitions
+ * @property null|int                               $recurrence_repetitions_count
+ * @property Collection<int, RecurrenceTransaction> $recurrenceTransactions
+ * @property null|int                               $recurrence_transactions_count
+ * @property null|TransactionCurrency               $transactionCurrency
+ * @property null|TransactionType                   $transactionType
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence onlyTrashed()

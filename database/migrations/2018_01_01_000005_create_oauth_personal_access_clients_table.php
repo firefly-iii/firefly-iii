@@ -33,34 +33,32 @@ use Illuminate\Support\Facades\Schema;
  * @codeCoverageIgnore
  */
 return new class extends Migration {
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('oauth_personal_access_clients');
-    }
+  /**
+   * Reverse the migrations.
+   */
+  public function down(): void
+  {
+    Schema::dropIfExists('oauth_personal_access_clients');
+  }
 
-    /**
-     * Run the migrations.
-     *
-     * @SuppressWarnings("PHPMD.ShortMethodName")
-     */
-    public function up(): void
-    {
-        if (!Schema::hasTable('oauth_personal_access_clients')) {
-            try {
-                Schema::create('oauth_personal_access_clients', static function (Blueprint $table): void {
-                    $table->increments('id');
-                    $table->integer('client_id')->index();
-                    $table->timestamps();
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "oauth_personal_access_clients": %s', $e->getMessage()));
-                app('log')->error(
-                    'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
-                );
-            }
-        }
+  /**
+   * Run the migrations.
+   *
+   * @SuppressWarnings("PHPMD.ShortMethodName")
+   */
+  public function up(): void
+  {
+    if (!Schema::hasTable('oauth_personal_access_clients')) {
+      try {
+        Schema::create('oauth_personal_access_clients', static function (Blueprint $table): void {
+          $table->increments('id');
+          $table->integer('client_id')->index();
+          $table->timestamps();
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not create table "oauth_personal_access_clients": %s', $e->getMessage()));
+        app('log')->error('If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.');
+      }
     }
+  }
 };

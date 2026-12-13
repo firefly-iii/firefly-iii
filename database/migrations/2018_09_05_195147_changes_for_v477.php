@@ -33,45 +33,45 @@ use Illuminate\Support\Facades\Schema;
  * @codeCoverageIgnore
  */
 return new class extends Migration {
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        if (Schema::hasColumn('budget_limits', 'transaction_currency_id')) {
-            try {
-                Schema::table('budget_limits', static function (Blueprint $table): void {
-                    // cannot drop foreign keys in SQLite:
-                    if ('sqlite' !== config('database.default')) {
-                        $table->dropForeign('budget_limits_transaction_currency_id_foreign');
-                    }
+  /**
+   * Reverse the migrations.
+   */
+  public function down(): void
+  {
+    if (Schema::hasColumn('budget_limits', 'transaction_currency_id')) {
+      try {
+        Schema::table('budget_limits', static function (Blueprint $table): void {
+          // cannot drop foreign keys in SQLite:
+          if ('sqlite' !== config('database.default')) {
+            $table->dropForeign('budget_limits_transaction_currency_id_foreign');
+          }
 
-                    $table->dropColumn(['transaction_currency_id']);
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
+          $table->dropColumn(['transaction_currency_id']);
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
     }
+  }
 
-    /**
-     * Run the migrations.
-     *
-     * @SuppressWarnings("PHPMD.ShortMethodName")
-     */
-    public function up(): void
-    {
-        if (!Schema::hasColumn('budget_limits', 'transaction_currency_id')) {
-            try {
-                Schema::table('budget_limits', static function (Blueprint $table): void {
-                    $table->integer('transaction_currency_id', false, true)->nullable()->after('budget_id');
-                    $table->foreign('transaction_currency_id')->references('id')->on('transaction_currencies')->onDelete('set null');
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
+  /**
+   * Run the migrations.
+   *
+   * @SuppressWarnings("PHPMD.ShortMethodName")
+   */
+  public function up(): void
+  {
+    if (!Schema::hasColumn('budget_limits', 'transaction_currency_id')) {
+      try {
+        Schema::table('budget_limits', static function (Blueprint $table): void {
+          $table->integer('transaction_currency_id', false, true)->nullable()->after('budget_id');
+          $table->foreign('transaction_currency_id')->references('id')->on('transaction_currencies')->onDelete('set null');
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
     }
+  }
 };

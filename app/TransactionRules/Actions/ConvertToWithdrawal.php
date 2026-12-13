@@ -49,7 +49,7 @@ final class ConvertToWithdrawal implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -98,15 +98,7 @@ final class ConvertToWithdrawal implements ActionInterface
 
                 return false;
             }
-            event(
-                new TransactionGroupRequestsAuditLogEntry(
-                    $this->action->rule,
-                    $object,
-                    'update_transaction_type',
-                    TransactionTypeEnum::DEPOSIT->value,
-                    TransactionTypeEnum::WITHDRAWAL->value
-                )
-            );
+            event(new TransactionGroupRequestsAuditLogEntry($this->action->rule, $object, 'update_transaction_type', TransactionTypeEnum::DEPOSIT->value, TransactionTypeEnum::WITHDRAWAL->value));
 
             return $res;
         }
@@ -122,15 +114,7 @@ final class ConvertToWithdrawal implements ActionInterface
 
             return false;
         }
-        event(
-            new TransactionGroupRequestsAuditLogEntry(
-                $this->action->rule,
-                $object,
-                'update_transaction_type',
-                TransactionTypeEnum::TRANSFER->value,
-                TransactionTypeEnum::WITHDRAWAL->value
-            )
-        );
+        event(new TransactionGroupRequestsAuditLogEntry($this->action->rule, $object, 'update_transaction_type', TransactionTypeEnum::TRANSFER->value, TransactionTypeEnum::WITHDRAWAL->value));
 
         return $res;
     }

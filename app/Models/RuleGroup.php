@@ -37,22 +37,24 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Support\Carbon;
 
 /**
- * @property User       $user
- * @property Collection $rules
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $user_id
- * @property int $user_group_id
- * @property string $title
- * @property string|null $description
- * @property int $order
- * @property bool $active
- * @property bool $stop_processing
- * @property-read int|null $rules_count
+ * @property User        $user
+ * @property Collection  $rules
+ * @property int         $id
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
+ * @property null|Carbon $deleted_at
+ * @property int         $user_id
+ * @property int         $user_group_id
+ * @property string      $title
+ * @property null|string $description
+ * @property int         $order
+ * @property bool        $active
+ * @property bool        $stop_processing
+ * @property null|int    $rules_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup onlyTrashed()

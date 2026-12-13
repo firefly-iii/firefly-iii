@@ -109,14 +109,7 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
         $attachmentCount  = $this->attachmentCount;
         $primaryCurrency  = $this->primaryCurrency;
 
-        $this->collection = $this->collection->map(function (array $item) use (
-            $primaryCurrency,
-            $notes,
-            $tags,
-            $metaData,
-            $locations,
-            $attachmentCount
-        ): array {
+        $this->collection = $this->collection->map(function (array $item) use ($primaryCurrency, $notes, $tags, $metaData, $locations, $attachmentCount): array {
             foreach ($item['transactions'] as $index => $transaction) {
                 $journalId                                        = (int) $transaction['transaction_journal_id'];
 
@@ -195,12 +188,7 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
 
     private function collectLocations(): void
     {
-        $locations = Location::query()
-            ->whereIn('locatable_id', $this->journalIds)
-            ->where('locatable_type', TransactionJournal::class)
-            ->get(['locations.locatable_id', 'locations.latitude', 'locations.longitude', 'locations.zoom_level'])
-            ->toArray()
-        ;
+        $locations = Location::query()->whereIn('locatable_id', $this->journalIds)->where('locatable_type', TransactionJournal::class)->get(['locations.locatable_id', 'locations.latitude', 'locations.longitude', 'locations.zoom_level'])->toArray();
         foreach ($locations as $location) {
             $this->locations[(int) $location['locatable_id']] = [
                 'latitude'   => (float) $location['latitude'],
@@ -214,11 +202,7 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
 
     private function collectMetaData(): void
     {
-        $set = TransactionJournalMeta::query()
-            ->whereIn('transaction_journal_id', $this->journalIds)
-            ->get(['transaction_journal_id', 'name', 'data'])
-            ->toArray()
-        ;
+        $set = TransactionJournalMeta::query()->whereIn('transaction_journal_id', $this->journalIds)->get(['transaction_journal_id', 'name', 'data'])->toArray();
         foreach ($set as $entry) {
             $name                                                          = $entry['name'];
             $data                                                          = (string) $entry['data'];
@@ -255,11 +239,7 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
 
     private function collectTags(): void
     {
-        $set = Tag::leftJoin('tag_transaction_journal', 'tags.id', '=', 'tag_transaction_journal.tag_id')
-            ->whereIn('tag_transaction_journal.transaction_journal_id', $this->journalIds)
-            ->get(['tag_transaction_journal.transaction_journal_id', 'tags.tag'])
-            ->toArray()
-        ;
+        $set = Tag::leftJoin('tag_transaction_journal', 'tags.id', '=', 'tag_transaction_journal.tag_id')->whereIn('tag_transaction_journal.transaction_journal_id', $this->journalIds)->get(['tag_transaction_journal.transaction_journal_id', 'tags.tag'])->toArray();
         foreach ($set as $item) {
             $journalId                = $item['transaction_journal_id'];
             $this->tags[$journalId] ??= [];

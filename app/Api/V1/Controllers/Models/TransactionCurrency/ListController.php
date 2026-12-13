@@ -257,10 +257,7 @@ final class ListController extends Controller
 
         // filter selection
         $collection     = $unfiltered->filter(static function (Recurrence $recurrence) use ($currency): ?Recurrence {
-            if (array_any(
-                $recurrence->recurrenceTransactions,
-                static fn ($transaction): bool => $transaction->transaction_currency_id === $currency->id || $transaction->foreign_currency_id === $currency->id
-            )) {
+            if (array_any($recurrence->recurrenceTransactions, static fn ($transaction): bool => $transaction->transaction_currency_id === $currency->id || $transaction->foreign_currency_id === $currency->id)) {
                 return $recurrence;
             }
 
@@ -307,10 +304,7 @@ final class ListController extends Controller
         $unfiltered  = $ruleRepos->getAll();
 
         $collection  = $unfiltered->filter(static function (Rule $rule) use ($currency): ?Rule {
-            if (array_any(
-                $rule->ruleTriggers,
-                static fn ($trigger): bool => 'currency_is' === $trigger->trigger_type && $currency->name === $trigger->trigger_value
-            )) {
+            if (array_any($rule->ruleTriggers, static fn ($trigger): bool => 'currency_is' === $trigger->trigger_type && $currency->name === $trigger->trigger_value)) {
                 return $rule;
             }
 
@@ -357,15 +351,15 @@ final class ListController extends Controller
         $collector    = app(GroupCollectorInterface::class);
         $collector
             ->setUser($admin)
-            // filter on currency.
+          // filter on currency.
             ->setCurrency($currency)
-            // all info needed for the API:
+          // all info needed for the API:
             ->withAPIInformation()
-            // set page size:
+          // set page size:
             ->setLimit($pageSize)
-            // set page to retrieve
+          // set page to retrieve
             ->setPage($this->parameters->get('page'))
-            // set types of transactions to return.
+          // set types of transactions to return.
             ->setTypes($types)
         ;
         if (null !== $this->parameters->get('start')) {

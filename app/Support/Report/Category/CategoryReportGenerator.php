@@ -121,24 +121,16 @@ final class CategoryReportGenerator
             // sum of sums
             $this->report['sums'][$currencyId]['sum']    = bcadd((string) $this->report['sums'][$currencyId]['sum'], (string) $journal['amount']);
             // sum of spent:
-            $this->report['sums'][$currencyId]['spent']  = -1 === bccomp((string) $journal['amount'], '0')
-                ? bcadd((string) $this->report['sums'][$currencyId]['spent'], (string) $journal['amount'])
-                : $this->report['sums'][$currencyId]['spent'];
+            $this->report['sums'][$currencyId]['spent']  = -1 === bccomp((string) $journal['amount'], '0') ? bcadd((string) $this->report['sums'][$currencyId]['spent'], (string) $journal['amount']) : $this->report['sums'][$currencyId]['spent'];
             // sum of earned
-            $this->report['sums'][$currencyId]['earned'] = 1 === bccomp((string) $journal['amount'], '0')
-                ? bcadd((string) $this->report['sums'][$currencyId]['earned'], (string) $journal['amount'])
-                : $this->report['sums'][$currencyId]['earned'];
+            $this->report['sums'][$currencyId]['earned'] = 1 === bccomp((string) $journal['amount'], '0') ? bcadd((string) $this->report['sums'][$currencyId]['earned'], (string) $journal['amount']) : $this->report['sums'][$currencyId]['earned'];
 
             // sum of category
             $this->report['categories'][$key]['sum']     = bcadd((string) $this->report['categories'][$key]['sum'], (string) $journal['amount']);
             // total spent in category
-            $this->report['categories'][$key]['spent']   = -1 === bccomp((string) $journal['amount'], '0')
-                ? bcadd((string) $this->report['categories'][$key]['spent'], (string) $journal['amount'])
-                : $this->report['categories'][$key]['spent'];
+            $this->report['categories'][$key]['spent']   = -1 === bccomp((string) $journal['amount'], '0') ? bcadd((string) $this->report['categories'][$key]['spent'], (string) $journal['amount']) : $this->report['categories'][$key]['spent'];
             // total earned in category
-            $this->report['categories'][$key]['earned']  = 1 === bccomp((string) $journal['amount'], '0')
-                ? bcadd((string) $this->report['categories'][$key]['earned'], (string) $journal['amount'])
-                : $this->report['categories'][$key]['earned'];
+            $this->report['categories'][$key]['earned']  = 1 === bccomp((string) $journal['amount'], '0') ? bcadd((string) $this->report['categories'][$key]['earned'], (string) $journal['amount']) : $this->report['categories'][$key]['earned'];
         }
     }
 

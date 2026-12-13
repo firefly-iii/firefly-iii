@@ -146,10 +146,7 @@ final class InstallController extends Controller
             $time = Cache::get($key);
             $diff = Carbon::now()->timestamp - $time;
             if ($diff < 120) {
-                throw new FireflyException(sprintf(
-                    'This command was called recently, please wait two minutes before you try again (wait time is another %d sec).',
-                    120 - $diff
-                ));
+                throw new FireflyException(sprintf('This command was called recently, please wait two minutes before you try again (wait time is another %d sec).', 120 - $diff));
             }
         }
 

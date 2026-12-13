@@ -36,17 +36,18 @@ use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * @property Carbon $expires
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int $user_id
- * @property string $email
- * @property string $invite_code
- * @property string|null $expires_tz
- * @property bool $redeemed
- * @property-read User $user
- * @property-read int $user_group_id
+ * @property Carbon                          $expires
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property int                             $user_id
+ * @property string                          $email
+ * @property string                          $invite_code
+ * @property null|string                     $expires_tz
+ * @property bool                            $redeemed
+ * @property User                            $user
+ * @property int                             $user_group_id
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser query()

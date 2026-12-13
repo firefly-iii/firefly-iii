@@ -117,15 +117,15 @@ final class ListController extends Controller
         $collector    = app(GroupCollectorInterface::class);
         $collector
             ->setUser($admin)
-            // filter on tag.
+          // filter on tag.
             ->setJournalIds($journals)
-            // all info needed for the API:
+          // all info needed for the API:
             ->withAPIInformation()
-            // set page size:
+          // set page size:
             ->setLimit($pageSize)
-            // set page to retrieve
+          // set page to retrieve
             ->setPage($this->parameters->get('page'))
-            // set types of transactions to return.
+          // set types of transactions to return.
             ->setTypes($types)
         ;
         if (0 === count($journals)) {

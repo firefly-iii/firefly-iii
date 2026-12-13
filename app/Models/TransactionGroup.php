@@ -37,19 +37,21 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Support\Carbon;
 
 /**
  * @property User                           $user
  * @property UserGroup                      $userGroup
  * @property Collection<TransactionJournal> $transactionJournals
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $user_id
- * @property int $user_group_id
- * @property string|null $title
- * @property-read int|null $transaction_journals_count
+ * @property int                            $id
+ * @property null|Carbon                    $created_at
+ * @property null|Carbon                    $updated_at
+ * @property null|Carbon                    $deleted_at
+ * @property int                            $user_id
+ * @property int                            $user_group_id
+ * @property null|string                    $title
+ * @property null|int                       $transaction_journals_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup onlyTrashed()
@@ -93,12 +95,7 @@ final class TransactionGroup extends Model
             Log::debug(sprintf('User authenticated as %s', $user->email));
 
             /** @var null|TransactionGroup $group */
-            $group   = $user
-                ->transactionGroups()
-                ->with(['transactionJournals', 'transactionJournals.transactions'])
-                ->where('transaction_groups.id', $groupId)
-                ->first(['transaction_groups.*'])
-            ;
+            $group   = $user->transactionGroups()->with(['transactionJournals', 'transactionJournals.transactions'])->where('transaction_groups.id', $groupId)->first(['transaction_groups.*']);
             if (null !== $group) {
                 Log::debug(sprintf('Found group #%d.', $group->id));
 

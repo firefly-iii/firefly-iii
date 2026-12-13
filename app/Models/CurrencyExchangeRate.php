@@ -35,22 +35,23 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * @property Carbon $date
- * @property string $rate
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $user_id
- * @property int $user_group_id
- * @property int $from_currency_id
- * @property int $to_currency_id
- * @property string|null $date_tz
- * @property string $user_rate
- * @property-read \FireflyIII\Models\TransactionCurrency|null $fromCurrency
- * @property-read \FireflyIII\Models\TransactionCurrency|null $toCurrency
- * @property-read User $user
- * @property-read \FireflyIII\Models\UserGroup|null $userGroup
+ * @property Carbon                          $date
+ * @property string                          $rate
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property null|\Illuminate\Support\Carbon $deleted_at
+ * @property int                             $user_id
+ * @property int                             $user_group_id
+ * @property int                             $from_currency_id
+ * @property int                             $to_currency_id
+ * @property null|string                     $date_tz
+ * @property string                          $user_rate
+ * @property null|TransactionCurrency        $fromCurrency
+ * @property null|TransactionCurrency        $toCurrency
+ * @property User                            $user
+ * @property null|UserGroup                  $userGroup
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate onlyTrashed()

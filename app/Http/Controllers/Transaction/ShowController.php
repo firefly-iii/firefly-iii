@@ -133,9 +133,7 @@ final class ShowController extends Controller
         $accounts                      = $this->getAccounts($selectedGroup);
 
         foreach (array_keys($selectedGroup['transactions']) as $index) {
-            $selectedGroup['transactions'][$index]['tags'] = $this->repository->getTagObjects(
-                (int) $selectedGroup['transactions'][$index]['transaction_journal_id']
-            );
+            $selectedGroup['transactions'][$index]['tags'] = $this->repository->getTagObjects((int) $selectedGroup['transactions'][$index]['transaction_journal_id']);
         }
         // get audit log entries:
         $groupLogEntries               = $this->aleRepository->getForObject($transactionGroup);
@@ -208,11 +206,7 @@ final class ShowController extends Controller
             $amounts[$symbol]['amount'] = bcadd($amounts[$symbol]['amount'], (string) $transaction['amount']);
 
             // add foreign amount:
-            if (
-                null !== $transaction['foreign_amount']
-                && '' !== $transaction['foreign_amount']
-                && 0 !== bccomp('0', (string) $transaction['foreign_amount'])
-            ) {
+            if (null !== $transaction['foreign_amount'] && '' !== $transaction['foreign_amount'] && 0 !== bccomp('0', (string) $transaction['foreign_amount'])) {
                 // same for foreign currency:
                 $foreignSymbol                     = $transaction['foreign_currency_symbol'];
                 $amounts[$foreignSymbol] ??= [
@@ -224,11 +218,7 @@ final class ShowController extends Controller
                 $amounts[$foreignSymbol]['amount'] = bcadd($amounts[$foreignSymbol]['amount'], (string) $transaction['foreign_amount']);
             }
             // add primary currency amount, but only if it is not the foreign amount or the current one.
-            if (
-                null !== $transaction['pc_amount']
-                && $transaction['currency_id'] !== $this->primaryCurrency->id
-                && $transaction['foreign_currency_code'] !== $this->primaryCurrency->code
-            ) {
+            if (null !== $transaction['pc_amount'] && $transaction['currency_id'] !== $this->primaryCurrency->id && $transaction['foreign_currency_code'] !== $this->primaryCurrency->code) {
                 // same for foreign currency:
                 $primarySymbol                     = $this->primaryCurrency->symbol;
                 $amounts[$primarySymbol] ??= [

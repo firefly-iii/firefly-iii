@@ -48,11 +48,7 @@ final class JournalAPIRepository implements JournalAPIRepositoryInterface, UserG
     #[Override]
     public function findTransaction(int $transactionId): ?Transaction
     {
-        return Transaction::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
-            ->where('transaction_journals.user_id', $this->user->id)
-            ->where('transactions.id', $transactionId)
-            ->first(['transactions.*'])
-        ;
+        return Transaction::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')->where('transaction_journals.user_id', $this->user->id)->where('transactions.id', $transactionId)->first(['transactions.*']);
     }
 
     /**

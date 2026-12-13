@@ -35,27 +35,30 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Log;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property bool $enabled
- * @property string $code
- * @property string $name
- * @property string $symbol
- * @property int $decimal_places
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\BudgetLimit> $budgetLimits
- * @property-read int|null $budget_limits_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournal> $transactionJournals
- * @property-read int|null $transaction_journals_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Transaction> $transactions
- * @property-read int|null $transactions_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\UserGroup> $userGroups
- * @property-read int|null $user_groups_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, User> $users
- * @property-read int|null $users_count
+ * @property int                                 $id
+ * @property null|Carbon                         $created_at
+ * @property null|Carbon                         $updated_at
+ * @property null|Carbon                         $deleted_at
+ * @property bool                                $enabled
+ * @property string                              $code
+ * @property string                              $name
+ * @property string                              $symbol
+ * @property int                                 $decimal_places
+ * @property Collection<int, BudgetLimit>        $budgetLimits
+ * @property null|int                            $budget_limits_count
+ * @property Collection<int, TransactionJournal> $transactionJournals
+ * @property null|int                            $transaction_journals_count
+ * @property Collection<int, Transaction>        $transactions
+ * @property null|int                            $transactions_count
+ * @property Collection<int, UserGroup>          $userGroups
+ * @property null|int                            $user_groups_count
+ * @property Collection<int, User>               $users
+ * @property null|int                            $users_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency onlyTrashed()

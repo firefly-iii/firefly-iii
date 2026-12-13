@@ -30,21 +30,24 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $auditable_id
- * @property string $auditable_type
- * @property int $changer_id
- * @property string $changer_type
- * @property string $action
- * @property array<array-key, mixed>|null $before
- * @property array<array-key, mixed>|null $after
- * @property-read Model|\Illuminate\Database\Eloquent\Builder $auditable
- * @property-read Model|\Illuminate\Database\Eloquent\Builder $changer
+ * @property int                          $id
+ * @property null|Carbon                  $created_at
+ * @property null|Carbon                  $updated_at
+ * @property null|Carbon                  $deleted_at
+ * @property int                          $auditable_id
+ * @property string                       $auditable_type
+ * @property int                          $changer_id
+ * @property string                       $changer_type
+ * @property string                       $action
+ * @property null|array<array-key, mixed> $before
+ * @property null|array<array-key, mixed> $after
+ * @property Builder|Model                $auditable
+ * @property Builder|Model                $changer
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry onlyTrashed()

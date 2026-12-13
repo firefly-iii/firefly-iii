@@ -47,7 +47,7 @@ final class SendWebhookMessage implements ShouldQueue
      * Create a new job instance.
      */
     public function __construct(
-        private WebhookMessage $message
+        private WebhookMessage $message,
     ) {}
 
     /**

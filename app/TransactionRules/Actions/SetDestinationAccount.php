@@ -47,7 +47,7 @@ final class SetDestinationAccount implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -97,11 +97,7 @@ final class SetDestinationAccount implements ActionInterface
             return false;
         }
         if ($newAccount instanceof Account && $newAccount->id === $source->account_id) {
-            Log::error(sprintf(
-                'New destination account ID #%d and current source account ID #%d are the same. Do nothing.',
-                $newAccount->id,
-                $source->account_id
-            ));
+            Log::error(sprintf('New destination account ID #%d and current source account ID #%d are the same. Do nothing.', $newAccount->id, $source->account_id));
 
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.already_has_destination', ['name' => $newAccount->name])));
 

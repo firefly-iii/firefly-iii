@@ -33,30 +33,33 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $recurrence_id
- * @property int $transaction_currency_id
- * @property int|null $transaction_type_id
- * @property int|null $foreign_currency_id
- * @property int $source_id
- * @property int $destination_id
- * @property string $amount
- * @property string $foreign_amount
- * @property string $description
- * @property-read \FireflyIII\Models\Account|null $destinationAccount
- * @property-read \FireflyIII\Models\TransactionCurrency|null $foreignCurrency
- * @property-read \FireflyIII\Models\Recurrence|null $recurrence
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\RecurrenceTransactionMeta> $recurrenceTransactionMeta
- * @property-read int|null $recurrence_transaction_meta_count
- * @property-read \FireflyIII\Models\Account|null $sourceAccount
- * @property-read \FireflyIII\Models\TransactionCurrency|null $transactionCurrency
- * @property-read \FireflyIII\Models\TransactionType|null $transactionType
- * @property-read int $user_id
+ * @property int                                        $id
+ * @property null|Carbon                                $created_at
+ * @property null|Carbon                                $updated_at
+ * @property null|Carbon                                $deleted_at
+ * @property int                                        $recurrence_id
+ * @property int                                        $transaction_currency_id
+ * @property null|int                                   $transaction_type_id
+ * @property null|int                                   $foreign_currency_id
+ * @property int                                        $source_id
+ * @property int                                        $destination_id
+ * @property string                                     $amount
+ * @property string                                     $foreign_amount
+ * @property string                                     $description
+ * @property null|Account                               $destinationAccount
+ * @property null|TransactionCurrency                   $foreignCurrency
+ * @property null|Recurrence                            $recurrence
+ * @property Collection<int, RecurrenceTransactionMeta> $recurrenceTransactionMeta
+ * @property null|int                                   $recurrence_transaction_meta_count
+ * @property null|Account                               $sourceAccount
+ * @property null|TransactionCurrency                   $transactionCurrency
+ * @property null|TransactionType                       $transactionType
+ * @property int                                        $user_id
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction onlyTrashed()

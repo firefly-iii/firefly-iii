@@ -164,12 +164,7 @@ final class AvailableBudgetCalculator
         $availableBudgets = $this->abRepository->findInRange($this->currency, $start, $end);
 
         foreach ($availableBudgets as $item) {
-            Log::debug(sprintf(
-                'findInRange found available budget #%d (%s - %s), will update it.',
-                $item->id,
-                $item->start_date->format('Y-m-d'),
-                $item->end_date->format('Y-m-d')
-            ));
+            Log::debug(sprintf('findInRange found available budget #%d (%s - %s), will update it.', $item->id, $item->start_date->format('Y-m-d'), $item->end_date->format('Y-m-d')));
             $this->abRepository->recalculateAmount($item);
         }
         if (!$this->create) {

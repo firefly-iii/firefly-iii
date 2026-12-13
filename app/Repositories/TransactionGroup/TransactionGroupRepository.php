@@ -245,12 +245,7 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
     #[Override]
     public function getMetaDateFields(int $journalId, array $fields): NullArrayObject
     {
-        $query  = DB::table('journal_meta')
-            ->where('transaction_journal_id', $journalId)
-            ->whereIn('name', $fields)
-            ->whereNull('deleted_at')
-            ->get(['name', 'data'])
-        ;
+        $query  = DB::table('journal_meta')->where('transaction_journal_id', $journalId)->whereIn('name', $fields)->whereNull('deleted_at')->get(['name', 'data']);
         $return = [];
 
         foreach ($query as $row) {
@@ -266,12 +261,7 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
     #[Override]
     public function getMetaFields(int $journalId, array $fields): NullArrayObject
     {
-        $query  = DB::table('journal_meta')
-            ->where('transaction_journal_id', $journalId)
-            ->whereIn('name', $fields)
-            ->whereNull('deleted_at')
-            ->get(['name', 'data'])
-        ;
+        $query  = DB::table('journal_meta')->where('transaction_journal_id', $journalId)->whereIn('name', $fields)->whereNull('deleted_at')->get(['name', 'data']);
         $return = [];
 
         foreach ($query as $row) {
@@ -347,12 +337,7 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
     #[Override]
     public function getTags(int $journalId): array
     {
-        $result = DB::table('tag_transaction_journal')
-            ->leftJoin('tags', 'tag_transaction_journal.tag_id', '=', 'tags.id')
-            ->where('tag_transaction_journal.transaction_journal_id', $journalId)
-            ->orderBy('tags.tag', 'ASC')
-            ->get(['tags.tag'])
-        ;
+        $result = DB::table('tag_transaction_journal')->leftJoin('tags', 'tag_transaction_journal.tag_id', '=', 'tags.id')->where('tag_transaction_journal.transaction_journal_id', $journalId)->orderBy('tags.tag', 'ASC')->get(['tags.tag']);
 
         return $result->pluck('tag')->toArray();
     }

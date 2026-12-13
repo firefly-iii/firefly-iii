@@ -32,17 +32,19 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $webhook_message_id
- * @property int $status_code
- * @property string|null $logs
- * @property string|null $response
- * @property-read \FireflyIII\Models\WebhookMessage $webhookMessage
+ * @property int            $id
+ * @property null|Carbon    $created_at
+ * @property null|Carbon    $updated_at
+ * @property null|Carbon    $deleted_at
+ * @property int            $webhook_message_id
+ * @property int            $status_code
+ * @property null|string    $logs
+ * @property null|string    $response
+ * @property WebhookMessage $webhookMessage
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt onlyTrashed()

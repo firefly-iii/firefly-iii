@@ -55,9 +55,7 @@ final class UserTestNotificationPushover extends Notification
     {
         Log::debug('Now in (user) toPushover()');
 
-        return PushoverMessage::create((string) trans('email.admin_test_message', ['channel' => 'Pushover']))->title((string) trans(
-            'email.admin_test_subject'
-        ));
+        return PushoverMessage::create((string) trans('email.admin_test_message', ['channel' => 'Pushover']))->title((string) trans('email.admin_test_subject'));
     }
 
     /**

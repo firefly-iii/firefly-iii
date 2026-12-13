@@ -42,7 +42,7 @@ final class SetBudget implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -54,23 +54,14 @@ final class SetBudget implements ActionInterface
 
         $budget        = $user->budgets()->where('name', $search)->first();
         if (null === $budget) {
-            Log::debug(sprintf(
-                'RuleAction SetBudget could not set budget of journal #%d to "%s" because no such budget exists.',
-                $journal['transaction_journal_id'],
-                $search
-            ));
+            Log::debug(sprintf('RuleAction SetBudget could not set budget of journal #%d to "%s" because no such budget exists.', $journal['transaction_journal_id'], $search));
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.cannot_find_budget', ['name' => $search])));
 
             return false;
         }
 
         if (TransactionTypeEnum::WITHDRAWAL->value !== $journal['transaction_type_type']) {
-            Log::debug(sprintf(
-                'RuleAction SetBudget could not set budget of journal #%d to "%s" because journal is a %s.',
-                $journal['transaction_journal_id'],
-                $search,
-                $journal['transaction_type_type']
-            ));
+            Log::debug(sprintf('RuleAction SetBudget could not set budget of journal #%d to "%s" because journal is a %s.', $journal['transaction_journal_id'], $search, $journal['transaction_type_type']));
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.cannot_set_budget', [
                 'type' => $journal['transaction_type_type'],
                 'name' => $search,
@@ -90,12 +81,7 @@ final class SetBudget implements ActionInterface
             return false;
         }
 
-        Log::debug(sprintf(
-            'RuleAction SetBudget set the budget of journal #%d to budget #%d ("%s").',
-            $journal['transaction_journal_id'],
-            $budget->id,
-            $budget->name
-        ));
+        Log::debug(sprintf('RuleAction SetBudget set the budget of journal #%d to budget #%d ("%s").', $journal['transaction_journal_id'], $budget->id, $budget->name));
 
         DB::table('budget_transaction_journal')->where('transaction_journal_id', '=', $journal['transaction_journal_id'])->delete();
         DB::table('budget_transaction_journal')->insert([

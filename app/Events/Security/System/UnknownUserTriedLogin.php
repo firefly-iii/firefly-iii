@@ -31,6 +31,6 @@ final class UnknownUserTriedLogin
     use SerializesModels;
 
     public function __construct(
-        public string $address
+        public string $address,
     ) {}
 }

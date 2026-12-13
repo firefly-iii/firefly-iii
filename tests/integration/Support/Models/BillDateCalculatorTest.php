@@ -45,15 +45,8 @@ final class BillDateCalculatorTest extends TestCase
      * Stupid long method names I'm not going to do that.
      */
     #[DataProvider('provideDates')]
-    public function testGivenSomeDataItWorks(
-        Carbon $earliest,
-        Carbon $latest,
-        Carbon $billStart,
-        string $period,
-        int $skip,
-        ?Carbon $lastPaid,
-        array $expected
-    ): void {
+    public function testGivenSomeDataItWorks(Carbon $earliest, Carbon $latest, Carbon $billStart, string $period, int $skip, ?Carbon $lastPaid, array $expected): void
+    {
         $result = $this->calculator->getPayDates($earliest, $latest, $billStart, $period, $skip, $lastPaid);
         $this->assertSame($expected, $result);
     }

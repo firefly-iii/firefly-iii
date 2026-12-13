@@ -37,6 +37,6 @@ final class UpdatedExistingBill extends Event
      */
     public function __construct(
         public Bill $bill,
-        public array $oldData
+        public array $oldData,
     ) {}
 }

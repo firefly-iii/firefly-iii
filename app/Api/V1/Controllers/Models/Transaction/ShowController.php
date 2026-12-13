@@ -69,13 +69,13 @@ final class ShowController extends Controller
         $collector    = app(GroupCollectorInterface::class);
         $collector
             ->setUser($admin)
-            // all info needed for the API:
+          // all info needed for the API:
             ->withAPIInformation()
-            // set page size:
+          // set page size:
             ->setLimit($pageSize)
-            // set page to retrieve
+          // set page to retrieve
             ->setPage($this->parameters->get('page'))
-            // set types of transactions to return.
+          // set types of transactions to return.
             ->setTypes($types)
         ;
         if (null !== $this->parameters->get('start') || null !== $this->parameters->get('end')) {
@@ -117,9 +117,9 @@ final class ShowController extends Controller
         $collector     = app(GroupCollectorInterface::class);
         $collector
             ->setUser($admin)
-            // filter on transaction group.
+          // filter on transaction group.
             ->setTransactionGroup($transactionGroup)
-            // all info needed for the API:
+          // all info needed for the API:
             ->withAPIInformation()
         ;
 

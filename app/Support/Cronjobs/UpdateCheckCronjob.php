@@ -65,10 +65,7 @@ final class UpdateCheckCronjob extends AbstractCronjob
             $this->jobFired     = false;
             $this->jobErrored   = false;
             $this->jobSucceeded = true;
-            $this->message      = sprintf(
-                'Checked for updates less than a week ago (on %s).',
-                Carbon::createFromTimestamp($lastCheckTime->data)->format('Y-m-d H:i:s')
-            );
+            $this->message      = sprintf('Checked for updates less than a week ago (on %s).', Carbon::createFromTimestamp($lastCheckTime->data)->format('Y-m-d H:i:s'));
 
             return;
         }

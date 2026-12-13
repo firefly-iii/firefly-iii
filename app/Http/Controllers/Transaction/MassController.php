@@ -121,7 +121,8 @@ final class MassController extends Controller
         event(new WebhookMessagesRequestSending());
 
         // multi-tab redirect
-        $from     = $request->input('_from', '');
+        $from    = $request->input('_from', '');
+
         return redirect(route('index').$from);
     }
 
@@ -161,7 +162,7 @@ final class MassController extends Controller
             'withdrawalSources'   => $withdrawalSources,
             'depositDestinations' => $depositDestinations,
             'budgets'             => $budgets,
-            'from' => $this->requestFrom
+            'from'                => $this->requestFrom,
         ]);
     }
 
@@ -195,7 +196,8 @@ final class MassController extends Controller
         session()->flash('success', trans_choice('firefly.mass_edited_transactions_success', $count));
 
         // multi-tab redirect
-        $from     = $request->input('_from', '');
+        $from       = $request->input('_from', '');
+
         return redirect(route('index').$from);
     }
 

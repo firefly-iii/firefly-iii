@@ -42,7 +42,7 @@ final class SetTransactionDate implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -63,11 +63,7 @@ final class SetTransactionDate implements ActionInterface
         try {
             $carbon = Carbon::parse($search);
         } catch (InvalidFormatException $e) {
-            Log::debug(sprintf(
-                'RuleAction SetTransactionDate failed because the date "%s" is invalid for journal #%d.',
-                $search,
-                $journal['transaction_journal_id']
-            ));
+            Log::debug(sprintf('RuleAction SetTransactionDate failed because the date "%s" is invalid for journal #%d.', $search, $journal['transaction_journal_id']));
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.invalid_date')));
 
             return false;

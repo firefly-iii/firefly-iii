@@ -104,14 +104,7 @@ final class ProcessesUpdatedTransactionGroup
 
         // first journal:
         /** @var null|TransactionJournal $first */
-        $first         = $group
-            ->transactionJournals()
-            ->orderBy('transaction_journals.date', 'DESC')
-            ->orderBy('transaction_journals.order', 'ASC')
-            ->orderBy('transaction_journals.id', 'DESC')
-            ->orderBy('transaction_journals.description', 'DESC')
-            ->first()
-        ;
+        $first         = $group->transactionJournals()->orderBy('transaction_journals.date', 'DESC')->orderBy('transaction_journals.order', 'ASC')->orderBy('transaction_journals.id', 'DESC')->orderBy('transaction_journals.description', 'DESC')->first();
 
         if (null === $first) {
             Log::warning(sprintf('Group #%d has no transaction journals.', $group->id));
@@ -141,21 +134,11 @@ final class ProcessesUpdatedTransactionGroup
         $effect        = 0;
         if (TransactionTypeEnum::TRANSFER->value === $type || TransactionTypeEnum::WITHDRAWAL->value === $type) {
             // set all source transactions to source account:
-            $effect += Transaction::query()
-                ->whereIn('transaction_journal_id', $all)
-                ->where('account_id', '!=', $sourceAccount->id)
-                ->where('amount', '<', 0)
-                ->update(['account_id' => $sourceAccount->id])
-            ;
+            $effect += Transaction::query()->whereIn('transaction_journal_id', $all)->where('account_id', '!=', $sourceAccount->id)->where('amount', '<', 0)->update(['account_id' => $sourceAccount->id]);
         }
         if (TransactionTypeEnum::TRANSFER->value === $type || TransactionTypeEnum::DEPOSIT->value === $type) {
             // set all destination transactions to destination account:
-            $effect += Transaction::query()
-                ->whereIn('transaction_journal_id', $all)
-                ->where('account_id', '!=', $destAccount->id)
-                ->where('amount', '>', 0)
-                ->update(['account_id' => $destAccount->id])
-            ;
+            $effect += Transaction::query()->whereIn('transaction_journal_id', $all)->where('account_id', '!=', $destAccount->id)->where('amount', '>', 0)->update(['account_id' => $destAccount->id]);
         }
         if (0 === $effect) {
             // Log::debug(sprintf('Had nothing to do in unifyAccounts(#%d)', $group->id));

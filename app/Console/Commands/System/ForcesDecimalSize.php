@@ -131,11 +131,7 @@ final class ForcesDecimalSize extends Command
         ;
         $query->where(static function (Builder $q) use ($fields, $currency, $operator, $cast, $regularExpression): void {
             foreach ($fields as $field) {
-                $q->orWhere(
-                    DB::raw(sprintf('CAST(accounts.%s AS %s)', $field, $cast)),
-                    $operator,
-                    DB::raw(sprintf($regularExpression, $currency->decimal_places))
-                );
+                $q->orWhere(DB::raw(sprintf('CAST(accounts.%s AS %s)', $field, $cast)), $operator, DB::raw(sprintf($regularExpression, $currency->decimal_places)));
             }
         });
         $result            = $query->get(['accounts.*']);
@@ -331,11 +327,7 @@ final class ForcesDecimalSize extends Command
             ->where('account_meta.data', json_encode((string) $currency->id))
             ->where(static function (Builder $q) use ($fields, $currency, $operator, $cast, $regularExpression): void {
                 foreach ($fields as $field) {
-                    $q->orWhere(
-                        DB::raw(sprintf('CAST(piggy_banks.%s AS %s)', $field, $cast)),
-                        $operator,
-                        DB::raw(sprintf($regularExpression, $currency->decimal_places))
-                    );
+                    $q->orWhere(DB::raw(sprintf('CAST(piggy_banks.%s AS %s)', $field, $cast)), $operator, DB::raw(sprintf($regularExpression, $currency->decimal_places)));
                 }
             })
         ;
@@ -384,11 +376,7 @@ final class ForcesDecimalSize extends Command
             ->where('account_meta.data', json_encode((string) $currency->id))
             ->where(static function (Builder $q) use ($fields, $currency, $cast, $operator, $regularExpression): void {
                 foreach ($fields as $field) {
-                    $q->orWhere(
-                        DB::raw(sprintf('CAST(piggy_bank_events.%s AS %s)', $field, $cast)),
-                        $operator,
-                        DB::raw(sprintf($regularExpression, $currency->decimal_places))
-                    );
+                    $q->orWhere(DB::raw(sprintf('CAST(piggy_bank_events.%s AS %s)', $field, $cast)), $operator, DB::raw(sprintf($regularExpression, $currency->decimal_places)));
                 }
             })
         ;
@@ -411,13 +399,7 @@ final class ForcesDecimalSize extends Command
                 // fix $field by rounding it down correctly.
                 $pow     = 10 ** $currency->decimal_places;
                 $correct = bcdiv((string) round($value * $pow), (string) $pow, 12);
-                $this->friendlyWarning(sprintf(
-                    'Piggy bank event #%d has %s with value "%s", this has been corrected to "%s".',
-                    $item->id,
-                    $field,
-                    $value,
-                    $correct
-                ));
+                $this->friendlyWarning(sprintf('Piggy bank event #%d has %s with value "%s", this has been corrected to "%s".', $item->id, $field, $value, $correct));
 
                 /** @var null|PiggyBankEvent $event */
                 $event   = PiggyBankEvent::find($item->id);
@@ -444,11 +426,7 @@ final class ForcesDecimalSize extends Command
             ->where('account_meta.data', json_encode((string) $currency->id))
             ->where(static function (Builder $q) use ($fields, $currency, $operator, $cast, $regularExpression): void {
                 foreach ($fields as $field) {
-                    $q->orWhere(
-                        DB::raw(sprintf('CAST(piggy_bank_repetitions.%s AS %s)', $field, $cast)),
-                        $operator,
-                        DB::raw(sprintf($regularExpression, $currency->decimal_places))
-                    );
+                    $q->orWhere(DB::raw(sprintf('CAST(piggy_bank_repetitions.%s AS %s)', $field, $cast)), $operator, DB::raw(sprintf($regularExpression, $currency->decimal_places)));
                 }
             })
         ;
@@ -471,13 +449,7 @@ final class ForcesDecimalSize extends Command
                 // fix $field by rounding it down correctly.
                 $pow        = 10 ** $currency->decimal_places;
                 $correct    = bcdiv((string) round($value * $pow), (string) $pow, 12);
-                $this->friendlyWarning(sprintf(
-                    'Piggy bank repetition #%d has %s with value "%s", this has been corrected to "%s".',
-                    $item->id,
-                    $field,
-                    $value,
-                    $correct
-                ));
+                $this->friendlyWarning(sprintf('Piggy bank repetition #%d has %s with value "%s", this has been corrected to "%s".', $item->id, $field, $value, $correct));
 
                 /** @var null|PiggyBankRepetition $repetition */
                 $repetition = PiggyBankRepetition::find($item->id);
@@ -495,11 +467,7 @@ final class ForcesDecimalSize extends Command
         /** @var Builder $query */
         $query  = Transaction::query()
             ->where('transaction_currency_id', $currency->id)
-            ->where(
-                DB::raw(sprintf('CAST(amount as %s)', $this->cast)),
-                $this->operator,
-                DB::raw(sprintf($this->regularExpression, $currency->decimal_places))
-            )
+            ->where(DB::raw(sprintf('CAST(amount as %s)', $this->cast)), $this->operator, DB::raw(sprintf($this->regularExpression, $currency->decimal_places)))
         ;
 
         $result = $query->get(['transactions.*']);
@@ -527,11 +495,7 @@ final class ForcesDecimalSize extends Command
         /** @var Builder $query */
         $query  = Transaction::query()
             ->where('foreign_currency_id', $currency->id)
-            ->where(
-                DB::raw(sprintf('CAST(foreign_amount as %s)', $this->cast)),
-                $this->operator,
-                DB::raw(sprintf($this->regularExpression, $currency->decimal_places))
-            )
+            ->where(DB::raw(sprintf('CAST(foreign_amount as %s)', $this->cast)), $this->operator, DB::raw(sprintf($this->regularExpression, $currency->decimal_places)))
         ;
 
         $result = $query->get();
@@ -550,12 +514,7 @@ final class ForcesDecimalSize extends Command
             // fix $field by rounding it down correctly.
             $pow         = 10.0 ** $currency->decimal_places;
             $correct     = bcdiv((string) round((float) $value * $pow), (string) $pow, 12);
-            $this->friendlyWarning(sprintf(
-                'Transaction #%d has foreign amount with value "%s", this has been corrected to "%s".',
-                $item->id,
-                $value,
-                $correct
-            ));
+            $this->friendlyWarning(sprintf('Transaction #%d has foreign amount with value "%s", this has been corrected to "%s".', $item->id, $value, $correct));
 
             /** @var null|Transaction $transaction */
             $transaction = Transaction::find($item->id);

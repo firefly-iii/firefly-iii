@@ -32,19 +32,19 @@ use Illuminate\Database\Seeder;
  */
 final class ConfigSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
-    {
-        $entry = Configuration::query()->where('name', 'db_version')->first();
-        if (null === $entry) {
-            Configuration::create(['name' => 'db_version', 'data' => 1]);
+  /**
+   * Run the database seeds.
+   */
+  public function run(): void
+  {
+    $entry = Configuration::query()->where('name', 'db_version')->first();
+    if (null === $entry) {
+      Configuration::create(['name' => 'db_version', 'data' => 1]);
 
-            return;
-        }
-        $version     = (int) config('firefly.db_version');
-        $entry->data = $version;
-        $entry->save();
+      return;
     }
+    $version     = (int) config('firefly.db_version');
+    $entry->data = $version;
+    $entry->save();
+  }
 }

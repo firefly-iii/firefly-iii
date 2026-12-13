@@ -28,17 +28,19 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
+use Illuminate\Support\Carbon;
 
 use function Safe\json_decode;
 use function Safe\json_encode;
 
 /**
- * @property mixed $data
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property string $name
+ * @property mixed       $data
+ * @property int         $id
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
+ * @property null|Carbon $deleted_at
+ * @property string      $name
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration onlyTrashed()

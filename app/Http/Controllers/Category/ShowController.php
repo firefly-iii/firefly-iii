@@ -98,15 +98,7 @@ final class ShowController extends Controller
 
         /** @var GroupCollectorInterface $collector */
         $collector    = app(GroupCollectorInterface::class);
-        $collector
-            ->setRange($start, $end)
-            ->setLimit($pageSize)
-            ->setPage($page)
-            ->withAccountInformation()
-            ->setCategory($category)
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-        ;
+        $collector->setRange($start, $end)->setLimit($pageSize)->setPage($page)->withAccountInformation()->setCategory($category)->withBudgetInformation()->withCategoryInformation();
 
         $groups       = $collector->getPaginatedGroups();
         $groups->setPath($path);
@@ -153,15 +145,7 @@ final class ShowController extends Controller
 
         /** @var GroupCollectorInterface $collector */
         $collector    = app(GroupCollectorInterface::class);
-        $collector
-            ->setRange($start, $end)
-            ->setLimit($pageSize)
-            ->setPage($page)
-            ->withAccountInformation()
-            ->setCategory($category)
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-        ;
+        $collector->setRange($start, $end)->setLimit($pageSize)->setPage($page)->withAccountInformation()->setCategory($category)->withBudgetInformation()->withCategoryInformation();
 
         $groups       = $collector->getPaginatedGroups();
         $groups->setPath($path);
