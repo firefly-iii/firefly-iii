@@ -77,24 +77,27 @@ function getBaseUrl() {
  *
  * @returns {boolean}
  */
-function goToMassEdit() {
+function goToMassEdit(e) {
     var baseHref = getBaseUrl();
+    var from = $(e.currentTarget).data('from');
     console.log('Mass edit URL is ' + mass_edit_url + '/' + getCheckboxes());
-    window.location.href = mass_edit_url + '/' + getCheckboxes();
+    window.location.href = mass_edit_url + '/' + getCheckboxes() + '?_from=' + from;
     return false;
 }
 
-function goToBulkEdit() {
+function goToBulkEdit(e) {
     var baseHref = getBaseUrl();
+    var from = $(e.currentTarget).data('from');
     console.log('Bulk edit URL is ' + bulk_edit_url + '/' + getCheckboxes());
-    window.location.href = bulk_edit_url + '/' + getCheckboxes();
+    window.location.href = bulk_edit_url + '/' + getCheckboxes() + '?_from=' + from;
     return false;
 }
 
-function goToMassDelete() {
+function goToMassDelete(e) {
     var baseHref = getBaseUrl();
+    var from = $(e.currentTarget).data('from');
     console.log('Mass delete URL is ' + mass_delete_url + '/' + getCheckboxes());
-    window.location.href = mass_delete_url + '/' + getCheckboxes();
+    window.location.href = mass_delete_url + '/' + getCheckboxes() + '?_from=' + from;
     return false;
 }
 

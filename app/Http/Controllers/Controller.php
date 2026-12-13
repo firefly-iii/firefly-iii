@@ -68,7 +68,7 @@ abstract class Controller extends BaseController
     protected string $monthFormat;
     protected string $redirectUrl    = '/';
     protected string $from           = '/';
-    protected string $requestFrom    = '/';
+    protected string $requestFrom    = '/'; // takes whatever is in the query parameter as "from"
 
     /**
      * Controller constructor.

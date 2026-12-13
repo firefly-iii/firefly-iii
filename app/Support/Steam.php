@@ -56,13 +56,7 @@ final class Steam
      * Calls accountsBalancesOptimized for the given accounts and makes sure that inclusive is set to false, so it
      * properly gets the balance of a range.
      */
-    public function accountsBalancesInRange(
-        Collection $accounts,
-        Carbon $start,
-        Carbon $end,
-        ?TransactionCurrency $primary = null,
-        ?bool $convertToPrimary = null
-    ): array {
+    public function accountsBalancesInRange(Collection $accounts, Carbon $start, Carbon $end, ?TransactionCurrency $primary = null, ?bool $convertToPrimary = null): array {
         return [
             $this->accountsBalancesOptimized($accounts, $start, $primary, $convertToPrimary, inclusive: false),
             $this->accountsBalancesOptimized($accounts, $end, $primary, $convertToPrimary),
@@ -124,7 +118,11 @@ final class Steam
             $accountSums          = array_filter($arrayOfSums, static fn (array $entry): bool => $entry['account_id'] === $account->id);
             if (0 === count($accountSums)) {
                 // Log::debug('No sums in transactions, so return whatever we have now.', $return);
+                if (!$convertToPrimary) {
+                    unset($return['pc_balance']);
+                }
                 $result[$account->id] = $return;
+
 
                 continue;
             }

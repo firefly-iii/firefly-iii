@@ -29,9 +29,9 @@
                     {{ __('firefly.actions') }}<span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="top_action_menu">
-                    <li><a href="#" class="dropdown-item mass-edit"><span class="bi bi-pencil"></span> <span class="txt">{{ __('firefly.mass_edit') }}</span></a></li>
-                    <li><a href="#" class="dropdown-item bulk-edit"><span class="bi bi-pencil-square"></span> <span class="txt">{{ __('firefly.bulk_edit') }}</span></a></li>
-                    <li><a href="#" class="dropdown-item mass-delete"><span class="bi bi-trash"></span> <span class="txt">{{ __('firefly.mass_delete') }}</span></a></li>
+                    <li><a data-from="{{ $FF3_FROM }}" href="#" class="dropdown-item mass-edit"><span class="bi bi-pencil"></span> <span class="txt">{{ __('firefly.mass_edit') }}</span></a></li>
+                    <li><a data-from="{{ $FF3_FROM }}" href="#" class="dropdown-item bulk-edit"><span class="bi bi-pencil-square"></span> <span class="txt">{{ __('firefly.bulk_edit') }}</span></a></li>
+                    <li><a data-from="{{ $FF3_FROM }}" href="#" class="dropdown-item mass-delete"><span class="bi bi-trash"></span> <span class="txt">{{ __('firefly.mass_delete') }}</span></a></li>
                 </ul>
             </div>
         </td>
@@ -261,9 +261,9 @@
                     {{ __('firefly.actions') }}<span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="bottom_action_menu">
-                    <li><a href="#" class="dropdown-item mass-edit"><span class="bi bi-pencil"></span> <span class="txt">{{ __('firefly.mass_edit') }}</span></a></li>
-                    <li><a href="#" class="dropdown-item bulk-edit"><span class="bi bi-pencil-square"></span> <span class="txt">{{ __('firefly.bulk_edit') }}</span></a></li>
-                    <li><a href="#" class="dropdown-item mass-delete"><span class="bi bi-trash"></span> <span class="txt">{{ __('firefly.mass_delete') }}</span></a></li>
+                    <li><a data-from="{{ $FF3_FROM }}" href="#" class="dropdown-item mass-edit"><span class="bi bi-pencil"></span> <span class="txt">{{ __('firefly.mass_edit') }}</span></a></li>
+                    <li><a data-from="{{ $FF3_FROM }}" href="#" class="dropdown-item bulk-edit"><span class="bi bi-pencil-square"></span> <span class="txt">{{ __('firefly.bulk_edit') }}</span></a></li>
+                    <li><a data-from="{{ $FF3_FROM }}" href="#" class="dropdown-item mass-delete"><span class="bi bi-trash"></span> <span class="txt">{{ __('firefly.mass_delete') }}</span></a></li>
                 </ul>
             </div>
         </td>
@@ -274,9 +274,13 @@
     </tfoot>
 </table>
 @section('scripts')
-    @parent
-    <script nonce="{{ $JS_NONCE }}">
-        var cloneGroupUrl = '{{ route('transactions.clone') }}';
-        var cloneAndEditUrl = '{{ route('transactions.clone') }}?redirect=edit';
-    </script>
-    @endsection
+@parent
+{{--  required for groups.twig --}}
+
+<script nonce="{{ $JS_NONCE }}">
+    var cloneGroupUrl = '{{ route('transactions.clone') }}';
+    var cloneAndEditUrl = '{{ route('transactions.clone') }}?redirect=edit';
+</script>
+<script src="v1/js/ff/list/groups.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+
+@endsection

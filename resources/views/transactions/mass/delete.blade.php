@@ -2,6 +2,7 @@
 @section('content')
     <form method="POST" action="{{ route('transactions.mass.destroy') }}" accept-charset="UTF-8" class="form-horizontal" id="destroy">
         <input name="_token" type="hidden" value="{{ csrf_token() }}">
+        <input name="_from" type="hidden" value="{{ $from }}">
 
         <div class="row">
             <div class="col-lg-8 offset-lg-2 col-md-8 coll-offset-md-2 col-sm-12">
