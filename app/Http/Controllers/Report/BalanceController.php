@@ -88,13 +88,7 @@ final class BalanceController extends Controller
 
             /** @var GroupCollectorInterface $collector */
             $collector                             = app(GroupCollectorInterface::class);
-            $journals                              = $collector
-                ->setRange($start, $end)
-                ->setSourceAccounts($accounts)
-                ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
-                ->setBudget($budget)
-                ->getExtractedJournals()
-            ;
+            $journals                              = $collector->setRange($start, $end)->setSourceAccounts($accounts)->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->setBudget($budget)->getExtractedJournals();
 
             /** @var array $journal */
             foreach ($journals as $journal) {

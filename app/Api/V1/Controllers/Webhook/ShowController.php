@@ -147,11 +147,7 @@ final class ShowController extends Controller
     public function triggerTransaction(Webhook $webhook, TransactionGroup $group): JsonResponse
     {
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {
-            Log::channel('audit')->info(sprintf(
-                'User tries to trigger webhook #%d on transaction group #%d, but webhooks are DISABLED.',
-                $webhook->id,
-                $group->id
-            ));
+            Log::channel('audit')->info(sprintf('User tries to trigger webhook #%d on transaction group #%d, but webhooks are DISABLED.', $webhook->id, $group->id));
 
             throw new NotFoundHttpException('Webhooks are not enabled.');
         }

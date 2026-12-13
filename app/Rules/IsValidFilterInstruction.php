@@ -51,7 +51,7 @@ use Override;
 final class IsValidFilterInstruction implements ValidationRule
 {
     public function __construct(
-        private readonly string $class
+        private readonly string $class,
     ) {}
 
     #[Override]

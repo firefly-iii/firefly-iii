@@ -64,11 +64,7 @@ final class AcceptHeaders
 
             throw $error;
         }
-        if (
-            ('POST' === $method || 'PUT' === $method)
-            && !$this->acceptsHeader($submitted, $contentTypes)
-            && !in_array($request->route()->getName(), $exempt, true)
-        ) {
+        if (('POST' === $method || 'PUT' === $method) && !$this->acceptsHeader($submitted, $contentTypes) && !in_array($request->route()->getName(), $exempt, true)) {
             $error             = new BadHttpHeaderException(sprintf('Content-Type cannot be "%s"', $submitted));
             $error->statusCode = 415;
 

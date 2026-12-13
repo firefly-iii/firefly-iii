@@ -29,20 +29,22 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
+use Illuminate\Support\Carbon;
 
 use function Safe\json_decode;
 use function Safe\json_encode;
 
 /**
  * @property TransactionJournal $transactionJournal
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int $transaction_journal_id
- * @property string $name
- * @property mixed|null $data
- * @property string $hash
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int                $id
+ * @property null|Carbon        $created_at
+ * @property null|Carbon        $updated_at
+ * @property int                $transaction_journal_id
+ * @property string             $name
+ * @property null|mixed         $data
+ * @property string             $hash
+ * @property null|Carbon        $deleted_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta onlyTrashed()

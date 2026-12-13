@@ -204,9 +204,7 @@ final class BudgetLimitController extends Controller
             $array['amount_formatted']       = Amount::formatAnything($limit->transactionCurrency, $limit['amount']);
             $array['days_left']              = (string) $this->activeDaysLeft($start, $end);
             // left per day:
-            $array['left_per_day']           = 0 === bccomp('0', $array['days_left'])
-                ? bcadd((string) $array['spent'], (string) $array['amount'])
-                : bcdiv(bcadd((string) $array['spent'], (string) $array['amount']), $array['days_left']);
+            $array['left_per_day']           = 0 === bccomp('0', $array['days_left']) ? bcadd((string) $array['spent'], (string) $array['amount']) : bcdiv(bcadd((string) $array['spent'], (string) $array['amount']), $array['days_left']);
 
             // left per day formatted.
             $array['left_per_day_formatted'] = Amount::formatAnything($limit->transactionCurrency, $array['left_per_day']);
@@ -259,13 +257,7 @@ final class BudgetLimitController extends Controller
         Preferences::mark();
         $array                           = $limit->toArray();
 
-        $spentArr                        = $this->opsRepository->sumExpenses(
-            $limit->start_date,
-            $limit->end_date,
-            null,
-            new Collection()->push($budgetLimit->budget),
-            $budgetLimit->transactionCurrency
-        );
+        $spentArr                        = $this->opsRepository->sumExpenses($limit->start_date, $limit->end_date, null, new Collection()->push($budgetLimit->budget), $budgetLimit->transactionCurrency);
         $daysLeft                        = $this->activeDaysLeft($limit->start_date, $limit->end_date);
 
         $limitPeriod                     = Period::make($limit->start_date, $limit->end_date, precision: Precision::DAY(), boundaries: Boundaries::EXCLUDE_NONE());
@@ -277,9 +269,7 @@ final class BudgetLimitController extends Controller
         $array['amount_formatted']       = Amount::formatAnything($limit->transactionCurrency, $limit['amount']);
         $array['days_left']              = (string) $daysLeft;
         $array['in_past']                = $inPast;
-        $array['left_per_day']           = 0 === $daysLeft
-            ? bcadd((string) $array['spent'], (string) $array['amount'])
-            : bcdiv(bcadd((string) $array['spent'], (string) $array['amount']), $array['days_left']);
+        $array['left_per_day']           = 0 === $daysLeft ? bcadd((string) $array['spent'], (string) $array['amount']) : bcdiv(bcadd((string) $array['spent'], (string) $array['amount']), $array['days_left']);
 
         // left per day formatted.
         $array['amount']                 = Steam::bcround($limit['amount'], $limit->transactionCurrency->decimal_places);

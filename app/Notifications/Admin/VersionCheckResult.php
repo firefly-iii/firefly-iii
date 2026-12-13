@@ -41,7 +41,7 @@ final class VersionCheckResult extends Notification
     use Queueable;
 
     public function __construct(
-        private string $message
+        private string $message,
     ) {}
 
     /**

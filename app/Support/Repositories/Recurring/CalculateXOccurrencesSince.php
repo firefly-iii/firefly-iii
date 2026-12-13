@@ -183,12 +183,7 @@ trait CalculateXOccurrencesSince
         $date       = new Carbon($moment);
         $date->year = $mutator->year;
         if ($mutator > $date) {
-            Log::debug(sprintf(
-                'mutator (%s) > date (%s), so add a year to date (%s)',
-                $mutator->format('Y-m-d'),
-                $date->format('Y-m-d'),
-                $date->format('Y-m-d')
-            ));
+            Log::debug(sprintf('mutator (%s) > date (%s), so add a year to date (%s)', $mutator->format('Y-m-d'), $date->format('Y-m-d'), $date->format('Y-m-d')));
             $date->addYear();
             Log::debug(sprintf('Date is now %s', $date->format('Y-m-d')));
         }

@@ -40,7 +40,7 @@ final class IsAllowedGroupAction implements ValidationRule
 
     public function __construct(
         private readonly string $className,
-        private readonly string $methodName
+        private readonly string $methodName,
     ) {}
 
     /**

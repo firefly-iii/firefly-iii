@@ -44,11 +44,8 @@ final class NavigationPreferredRangeFormatTest extends TestCase
     private Navigation $navigation;
 
     #[DataProvider('providePeriods')]
-    public function testGivenStartAndEndDatesWhenCallPreferredRangeFormatThenReturnsTheExpectedFormatSuccessful(
-        Carbon $start,
-        Carbon $end,
-        string $expected
-    ): void {
+    public function testGivenStartAndEndDatesWhenCallPreferredRangeFormatThenReturnsTheExpectedFormatSuccessful(Carbon $start, Carbon $end, string $expected): void
+    {
         $formatPeriod = $this->navigation->preferredRangeFormat($start, $end);
         $this->assertSame($expected, $formatPeriod);
     }

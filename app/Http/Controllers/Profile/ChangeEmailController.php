@@ -57,7 +57,7 @@ final class ChangeEmailController extends Controller
      * ProfileController constructor.
      */
     public function __construct(
-        protected ValidationFactory $validation
+        protected ValidationFactory $validation,
     ) {
         parent::__construct();
 

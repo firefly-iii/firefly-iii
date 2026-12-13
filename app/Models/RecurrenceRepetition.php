@@ -30,18 +30,20 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $recurrence_id
- * @property string $repetition_type
- * @property string $repetition_moment
- * @property int $repetition_skip
- * @property int $weekend
- * @property-read \FireflyIII\Models\Recurrence|null $recurrence
+ * @property int             $id
+ * @property null|Carbon     $created_at
+ * @property null|Carbon     $updated_at
+ * @property null|Carbon     $deleted_at
+ * @property int             $recurrence_id
+ * @property string          $repetition_type
+ * @property string          $repetition_moment
+ * @property int             $repetition_skip
+ * @property int             $weekend
+ * @property null|Recurrence $recurrence
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition onlyTrashed()

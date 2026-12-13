@@ -218,14 +218,7 @@ final class OperatorQuerySearch implements SearchInterface
     public function searchTransactions(): LengthAwarePaginator
     {
         $this->parseTagInstructions();
-        if (
-            0 === count($this->excludeTags)
-            && 0 === count($this->includeAnyTags)
-            && 0 === count($this->includeAllTags)
-            && 0 === count($this->getWords())
-            && 0 === count($this->getExcludedWords())
-            && 0 === count($this->getOperators())
-        ) {
+        if (0 === count($this->excludeTags) && 0 === count($this->includeAnyTags) && 0 === count($this->includeAllTags) && 0 === count($this->getWords()) && 0 === count($this->getExcludedWords()) && 0 === count($this->getOperators())) {
             Log::warning('No need to search for anything');
 
             return new LengthAwarePaginator([], 0, 5, 1);

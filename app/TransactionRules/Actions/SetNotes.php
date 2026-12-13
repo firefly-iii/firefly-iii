@@ -39,7 +39,7 @@ final class SetNotes implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -57,12 +57,7 @@ final class SetNotes implements ActionInterface
         $dbNote->text = $newNotes;
         $dbNote->save();
 
-        Log::debug(sprintf(
-            'RuleAction SetNotes changed the notes of journal #%d from "%s" to "%s".',
-            $journal['transaction_journal_id'],
-            $oldNotes,
-            $newNotes
-        ));
+        Log::debug(sprintf('RuleAction SetNotes changed the notes of journal #%d from "%s" to "%s".', $journal['transaction_journal_id'], $oldNotes, $newNotes));
 
         /** @var TransactionJournal $object */
         $object       = TransactionJournal::query()->where('user_id', $journal['user_id'])->find($journal['transaction_journal_id']);

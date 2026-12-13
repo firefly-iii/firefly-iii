@@ -42,7 +42,7 @@ final class AppendDescription implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private RuleAction $action
+        private RuleAction $action,
     ) {}
 
     #[Override]

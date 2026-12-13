@@ -102,15 +102,11 @@ final class AppServiceProvider extends ServiceProvider
             try {
                 $key = (string) base64_decode(substr($key, 7), true);
             } catch (UrlException $e) {
-                throw new RuntimeException(
-                    'APP_KEY is not a valid base64 string. Set APP_KEY to a random string of exactly 32 characters, for example the output of: head /dev/urandom | LC_ALL=C tr -dc \'A-Za-z0-9\' | head -c 32'
-                );
+                throw new RuntimeException('APP_KEY is not a valid base64 string. Set APP_KEY to a random string of exactly 32 characters, for example the output of: head /dev/urandom | LC_ALL=C tr -dc \'A-Za-z0-9\' | head -c 32');
             }
         }
         if (in_array($key, self::PUBLIC_APP_KEYS, true)) {
-            throw new RuntimeException(
-                'APP_KEY is the example value from .env.example. Set APP_KEY to a random string of exactly 32 characters, for example the output of: head /dev/urandom | LC_ALL=C tr -dc \'A-Za-z0-9\' | head -c 32'
-            );
+            throw new RuntimeException('APP_KEY is the example value from .env.example. Set APP_KEY to a random string of exactly 32 characters, for example the output of: head /dev/urandom | LC_ALL=C tr -dc \'A-Za-z0-9\' | head -c 32');
         }
     }
 }

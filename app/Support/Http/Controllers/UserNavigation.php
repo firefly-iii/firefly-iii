@@ -96,11 +96,7 @@ trait UserNavigation
     final protected function redirectAccountToAccount(Account $account): Redirector|RedirectResponse
     {
         $type = $account->accountType->type;
-        if (
-            AccountTypeEnum::RECONCILIATION->value === $type
-            || AccountTypeEnum::INITIAL_BALANCE->value === $type
-            || AccountTypeEnum::LIABILITY_CREDIT->value === $type
-        ) {
+        if (AccountTypeEnum::RECONCILIATION->value === $type || AccountTypeEnum::INITIAL_BALANCE->value === $type || AccountTypeEnum::LIABILITY_CREDIT->value === $type) {
             // reconciliation must be stored somewhere in this account's transactions.
 
             /** @var null|Transaction $transaction */

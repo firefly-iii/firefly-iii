@@ -39,7 +39,7 @@ final class OwnerTestsNotificationChannel
      */
     public function __construct(
         string $channel,
-        public OwnerNotifiable $owner
+        public OwnerNotifiable $owner,
     ) {
         Log::debug(sprintf('Triggered OwnerTestsNotificationChannels("%s")', $channel));
         $this->channel = $channel;

@@ -120,9 +120,9 @@ final class StoreController extends Controller
         $collector
             ->setUser($admin)
             ->setUserGroup($this->userGroup)
-            // filter on transaction group.
+          // filter on transaction group.
             ->setTransactionGroup($transactionGroup)
-            // all info needed for the API:
+          // all info needed for the API:
             ->withAPIInformation()
         ;
 

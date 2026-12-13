@@ -93,10 +93,7 @@ final class PreferencesController extends Controller
         }
 
         $hiddenPreferences = config('firefly.api_hidden_preference_keys');
-        if (
-            in_array($preference->name, $hiddenPreferences, true)
-            || array_any($hiddenPreferences, fn (string $arrayValue) => str_starts_with($preference->name, $arrayValue))
-        ) {
+        if (in_array($preference->name, $hiddenPreferences, true) || array_any($hiddenPreferences, fn (string $arrayValue) => str_starts_with($preference->name, $arrayValue))) {
             throw new NotFoundHttpException();
         }
 

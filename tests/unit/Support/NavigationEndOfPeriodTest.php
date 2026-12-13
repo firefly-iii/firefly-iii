@@ -150,11 +150,8 @@ final class NavigationEndOfPeriodTest extends TestCase
     }
 
     #[DataProvider('provideUnknownFrequencies')]
-    public function testGivenADateAndUnknownFrequencyWhenCalculateTheDateThenReturnsTheSameDateSuccessful(
-        string $frequency,
-        Carbon $from,
-        Carbon $expected
-    ): void {
+    public function testGivenADateAndUnknownFrequencyWhenCalculateTheDateThenReturnsTheSameDateSuccessful(string $frequency, Carbon $from, Carbon $expected): void
+    {
         Log::spy();
 
         $period          = $this->navigation->endOfPeriod($from, $frequency);

@@ -72,11 +72,7 @@ final class AttemptController extends Controller
             throw new FireflyException('200040: Webhook and webhook message are no match');
         }
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {
-            Log::channel('audit')->warning(sprintf(
-                'User lists webhook attempts of webhook #%d and message #%d, but webhooks are DISABLED.',
-                $webhook->id,
-                $message->id
-            ));
+            Log::channel('audit')->warning(sprintf('User lists webhook attempts of webhook #%d and message #%d, but webhooks are DISABLED.', $webhook->id, $message->id));
 
             throw new NotFoundHttpException('Webhooks are not enabled.');
         }
@@ -120,12 +116,7 @@ final class AttemptController extends Controller
         }
 
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {
-            Log::channel('audit')->warning(sprintf(
-                'User views single webhook attempt #%d of webhook #%d and message #%d, but webhooks are DISABLED',
-                $attempt->id,
-                $webhook->id,
-                $message->id
-            ));
+            Log::channel('audit')->warning(sprintf('User views single webhook attempt #%d of webhook #%d and message #%d, but webhooks are DISABLED', $attempt->id, $webhook->id, $message->id));
 
             throw new NotFoundHttpException('Webhooks are not enabled.');
         }

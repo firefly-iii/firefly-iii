@@ -36,6 +36,6 @@ final class UserLoggedInFromNewIpAddress extends Event
      * Create a new event instance. This event is triggered when a new user registers.
      */
     public function __construct(
-        public User $user
+        public User $user,
     ) {}
 }

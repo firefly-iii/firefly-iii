@@ -35,6 +35,6 @@ final class NewUserRegistered extends Event
 
     public function __construct(
         public OwnerNotifiable $owner,
-        public User $user
+        public User $user,
     ) {}
 }

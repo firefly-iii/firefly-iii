@@ -31,7 +31,7 @@ final class StringNode extends Node
 {
     public function __construct(
         private readonly string $value,
-        bool $prohibited = false
+        bool $prohibited = false,
     ) {
         $this->prohibited = $prohibited;
     }

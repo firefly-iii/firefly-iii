@@ -38,31 +38,33 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
- * @property null|Carbon $date
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $user_id
- * @property int $user_group_id
- * @property string $tag
- * @property string $tag_mode
- * @property string|null $date_tz
- * @property string|null $description
- * @property float|null $latitude
- * @property float|null $longitude
- * @property int|null $zoomLevel
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
- * @property-read int|null $attachments_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Location> $locations
- * @property-read int|null $locations_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PeriodStatistic> $primaryPeriodStatistics
- * @property-read int|null $primary_period_statistics_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournal> $transactionJournals
- * @property-read int|null $transaction_journals_count
- * @property-read User $user
+ * @property null|Carbon                         $date
+ * @property int                                 $id
+ * @property null|\Illuminate\Support\Carbon     $created_at
+ * @property null|\Illuminate\Support\Carbon     $updated_at
+ * @property null|\Illuminate\Support\Carbon     $deleted_at
+ * @property int                                 $user_id
+ * @property int                                 $user_group_id
+ * @property string                              $tag
+ * @property string                              $tag_mode
+ * @property null|string                         $date_tz
+ * @property null|string                         $description
+ * @property null|float                          $latitude
+ * @property null|float                          $longitude
+ * @property null|int                            $zoomLevel
+ * @property Collection<int, Attachment>         $attachments
+ * @property null|int                            $attachments_count
+ * @property Collection<int, Location>           $locations
+ * @property null|int                            $locations_count
+ * @property Collection<int, PeriodStatistic>    $primaryPeriodStatistics
+ * @property null|int                            $primary_period_statistics_count
+ * @property Collection<int, TransactionJournal> $transactionJournals
+ * @property null|int                            $transaction_journals_count
+ * @property User                                $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag onlyTrashed()

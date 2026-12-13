@@ -35,20 +35,20 @@ use PDOException;
  */
 final class UserRoleSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
-    {
-        /** @var UserRoleEnum $role */
-        foreach (UserRoleEnum::cases() as $role) {
-            if (null === UserRole::query()->where('title', $role->value)->first()) {
-                try {
-                    UserRole::create(['title' => $role->value]);
-                } catch (PDOException) {
-                    Log::debug(sprintf('User role with title "%s" already exists and that is OK', $role->value));
-                }
-            }
+  /**
+   * Run the database seeds.
+   */
+  public function run(): void
+  {
+    /** @var UserRoleEnum $role */
+    foreach (UserRoleEnum::cases() as $role) {
+      if (null === UserRole::query()->where('title', $role->value)->first()) {
+        try {
+          UserRole::create(['title' => $role->value]);
+        } catch (PDOException) {
+          Log::debug(sprintf('User role with title "%s" already exists and that is OK', $role->value));
         }
+      }
     }
+  }
 }

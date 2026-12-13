@@ -38,21 +38,22 @@ use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * @property User                $user
- * @property TransactionCurrency $transactionCurrency
- * @property Carbon              $start_date
- * @property Carbon              $end_date
- * @property string              $amount
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $user_id
- * @property int $user_group_id
- * @property int $transaction_currency_id
- * @property string|null $start_date_tz
- * @property string|null $end_date_tz
- * @property string|null $native_amount
+ * @property User                            $user
+ * @property TransactionCurrency             $transactionCurrency
+ * @property Carbon                          $start_date
+ * @property Carbon                          $end_date
+ * @property string                          $amount
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property null|\Illuminate\Support\Carbon $deleted_at
+ * @property int                             $user_id
+ * @property int                             $user_group_id
+ * @property int                             $transaction_currency_id
+ * @property null|string                     $start_date_tz
+ * @property null|string                     $end_date_tz
+ * @property null|string                     $native_amount
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget onlyTrashed()
@@ -128,18 +129,12 @@ final class AvailableBudget extends Model
 
     public function endDate(): Attribute
     {
-        return Attribute::make(
-            get: static fn (string $value): Carbon => Carbon::parse($value),
-            set: static fn (Carbon $value): string => $value->format('Y-m-d')
-        );
+        return Attribute::make(get: static fn (string $value): Carbon => Carbon::parse($value), set: static fn (Carbon $value): string => $value->format('Y-m-d'));
     }
 
     public function startDate(): Attribute
     {
-        return Attribute::make(
-            get: static fn (string $value): Carbon => Carbon::parse($value),
-            set: static fn (Carbon $value): string => $value->format('Y-m-d')
-        );
+        return Attribute::make(get: static fn (string $value): Carbon => Carbon::parse($value), set: static fn (Carbon $value): string => $value->format('Y-m-d'));
     }
 
     public function transactionCurrency(): BelongsTo

@@ -31,16 +31,18 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Support\Carbon;
 
 /**
- * @property mixed $data
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int $user_id
- * @property int|null $user_group_id
- * @property string $name
- * @property-read User $user
+ * @property mixed       $data
+ * @property int         $id
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
+ * @property int         $user_id
+ * @property null|int    $user_group_id
+ * @property string      $name
+ * @property User        $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference query()

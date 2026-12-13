@@ -37,6 +37,6 @@ final class UserRequestedNewPassword extends Event
         public User $user,
         #[SensitiveParameter]
         public string $token,
-        public string $ipAddress
+        public string $ipAddress,
     ) {}
 }

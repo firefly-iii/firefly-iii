@@ -101,12 +101,7 @@ final class BillWarningCronjob extends AbstractCronjob
         $this->message      = 'Bill notification cron job fired successfully.';
 
         AppConfiguration::set(sprintf('last_bw_job_%d', $user->id), (int) $this->date->format('U'));
-        Log::info(sprintf(
-            'Marked the last time this job has run as "%s" (%d) for user #%d',
-            $this->date->format('Y-m-d H:i:s'),
-            (int) $this->date->format('U'),
-            $user->id
-        ));
+        Log::info(sprintf('Marked the last time this job has run as "%s" (%d) for user #%d', $this->date->format('Y-m-d H:i:s'), (int) $this->date->format('U'), $user->id));
         Log::info('Done with bill notification cron job task.');
     }
 }

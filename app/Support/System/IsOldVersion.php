@@ -76,11 +76,7 @@ trait IsOldVersion
         $configTime      = Carbon::createFromTimestamp($configBuildTime, config('app.timezone'));
         $dbTime          = Carbon::createFromTimestamp($dbBuildTime, config('app.timezone'));
         if ($dbBuildTime < $configBuildTime) {
-            Log::warning(sprintf(
-                'Your database was last managed by an older version of Firefly III (I see %s, I expect %s).',
-                $dbTime->format('Y-m-d H:i:s'),
-                $configTime->format('Y-m-d H:i:s')
-            ));
+            Log::warning(sprintf('Your database was last managed by an older version of Firefly III (I see %s, I expect %s).', $dbTime->format('Y-m-d H:i:s'), $configTime->format('Y-m-d H:i:s')));
 
             return true;
         }
@@ -112,11 +108,7 @@ trait IsOldVersion
             $message = $e->getMessage();
             Log::error(sprintf('Error message trying to access users-table: %s', $message));
             if ($this->isAccessDenied($message)) {
-                throw new FireflyException(
-                    'It seems your database configuration is not correct. Please verify the username and password in your .env file.',
-                    0,
-                    $e
-                );
+                throw new FireflyException('It seems your database configuration is not correct. Please verify the username and password in your .env file.', 0, $e);
             }
             if ($this->noTablesExist($message)) {
                 // redirect to UpdateController

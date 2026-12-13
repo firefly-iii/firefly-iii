@@ -32,20 +32,22 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
+use Illuminate\Support\Carbon;
 
 /**
  * @property TransactionCurrency $transactionCurrency
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $budget_id
- * @property int $transaction_currency_id
- * @property int $auto_budget_type
- * @property string $amount
- * @property string $period
- * @property string|null $native_amount
- * @property-read \FireflyIII\Models\Budget|null $budget
+ * @property int                 $id
+ * @property null|Carbon         $created_at
+ * @property null|Carbon         $updated_at
+ * @property null|Carbon         $deleted_at
+ * @property int                 $budget_id
+ * @property int                 $transaction_currency_id
+ * @property int                 $auto_budget_type
+ * @property string              $amount
+ * @property string              $period
+ * @property null|string         $native_amount
+ * @property null|Budget         $budget
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget onlyTrashed()

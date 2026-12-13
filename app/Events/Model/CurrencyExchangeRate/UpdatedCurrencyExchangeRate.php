@@ -34,7 +34,7 @@ final class UpdatedCurrencyExchangeRate extends Event
     use SerializesModels;
 
     public function __construct(
-        public CurrencyExchangeRate $rate
+        public CurrencyExchangeRate $rate,
     ) {
         Log::debug(sprintf('UpdatedCurrencyExchangeRate(#%d) Event', $rate->id));
     }

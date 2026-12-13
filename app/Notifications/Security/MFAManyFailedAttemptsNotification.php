@@ -40,7 +40,7 @@ final class MFAManyFailedAttemptsNotification extends Notification
 
     public function __construct(
         private User $user,
-        private int $count
+        private int $count,
     ) {}
 
     public function toArray(User $notifiable): array

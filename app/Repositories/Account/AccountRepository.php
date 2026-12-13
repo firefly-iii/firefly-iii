@@ -433,11 +433,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     #[Override]
     public function getCreditTransactionGroup(Account $account): ?TransactionGroup
     {
-        $journal = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->where('transactions.account_id', $account->id)
-            ->transactionTypes([TransactionTypeEnum::LIABILITY_CREDIT->value])
-            ->first(['transaction_journals.*'])
-        ;
+        $journal = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->where('transactions.account_id', $account->id)->transactionTypes([TransactionTypeEnum::LIABILITY_CREDIT->value])->first(['transaction_journals.*']);
 
         return $journal?->transactionGroup;
     }
@@ -497,11 +493,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     #[Override]
     public function getOpeningBalance(Account $account): ?TransactionJournal
     {
-        return TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->where('transactions.account_id', $account->id)
-            ->transactionTypes([TransactionTypeEnum::OPENING_BALANCE->value])
-            ->first(['transaction_journals.*'])
-        ;
+        return TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->where('transactions.account_id', $account->id)->transactionTypes([TransactionTypeEnum::OPENING_BALANCE->value])->first(['transaction_journals.*']);
     }
 
     /**
@@ -510,11 +502,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     #[Override]
     public function getOpeningBalanceAmount(Account $account, bool $convertToPrimary): ?string
     {
-        $journal     = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->where('transactions.account_id', $account->id)
-            ->transactionTypes([TransactionTypeEnum::OPENING_BALANCE->value, TransactionTypeEnum::LIABILITY_CREDIT->value])
-            ->first(['transaction_journals.*'])
-        ;
+        $journal     = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->where('transactions.account_id', $account->id)->transactionTypes([TransactionTypeEnum::OPENING_BALANCE->value, TransactionTypeEnum::LIABILITY_CREDIT->value])->first(['transaction_journals.*']);
         if (null === $journal) {
             return null;
         }
@@ -611,11 +599,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     #[Override]
     public function isLiability(Account $account): bool
     {
-        return in_array(
-            $account->accountType->type,
-            [AccountTypeEnum::CREDITCARD->value, AccountTypeEnum::LOAN->value, AccountTypeEnum::DEBT->value, AccountTypeEnum::MORTGAGE->value],
-            true
-        );
+        return in_array($account->accountType->type, [AccountTypeEnum::CREDITCARD->value, AccountTypeEnum::LOAN->value, AccountTypeEnum::DEBT->value, AccountTypeEnum::MORTGAGE->value], true);
     }
 
     #[Override]

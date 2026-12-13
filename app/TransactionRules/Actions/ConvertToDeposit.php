@@ -49,7 +49,7 @@ final class ConvertToDeposit implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -96,15 +96,7 @@ final class ConvertToDeposit implements ActionInterface
                 return false;
             }
 
-            event(
-                new TransactionGroupRequestsAuditLogEntry(
-                    $this->action->rule,
-                    $object,
-                    'update_transaction_type',
-                    TransactionTypeEnum::WITHDRAWAL->value,
-                    TransactionTypeEnum::DEPOSIT->value
-                )
-            );
+            event(new TransactionGroupRequestsAuditLogEntry($this->action->rule, $object, 'update_transaction_type', TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::DEPOSIT->value));
 
             return $res;
         }
@@ -120,15 +112,7 @@ final class ConvertToDeposit implements ActionInterface
 
                 return false;
             }
-            event(
-                new TransactionGroupRequestsAuditLogEntry(
-                    $this->action->rule,
-                    $object,
-                    'update_transaction_type',
-                    TransactionTypeEnum::TRANSFER->value,
-                    TransactionTypeEnum::DEPOSIT->value
-                )
-            );
+            event(new TransactionGroupRequestsAuditLogEntry($this->action->rule, $object, 'update_transaction_type', TransactionTypeEnum::TRANSFER->value, TransactionTypeEnum::DEPOSIT->value));
 
             return $res;
         }

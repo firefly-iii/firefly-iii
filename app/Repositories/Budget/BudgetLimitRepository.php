@@ -65,7 +65,7 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         $query  = BudgetLimit::query()
             ->with(['budget'])
             ->leftJoin('budgets', 'budgets.id', '=', 'budget_limits.budget_id')
-            // same complex where query as below.
+          // same complex where query as below.
             ->where(static function (Builder $q5) use ($start, $end): void {
                 $q5->where(static function (Builder $q1) use ($start, $end): void {
                     $q1->where(static function (Builder $q2) use ($start, $end): void {
@@ -107,13 +107,7 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
                 $opsRepository->setUser($this->user);
                 $spentEnd      = $start->clone();
                 $spentEnd->subDay()->endOfDay();
-                $sum           = $opsRepository->sumExpenses(
-                    $budgetLimit->start_date,
-                    $spentEnd,
-                    null,
-                    collect([$budgetLimit->budget]),
-                    $budgetLimit->transactionCurrency
-                );
+                $sum           = $opsRepository->sumExpenses($budgetLimit->start_date, $spentEnd, null, collect([$budgetLimit->budget]), $budgetLimit->transactionCurrency);
                 if (count($sum) > 0) {
                     $spentAmount         = $sum[(int) $budgetLimit->transactionCurrency->id]['sum'] ?? '0';
                     Log::debug(sprintf('Expenses between %s and %s', $budgetLimit->start_date->format('Y-m-d'), $spentEnd->format('Y-m-d')), $sum);
@@ -167,13 +161,7 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
     public function find(Budget $budget, TransactionCurrency $currency, Carbon $start, Carbon $end): ?BudgetLimit
     {
         /** @var null|BudgetLimit */
-        return $budget
-            ->budgetlimits()
-            ->where('transaction_currency_id', $currency->id)
-            ->where('start_date', $start->format('Y-m-d'))
-            ->where('end_date', $end->format('Y-m-d'))
-            ->first()
-        ;
+        return $budget->budgetlimits()->where('transaction_currency_id', $currency->id)->where('start_date', $start->format('Y-m-d'))->where('end_date', $end->format('Y-m-d'))->first();
     }
 
     #[Override]
@@ -191,12 +179,7 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         }
         // one of the two is NULL.
         if (!$start instanceof Carbon xor !$end instanceof Carbon) {
-            $query = BudgetLimit::leftJoin('budgets', 'budgets.id', '=', 'budget_limits.budget_id')
-                ->with(['budget'])
-                ->where('budgets.active', true)
-                ->whereNull('budgets.deleted_at')
-                ->where('budgets.user_id', $this->user->id)
-            ;
+            $query = BudgetLimit::leftJoin('budgets', 'budgets.id', '=', 'budget_limits.budget_id')->with(['budget'])->where('budgets.active', true)->whereNull('budgets.deleted_at')->where('budgets.user_id', $this->user->id);
             if ($end instanceof Carbon) {
                 // end date must be before $end.
                 $query->where('end_date', '<=', $end->format('Y-m-d 00:00:00'));
@@ -237,9 +220,7 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
     #[Override]
     public function getAllBudgetLimitsByCurrency(TransactionCurrency $currency, ?Carbon $start = null, ?Carbon $end = null): Collection
     {
-        return $this->getAllBudgetLimits($start, $end)->filter(
-            static fn (BudgetLimit $budgetLimit): bool => $budgetLimit->transaction_currency_id === $currency->id
-        );
+        return $this->getAllBudgetLimits($start, $end)->filter(static fn (BudgetLimit $budgetLimit): bool => $budgetLimit->transaction_currency_id === $currency->id);
     }
 
     #[Override]
@@ -274,7 +255,7 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
                             $q2->where('budget_limits.end_date', '>=', $start->format('Y-m-d 00:00:00'));
                             $q2->where('budget_limits.end_date', '<=', $end->format('Y-m-d 23:59:59'));
                         })
-                        // budget limit start within period
+                      // budget limit start within period
                         ->orWhere(static function (Builder $q3) use ($start, $end): void {
                             $q3->where('budget_limits.start_date', '>=', $start->format('Y-m-d 00:00:00'));
                             $q3->where('budget_limits.start_date', '<=', $end->format('Y-m-d 23:59:59'));
@@ -297,13 +278,7 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         $limitPeriod = Period::make($budgetLimit->start_date, $budgetLimit->end_date, precision: Precision::DAY(), boundaries: Boundaries::EXCLUDE_NONE());
         $days        = $limitPeriod->length();
         $amount      = bcdiv($budgetLimit->amount, (string) $days, 12);
-        Log::debug(sprintf(
-            'Total amount for budget limit #%d is %s. Nr. of days is %d. Amount per day is %s',
-            $budgetLimit->id,
-            $budgetLimit->amount,
-            $days,
-            $amount
-        ));
+        Log::debug(sprintf('Total amount for budget limit #%d is %s. Nr. of days is %d. Amount per day is %s', $budgetLimit->id, $budgetLimit->amount, $days, $amount));
 
         return $amount;
     }
@@ -355,13 +330,7 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         }
 
         // find limit with same date range and currency.
-        $limit                          = $budget
-            ->budgetlimits()
-            ->where('budget_limits.start_date', $data['start_date']->format('Y-m-d'))
-            ->where('budget_limits.end_date', $data['end_date']->format('Y-m-d'))
-            ->where('budget_limits.transaction_currency_id', $currency->id)
-            ->first(['budget_limits.*'])
-        ;
+        $limit                          = $budget->budgetlimits()->where('budget_limits.start_date', $data['start_date']->format('Y-m-d'))->where('budget_limits.end_date', $data['end_date']->format('Y-m-d'))->where('budget_limits.transaction_currency_id', $currency->id)->first(['budget_limits.*']);
         if (null !== $limit) {
             throw new FireflyException('200027: Budget limit already exists.');
         }

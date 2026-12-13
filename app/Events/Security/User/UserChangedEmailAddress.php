@@ -38,6 +38,6 @@ final class UserChangedEmailAddress extends Event
     public function __construct(
         public User $user,
         public string $newEmail,
-        public string $oldEmail
+        public string $oldEmail,
     ) {}
 }

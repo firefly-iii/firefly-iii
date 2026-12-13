@@ -183,12 +183,7 @@ final class CorrectsAccountTypes extends Command
         }
         if (!$canCreateSource && !$hasValidSource) {
             Log::debug('This transaction type has no source we can create. Just give error.');
-            $message = sprintf(
-                'The source account of %s #%d cannot be of type "%s". Firefly III cannot fix this. You may have to remove the transaction yourself.',
-                $transactionType,
-                $journal->id,
-                $source->account->accountType->type
-            );
+            $message = sprintf('The source account of %s #%d cannot be of type "%s". Firefly III cannot fix this. You may have to remove the transaction yourself.', $transactionType, $journal->id, $source->account->accountType->type);
             $this->friendlyError($message);
             Log::debug($message);
 
@@ -207,23 +202,13 @@ final class CorrectsAccountTypes extends Command
         }
         if (!$canCreateDestination && !$hasValidDestination && null === $alternativeDestination) {
             Log::debug('This transaction type has no destination we can create. Just give error.');
-            $message = sprintf(
-                'The destination account of %s #%d cannot be of type "%s". Firefly III cannot fix this. You may have to remove the transaction yourself.',
-                $transactionType,
-                $journal->id,
-                $dest->account->accountType->type
-            );
+            $message = sprintf('The destination account of %s #%d cannot be of type "%s". Firefly III cannot fix this. You may have to remove the transaction yourself.', $transactionType, $journal->id, $dest->account->accountType->type);
             $this->friendlyError($message);
             Log::debug($message);
         }
         if (!$canCreateDestination && !$hasValidDestination && null !== $alternativeDestination) {
             Log::debug('This transaction type has no destination we can create, but found alternative with the same name.');
-            $message = sprintf(
-                'The destination account of %s #%d cannot be of type "%s". Firefly III found an alternative account. Please make sure this transaction is correct.',
-                $transactionType,
-                $journal->transaction_group_id,
-                $dest->account->accountType->type
-            );
+            $message = sprintf('The destination account of %s #%d cannot be of type "%s". Firefly III found an alternative account. Please make sure this transaction is correct.', $transactionType, $journal->transaction_group_id, $dest->account->accountType->type);
             $this->friendlyInfo($message);
             Log::debug($message);
             $this->giveNewDestinationAccount($journal, $alternativeDestination);
@@ -258,14 +243,7 @@ final class CorrectsAccountTypes extends Command
         $oldDest                     = $destTransaction->account;
         $destTransaction->account_id = $newDestination->id;
         $destTransaction->save();
-        $message                     = sprintf(
-            'Transaction journal #%d, destination account changed from #%d ("%s") to #%d ("%s").',
-            $journal->id,
-            $oldDest->id,
-            $oldDest->name,
-            $newDestination->id,
-            $newDestination->name
-        );
+        $message                     = sprintf('Transaction journal #%d, destination account changed from #%d ("%s") to #%d ("%s").', $journal->id, $oldDest->id, $oldDest->name, $newDestination->id, $newDestination->name);
         $this->friendlyInfo($message);
         $journal->refresh();
         Log::debug($message);
@@ -279,13 +257,7 @@ final class CorrectsAccountTypes extends Command
         $newDestination = $this->factory->findOrCreate($name, AccountTypeEnum::EXPENSE->value);
         $destination->account()->associate($newDestination);
         $destination->save();
-        $this->friendlyPositive(sprintf(
-            'Firefly III gave transaction #%d a new destination %s: #%d ("%s").',
-            $journal->transaction_group_id,
-            AccountTypeEnum::EXPENSE->value,
-            $newDestination->id,
-            $newDestination->name
-        ));
+        $this->friendlyPositive(sprintf('Firefly III gave transaction #%d a new destination %s: #%d ("%s").', $journal->transaction_group_id, AccountTypeEnum::EXPENSE->value, $newDestination->id, $newDestination->name));
         Log::debug(sprintf('Associated account #%d with transaction #%d', $newDestination->id, $destination->id));
         $this->inspectJournal($journal);
     }
@@ -298,13 +270,7 @@ final class CorrectsAccountTypes extends Command
         $newSource = $this->factory->findOrCreate($name, AccountTypeEnum::REVENUE->value);
         $source->account()->associate($newSource);
         $source->save();
-        $this->friendlyPositive(sprintf(
-            'Firefly III gave transaction #%d a new source %s: #%d ("%s").',
-            $journal->transaction_group_id,
-            AccountTypeEnum::REVENUE->value,
-            $newSource->id,
-            $newSource->name
-        ));
+        $this->friendlyPositive(sprintf('Firefly III gave transaction #%d a new source %s: #%d ("%s").', $journal->transaction_group_id, AccountTypeEnum::REVENUE->value, $newSource->id, $newSource->name));
         Log::debug(sprintf('Associated account #%d with transaction #%d', $newSource->id, $source->id));
         $this->inspectJournal($journal);
     }
@@ -353,10 +319,7 @@ final class CorrectsAccountTypes extends Command
 
     private function isLiability(string $destinationType): bool
     {
-        return
-            AccountTypeEnum::LOAN->value === $destinationType
-            || AccountTypeEnum::DEBT->value === $destinationType
-            || AccountTypeEnum::MORTGAGE->value === $destinationType;
+        return AccountTypeEnum::LOAN->value === $destinationType || AccountTypeEnum::DEBT->value === $destinationType || AccountTypeEnum::MORTGAGE->value === $destinationType;
     }
 
     private function makeDeposit(TransactionJournal $journal): void
@@ -380,14 +343,7 @@ final class CorrectsAccountTypes extends Command
         $result  = $this->factory->findOrCreate($destination->account->name, AccountTypeEnum::EXPENSE->value);
         $destination->account()->associate($result);
         $destination->save();
-        $message = sprintf(
-            'Transaction journal #%d, destination account changed from #%d ("%s") to #%d ("%s").',
-            $journal->id,
-            $oldDest->id,
-            $oldDest->name,
-            $result->id,
-            $result->name
-        );
+        $message = sprintf('Transaction journal #%d, destination account changed from #%d ("%s") to #%d ("%s").', $journal->id, $oldDest->id, $oldDest->name, $result->id, $result->name);
         $this->friendlyWarning($message);
         Log::debug($message);
         $this->inspectJournal($journal);
@@ -402,14 +358,7 @@ final class CorrectsAccountTypes extends Command
         $oldSource = $source->account;
         $source->account()->associate($result);
         $source->save();
-        $message   = sprintf(
-            'Transaction journal #%d, source account changed from #%d ("%s") to #%d ("%s").',
-            $journal->id,
-            $oldSource->id,
-            $oldSource->name,
-            $result->id,
-            $result->name
-        );
+        $message   = sprintf('Transaction journal #%d, source account changed from #%d ("%s") to #%d ("%s").', $journal->id, $oldSource->id, $oldSource->name, $result->id, $result->name);
         $this->friendlyWarning($message);
         Log::debug($message);
         $this->inspectJournal($journal);
@@ -430,34 +379,22 @@ final class CorrectsAccountTypes extends Command
 
     private function shouldBeDeposit(string $transactionType, string $sourceType, string $destinationType): bool
     {
-        return
-            TransactionTypeEnum::TRANSFER->value === $transactionType
-            && $this->isLiability($sourceType)
-            && AccountTypeEnum::ASSET->value === $destinationType;
+        return TransactionTypeEnum::TRANSFER->value === $transactionType && $this->isLiability($sourceType) && AccountTypeEnum::ASSET->value === $destinationType;
     }
 
     private function shouldBeTransfer(string $transactionType, string $sourceType, string $destinationType): bool
     {
-        return
-            TransactionTypeEnum::TRANSFER->value === $transactionType
-            && AccountTypeEnum::ASSET->value === $sourceType
-            && $this->isLiability($destinationType);
+        return TransactionTypeEnum::TRANSFER->value === $transactionType && AccountTypeEnum::ASSET->value === $sourceType && $this->isLiability($destinationType);
     }
 
     private function shouldComeFromRevenueAccount(string $transactionType, string $sourceType, string $destinationType): bool
     {
-        return
-            TransactionTypeEnum::DEPOSIT->value === $transactionType
-            && AccountTypeEnum::EXPENSE->value === $sourceType
-            && AccountTypeEnum::ASSET->value === $destinationType;
+        return TransactionTypeEnum::DEPOSIT->value === $transactionType && AccountTypeEnum::EXPENSE->value === $sourceType && AccountTypeEnum::ASSET->value === $destinationType;
     }
 
     private function shouldGoToExpenseAccount(string $transactionType, string $sourceType, string $destinationType): bool
     {
-        return
-            TransactionTypeEnum::WITHDRAWAL->value === $transactionType
-            && AccountTypeEnum::ASSET->value === $sourceType
-            && AccountTypeEnum::REVENUE->value === $destinationType;
+        return TransactionTypeEnum::WITHDRAWAL->value === $transactionType && AccountTypeEnum::ASSET->value === $sourceType && AccountTypeEnum::REVENUE->value === $destinationType;
     }
 
     private function stupidLaravel(): void

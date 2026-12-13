@@ -109,11 +109,7 @@ trait RecurringTransactionTrait
                 $currency = Amount::getPrimaryCurrencyByUserGroup($recurrence->user->userGroup);
             }
 
-            Log::debug(sprintf(
-                'Will set the validator type to %s based on the type of the recurrence (#%d).',
-                $recurrence->transactionType->type,
-                $recurrence->id
-            ));
+            Log::debug(sprintf('Will set the validator type to %s based on the type of the recurrence (#%d).', $recurrence->transactionType->type, $recurrence->id));
 
             // once the accounts have been determined, we still verify their validity:
             /** @var AccountValidator $validator */

@@ -28,18 +28,20 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
+use Illuminate\Support\Carbon;
 
 use function Safe\json_decode;
 use function Safe\json_encode;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int $account_id
- * @property string $name
- * @property string $data
- * @property-read \FireflyIII\Models\Account|null $account
+ * @property int          $id
+ * @property null|Carbon  $created_at
+ * @property null|Carbon  $updated_at
+ * @property int          $account_id
+ * @property string       $name
+ * @property string       $data
+ * @property null|Account $account
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta query()
@@ -66,10 +68,7 @@ final class AccountMeta extends Model
 
     public function data(): Attribute
     {
-        return Attribute::make(
-            get: static fn (mixed $value): string => (string) json_decode((string) $value, true),
-            set: static fn (mixed $value): array => ['data' => json_encode($value)]
-        );
+        return Attribute::make(get: static fn (mixed $value): string => (string) json_decode((string) $value, true), set: static fn (mixed $value): array => ['data' => json_encode($value)]);
     }
 
     #[Override]

@@ -37,7 +37,7 @@ final class TransactionCreation extends Notification
     use Queueable;
 
     public function __construct(
-        private array $collection
+        private array $collection,
     ) {}
 
     /**

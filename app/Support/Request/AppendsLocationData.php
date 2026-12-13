@@ -127,12 +127,7 @@ trait AppendsLocationData
             $data['remove_location'] = true;
         }
         Log::debug(sprintf('Returning longitude: "%s", latitude: "%s", zoom level: "%s"', $data['longitude'], $data['latitude'], $data['zoom_level']));
-        Log::debug(sprintf(
-            'Returning actions: store: %s, update: %s, delete: %s',
-            var_export($data['store_location'], true),
-            var_export($data['update_location'], true),
-            var_export($data['remove_location'], true)
-        ));
+        Log::debug(sprintf('Returning actions: store: %s, update: %s, delete: %s', var_export($data['store_location'], true), var_export($data['update_location'], true), var_export($data['remove_location'], true)));
 
         return $data;
     }
@@ -152,11 +147,7 @@ trait AppendsLocationData
         $latitudeKey  = $this->getLocationKey($prefix, 'latitude');
         $zoomLevelKey = $this->getLocationKey($prefix, 'zoom_level');
 
-        return
-            null === $this->get($longitudeKey)
-            && null === $this->get($latitudeKey)
-            && null === $this->get($zoomLevelKey)
-            && ('PUT' === $this->method() || 'POST' === $this->method() && $this->routeIs('*.update'));
+        return null === $this->get($longitudeKey) && null === $this->get($latitudeKey) && null === $this->get($zoomLevelKey) && ('PUT' === $this->method() || 'POST' === $this->method() && $this->routeIs('*.update'));
     }
 
     private function isValidPost(?string $prefix): bool

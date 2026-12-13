@@ -73,21 +73,13 @@ final class GitHubUpdateRequest implements UpdateRequestInterface
         if (str_contains($currentVersion, 'develop')) {
             Log::debug(sprintf('Compare with current version "%s", built on %s', $currentVersion, $currentBuild->format('Y-m-d H:i')));
             if ($currentBuild->lt($newest['published_at']) && $currentBuild->diffInMinutes($newest['published_at']) > 10) {
-                Log::debug(sprintf(
-                    'Current build %s is older than newest build %s, so a new release is available.',
-                    $currentBuild->format('Y-m-d H:i:s e'),
-                    $newest['published_at']->format('Y-m-d H:i:s e')
-                ));
+                Log::debug(sprintf('Current build %s is older than newest build %s, so a new release is available.', $currentBuild->format('Y-m-d H:i:s e'), $newest['published_at']->format('Y-m-d H:i:s e')));
                 $response->setNewVersionAvailable(true);
 
                 return $response;
             }
             if ($currentBuild->gt($newest['published_at'])) {
-                Log::debug(sprintf(
-                    'Current build %s is newer than newest build %s, so NO new release is available.',
-                    $currentBuild->format('Y-m-d H:i'),
-                    $newest['published_at']->format('Y-m-d H:i')
-                ));
+                Log::debug(sprintf('Current build %s is newer than newest build %s, so NO new release is available.', $currentBuild->format('Y-m-d H:i'), $newest['published_at']->format('Y-m-d H:i')));
                 $response->setNewVersionAvailable(false);
 
                 return $response;
@@ -154,11 +146,7 @@ final class GitHubUpdateRequest implements UpdateRequestInterface
                 Log::debug('Compare based on build time.');
                 // compare build times.
                 if ($latest['published_at']->lt($release['published_at'])) {
-                    Log::debug(sprintf(
-                        'Current date "%s" is newer than latest date "%s"',
-                        $release['published_at']->format('Y-m-d H:i'),
-                        $latest['published_at']->format('Y-m-d H:i')
-                    ));
+                    Log::debug(sprintf('Current date "%s" is newer than latest date "%s"', $release['published_at']->format('Y-m-d H:i'), $latest['published_at']->format('Y-m-d H:i')));
                     $latest = $release;
                 }
             }

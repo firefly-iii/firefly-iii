@@ -91,14 +91,8 @@ final class TagController extends Controller
                     ];
 
                     $report[$sourceAccountId]['currencies'][$currencyId]['tags'][$tagId] ??= ['spent' => '0', 'earned' => '0', 'sum' => '0'];
-                    $report[$sourceAccountId]['currencies'][$currencyId]['tags'][$tagId]['spent'] = bcadd(
-                        $report[$sourceAccountId]['currencies'][$currencyId]['tags'][$tagId]['spent'],
-                        (string) $journal['amount']
-                    );
-                    $report[$sourceAccountId]['currencies'][$currencyId]['tags'][$tagId]['sum']   = bcadd(
-                        $report[$sourceAccountId]['currencies'][$currencyId]['tags'][$tagId]['sum'],
-                        (string) $journal['amount']
-                    );
+                    $report[$sourceAccountId]['currencies'][$currencyId]['tags'][$tagId]['spent'] = bcadd($report[$sourceAccountId]['currencies'][$currencyId]['tags'][$tagId]['spent'], (string) $journal['amount']);
+                    $report[$sourceAccountId]['currencies'][$currencyId]['tags'][$tagId]['sum']   = bcadd($report[$sourceAccountId]['currencies'][$currencyId]['tags'][$tagId]['sum'], (string) $journal['amount']);
                 }
             }
         }
@@ -119,14 +113,8 @@ final class TagController extends Controller
                         'tags'                    => [],
                     ];
                     $report[$destinationId]['currencies'][$currencyId]['tags'][$tagId] ??= ['spent' => '0', 'earned' => '0', 'sum' => '0'];
-                    $report[$destinationId]['currencies'][$currencyId]['tags'][$tagId]['earned'] = bcadd(
-                        $report[$destinationId]['currencies'][$currencyId]['tags'][$tagId]['earned'],
-                        (string) $journal['amount']
-                    );
-                    $report[$destinationId]['currencies'][$currencyId]['tags'][$tagId]['sum']    = bcadd(
-                        $report[$destinationId]['currencies'][$currencyId]['tags'][$tagId]['sum'],
-                        (string) $journal['amount']
-                    );
+                    $report[$destinationId]['currencies'][$currencyId]['tags'][$tagId]['earned'] = bcadd($report[$destinationId]['currencies'][$currencyId]['tags'][$tagId]['earned'], (string) $journal['amount']);
+                    $report[$destinationId]['currencies'][$currencyId]['tags'][$tagId]['sum']    = bcadd($report[$destinationId]['currencies'][$currencyId]['tags'][$tagId]['sum'], (string) $journal['amount']);
                 }
             }
         }
@@ -176,14 +164,8 @@ final class TagController extends Controller
                         'earned'                  => '0',
                         'sum'                     => '0',
                     ];
-                    $report[$sourceAccountId]['currencies'][$currencyId]['spent'] = bcadd(
-                        $report[$sourceAccountId]['currencies'][$currencyId]['spent'],
-                        (string) $journal['amount']
-                    );
-                    $report[$sourceAccountId]['currencies'][$currencyId]['sum']   = bcadd(
-                        $report[$sourceAccountId]['currencies'][$currencyId]['sum'],
-                        (string) $journal['amount']
-                    );
+                    $report[$sourceAccountId]['currencies'][$currencyId]['spent'] = bcadd($report[$sourceAccountId]['currencies'][$currencyId]['spent'], (string) $journal['amount']);
+                    $report[$sourceAccountId]['currencies'][$currencyId]['sum']   = bcadd($report[$sourceAccountId]['currencies'][$currencyId]['sum'], (string) $journal['amount']);
                     $sums[$currencyId]['spent_sum']                               = bcadd($sums[$currencyId]['spent_sum'], (string) $journal['amount']);
                     $sums[$currencyId]['total_sum']                               = bcadd($sums[$currencyId]['total_sum'], (string) $journal['amount']);
                 }
@@ -214,14 +196,8 @@ final class TagController extends Controller
                         'earned'                  => '0',
                         'sum'                     => '0',
                     ];
-                    $report[$destinationAccountId]['currencies'][$currencyId]['earned'] = bcadd(
-                        $report[$destinationAccountId]['currencies'][$currencyId]['earned'],
-                        (string) $journal['amount']
-                    );
-                    $report[$destinationAccountId]['currencies'][$currencyId]['sum']    = bcadd(
-                        $report[$destinationAccountId]['currencies'][$currencyId]['sum'],
-                        (string) $journal['amount']
-                    );
+                    $report[$destinationAccountId]['currencies'][$currencyId]['earned'] = bcadd($report[$destinationAccountId]['currencies'][$currencyId]['earned'], (string) $journal['amount']);
+                    $report[$destinationAccountId]['currencies'][$currencyId]['sum']    = bcadd($report[$destinationAccountId]['currencies'][$currencyId]['sum'], (string) $journal['amount']);
                     $sums[$currencyId]['earned_sum']                                    = bcadd($sums[$currencyId]['earned_sum'], (string) $journal['amount']);
                     $sums[$currencyId]['total_sum']                                     = bcadd($sums[$currencyId]['total_sum'], (string) $journal['amount']);
                 }
@@ -380,14 +356,8 @@ final class TagController extends Controller
                         'currency_name'           => $currency['currency_name'],
                         'currency_decimal_places' => $currency['currency_decimal_places'],
                     ];
-                    $report[$tagId]['currencies'][$currencyId]['spent'] = bcadd(
-                        (string) $report[$tagId]['currencies'][$currencyId]['spent'],
-                        (string) $journal['amount']
-                    );
-                    $report[$tagId]['currencies'][$currencyId]['sum']   = bcadd(
-                        (string) $report[$tagId]['currencies'][$currencyId]['sum'],
-                        (string) $journal['amount']
-                    );
+                    $report[$tagId]['currencies'][$currencyId]['spent'] = bcadd((string) $report[$tagId]['currencies'][$currencyId]['spent'], (string) $journal['amount']);
+                    $report[$tagId]['currencies'][$currencyId]['sum']   = bcadd((string) $report[$tagId]['currencies'][$currencyId]['sum'], (string) $journal['amount']);
                     $sums[$currencyId]['spent_sum']                     = bcadd($sums[$currencyId]['spent_sum'], (string) $journal['amount']);
                     $sums[$currencyId]['total_sum']                     = bcadd($sums[$currencyId]['total_sum'], (string) $journal['amount']);
                 }
@@ -424,14 +394,8 @@ final class TagController extends Controller
                         'currency_name'           => $currency['currency_name'],
                         'currency_decimal_places' => $currency['currency_decimal_places'],
                     ];
-                    $report[$tagId]['currencies'][$currencyId]['earned'] = bcadd(
-                        (string) $report[$tagId]['currencies'][$currencyId]['earned'],
-                        (string) $journal['amount']
-                    );
-                    $report[$tagId]['currencies'][$currencyId]['sum']    = bcadd(
-                        (string) $report[$tagId]['currencies'][$currencyId]['sum'],
-                        (string) $journal['amount']
-                    );
+                    $report[$tagId]['currencies'][$currencyId]['earned'] = bcadd((string) $report[$tagId]['currencies'][$currencyId]['earned'], (string) $journal['amount']);
+                    $report[$tagId]['currencies'][$currencyId]['sum']    = bcadd((string) $report[$tagId]['currencies'][$currencyId]['sum'], (string) $journal['amount']);
                     $sums[$currencyId]['earned_sum']                     = bcadd($sums[$currencyId]['earned_sum'], (string) $journal['amount']);
                     $sums[$currencyId]['total_sum']                      = bcadd($sums[$currencyId]['total_sum'], (string) $journal['amount']);
                 }

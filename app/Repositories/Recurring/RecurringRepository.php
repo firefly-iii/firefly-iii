@@ -139,12 +139,7 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     public function getAll(): Collection
     {
         // grab ALL recurring transactions:
-        return Recurrence::query()
-            ->with(['TransactionCurrency', 'TransactionType', 'RecurrenceRepetitions', 'RecurrenceTransactions'])
-            ->orderBy('active', 'DESC')
-            ->orderBy('title', 'ASC')
-            ->get()
-        ;
+        return Recurrence::query()->with(['TransactionCurrency', 'TransactionType', 'RecurrenceRepetitions', 'RecurrenceTransactions'])->orderBy('active', 'DESC')->orderBy('title', 'ASC')->get();
     }
 
     #[Override]
@@ -247,7 +242,6 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     #[Override]
     public function getJournalIds(Recurrence $recurrence): array
     {
-
         return TransactionJournalMeta::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'journal_meta.transaction_journal_id')
             ->where('transaction_journals.user_id', $this->user->id)
             ->where('journal_meta.name', '=', 'recurrence_id')
@@ -509,18 +503,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         }
         if ('monthly' === $repetition->repetition_type) {
             if ($repetition->repetition_skip > 0) {
-                return (string) trans(
-                    'firefly.recurring_monthly_skip',
-                    ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip + 1],
-                    $language
-                );
+                return (string) trans('firefly.recurring_monthly_skip', ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip + 1], $language);
             }
 
-            return (string) trans(
-                'firefly.recurring_monthly',
-                ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip - 1],
-                $language
-            );
+            return (string) trans('firefly.recurring_monthly', ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip - 1], $language);
         }
         if ('ndom' === $repetition->repetition_type) {
             $parts     = explode(',', $repetition->repetition_moment);

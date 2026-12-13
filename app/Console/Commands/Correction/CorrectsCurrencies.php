@@ -73,12 +73,7 @@ final class CorrectsCurrencies extends Command
         $found           = [$primaryCurrency->id];
 
         // get all meta entries
-        $meta            = AccountMeta::leftJoin('accounts', 'accounts.id', '=', 'account_meta.account_id')
-            ->where('accounts.user_group_id', $userGroup->id)
-            ->where('account_meta.name', 'currency_id')
-            ->groupBy('data')
-            ->get(['data'])
-        ;
+        $meta            = AccountMeta::leftJoin('accounts', 'accounts.id', '=', 'account_meta.account_id')->where('accounts.user_group_id', $userGroup->id)->where('account_meta.name', 'currency_id')->groupBy('data')->get(['data']);
         foreach ($meta as $entry) {
             $found[] = (int) $entry->data;
         }
@@ -90,11 +85,7 @@ final class CorrectsCurrencies extends Command
         }
 
         // get all from transactions
-        $transactions    = Transaction::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
-            ->where('transaction_journals.user_group_id', $userGroup->id)
-            ->groupBy('transactions.transaction_currency_id', 'transactions.foreign_currency_id')
-            ->get(['transactions.transaction_currency_id', 'transactions.foreign_currency_id'])
-        ;
+        $transactions    = Transaction::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')->where('transaction_journals.user_group_id', $userGroup->id)->groupBy('transactions.transaction_currency_id', 'transactions.foreign_currency_id')->get(['transactions.transaction_currency_id', 'transactions.foreign_currency_id']);
         foreach ($transactions as $entry) {
             $found[] = (int) $entry->transaction_currency_id;
             $found[] = (int) $entry->foreign_currency_id;

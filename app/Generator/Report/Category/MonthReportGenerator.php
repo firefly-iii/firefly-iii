@@ -60,13 +60,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
 
         // render!
         try {
-            return view('reports.category.month', ['accountIds' => $accountIds, 'categoryIds' => $categoryIds, 'reportType' => $reportType])
-                ->with('start', $this->start)
-                ->with('end', $this->end)
-                ->with('categories', $this->categories)
-                ->with('accounts', $this->accounts)
-                ->render()
-            ;
+            return view('reports.category.month', ['accountIds' => $accountIds, 'categoryIds' => $categoryIds, 'reportType' => $reportType])->with('start', $this->start)->with('end', $this->end)->with('categories', $this->categories)->with('accounts', $this->accounts)->render();
         } catch (Throwable $e) {
             Log::error(sprintf('Cannot render reports.category.month: %s', $e->getMessage()));
             Log::error($e->getTraceAsString());
@@ -160,13 +154,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
 
         /** @var GroupCollectorInterface $collector */
         $collector      = app(GroupCollectorInterface::class);
-        $collector
-            ->setAccounts($this->accounts)
-            ->setRange($this->start, $this->end)
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::TRANSFER->value])
-            ->setCategories($this->categories)
-            ->withAccountInformation()
-        ;
+        $collector->setAccounts($this->accounts)->setRange($this->start, $this->end)->setTypes([TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::TRANSFER->value])->setCategories($this->categories)->withAccountInformation();
 
         $transactions   = $collector->getExtractedJournals();
         $this->expenses = $transactions;
@@ -186,13 +174,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
         /** @var GroupCollectorInterface $collector */
         $collector    = app(GroupCollectorInterface::class);
 
-        $collector
-            ->setAccounts($this->accounts)
-            ->setRange($this->start, $this->end)
-            ->setTypes([TransactionTypeEnum::DEPOSIT->value, TransactionTypeEnum::TRANSFER->value])
-            ->setCategories($this->categories)
-            ->withAccountInformation()
-        ;
+        $collector->setAccounts($this->accounts)->setRange($this->start, $this->end)->setTypes([TransactionTypeEnum::DEPOSIT->value, TransactionTypeEnum::TRANSFER->value])->setCategories($this->categories)->withAccountInformation();
 
         $transactions = $collector->getExtractedJournals();
         $this->income = $transactions;

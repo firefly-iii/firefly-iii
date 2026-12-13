@@ -170,18 +170,8 @@ final class OAuthKeys
         AppConfiguration::set(self::PRIVATE_KEY, Crypt::encrypt($privateContent));
         AppConfiguration::set(self::PUBLIC_KEY, Crypt::encrypt($publicContent));
 
-        Log::debug(sprintf(
-            'Will store the content of file "%s" as "%s" in the database (hash: %s)',
-            $private,
-            self::PRIVATE_KEY,
-            hash('sha256', $privateContent)
-        ));
-        Log::debug(sprintf(
-            'Will store the content of file "%s" as "%s" in the database (hash: %s)',
-            $public,
-            self::PUBLIC_KEY,
-            hash('sha256', $publicContent)
-        ));
+        Log::debug(sprintf('Will store the content of file "%s" as "%s" in the database (hash: %s)', $private, self::PRIVATE_KEY, hash('sha256', $privateContent)));
+        Log::debug(sprintf('Will store the content of file "%s" as "%s" in the database (hash: %s)', $public, self::PUBLIC_KEY, hash('sha256', $publicContent)));
     }
 
     public static function verifyKeysRoutine(): void

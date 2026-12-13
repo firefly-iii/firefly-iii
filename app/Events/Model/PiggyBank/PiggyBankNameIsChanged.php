@@ -38,6 +38,6 @@ final class PiggyBankNameIsChanged extends Event
     public function __construct(
         public PiggyBank $piggyBank,
         public string $oldName,
-        public string $newName
+        public string $newName,
     ) {}
 }

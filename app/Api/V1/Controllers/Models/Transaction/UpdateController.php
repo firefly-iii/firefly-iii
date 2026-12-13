@@ -107,9 +107,9 @@ final class UpdateController extends Controller
         $collector                = app(GroupCollectorInterface::class);
         $collector
             ->setUser($admin)
-            // filter on transaction group.
+          // filter on transaction group.
             ->setTransactionGroup($transactionGroup)
-            // all info needed for the API:
+          // all info needed for the API:
             ->withAPIInformation()
         ;
 

@@ -30,22 +30,26 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Override;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $locatable_id
- * @property string $locatable_type
- * @property float|null $latitude
- * @property float|null $longitude
- * @property int|null $zoom_level
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Account> $accounts
- * @property-read int|null $accounts_count
- * @property-read Model|\Illuminate\Database\Eloquent\Builder $locatable
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournal> $transactionJournals
- * @property-read int|null $transaction_journals_count
+ * @property int                                 $id
+ * @property null|Carbon                         $created_at
+ * @property null|Carbon                         $updated_at
+ * @property null|Carbon                         $deleted_at
+ * @property int                                 $locatable_id
+ * @property string                              $locatable_type
+ * @property null|float                          $latitude
+ * @property null|float                          $longitude
+ * @property null|int                            $zoom_level
+ * @property Collection<int, Account>            $accounts
+ * @property null|int                            $accounts_count
+ * @property Builder|Model                       $locatable
+ * @property Collection<int, TransactionJournal> $transactionJournals
+ * @property null|int                            $transaction_journals_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Location newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Location newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Location query()

@@ -199,15 +199,7 @@ final class ReportController extends Controller
 
             // deposit = incoming
             // transfer or reconcile or opening balance, and these accounts are the destination.
-            if (
-                TransactionTypeEnum::DEPOSIT->value === $journal['transaction_type_type']
-                || (
-                    TransactionTypeEnum::TRANSFER->value === $journal['transaction_type_type']
-                    || TransactionTypeEnum::RECONCILIATION->value === $journal['transaction_type_type']
-                    || TransactionTypeEnum::OPENING_BALANCE->value === $journal['transaction_type_type']
-                )
-                && in_array($journal['destination_account_id'], $ids, true)
-            ) {
+            if (TransactionTypeEnum::DEPOSIT->value === $journal['transaction_type_type'] || (TransactionTypeEnum::TRANSFER->value === $journal['transaction_type_type'] || TransactionTypeEnum::RECONCILIATION->value === $journal['transaction_type_type'] || TransactionTypeEnum::OPENING_BALANCE->value === $journal['transaction_type_type']) && in_array($journal['destination_account_id'], $ids, true)) {
                 $key = 'earned';
             }
             $data[$currencyId][$period][$key] = bcadd((string) $data[$currencyId][$period][$key], $amount);

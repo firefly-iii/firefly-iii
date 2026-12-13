@@ -465,11 +465,7 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     #[Override]
     public function getRulesForBills(Collection $collection): array
     {
-        $rules  = $this->user->rules()
-            ->leftJoin('rule_actions', 'rule_actions.rule_id', '=', 'rules.id')
-            ->where('rule_actions.action_type', 'link_to_bill')
-            ->get(['rules.id', 'rules.title', 'rule_actions.action_value', 'rules.active'])
-        ;
+        $rules  = $this->user->rules()->leftJoin('rule_actions', 'rule_actions.rule_id', '=', 'rules.id')->where('rule_actions.action_type', 'link_to_bill')->get(['rules.id', 'rules.title', 'rule_actions.action_value', 'rules.active']);
         $array  = [];
 
         /** @var Rule $rule */

@@ -48,7 +48,7 @@ final class PiggyBankAmountIsChanged extends Event
         PiggyBank $piggyBank,
         string $amount,
         public ?TransactionJournal $transactionJournal,
-        public ?TransactionGroup $transactionGroup
+        public ?TransactionGroup $transactionGroup,
     ) {
         Log::debug(sprintf('Created piggy bank event for piggy bank #%d with amount %s', $piggyBank->id, $amount));
         $this->piggyBank = $piggyBank;

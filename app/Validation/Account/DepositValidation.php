@@ -156,11 +156,7 @@ trait DepositValidation
         if (null !== $accountNumber && '' !== $accountNumber) {
             $search = $this->accountRepository->findByAccountNumber($accountNumber, $validTypes);
             if (null !== $search && !in_array($search->accountType->type, $validTypes, true)) {
-                Log::debug(sprintf(
-                    'User submitted number ("%s"), which is a "%s", so this is not a valid source.',
-                    $accountNumber,
-                    $search->accountType->type
-                ));
+                Log::debug(sprintf('User submitted number ("%s"), which is a "%s", so this is not a valid source.', $accountNumber, $search->accountType->type));
                 $result = false;
             }
             if (null !== $search && in_array($search->accountType->type, $validTypes, true)) {

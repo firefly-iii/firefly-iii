@@ -53,9 +53,7 @@ trait ValidatesHost
         if ($configuredHost !== $host) {
             Log::error(sprintf('Host header is "%s", APP_URL is "%s".', $host, $configuredHost));
 
-            throw new FireflyException(
-                'The Host-header does not match the host in the APP_URL environment variable. Please make sure these match. See also: https://bit.ly/FF3-host-header'
-            );
+            throw new FireflyException('The Host-header does not match the host in the APP_URL environment variable. Please make sure these match. See also: https://bit.ly/FF3-host-header');
         }
         if (null === $url) {
             $url = route('password.reset', ['test']);
@@ -77,9 +75,7 @@ trait ValidatesHost
         if ($parts['host'] !== $configuredHost) {
             Log::error(sprintf('Host header is "%s", route("index") points to "%s".', $host, $parts['host']));
 
-            throw new FireflyException(
-                'The Host-header does not match the host in the route. Please make sure these match. See also: https://bit.ly/FF3-host-header'
-            );
+            throw new FireflyException('The Host-header does not match the host in the route. Please make sure these match. See also: https://bit.ly/FF3-host-header');
         }
     }
 }

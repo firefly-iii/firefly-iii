@@ -42,7 +42,7 @@ final class UnknownUserLoginAttempt extends Notification
     use ValidatesHost;
 
     public function __construct(
-        private string $address
+        private string $address,
     ) {}
 
     /**
@@ -100,9 +100,7 @@ final class UnknownUserLoginAttempt extends Notification
     {
         $ip = Request::ip();
 
-        return PushoverMessage::create((string) trans('email.unknown_user_message', ['address' => $this->address, 'ip' => $ip]))->title((string) trans(
-            'email.unknown_user_subject'
-        ));
+        return PushoverMessage::create((string) trans('email.unknown_user_message', ['address' => $this->address, 'ip' => $ip]))->title((string) trans('email.unknown_user_subject'));
     }
 
     /**

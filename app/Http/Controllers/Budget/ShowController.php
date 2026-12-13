@@ -102,15 +102,7 @@ final class ShowController extends Controller
 
         /** @var GroupCollectorInterface $collector */
         $collector = app(GroupCollectorInterface::class);
-        $collector
-            ->setRange($start, $end)
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
-            ->setLimit($pageSize)
-            ->setPage($page)
-            ->withoutBudget()
-            ->withAccountInformation()
-            ->withCategoryInformation()
-        ;
+        $collector->setRange($start, $end)->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->setLimit($pageSize)->setPage($page)->withoutBudget()->withAccountInformation()->withCategoryInformation();
         $groups    = $collector->getPaginatedGroups();
         $groups->setPath(route('budgets.no-budget'));
 
@@ -137,15 +129,7 @@ final class ShowController extends Controller
 
         /** @var GroupCollectorInterface $collector */
         $collector = app(GroupCollectorInterface::class);
-        $collector
-            ->setRange($start, $end)
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
-            ->setLimit($pageSize)
-            ->setPage($page)
-            ->withoutBudget()
-            ->withAccountInformation()
-            ->withCategoryInformation()
-        ;
+        $collector->setRange($start, $end)->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->setLimit($pageSize)->setPage($page)->withoutBudget()->withAccountInformation()->withCategoryInformation();
         $groups    = $collector->getPaginatedGroups();
         $groups->setPath(route('budgets.no-budget-all'));
 
@@ -175,15 +159,7 @@ final class ShowController extends Controller
         // collector:
         /** @var GroupCollectorInterface $collector */
         $collector   = app(GroupCollectorInterface::class);
-        $collector
-            ->setRange($allStart, $allEnd)
-            ->setBudget($budget)
-            ->withAccountInformation()
-            ->setLimit($pageSize)
-            ->setPage($page)
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-        ;
+        $collector->setRange($allStart, $allEnd)->setBudget($budget)->withAccountInformation()->setLimit($pageSize)->setPage($page)->withBudgetInformation()->withCategoryInformation();
         $groups      = $collector->getPaginatedGroups();
         $groups->setPath(route('budgets.show', [$budget->id]));
 
@@ -233,15 +209,7 @@ final class ShowController extends Controller
         /** @var GroupCollectorInterface $collector */
         $collector      = app(GroupCollectorInterface::class);
 
-        $collector
-            ->setRange($budgetLimit->start_date, $budgetLimit->end_date)
-            ->withAccountInformation()
-            ->setBudget($budget)
-            ->setLimit($pageSize)
-            ->setPage($page)
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-        ;
+        $collector->setRange($budgetLimit->start_date, $budgetLimit->end_date)->withAccountInformation()->setBudget($budget)->setLimit($pageSize)->setPage($page)->withBudgetInformation()->withCategoryInformation();
         $groups         = $collector->getPaginatedGroups();
         $groups->setPath(route('budgets.show.limit', [$budget->id, $budgetLimit->id]));
 

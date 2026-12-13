@@ -44,7 +44,7 @@ final class Authenticate
         /**
          * The authentication factory instance.
          */
-        private Auth $auth
+        private Auth $auth,
     ) {}
 
     /**

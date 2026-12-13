@@ -118,10 +118,7 @@ final class SubscriptionEnrichment implements EnrichmentInterface
             if ($this->convertToPrimary && $currency->id !== $this->primaryCurrency->id) {
                 $amounts['pc_amount_min'] = Steam::bcround($item->native_amount_min, $this->primaryCurrency->decimal_places);
                 $amounts['pc_amount_max'] = Steam::bcround($item->native_amount_max, $this->primaryCurrency->decimal_places);
-                $amounts['pc_average']    = Steam::bcround(
-                    bcdiv(bcadd($item->native_amount_min ?? '0', $item->native_amount_max ?? '0'), '2'),
-                    $this->primaryCurrency->decimal_places
-                );
+                $amounts['pc_average']    = Steam::bcround(bcdiv(bcadd($item->native_amount_min ?? '0', $item->native_amount_max ?? '0'), '2'), $this->primaryCurrency->decimal_places);
             }
 
             // add object group if available
@@ -201,11 +198,7 @@ final class SubscriptionEnrichment implements EnrichmentInterface
 
     private function collectObjectGroups(): void
     {
-        $set    = DB::table('object_groupables')
-            ->whereIn('object_groupable_id', $this->subscriptionIds)
-            ->where('object_groupable_type', Bill::class)
-            ->get(['object_groupable_id', 'object_group_id'])
-        ;
+        $set    = DB::table('object_groupables')->whereIn('object_groupable_id', $this->subscriptionIds)->where('object_groupable_type', Bill::class)->get(['object_groupable_id', 'object_group_id']);
 
         $ids    = array_unique($set->pluck('object_group_id')->toArray());
 
@@ -354,14 +347,7 @@ final class SubscriptionEnrichment implements EnrichmentInterface
         foreach ($this->collection as $subscription) {
             $id                  = (int) $subscription->id;
             $lastPaidDate        = $this->getLastPaidDate($this->paidDates[$id] ?? []);
-            $payDates            = $this->calculator->getPayDates(
-                $this->start,
-                $this->end,
-                $subscription->date,
-                $subscription->repeat_freq,
-                $subscription->skip,
-                $lastPaidDate
-            );
+            $payDates            = $this->calculator->getPayDates($this->start, $this->end, $subscription->date, $subscription->repeat_freq, $subscription->skip, $lastPaidDate);
             $payDatesFormatted   = [];
             foreach ($payDates as $string) {
                 $date                = Carbon::createFromFormat('!Y-m-d', $string, config('app.timezone'));
@@ -510,11 +496,7 @@ final class SubscriptionEnrichment implements EnrichmentInterface
                     throw new FireflyException(sprintf('Bill enrichment cannot sort on field "%s"', $field));
 
                 case 'amount':
-                    $this->collection = $this->collection->sortBy(
-                        static fn (Bill $subscription) => ((float) $subscription->amount_max + (float) $subscription->amount_min) / 2,
-                        SORT_NUMERIC,
-                        'desc' === $parameter[1]
-                    );
+                    $this->collection = $this->collection->sortBy(static fn (Bill $subscription) => ((float) $subscription->amount_max + (float) $subscription->amount_min) / 2, SORT_NUMERIC, 'desc' === $parameter[1]);
             }
         }
     }

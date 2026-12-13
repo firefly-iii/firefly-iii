@@ -36,7 +36,7 @@ final class Amount extends Component
      */
     public function __construct(
         public Account $account,
-        public array $transaction
+        public array $transaction,
     ) {}
 
     /**

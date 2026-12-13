@@ -122,9 +122,7 @@ final class PiggyBankEnrichment implements EnrichmentInterface
                 'current_amount'     => '0',
                 'pc_current_amount'  => '0',
                 'target_amount'      => null === $targetAmount ? null : Steam::bcround($targetAmount, $currency->decimal_places),
-                'pc_target_amount'   => null === $item->native_target_amount
-                    ? null
-                    : Steam::bcround($item->native_target_amount, $this->primaryCurrency->decimal_places),
+                'pc_target_amount'   => null === $item->native_target_amount ? null : Steam::bcround($item->native_target_amount, $this->primaryCurrency->decimal_places),
                 'left_to_save'       => null,
                 'pc_left_to_save'    => null,
                 'save_per_month'     => null,
@@ -149,35 +147,23 @@ final class PiggyBankEnrichment implements EnrichmentInterface
                 ];
                 $meta['current_amount']    = bcadd($meta['current_amount'], (string) $row['current_amount']);
                 // only add pc_current_amount when the pc_current_amount is set
-                $meta['pc_current_amount'] = null === $row['pc_current_amount']
-                    ? null
-                    : bcadd((string) $meta['pc_current_amount'], (string) $row['pc_current_amount']);
+                $meta['pc_current_amount'] = null === $row['pc_current_amount'] ? null : bcadd((string) $meta['pc_current_amount'], (string) $row['pc_current_amount']);
             }
             $meta['current_amount']    = Steam::bcround($meta['current_amount'], $currency->decimal_places);
             // only round this number when pc_current_amount is set.
-            $meta['pc_current_amount'] = null === $meta['pc_current_amount']
-                ? null
-                : Steam::bcround($meta['pc_current_amount'], $this->primaryCurrency->decimal_places);
+            $meta['pc_current_amount'] = null === $meta['pc_current_amount'] ? null : Steam::bcround($meta['pc_current_amount'], $this->primaryCurrency->decimal_places);
 
             // calculate left to save, only when there is a target amount.
             if (null !== $targetAmount) {
                 $meta['left_to_save']    = bcsub((string) $meta['target_amount'], (string) $meta['current_amount']);
-                $meta['pc_left_to_save'] = null === $meta['pc_target_amount']
-                    ? null
-                    : bcsub((string) $meta['pc_target_amount'], (string) $meta['pc_current_amount']);
+                $meta['pc_left_to_save'] = null === $meta['pc_target_amount'] ? null : bcsub((string) $meta['pc_target_amount'], (string) $meta['pc_current_amount']);
             }
 
             // get suggested per month.
 
-            $meta['save_per_month']    = Steam::bcround(
-                $this->getSuggestedMonthlyAmount($this->date, $item->target_date, $meta['target_amount'], $meta['current_amount']),
-                $currency->decimal_places
-            );
+            $meta['save_per_month']    = Steam::bcround($this->getSuggestedMonthlyAmount($this->date, $item->target_date, $meta['target_amount'], $meta['current_amount']), $currency->decimal_places);
             if (null !== $meta['pc_current_amount']) {
-                $meta['pc_save_per_month'] = Steam::bcround(
-                    $this->getSuggestedMonthlyAmount($this->date, $item->target_date, $meta['pc_target_amount'], $meta['pc_current_amount']),
-                    $currency->decimal_places
-                );
+                $meta['pc_save_per_month'] = Steam::bcround($this->getSuggestedMonthlyAmount($this->date, $item->target_date, $meta['pc_target_amount'], $meta['pc_current_amount']), $currency->decimal_places);
             }
 
             $item->meta                = $meta;
@@ -220,15 +206,9 @@ final class PiggyBankEnrichment implements EnrichmentInterface
             if (!array_key_exists($accountId, $this->amounts[$id])) {
                 $this->amounts[$id][$accountId] = ['current_amount' => '0', 'pc_current_amount' => '0'];
             }
-            $this->amounts[$id][$accountId]['current_amount'] = bcadd(
-                (string) $this->amounts[$id][$accountId]['current_amount'],
-                (string) $item->current_amount
-            );
+            $this->amounts[$id][$accountId]['current_amount'] = bcadd((string) $this->amounts[$id][$accountId]['current_amount'], (string) $item->current_amount);
             if (null !== $this->amounts[$id][$accountId]['pc_current_amount'] && null !== $item->native_current_amount) {
-                $this->amounts[$id][$accountId]['pc_current_amount'] = bcadd(
-                    $this->amounts[$id][$accountId]['pc_current_amount'],
-                    (string) $item->native_current_amount
-                );
+                $this->amounts[$id][$accountId]['pc_current_amount'] = bcadd($this->amounts[$id][$accountId]['pc_current_amount'], (string) $item->native_current_amount);
             }
         }
 
@@ -279,11 +259,7 @@ final class PiggyBankEnrichment implements EnrichmentInterface
 
     private function collectObjectGroups(): void
     {
-        $set    = DB::table('object_groupables')
-            ->whereIn('object_groupable_id', $this->ids)
-            ->where('object_groupable_type', PiggyBank::class)
-            ->get(['object_groupable_id', 'object_group_id'])
-        ;
+        $set    = DB::table('object_groupables')->whereIn('object_groupable_id', $this->ids)->where('object_groupable_type', PiggyBank::class)->get(['object_groupable_id', 'object_group_id']);
 
         $ids    = array_unique($set->pluck('object_group_id')->toArray());
 

@@ -35,6 +35,6 @@ final class SubscriptionNeedsExtensionOrRenewal extends Event
     public function __construct(
         public Bill $subscription,
         public string $field,
-        public int $diff
+        public int $diff,
     ) {}
 }

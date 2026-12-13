@@ -40,15 +40,8 @@ abstract class AggregateFormRequest extends ApiRequest
     protected array $requests      = [];
 
     #[Override]
-    public function initialize(
-        array $query = [],
-        array $request = [],
-        array $attributes = [],
-        array $cookies = [],
-        array $files = [],
-        array $server = [],
-        $content = null
-    ): void {
+    public function initialize(array $query = [], array $request = [], array $attributes = [], array $cookies = [], array $files = [], array $server = [], $content = null): void
+    {
         parent::initialize($query, $request, $attributes, $cookies, $files, $server, $content);
 
         // instantiate all subrequests and share current requests' bags with them
@@ -84,11 +77,7 @@ abstract class AggregateFormRequest extends ApiRequest
     public function rules(): array
     {
         // check all subrequests for rules and combine them
-        return array_reduce(
-            $this->requests,
-            static fn (array $rules, FormRequest $request): array => $rules + (method_exists($request, 'rules') ? $request->rules() : []),
-            []
-        );
+        return array_reduce($this->requests, static fn (array $rules, FormRequest $request): array => $rules + (method_exists($request, 'rules') ? $request->rules() : []), []);
     }
 
     public function withValidator(Validator $validator): void

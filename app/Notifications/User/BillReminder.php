@@ -43,7 +43,7 @@ final class BillReminder extends Notification
     public function __construct(
         private Bill $bill,
         private string $field,
-        private int $diff
+        private int $diff,
     ) {}
 
     /**

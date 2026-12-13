@@ -55,7 +55,7 @@ final class MailError extends Job implements ShouldQueue
         protected array $userData,
         protected string $destination,
         protected string $ipAddress,
-        protected array $exception
+        protected array $exception,
     ) {
         $debug = $this->exception;
         unset($debug['stackTrace'], $debug['headers']);
@@ -155,11 +155,7 @@ final class MailError extends Job implements ShouldQueue
             }
 
             if ((Carbon::now()->getTimestamp() - $limits[$type]['time']) > $info['reset']) {
-                Log::debug(sprintf(
-                    'Time past for this limit is %d seconds, exceeding %d seconds. Reset to zero.',
-                    Carbon::now()->getTimestamp() - $limits[$type]['time'],
-                    $info['reset']
-                ));
+                Log::debug(sprintf('Time past for this limit is %d seconds, exceeding %d seconds. Reset to zero.', Carbon::now()->getTimestamp() - $limits[$type]['time'], $info['reset']));
                 $limits[$type] = ['time' => Carbon::now()->getTimestamp(), 'sent' => 0];
             }
 

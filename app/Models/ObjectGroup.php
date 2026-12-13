@@ -34,25 +34,28 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property int $user_id
- * @property int $user_group_id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property string $title
- * @property int $order
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Account> $accounts
- * @property-read int|null $accounts_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Bill> $bills
- * @property-read int|null $bills_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Category> $categories
- * @property-read int|null $categories_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PiggyBank> $piggyBanks
- * @property-read int|null $piggy_banks_count
- * @property-read User $user
+ * @property int                        $id
+ * @property int                        $user_id
+ * @property int                        $user_group_id
+ * @property null|Carbon                $created_at
+ * @property null|Carbon                $updated_at
+ * @property null|Carbon                $deleted_at
+ * @property string                     $title
+ * @property int                        $order
+ * @property Collection<int, Account>   $accounts
+ * @property null|int                   $accounts_count
+ * @property Collection<int, Bill>      $bills
+ * @property null|int                   $bills_count
+ * @property Collection<int, Category>  $categories
+ * @property null|int                   $categories_count
+ * @property Collection<int, PiggyBank> $piggyBanks
+ * @property null|int                   $piggy_banks_count
+ * @property User                       $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup query()

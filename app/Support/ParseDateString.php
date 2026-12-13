@@ -306,7 +306,7 @@ final class ParseDateString
             'start of this quarter' => $today->startOfQuarter(),
             'end of this quarter'   => $today->endOfQuarter(),
             'start of this year'    => $today->startOfYear(),
-            'end of this year'      => $today->endOfYear()
+            'end of this year'      => $today->endOfYear(),
         };
     }
 

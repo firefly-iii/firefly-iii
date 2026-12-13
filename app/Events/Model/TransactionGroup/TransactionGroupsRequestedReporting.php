@@ -37,6 +37,6 @@ final class TransactionGroupsRequestedReporting extends Event
      */
     public function __construct(
         public int $userId,
-        public Collection $groups
+        public Collection $groups,
     ) {}
 }

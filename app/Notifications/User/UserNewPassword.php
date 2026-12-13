@@ -42,7 +42,7 @@ final class UserNewPassword extends Notification
     use Queueable;
 
     public function __construct(
-        private string $url
+        private string $url,
     ) {}
 
     /**

@@ -43,7 +43,7 @@ final class LinkToBill implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -65,23 +65,14 @@ final class LinkToBill implements ActionInterface
         if (null !== $bill && TransactionTypeEnum::WITHDRAWAL->value === $type) {
             $count  = DB::table('transaction_journals')->where('id', '=', $journal['transaction_journal_id'])->where('bill_id', $bill->id)->count();
             if (0 !== $count) {
-                Log::error(sprintf(
-                    'RuleAction LinkToBill could not set the bill of journal #%d to bill "%s": already set.',
-                    $journal['transaction_journal_id'],
-                    $billName
-                ));
+                Log::error(sprintf('RuleAction LinkToBill could not set the bill of journal #%d to bill "%s": already set.', $journal['transaction_journal_id'], $billName));
                 // event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.already_linked_to_subscription', ['name' => $billName])));
 
                 return false;
             }
 
             DB::table('transaction_journals')->where('id', '=', $journal['transaction_journal_id'])->update(['bill_id' => $bill->id]);
-            Log::debug(sprintf(
-                'RuleAction LinkToBill set the bill of journal #%d to bill #%d ("%s").',
-                $journal['transaction_journal_id'],
-                $bill->id,
-                $bill->name
-            ));
+            Log::debug(sprintf('RuleAction LinkToBill set the bill of journal #%d to bill #%d ("%s").', $journal['transaction_journal_id'], $bill->id, $bill->name));
 
             /** @var TransactionJournal $object */
             $object = TransactionJournal::query()->where('user_id', $journal['user_id'])->find($journal['transaction_journal_id']);
@@ -90,11 +81,7 @@ final class LinkToBill implements ActionInterface
             return true;
         }
 
-        Log::error(sprintf(
-            'RuleAction LinkToBill could not set the bill of journal #%d to bill "%s": no such bill found or not a withdrawal.',
-            $journal['transaction_journal_id'],
-            $billName
-        ));
+        Log::error(sprintf('RuleAction LinkToBill could not set the bill of journal #%d to bill "%s": no such bill found or not a withdrawal.', $journal['transaction_journal_id'], $billName));
         event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.cannot_find_subscription', ['name' => $billName])));
 
         return false;

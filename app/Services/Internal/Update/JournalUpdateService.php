@@ -216,10 +216,7 @@ final class JournalUpdateService
             $this->destinationTransaction = $result;
         }
         if (null === $this->destinationTransaction) {
-            throw new FireflyException(sprintf(
-                'Destination transaction for transaction group #%d could not be found.',
-                $this->transactionGroup->transaction_group_id ?? 0
-            ));
+            throw new FireflyException(sprintf('Destination transaction for transaction group #%d could not be found.', $this->transactionGroup->transaction_group_id ?? 0));
         }
 
         return $this->destinationTransaction;
@@ -573,8 +570,8 @@ final class JournalUpdateService
                     'decimal_places'  => $recordCurrency->decimal_places,
                     'amount'          => $originalSourceAmount,
                 ],
-                ['currency_symbol' => $recordCurrency->symbol, 'decimal_places' => $recordCurrency->decimal_places, 'amount' => $value]
-            )
+                ['currency_symbol' => $recordCurrency->symbol, 'decimal_places' => $recordCurrency->decimal_places, 'amount' => $value],
+            ),
         );
     }
 
@@ -690,15 +687,7 @@ final class JournalUpdateService
                 $factory->updateOrCreate($set);
             }
             $this->transactionJournal->touch();
-            event(
-                new TransactionGroupRequestsAuditLogEntry(
-                    $this->transactionJournal->user,
-                    $this->transactionJournal,
-                    sprintf('update_%s', $fieldName),
-                    $this->transactionJournal->{$fieldName},
-                    $value
-                )
-            );
+            event(new TransactionGroupRequestsAuditLogEntry($this->transactionJournal->user, $this->transactionJournal, sprintf('update_%s', $fieldName), $this->transactionJournal->{$fieldName}, $value));
 
             $this->transactionJournal->{$fieldName} = $value;
             Log::debug(sprintf('Updated %s', $fieldName));
@@ -804,8 +793,8 @@ final class JournalUpdateService
                         'currency_symbol' => $recordCurrency->symbol,
                         'decimal_places'  => $recordCurrency->decimal_places,
                         'amount'          => $value,
-                    ]
-                )
+                    ],
+                ),
             );
         }
         if ('0' === $amount) {
@@ -955,12 +944,7 @@ final class JournalUpdateService
         Log::debug('Now in updateType()');
         if ($this->hasFields(['type'])) {
             $type        = 'opening-balance' === $this->data['type'] ? 'opening balance' : $this->data['type'];
-            Log::debug(sprintf(
-                'Trying to change journal #%d from a %s to a %s.',
-                $this->transactionJournal->id,
-                $this->transactionJournal->transactionType->type,
-                $type
-            ));
+            Log::debug(sprintf('Trying to change journal #%d from a %s to a %s.', $this->transactionJournal->id, $this->transactionJournal->transactionType->type, $type));
 
             /** @var TransactionTypeFactory $typeFactory */
             $typeFactory = app(TransactionTypeFactory::class);

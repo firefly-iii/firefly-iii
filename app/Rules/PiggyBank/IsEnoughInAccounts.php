@@ -35,7 +35,7 @@ final class IsEnoughInAccounts implements ValidationRule
 {
     public function __construct(
         private readonly PiggyBank $piggyBank,
-        private readonly array $data
+        private readonly array $data,
     ) {}
 
     #[Override]

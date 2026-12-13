@@ -1001,15 +1001,7 @@ final class ExportDataGenerator
 
         $collector  = app(GroupCollectorInterface::class);
         $collector->setUser($this->user);
-        $collector
-            ->setRange($this->start, $this->end)
-            ->withAccountInformation()
-            ->withCategoryInformation()
-            ->withBillInformation()
-            ->withBudgetInformation()
-            ->withTagInformation()
-            ->withNotes()
-        ;
+        $collector->setRange($this->start, $this->end)->withAccountInformation()->withCategoryInformation()->withBillInformation()->withBudgetInformation()->withTagInformation()->withNotes();
         if (0 !== $this->accounts->count()) {
             $collector->setAccounts($this->accounts);
         }
@@ -1026,38 +1018,23 @@ final class ExportDataGenerator
         foreach ($journals as $journal) {
             $metaData        = $repository->getMetaFields($journal['transaction_journal_id'], $metaFields);
             $amount          = Steam::bcround(Steam::negative($journal['amount']), $journal['currency_decimal_places']);
-            $foreignAmount   = null === $journal['foreign_amount']
-                ? null
-                : Steam::bcround(Steam::negative($journal['foreign_amount']), $journal['foreign_currency_decimal_places']);
+            $foreignAmount   = null === $journal['foreign_amount'] ? null : Steam::bcround(Steam::negative($journal['foreign_amount']), $journal['foreign_currency_decimal_places']);
             $pcAmount        = null === $journal['pc_amount'] ? null : Steam::bcround(Steam::negative($journal['pc_amount']), $primary->decimal_places);
-            $pcForeignAmount = null === $journal['pc_foreign_amount']
-                ? null
-                : Steam::bcround(Steam::negative($journal['pc_foreign_amount']), $primary->decimal_places);
+            $pcForeignAmount = null === $journal['pc_foreign_amount'] ? null : Steam::bcround(Steam::negative($journal['pc_foreign_amount']), $primary->decimal_places);
 
             if (TransactionTypeEnum::WITHDRAWAL->value !== $journal['transaction_type_type']) {
                 $amount          = Steam::bcround(Steam::positive($journal['amount']), $journal['currency_decimal_places']);
-                $foreignAmount   = null === $journal['foreign_amount']
-                    ? null
-                    : Steam::bcround(Steam::positive($journal['foreign_amount']), $journal['foreign_currency_decimal_places']);
+                $foreignAmount   = null === $journal['foreign_amount'] ? null : Steam::bcround(Steam::positive($journal['foreign_amount']), $journal['foreign_currency_decimal_places']);
                 $pcAmount        = null === $journal['pc_amount'] ? null : Steam::bcround(Steam::positive($journal['pc_amount']), $primary->decimal_places);
-                $pcForeignAmount = null === $journal['pc_foreign_amount']
-                    ? null
-                    : Steam::bcround(Steam::positive($journal['pc_foreign_amount']), $primary->decimal_places);
+                $pcForeignAmount = null === $journal['pc_foreign_amount'] ? null : Steam::bcround(Steam::positive($journal['pc_foreign_amount']), $primary->decimal_places);
             }
 
             // opening balance depends on source account type.
-            if (
-                TransactionTypeEnum::OPENING_BALANCE->value === $journal['transaction_type_type']
-                && AccountTypeEnum::ASSET->value === $journal['source_account_type']
-            ) {
+            if (TransactionTypeEnum::OPENING_BALANCE->value === $journal['transaction_type_type'] && AccountTypeEnum::ASSET->value === $journal['source_account_type']) {
                 $amount          = Steam::bcround(Steam::negative($journal['amount']), $journal['currency_decimal_places']);
-                $foreignAmount   = null === $journal['foreign_amount']
-                    ? null
-                    : Steam::bcround(Steam::negative($journal['foreign_amount']), $journal['foreign_currency_decimal_places']);
+                $foreignAmount   = null === $journal['foreign_amount'] ? null : Steam::bcround(Steam::negative($journal['foreign_amount']), $journal['foreign_currency_decimal_places']);
                 $pcAmount        = null === $journal['pc_amount'] ? null : Steam::bcround(Steam::negative($journal['pc_amount']), $primary->decimal_places);
-                $pcForeignAmount = null === $journal['pc_foreign_amount']
-                    ? null
-                    : Steam::bcround(Steam::negative($journal['pc_foreign_amount']), $primary->decimal_places);
+                $pcForeignAmount = null === $journal['pc_foreign_amount'] ? null : Steam::bcround(Steam::negative($journal['pc_foreign_amount']), $primary->decimal_places);
             }
 
             $records[]       = [

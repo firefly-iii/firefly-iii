@@ -288,13 +288,7 @@ final class AccountEnrichment implements EnrichmentInterface
     {
         $this->balances = Steam::accountsBalancesOptimized($this->collection, $this->getDate(), $this->primaryCurrency, $this->convertToPrimary);
         if ($this->start instanceof Carbon && $this->end instanceof Carbon) {
-            [$this->startBalances, $this->endBalances] = Steam::accountsBalancesInRange(
-                $this->collection,
-                $this->start,
-                $this->end,
-                $this->primaryCurrency,
-                $this->convertToPrimary
-            );
+            [$this->startBalances, $this->endBalances] = Steam::accountsBalancesInRange($this->collection, $this->start, $this->end, $this->primaryCurrency, $this->convertToPrimary);
         }
     }
 
@@ -316,12 +310,7 @@ final class AccountEnrichment implements EnrichmentInterface
 
     private function collectLocations(): void
     {
-        $locations = Location::query()
-            ->whereIn('locatable_id', $this->ids)
-            ->where('locatable_type', Account::class)
-            ->get(['locations.locatable_id', 'locations.latitude', 'locations.longitude', 'locations.zoom_level'])
-            ->toArray()
-        ;
+        $locations = Location::query()->whereIn('locatable_id', $this->ids)->where('locatable_type', Account::class)->get(['locations.locatable_id', 'locations.latitude', 'locations.longitude', 'locations.zoom_level'])->toArray();
         foreach ($locations as $location) {
             $this->locations[(int) $location['locatable_id']] = [
                 'latitude'   => (float) $location['latitude'],
@@ -396,11 +385,7 @@ final class AccountEnrichment implements EnrichmentInterface
 
     private function collectObjectGroups(): void
     {
-        $set    = DB::table('object_groupables')
-            ->whereIn('object_groupable_id', $this->ids)
-            ->where('object_groupable_type', Account::class)
-            ->get(['object_groupable_id', 'object_group_id'])
-        ;
+        $set    = DB::table('object_groupables')->whereIn('object_groupable_id', $this->ids)->where('object_groupable_type', Account::class)->get(['object_groupable_id', 'object_group_id']);
 
         $ids    = array_unique($set->pluck('object_group_id')->toArray());
 
@@ -421,13 +406,7 @@ final class AccountEnrichment implements EnrichmentInterface
         // use new group collector:
         /** @var GroupCollectorInterface $collector */
         $collector = app(GroupCollectorInterface::class);
-        $collector
-            ->setUser($this->user)
-            ->setUserGroup($this->userGroup)
-            ->setAccounts($this->collection)
-            ->withAccountInformation()
-            ->setTypes([TransactionTypeEnum::OPENING_BALANCE->value])
-        ;
+        $collector->setUser($this->user)->setUserGroup($this->userGroup)->setAccounts($this->collection)->withAccountInformation()->setTypes([TransactionTypeEnum::OPENING_BALANCE->value]);
         $journals  = $collector->getExtractedJournals();
         foreach ($journals as $journal) {
             $this->openingBalances[(int) $journal['source_account_id']]      = ['amount' => Steam::negative($journal['amount']), 'date' => $journal['date']];
@@ -478,49 +457,27 @@ final class AccountEnrichment implements EnrichmentInterface
 
                 case 'account_number':
                 case 'liability_direction':
-                    $this->collection = $this->collection->sortBy(
-                        static fn (Account $account) => $account->meta[$field] ?? '',
-                        SORT_REGULAR,
-                        'desc' === $parameter[1]
-                    );
+                    $this->collection = $this->collection->sortBy(static fn (Account $account) => $account->meta[$field] ?? '', SORT_REGULAR, 'desc' === $parameter[1]);
 
                     break;
 
                 case 'liability_interest':
-                    $this->collection = $this->collection->sortBy(
-                        static fn (Account $account) => (float) ($account->meta['interest'] ?? 0.0),
-                        SORT_NUMERIC,
-                        'desc' === $parameter[1]
-                    );
+                    $this->collection = $this->collection->sortBy(static fn (Account $account) => (float) ($account->meta['interest'] ?? 0.0), SORT_NUMERIC, 'desc' === $parameter[1]);
 
                     break;
 
                 case 'role':
-                    $this->collection = $this->collection->sortBy(
-                        static fn (Account $account) => $account->meta['account_role'] ?? '',
-                        SORT_REGULAR,
-                        'desc' === $parameter[1]
-                    );
+                    $this->collection = $this->collection->sortBy(static fn (Account $account) => $account->meta['account_role'] ?? '', SORT_REGULAR, 'desc' === $parameter[1]);
 
                     break;
 
                 case 'account_number_and_iban':
-                    $this->collection = $this->collection->sortBy(
-                        static fn (Account $account) => sprintf('%s-%s', $account->iban, $account->meta['account_number']),
-                        SORT_REGULAR,
-                        'desc' === $parameter[1]
-                    );
+                    $this->collection = $this->collection->sortBy(static fn (Account $account) => sprintf('%s-%s', $account->iban, $account->meta['account_number']), SORT_REGULAR, 'desc' === $parameter[1]);
 
                     break;
 
                 case 'last_activity':
-                    $this->collection = $this->collection->sortBy(
-                        static fn (Account $account) => null === $account->meta['last_activity']
-                            ? '0000-00-00 00:00:00'
-                            : $account->meta['last_activity']->format('Y-m-d H:i:s'),
-                        SORT_REGULAR,
-                        'desc' === $parameter[1]
-                    );
+                    $this->collection = $this->collection->sortBy(static fn (Account $account) => null === $account->meta['last_activity'] ? '0000-00-00 00:00:00' : $account->meta['last_activity']->format('Y-m-d H:i:s'), SORT_REGULAR, 'desc' === $parameter[1]);
 
                     break;
 
@@ -530,11 +487,7 @@ final class AccountEnrichment implements EnrichmentInterface
                 case 'pc_debt_amount':
                 case 'balance_difference':
                 case 'pc_balance_difference':
-                    $this->collection = $this->collection->sortBy(
-                        static fn (Account $account) => $account->meta['balances'][$parameter[0]] ?? '0',
-                        SORT_NUMERIC,
-                        'desc' === $parameter[1]
-                    );
+                    $this->collection = $this->collection->sortBy(static fn (Account $account) => $account->meta['balances'][$parameter[0]] ?? '0', SORT_NUMERIC, 'desc' === $parameter[1]);
 
                     break;
             }

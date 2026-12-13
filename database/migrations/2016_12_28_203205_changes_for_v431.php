@@ -32,131 +32,131 @@ use Illuminate\Support\Facades\Schema;
  * @codeCoverageIgnore
  */
 return new class extends Migration {
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        // reinstate "repeats" and "repeat_freq".
-        if (!Schema::hasColumn('budget_limits', 'repeat_freq')) {
-            try {
-                Schema::table('budget_limits', static function (Blueprint $table): void {
-                    $table->string('repeat_freq', 30)->nullable();
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
-        if (!Schema::hasColumn('budget_limits', 'repeats')) {
-            try {
-                Schema::table('budget_limits', static function (Blueprint $table): void {
-                    $table->boolean('repeats')->default(0);
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
-        // change field "start_date" to "startdate"
-        if (Schema::hasColumn('budget_limits', 'start_date') && !Schema::hasColumn('budget_limits', 'startdate')) {
-            try {
-                Schema::table('budget_limits', static function (Blueprint $table): void {
-                    $table->renameColumn('start_date', 'startdate');
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
-
-        // remove date field "end_date"
-        if (Schema::hasColumn('budget_limits', 'end_date')) {
-            try {
-                Schema::table('budget_limits', static function (Blueprint $table): void {
-                    $table->dropColumn('end_date');
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
-        // remove decimal places
-        if (Schema::hasColumn('transaction_currencies', 'decimal_places')) {
-            try {
-                Schema::table('transaction_currencies', static function (Blueprint $table): void {
-                    $table->dropColumn('decimal_places');
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
+  /**
+   * Reverse the migrations.
+   */
+  public function down(): void
+  {
+    // reinstate "repeats" and "repeat_freq".
+    if (!Schema::hasColumn('budget_limits', 'repeat_freq')) {
+      try {
+        Schema::table('budget_limits', static function (Blueprint $table): void {
+          $table->string('repeat_freq', 30)->nullable();
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
+    }
+    if (!Schema::hasColumn('budget_limits', 'repeats')) {
+      try {
+        Schema::table('budget_limits', static function (Blueprint $table): void {
+          $table->boolean('repeats')->default(0);
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
+    }
+    // change field "start_date" to "startdate"
+    if (Schema::hasColumn('budget_limits', 'start_date') && !Schema::hasColumn('budget_limits', 'startdate')) {
+      try {
+        Schema::table('budget_limits', static function (Blueprint $table): void {
+          $table->renameColumn('start_date', 'startdate');
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
     }
 
-    /**
-     * Run the migrations.
-     *
-     * @SuppressWarnings("PHPMD.ShortMethodName")
-     */
-    public function up(): void
-    {
-        // add decimal places to "transaction currencies".
-        if (!Schema::hasColumn('transaction_currencies', 'decimal_places')) {
-            try {
-                Schema::table('transaction_currencies', static function (Blueprint $table): void {
-                    $table->smallInteger('decimal_places', false, true)->default(2);
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
-
-        // change field "startdate" to "start_date"
-        if (Schema::hasColumn('budget_limits', 'startdate') && !Schema::hasColumn('budget_limits', 'start_date')) {
-            try {
-                Schema::table('budget_limits', static function (Blueprint $table): void {
-                    $table->renameColumn('startdate', 'start_date');
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
-
-        // add date field "end_date" after "start_date"
-        if (!Schema::hasColumn('budget_limits', 'end_date')) {
-            try {
-                Schema::table('budget_limits', static function (Blueprint $table): void {
-                    $table->date('end_date')->nullable()->after('start_date');
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
-
-        // drop "repeats" and "repeat_freq".
-        if (Schema::hasColumn('budget_limits', 'repeats')) {
-            try {
-                Schema::table('budget_limits', static function (Blueprint $table): void {
-                    $table->dropColumn('repeats');
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
-        if (Schema::hasColumn('budget_limits', 'repeat_freq')) {
-            try {
-                Schema::table('budget_limits', static function (Blueprint $table): void {
-                    $table->dropColumn('repeat_freq');
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
+    // remove date field "end_date"
+    if (Schema::hasColumn('budget_limits', 'end_date')) {
+      try {
+        Schema::table('budget_limits', static function (Blueprint $table): void {
+          $table->dropColumn('end_date');
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
     }
+    // remove decimal places
+    if (Schema::hasColumn('transaction_currencies', 'decimal_places')) {
+      try {
+        Schema::table('transaction_currencies', static function (Blueprint $table): void {
+          $table->dropColumn('decimal_places');
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
+    }
+  }
+
+  /**
+   * Run the migrations.
+   *
+   * @SuppressWarnings("PHPMD.ShortMethodName")
+   */
+  public function up(): void
+  {
+    // add decimal places to "transaction currencies".
+    if (!Schema::hasColumn('transaction_currencies', 'decimal_places')) {
+      try {
+        Schema::table('transaction_currencies', static function (Blueprint $table): void {
+          $table->smallInteger('decimal_places', false, true)->default(2);
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
+    }
+
+    // change field "startdate" to "start_date"
+    if (Schema::hasColumn('budget_limits', 'startdate') && !Schema::hasColumn('budget_limits', 'start_date')) {
+      try {
+        Schema::table('budget_limits', static function (Blueprint $table): void {
+          $table->renameColumn('startdate', 'start_date');
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
+    }
+
+    // add date field "end_date" after "start_date"
+    if (!Schema::hasColumn('budget_limits', 'end_date')) {
+      try {
+        Schema::table('budget_limits', static function (Blueprint $table): void {
+          $table->date('end_date')->nullable()->after('start_date');
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
+    }
+
+    // drop "repeats" and "repeat_freq".
+    if (Schema::hasColumn('budget_limits', 'repeats')) {
+      try {
+        Schema::table('budget_limits', static function (Blueprint $table): void {
+          $table->dropColumn('repeats');
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
+    }
+    if (Schema::hasColumn('budget_limits', 'repeat_freq')) {
+      try {
+        Schema::table('budget_limits', static function (Blueprint $table): void {
+          $table->dropColumn('repeat_freq');
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
+    }
+  }
 };

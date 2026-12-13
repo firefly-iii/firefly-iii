@@ -746,11 +746,11 @@ final class GroupCollector implements GroupCollectorInterface
         // include source + destination account name and type.
         $this
             ->withAccountInformation()
-            // include category ID + name (if any)
+          // include category ID + name (if any)
             ->withCategoryInformation()
-            // include budget ID + name (if any)
+          // include budget ID + name (if any)
             ->withBudgetInformation()
-            // include bill ID + name (if any)
+          // include bill ID + name (if any)
             ->withBillInformation()
         ;
 
@@ -966,19 +966,7 @@ final class GroupCollector implements GroupCollectorInterface
             }
         }
         // unset various fields:
-        unset(
-            $result['tag_id'],
-            $result['meta_data'],
-            $result['meta_name'],
-            $result['tag_name'],
-            $result['tag_date'],
-            $result['tag_description'],
-            $result['tag_latitude'],
-            $result['tag_longitude'],
-            $result['tag_zoom_level'],
-            $result['attachment_filename'],
-            $result['attachment_id']
-        );
+        unset($result['tag_id'], $result['meta_data'], $result['meta_name'], $result['tag_name'], $result['tag_date'], $result['tag_description'], $result['tag_latitude'], $result['tag_longitude'], $result['tag_zoom_level'], $result['attachment_filename'], $result['attachment_id']);
 
         return $result;
     }
@@ -1034,14 +1022,8 @@ final class GroupCollector implements GroupCollectorInterface
 
                         // Log::debug(sprintf('Set amount and pc_amount to 0 for currency %s', $transaction['foreign_currency_code']));
                     }
-                    $groups[$groudId]['sums'][$foreignCurrencyId]['amount']    = bcadd(
-                        (string) $groups[$groudId]['sums'][$foreignCurrencyId]['amount'],
-                        $foreignAmount
-                    );
-                    $groups[$groudId]['sums'][$foreignCurrencyId]['pc_amount'] = bcadd(
-                        (string) $groups[$groudId]['sums'][$foreignCurrencyId]['pc_amount'],
-                        $pcForeignAmount
-                    );
+                    $groups[$groudId]['sums'][$foreignCurrencyId]['amount']    = bcadd((string) $groups[$groudId]['sums'][$foreignCurrencyId]['amount'], $foreignAmount);
+                    $groups[$groudId]['sums'][$foreignCurrencyId]['pc_amount'] = bcadd((string) $groups[$groudId]['sums'][$foreignCurrencyId]['pc_amount'], $pcForeignAmount);
                 }
             }
         }
@@ -1056,11 +1038,7 @@ final class GroupCollector implements GroupCollectorInterface
         if (0 === $countFilters) {
             return $currentCollection;
         }
-        Log::debug(sprintf(
-            'GroupCollector: postFilterCollection has %d filter(s) and %d transaction(s).',
-            count($this->postFilters),
-            count($currentCollection)
-        ));
+        Log::debug(sprintf('GroupCollector: postFilterCollection has %d filter(s) and %d transaction(s).', count($this->postFilters), count($currentCollection)));
 
         if (0 === $currentCollection->count()) {
             Log::debug('Found nothing anyway, return empty collection.');
@@ -1122,15 +1100,15 @@ final class GroupCollector implements GroupCollectorInterface
         // ->leftJoin('transaction_journals', 'transaction_journals.transaction_group_id', 'transaction_groups.id')
             ->transactionJournals()
             ->leftJoin('transaction_groups', 'transaction_journals.transaction_group_id', 'transaction_groups.id')
-            // join source transaction.
+          // join source transaction.
             ->leftJoin('transactions as source', static function (JoinClause $join): void {
                 $join->on('source.transaction_journal_id', '=', 'transaction_journals.id')->where('source.amount', '<', 0);
             })
-            // join destination transaction
+          // join destination transaction
             ->leftJoin('transactions as destination', static function (JoinClause $join): void {
                 $join->on('destination.transaction_journal_id', '=', 'transaction_journals.id')->where('destination.amount', '>', 0);
             })
-            // left join transaction type.
+          // left join transaction type.
             ->leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id')
             ->leftJoin('transaction_currencies as currency', 'currency.id', '=', 'source.transaction_currency_id')
             ->leftJoin('transaction_currencies as foreign_currency', 'foreign_currency.id', '=', 'source.foreign_currency_id')
@@ -1155,15 +1133,15 @@ final class GroupCollector implements GroupCollectorInterface
         // Log::debug('GroupCollector::startQuery');
         $this->query = $this->userGroup->transactionJournals()
             ->leftJoin('transaction_groups', 'transaction_journals.transaction_group_id', 'transaction_groups.id')
-            // join source transaction.
+          // join source transaction.
             ->leftJoin('transactions as source', static function (JoinClause $join): void {
                 $join->on('source.transaction_journal_id', '=', 'transaction_journals.id')->where('source.amount', '<', 0);
             })
-            // join destination transaction
+          // join destination transaction
             ->leftJoin('transactions as destination', static function (JoinClause $join): void {
                 $join->on('destination.transaction_journal_id', '=', 'transaction_journals.id')->where('destination.amount', '>', 0);
             })
-            // left join transaction type.
+          // left join transaction type.
             ->leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id')
             ->leftJoin('transaction_currencies as currency', 'currency.id', '=', 'source.transaction_currency_id')
             ->leftJoin('transaction_currencies as foreign_currency', 'foreign_currency.id', '=', 'source.foreign_currency_id')

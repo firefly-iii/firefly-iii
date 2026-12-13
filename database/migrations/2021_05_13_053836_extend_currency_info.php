@@ -31,26 +31,26 @@ use Illuminate\Support\Facades\Schema;
  * Class ExtendCurrencyInfo
  */
 return new class extends Migration {
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void {}
+  /**
+   * Reverse the migrations.
+   */
+  public function down(): void {}
 
-    /**
-     * Run the migrations.
-     *
-     * @SuppressWarnings("PHPMD.ShortMethodName")
-     */
-    public function up(): void
-    {
-        try {
-            Schema::table('transaction_currencies', static function (Blueprint $table): void {
-                $table->string('code', 51)->change();
-                $table->string('symbol', 51)->change();
-            });
-        } catch (QueryException $e) {
-            app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-            app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-        }
+  /**
+   * Run the migrations.
+   *
+   * @SuppressWarnings("PHPMD.ShortMethodName")
+   */
+  public function up(): void
+  {
+    try {
+      Schema::table('transaction_currencies', static function (Blueprint $table): void {
+        $table->string('code', 51)->change();
+        $table->string('symbol', 51)->change();
+      });
+    } catch (QueryException $e) {
+      app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+      app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
     }
+  }
 };

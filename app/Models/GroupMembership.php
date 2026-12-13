@@ -31,18 +31,20 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
+use Illuminate\Support\Carbon;
 
 /**
- * @property User $user
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property string|null $deleted_at
- * @property int $user_id
- * @property int $user_group_id
- * @property int $user_role_id
- * @property-read \FireflyIII\Models\UserGroup $userGroup
- * @property-read \FireflyIII\Models\UserRole $userRole
+ * @property User        $user
+ * @property int         $id
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
+ * @property null|string $deleted_at
+ * @property int         $user_id
+ * @property int         $user_group_id
+ * @property int         $user_role_id
+ * @property UserGroup   $userGroup
+ * @property UserRole    $userRole
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership query()

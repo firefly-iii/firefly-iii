@@ -40,7 +40,7 @@ final class MFABackupFewLeftNotification extends Notification
 
     public function __construct(
         private User $user,
-        private int $count
+        private int $count,
     ) {}
 
     /**

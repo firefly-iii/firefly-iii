@@ -42,7 +42,7 @@ final class SetCategory implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -63,22 +63,13 @@ final class SetCategory implements ActionInterface
         $factory->setUser($user);
         $category        = $factory->findOrCreate(null, $search);
         if (null === $category) {
-            Log::debug(sprintf(
-                'RuleAction SetCategory could not set category of journal #%d to "%s" because no such category exists.',
-                $journal['transaction_journal_id'],
-                $search
-            ));
+            Log::debug(sprintf('RuleAction SetCategory could not set category of journal #%d to "%s" because no such category exists.', $journal['transaction_journal_id'], $search));
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.cannot_find_category', ['name' => $search])));
 
             return false;
         }
 
-        Log::debug(sprintf(
-            'RuleAction SetCategory set the category of journal #%d to category #%d ("%s").',
-            $journal['transaction_journal_id'],
-            $category->id,
-            $category->name
-        ));
+        Log::debug(sprintf('RuleAction SetCategory set the category of journal #%d to category #%d ("%s").', $journal['transaction_journal_id'], $category->id, $category->name));
 
         // find previous category
         /** @var TransactionJournal $object */

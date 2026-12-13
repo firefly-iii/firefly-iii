@@ -32,31 +32,33 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Override;
+use Illuminate\Database\Eloquent\Builder;
 
 /**
- * @property Carbon $start
- * @property Carbon $end
- * @property string $amount
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int $user_group_id
- * @property int|null $primary_statable_id
- * @property string|null $primary_statable_type
- * @property int|null $secondary_statable_id
- * @property string|null $secondary_statable_type
- * @property int|null $tertiary_statable_id
- * @property string|null $tertiary_statable_type
- * @property int $transaction_currency_id
- * @property string|null $start_tz
- * @property string|null $end_tz
- * @property string $type
- * @property int $count
- * @property-read Model|\Illuminate\Database\Eloquent\Builder|null $primaryStatable
- * @property-read Model|\Illuminate\Database\Eloquent\Builder|null $secondaryStatable
- * @property-read Model|\Illuminate\Database\Eloquent\Builder|null $tertiaryStatable
- * @property-read \FireflyIII\Models\UserGroup $userGroup
- * @property-read int $user_id
+ * @property Carbon                          $start
+ * @property Carbon                          $end
+ * @property string                          $amount
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property int                             $user_group_id
+ * @property null|int                        $primary_statable_id
+ * @property null|string                     $primary_statable_type
+ * @property null|int                        $secondary_statable_id
+ * @property null|string                     $secondary_statable_type
+ * @property null|int                        $tertiary_statable_id
+ * @property null|string                     $tertiary_statable_type
+ * @property int                             $transaction_currency_id
+ * @property null|string                     $start_tz
+ * @property null|string                     $end_tz
+ * @property string                          $type
+ * @property int                             $count
+ * @property null|Builder|Model              $primaryStatable
+ * @property null|Builder|Model              $secondaryStatable
+ * @property null|Builder|Model              $tertiaryStatable
+ * @property UserGroup                       $userGroup
+ * @property int                             $user_id
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic query()

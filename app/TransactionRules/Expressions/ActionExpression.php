@@ -88,7 +88,7 @@ final class ActionExpression
     private readonly ?SyntaxError $validationError;
 
     public function __construct(
-        private readonly string $expr
+        private readonly string $expr,
     ) {
         $this->expressionLanguage = app(CustomExpressionLanguage::class);
 

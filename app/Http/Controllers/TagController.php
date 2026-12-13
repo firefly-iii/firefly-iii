@@ -256,16 +256,7 @@ final class TagController extends Controller
         if (0 === count($journalIds)) {
             $collector->findNothing();
         }
-        $collector
-            ->setRange($start, $end)
-            ->setLimit($pageSize)
-            ->setPage($page)
-            ->setJournalIds($journalIds)
-            ->withAccountInformation()
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-            ->withAttachmentInformation()
-        ;
+        $collector->setRange($start, $end)->setLimit($pageSize)->setPage($page)->setJournalIds($journalIds)->withAccountInformation()->withBudgetInformation()->withCategoryInformation()->withAttachmentInformation();
 
         $groups       = $collector->getPaginatedGroups();
         $groups->setPath($path);
@@ -317,16 +308,7 @@ final class TagController extends Controller
             $collector->findNothing();
         }
 
-        $collector
-            ->setRange($start, $end)
-            ->setLimit($pageSize)
-            ->setPage($page)
-            ->withAccountInformation()
-            ->setJournalIds($journalIds)
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-            ->withAttachmentInformation()
-        ;
+        $collector->setRange($start, $end)->setLimit($pageSize)->setPage($page)->withAccountInformation()->setJournalIds($journalIds)->withBudgetInformation()->withCategoryInformation()->withAttachmentInformation();
         $groups       = $collector->getPaginatedGroups();
         $groups->setPath($path);
         $sums         = $this->repository->sumsOfTag($tag, $start, $end);

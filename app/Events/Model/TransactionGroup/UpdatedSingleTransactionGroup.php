@@ -36,6 +36,6 @@ final class UpdatedSingleTransactionGroup extends Event
      */
     public function __construct(
         public TransactionGroupEventFlags $flags,
-        public TransactionGroupEventObjects $objects
+        public TransactionGroupEventObjects $objects,
     ) {}
 }

@@ -211,13 +211,7 @@ final class FrontpageChartGenerator
         $title                      = sprintf('%s (%s)', $budget->name, $entry['currency_name']);
         Log::debug(sprintf('Title is "%s"', $title));
         if ($limit->start_date->startOfDay()->ne($this->start->startOfDay()) || $limit->end_date->startOfDay()->ne($this->end->startOfDay())) {
-            $title = sprintf(
-                '%s (%s) (%s - %s)',
-                $budget->name,
-                $entry['currency_name'],
-                $limit->start_date->isoFormat($this->monthAndDayFormat),
-                $limit->end_date->isoFormat($this->monthAndDayFormat)
-            );
+            $title = sprintf('%s (%s) (%s - %s)', $budget->name, $entry['currency_name'], $limit->start_date->isoFormat($this->monthAndDayFormat), $limit->end_date->isoFormat($this->monthAndDayFormat));
         }
         $usePrimary                 = $this->convertToPrimary && $this->default->id !== $limit->transaction_currency_id;
         $amount                     = $limit->amount;
@@ -233,14 +227,8 @@ final class FrontpageChartGenerator
         $data[2]['entries'][$title] ??= '0';
 
         $data[0]['entries'][$title] = bcadd((string) $data[0]['entries'][$title], 1 === bccomp($sumSpent, $amount) ? $amount : $sumSpent); // spent
-        $data[1]['entries'][$title] = bcadd(
-            (string) $data[1]['entries'][$title],
-            1 === bccomp($amount, $sumSpent) ? bcadd((string) $entry['sum'], $amount) : '0'
-        ); // left to spent
-        $data[2]['entries'][$title] = bcadd(
-            (string) $data[2]['entries'][$title],
-            1 === bccomp($amount, $sumSpent) ? '0' : bcmul(bcadd((string) $entry['sum'], $amount), '-1')
-        ); // overspent
+        $data[1]['entries'][$title] = bcadd((string) $data[1]['entries'][$title], 1 === bccomp($amount, $sumSpent) ? bcadd((string) $entry['sum'], $amount) : '0'); // left to spent
+        $data[2]['entries'][$title] = bcadd((string) $data[2]['entries'][$title], 1 === bccomp($amount, $sumSpent) ? '0' : bcmul(bcadd((string) $entry['sum'], $amount), '-1')); // overspent
 
         Log::debug(sprintf('Amount [spent]     is now %s.', $data[0]['entries'][$title]));
         Log::debug(sprintf('Amount [left]      is now %s.', $data[1]['entries'][$title]));

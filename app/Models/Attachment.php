@@ -37,27 +37,31 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $user_id
- * @property int $user_group_id
- * @property int $attachable_id
- * @property string $attachable_type
- * @property string $md5
- * @property string $filename
- * @property string|null $title
- * @property string|null $description
- * @property string $mime
- * @property int $size
- * @property bool $uploaded
- * @property-read Model|\Illuminate\Database\Eloquent\Builder $attachable
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
- * @property-read int|null $notes_count
- * @property-read User $user
+ * @property int                   $id
+ * @property null|Carbon           $created_at
+ * @property null|Carbon           $updated_at
+ * @property null|Carbon           $deleted_at
+ * @property int                   $user_id
+ * @property int                   $user_group_id
+ * @property int                   $attachable_id
+ * @property string                $attachable_type
+ * @property string                $md5
+ * @property string                $filename
+ * @property null|string           $title
+ * @property null|string           $description
+ * @property string                $mime
+ * @property int                   $size
+ * @property bool                  $uploaded
+ * @property Builder|Model         $attachable
+ * @property Collection<int, Note> $notes
+ * @property null|int              $notes_count
+ * @property User                  $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment onlyTrashed()

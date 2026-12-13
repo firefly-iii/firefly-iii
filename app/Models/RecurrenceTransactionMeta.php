@@ -30,16 +30,18 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
+use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property int $rt_id
- * @property string $name
- * @property string $value
- * @property-read \FireflyIII\Models\RecurrenceTransaction|null $recurrenceTransaction
+ * @property int                        $id
+ * @property null|Carbon                $created_at
+ * @property null|Carbon                $updated_at
+ * @property null|Carbon                $deleted_at
+ * @property int                        $rt_id
+ * @property string                     $name
+ * @property string                     $value
+ * @property null|RecurrenceTransaction $recurrenceTransaction
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta onlyTrashed()

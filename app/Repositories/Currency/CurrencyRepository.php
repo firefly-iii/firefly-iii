@@ -125,12 +125,7 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         }
 
         // is being used in accounts (as integer)
-        $meta             = AccountMeta::leftJoin('accounts', 'accounts.id', '=', 'account_meta.account_id')
-            ->whereNull('accounts.deleted_at')
-            ->where('account_meta.name', 'currency_id')
-            ->where('account_meta.data', json_encode($currency->id))
-            ->count()
-        ;
+        $meta             = AccountMeta::leftJoin('accounts', 'accounts.id', '=', 'account_meta.account_id')->whereNull('accounts.deleted_at')->where('account_meta.name', 'currency_id')->where('account_meta.data', json_encode($currency->id))->count();
         if ($meta > 0) {
             Log::info(sprintf('Used in %d accounts as currency_id, return true. ', $meta));
 
@@ -312,9 +307,7 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
         return $all->map(static function (TransactionCurrency $current) use ($local): TransactionCurrency {
             $hasId                     = $local->contains(static fn (TransactionCurrency $entry): bool => $entry->id === $current->id);
-            $isPrimary                 = $local->contains(
-                static fn (TransactionCurrency $entry): bool => 1 === (int) $entry->pivot->group_default && $entry->id === $current->id
-            );
+            $isPrimary                 = $local->contains(static fn (TransactionCurrency $entry): bool => 1 === (int) $entry->pivot->group_default && $entry->id === $current->id);
             $current->userGroupEnabled = $hasId;
             $current->userGroupNative  = $isPrimary;
 
@@ -406,11 +399,7 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         $query = TransactionCurrency::query()->orderBy('code', 'ASC');
         if ('' !== $search) {
             $query->where(function (Builder $q1) use ($search): void {
-                $q1
-                    ->whereLike('code', sprintf('%%%s%%', $search))
-                    ->orWhereLike('name', sprintf('%%%s%%', $search))
-                    ->orWhereLike('symbol', sprintf('%%%s%%', $search))
-                ;
+                $q1->whereLike('code', sprintf('%%%s%%', $search))->orWhereLike('name', sprintf('%%%s%%', $search))->orWhereLike('symbol', sprintf('%%%s%%', $search));
             });
         }
 

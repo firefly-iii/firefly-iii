@@ -110,13 +110,7 @@ final class CreateAutoBudgetLimits implements ShouldQueue
         $previousStart   = Navigation::subtractPeriod($start, $autoBudget->period);
         $previousEnd     = Navigation::endOfPeriod($previousStart, $autoBudget->period);
 
-        Log::debug(sprintf(
-            'Current period is %s-%s, so previous period is %s-%s',
-            $start->format('Y-m-d'),
-            $end->format('Y-m-d'),
-            $previousStart->format('Y-m-d'),
-            $previousEnd->format('Y-m-d')
-        ));
+        Log::debug(sprintf('Current period is %s-%s, so previous period is %s-%s', $start->format('Y-m-d'), $end->format('Y-m-d'), $previousStart->format('Y-m-d'), $previousEnd->format('Y-m-d')));
 
         // has budget limit in previous period?
         $budgetLimit     = $this->findBudgetLimit($autoBudget->budget, $previousStart, $previousEnd);
@@ -207,13 +201,7 @@ final class CreateAutoBudgetLimits implements ShouldQueue
         $previousStart = Navigation::subtractPeriod($start, $autoBudget->period);
         $previousEnd   = Navigation::endOfPeriod($previousStart, $autoBudget->period);
 
-        Log::debug(sprintf(
-            'Current period is %s-%s, so previous period is %s-%s',
-            $start->format('Y-m-d'),
-            $end->format('Y-m-d'),
-            $previousStart->format('Y-m-d'),
-            $previousEnd->format('Y-m-d')
-        ));
+        Log::debug(sprintf('Current period is %s-%s, so previous period is %s-%s', $start->format('Y-m-d'), $end->format('Y-m-d'), $previousStart->format('Y-m-d'), $previousEnd->format('Y-m-d')));
 
         // has budget limit in previous period?
         $budgetLimit   = $this->findBudgetLimit($autoBudget->budget, $previousStart, $previousEnd);
@@ -256,13 +244,7 @@ final class CreateAutoBudgetLimits implements ShouldQueue
 
     private function findBudgetLimit(Budget $budget, Carbon $start, Carbon $end): ?BudgetLimit
     {
-        Log::debug(sprintf(
-            'Going to find a budget limit for budget #%d ("%s") between %s and %s',
-            $budget->id,
-            $budget->name,
-            $start->format('Y-m-d'),
-            $end->format('Y-m-d')
-        ));
+        Log::debug(sprintf('Going to find a budget limit for budget #%d ("%s") between %s and %s', $budget->id, $budget->name, $start->format('Y-m-d'), $end->format('Y-m-d')));
 
         /** @var null|BudgetLimit */
         return $budget->budgetlimits()->where('start_date', $start->format('Y-m-d'))->where('end_date', $end->format('Y-m-d'))->first();
@@ -285,26 +267,12 @@ final class CreateAutoBudgetLimits implements ShouldQueue
             return;
         }
         if (!$this->isMagicDay($autoBudget)) {
-            Log::info(sprintf(
-                'Today (%s) is not a magic day for %s auto-budget #%d (part of budget #%d "%s")',
-                $this->date->format('Y-m-d'),
-                $autoBudget->period,
-                $autoBudget->id,
-                $autoBudget->budget->id,
-                $autoBudget->budget->name
-            ));
+            Log::info(sprintf('Today (%s) is not a magic day for %s auto-budget #%d (part of budget #%d "%s")', $this->date->format('Y-m-d'), $autoBudget->period, $autoBudget->id, $autoBudget->budget->id, $autoBudget->budget->name));
             Log::debug(sprintf('Done with auto budget #%d', $autoBudget->id));
 
             return;
         }
-        Log::info(sprintf(
-            'Today (%s) is a magic day for %s auto-budget #%d (part of budget #%d "%s")',
-            $this->date->format('Y-m-d'),
-            $autoBudget->period,
-            $autoBudget->id,
-            $autoBudget->budget->id,
-            $autoBudget->budget->name
-        ));
+        Log::info(sprintf('Today (%s) is a magic day for %s auto-budget #%d (part of budget #%d "%s")', $this->date->format('Y-m-d'), $autoBudget->period, $autoBudget->id, $autoBudget->budget->id, $autoBudget->budget->name));
 
         // get date range for budget limit, based on range in auto-budget
         $start       = Navigation::startOfPeriod($this->date, $autoBudget->period);

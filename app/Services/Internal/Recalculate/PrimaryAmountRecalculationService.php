@@ -133,11 +133,11 @@ final class PrimaryAmountRecalculationService
                     $q3->whereNot('transactions.transaction_currency_id', $currency->id)->whereNot('transactions.foreign_currency_id', $currency->id);
                 });
             })
-            //            ->where(static function (DatabaseBuilder $q) use ($currency): void {
-            //                $q->whereNot('transactions.transaction_currency_id', $currency->id)
-            //                    ->whereNot('transactions.foreign_currency_id', $currency->id)
-            //                ;
-            //            })
+          //            ->where(static function (DatabaseBuilder $q) use ($currency): void {
+          //                $q->whereNot('transactions.transaction_currency_id', $currency->id)
+          //                    ->whereNot('transactions.foreign_currency_id', $currency->id)
+          //                ;
+          //            })
             ->get(['transactions.id'])
         ;
         TransactionObserver::$recalculate = false;
@@ -169,7 +169,7 @@ final class PrimaryAmountRecalculationService
                     $q3->whereNot('transactions.transaction_currency_id', $currency->id)->whereNot('transactions.foreign_currency_id', $currency->id);
                 });
             })
-            // must be in the limit currency.
+          // must be in the limit currency.
             ->where('transactions.transaction_currency_id', $limitCurrency->id)
             ->orWhere('transactions.foreign_currency_id', $limitCurrency->id)
             ->get(['transactions.id'])
@@ -353,12 +353,7 @@ final class PrimaryAmountRecalculationService
             foreach ($piggyBank->accounts as $account) {
                 $account->pivot->native_current_amount = null;
                 if (0 !== bccomp((string) $account->pivot->current_amount, '0')) {
-                    $account->pivot->native_current_amount = $converter->convert(
-                        $piggyBank->transactionCurrency,
-                        $currency,
-                        today(),
-                        (string) $account->pivot->current_amount
-                    );
+                    $account->pivot->native_current_amount = $converter->convert($piggyBank->transactionCurrency, $currency, today(), (string) $account->pivot->current_amount);
                 }
                 $account->pivot->save();
             }

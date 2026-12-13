@@ -111,13 +111,7 @@ final class StoreRequest extends FormRequest
             $end        = Carbon::parse($data['end'], config('app.timezone'));
 
             // find limit with same date range and currency.
-            $limit      = $budget
-                ->budgetlimits()
-                ->where('budget_limits.start_date', $start->format('Y-m-d'))
-                ->where('budget_limits.end_date', $end->format('Y-m-d'))
-                ->where('budget_limits.transaction_currency_id', $currency->id)
-                ->first(['budget_limits.*'])
-            ;
+            $limit      = $budget->budgetlimits()->where('budget_limits.start_date', $start->format('Y-m-d'))->where('budget_limits.end_date', $end->format('Y-m-d'))->where('budget_limits.transaction_currency_id', $currency->id)->first(['budget_limits.*']);
             if (null !== $limit) {
                 $validator->errors()->add('start', trans('validation.limit_exists'));
             }

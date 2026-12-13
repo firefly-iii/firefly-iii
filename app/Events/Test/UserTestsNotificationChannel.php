@@ -39,7 +39,7 @@ final class UserTestsNotificationChannel
      */
     public function __construct(
         string $channel,
-        public User $user
+        public User $user,
     ) {
         Log::debug(sprintf('Triggered UserTestNotificationChannel("%s")', $channel));
         $this->channel = $channel;

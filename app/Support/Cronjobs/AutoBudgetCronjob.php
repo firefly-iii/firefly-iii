@@ -60,11 +60,7 @@ final class AutoBudgetCronjob extends AbstractCronjob
                 Log::info(sprintf('It has been %s since the auto budget cron-job has fired for user #%d.', $diffForHumans, $user->id));
                 if (false === $this->force || false === $user->hasRole('owner')) {
                     Log::info(sprintf('The auto budget cron-job will not fire now for user #%d.', $user->id));
-                    $this->message = sprintf(
-                        'It has been %s since the auto budget cron-job has fired. It will not fire now for user #%d.',
-                        $diffForHumans,
-                        $user->id
-                    );
+                    $this->message = sprintf('It has been %s since the auto budget cron-job has fired. It will not fire now for user #%d.', $diffForHumans, $user->id);
 
                     continue;
                 }

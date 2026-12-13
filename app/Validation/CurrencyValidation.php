@@ -54,11 +54,7 @@ trait CurrencyValidation
                 continue;
             }
 
-            if (
-                !array_key_exists('foreign_amount', $transaction)
-                && !array_key_exists('foreign_currency_id', $transaction)
-                && !array_key_exists('foreign_currency_code', $transaction)
-            ) {
+            if (!array_key_exists('foreign_amount', $transaction) && !array_key_exists('foreign_currency_id', $transaction) && !array_key_exists('foreign_currency_code', $transaction)) {
                 Log::debug('validateForeignCurrencyInformation: no foreign currency information present at all.');
 
                 continue;
@@ -68,10 +64,7 @@ trait CurrencyValidation
             $foreignCode   = $transaction['foreign_currency_code'] ?? null;
             if ('' === $foreignAmount) {
                 Log::debug('validateForeignCurrencyInformation: foreign amount is "".');
-                if (
-                    (array_key_exists('foreign_currency_id', $transaction) || array_key_exists('foreign_currency_code', $transaction))
-                    && (null !== $foreignId || null !== $foreignCode)
-                ) {
+                if ((array_key_exists('foreign_currency_id', $transaction) || array_key_exists('foreign_currency_code', $transaction)) && (null !== $foreignId || null !== $foreignCode)) {
                     $validator->errors()->add('transactions.'.$index.'.foreign_amount', (string) trans('validation.require_currency_amount'));
                     $validator->errors()->add('transactions.'.$index.'.foreign_currency_id', (string) trans('validation.require_currency_amount'));
                     $validator->errors()->add('transactions.'.$index.'.foreign_currency_code', (string) trans('validation.require_currency_amount'));

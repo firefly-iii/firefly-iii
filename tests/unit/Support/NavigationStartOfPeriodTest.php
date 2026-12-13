@@ -103,11 +103,8 @@ final class NavigationStartOfPeriodTest extends TestCase
     }
 
     #[DataProvider('provideUnknownFrequencies')]
-    public function testGivenADateAndUnknownFrequencyWhenCalculateTheDateThenReturnsTheSameDateSuccessful(
-        string $frequency,
-        Carbon $from,
-        Carbon $expected
-    ): void {
+    public function testGivenADateAndUnknownFrequencyWhenCalculateTheDateThenReturnsTheSameDateSuccessful(string $frequency, Carbon $from, Carbon $expected): void
+    {
         Log::spy();
 
         Log::shouldReceive('error')->with(sprintf('Cannot do startOfPeriod for $repeat_freq "%s"', $frequency))->andReturnNull();

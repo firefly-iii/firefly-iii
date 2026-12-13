@@ -39,7 +39,7 @@ final class EnabledMFANotification extends Notification
     use Queueable;
 
     public function __construct(
-        private User $user
+        private User $user,
     ) {}
 
     /**
@@ -89,9 +89,7 @@ final class EnabledMFANotification extends Notification
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
-        return PushoverMessage::create((string) trans('email.enabled_mfa_slack', ['email' => $this->user->email]))->title((string) trans(
-            'email.enabled_mfa_subject'
-        ));
+        return PushoverMessage::create((string) trans('email.enabled_mfa_slack', ['email' => $this->user->email]))->title((string) trans('email.enabled_mfa_subject'));
     }
 
     /**

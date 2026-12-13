@@ -160,12 +160,7 @@ final class CategoryUpdateService
     private function updateRuleActions(string $oldName, string $newName): void
     {
         $types   = ['set_category'];
-        $actions = RuleAction::leftJoin('rules', 'rules.id', '=', 'rule_actions.rule_id')
-            ->where('rules.user_id', $this->user->id)
-            ->whereIn('rule_actions.action_type', $types)
-            ->where('rule_actions.action_value', $oldName)
-            ->get(['rule_actions.*'])
-        ;
+        $actions = RuleAction::leftJoin('rules', 'rules.id', '=', 'rule_actions.rule_id')->where('rules.user_id', $this->user->id)->whereIn('rule_actions.action_type', $types)->where('rule_actions.action_value', $oldName)->get(['rule_actions.*']);
         Log::debug(sprintf('Found %d actions to update.', $actions->count()));
 
         /** @var RuleAction $action */
@@ -179,12 +174,7 @@ final class CategoryUpdateService
     private function updateRuleTriggers(string $oldName, string $newName): void
     {
         $types    = ['category_is'];
-        $triggers = RuleTrigger::leftJoin('rules', 'rules.id', '=', 'rule_triggers.rule_id')
-            ->where('rules.user_id', $this->user->id)
-            ->whereIn('rule_triggers.trigger_type', $types)
-            ->where('rule_triggers.trigger_value', $oldName)
-            ->get(['rule_triggers.*'])
-        ;
+        $triggers = RuleTrigger::leftJoin('rules', 'rules.id', '=', 'rule_triggers.rule_id')->where('rules.user_id', $this->user->id)->whereIn('rule_triggers.trigger_type', $types)->where('rule_triggers.trigger_value', $oldName)->get(['rule_triggers.*']);
         Log::debug(sprintf('Found %d triggers to update.', $triggers->count()));
 
         /** @var RuleTrigger $trigger */

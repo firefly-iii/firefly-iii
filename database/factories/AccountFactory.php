@@ -30,14 +30,14 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 final class AccountFactory extends Factory
 {
-    #[\Override]
-    public function definition(): array
-    {
-        return ['name' => fake()->name(), 'active' => true];
-    }
+  #[\Override]
+  public function definition(): array
+  {
+    return ['name' => fake()->name(), 'active' => true];
+  }
 
-    public function withType(AccountTypeEnum $type): static
-    {
-        return $this->for(AccountType::query()->where('type', $type->value)->first());
-    }
+  public function withType(AccountTypeEnum $type): static
+  {
+    return $this->for(AccountType::query()->where('type', $type->value)->first());
+  }
 }

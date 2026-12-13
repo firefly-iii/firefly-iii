@@ -38,7 +38,7 @@ use Override;
 final class IsDefaultUserGroupName implements ValidationRule
 {
     public function __construct(
-        private readonly UserGroup $userGroup
+        private readonly UserGroup $userGroup,
     ) {}
 
     /**

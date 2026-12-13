@@ -143,15 +143,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
 
         /** @var GroupCollectorInterface $collector */
         $collector         = app(GroupCollectorInterface::class);
-        $collector
-            ->setAccounts(new Collection()->push($account))
-            ->setRange($this->start, $this->end)
-            ->withAccountInformation()
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-            ->withBillInformation()
-            ->withNotes()
-        ;
+        $collector->setAccounts(new Collection()->push($account))->setRange($this->start, $this->end)->withAccountInformation()->withBudgetInformation()->withCategoryInformation()->withBillInformation()->withNotes();
         $journals          = $collector->getExtractedJournals();
         $journals          = array_reverse($journals, true);
 

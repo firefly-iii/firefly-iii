@@ -55,7 +55,7 @@ final class FrontpageChartGenerator
      */
     public function __construct(
         private Carbon $start,
-        private Carbon $end
+        private Carbon $end,
     ) {
         $this->repository   = app(CategoryRepositoryInterface::class);
         $this->accountRepos = app(AccountRepositoryInterface::class);

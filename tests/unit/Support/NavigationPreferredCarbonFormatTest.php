@@ -44,11 +44,8 @@ final class NavigationPreferredCarbonFormatTest extends TestCase
     private Navigation $navigation;
 
     #[DataProvider('providePeriods')]
-    public function testGivenStartAndEndDatesWhenCallPreferredCarbonFormatThenReturnsTheExpectedFormatSuccessful(
-        Carbon $start,
-        Carbon $end,
-        string $expected
-    ): void {
+    public function testGivenStartAndEndDatesWhenCallPreferredCarbonFormatThenReturnsTheExpectedFormatSuccessful(Carbon $start, Carbon $end, string $expected): void
+    {
         $carbonFormat = $this->navigation->preferredCarbonFormat($start, $end);
         $this->assertSame($expected, $carbonFormat);
     }

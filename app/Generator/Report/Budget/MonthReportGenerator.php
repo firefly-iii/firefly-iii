@@ -57,13 +57,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
         $budgetIds  = implode(',', $this->budgets->pluck('id')->toArray());
 
         try {
-            $result = view('reports.budget.month', ['accountIds' => $accountIds, 'budgetIds' => $budgetIds])
-                ->with('start', $this->start)
-                ->with('end', $this->end)
-                ->with('budgets', $this->budgets)
-                ->with('accounts', $this->accounts)
-                ->render()
-            ;
+            $result = view('reports.budget.month', ['accountIds' => $accountIds, 'budgetIds' => $budgetIds])->with('start', $this->start)->with('end', $this->end)->with('budgets', $this->budgets)->with('accounts', $this->accounts)->render();
         } catch (Throwable $e) {
             Log::error(sprintf('Cannot render reports.account.report: %s', $e->getMessage()));
             Log::error($e->getTraceAsString());
@@ -159,14 +153,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
 
         /** @var GroupCollectorInterface $collector */
         $collector      = app(GroupCollectorInterface::class);
-        $collector
-            ->setAccounts($this->accounts)
-            ->setRange($this->start, $this->end)
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
-            ->withAccountInformation()
-            ->withBudgetInformation()
-            ->setBudgets($this->budgets)
-        ;
+        $collector->setAccounts($this->accounts)->setRange($this->start, $this->end)->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->withAccountInformation()->withBudgetInformation()->setBudgets($this->budgets);
 
         $journals       = $collector->getExtractedJournals();
         $this->expenses = $journals;

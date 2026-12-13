@@ -44,7 +44,7 @@ final class UniqueAccountNumber implements ValidationRule
      */
     public function __construct(
         private readonly ?Account $account,
-        private ?string $expectedType
+        private ?string $expectedType,
     ) {
         Log::debug('Constructed UniqueAccountNumber');
         // a very basic fix to make sure we get the correct account type:
@@ -92,13 +92,7 @@ final class UniqueAccountNumber implements ValidationRule
             $count = $this->countHits($type, $value);
             Log::debug(sprintf('Count for "%s" and account number "%s" is %d', $type, $value, $count));
             if ($count > $max) {
-                Log::debug(sprintf(
-                    'account number "%s" is in use with %d account(s) of type "%s", which is too much for expected type "%s"',
-                    $value,
-                    $count,
-                    $type,
-                    $this->expectedType
-                ));
+                Log::debug(sprintf('account number "%s" is in use with %d account(s) of type "%s", which is too much for expected type "%s"', $value, $count, $type, $this->expectedType));
 
                 $fail('validation.unique_account_number_for_user')->translate();
 

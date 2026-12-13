@@ -36,7 +36,7 @@ final class GroupsTiny extends Component
      */
     public function __construct(
         public Account $account,
-        public array $transactions
+        public array $transactions,
     ) {}
 
     /**

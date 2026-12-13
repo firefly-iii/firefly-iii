@@ -39,7 +39,7 @@ final class NewBackupCodesNotification extends Notification
     use Queueable;
 
     public function __construct(
-        private User $user
+        private User $user,
     ) {}
 
     /**
@@ -89,9 +89,7 @@ final class NewBackupCodesNotification extends Notification
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
-        return PushoverMessage::create((string) trans('email.new_backup_codes_slack', ['email' => $this->user->email]))->title((string) trans(
-            'email.new_backup_codes_subject'
-        ));
+        return PushoverMessage::create((string) trans('email.new_backup_codes_slack', ['email' => $this->user->email]))->title((string) trans('email.new_backup_codes_subject'));
     }
 
     /**

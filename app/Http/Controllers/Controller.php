@@ -96,16 +96,13 @@ abstract class Controller extends BaseController
         // this breaks when running < PHP 8.5 and is totally intentional.
         $input             = ' James is cool';
         $output            = $input
-            |> trim(...)
-            |> (fn (string $string) => str_replace(' ', '-', $string))
-            |> (fn (string $string) => str_replace(['.', '/', '…'], '', $string))
-            |> strtolower(...);
+          |> trim(...)
+          |> (fn (string $string) => str_replace(' ', '-', $string))
+          |> (fn (string $string) => str_replace(['.', '/', '…'], '', $string))
+          |> strtolower(...);
 
         // is webhooks enabled?
-        View::share(
-            'featuringWebhooks',
-            true === config('firefly.feature_flags.webhooks') && true === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data
-        );
+        View::share('featuringWebhooks', true === config('firefly.feature_flags.webhooks') && true === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data);
         // is currency exchange enabled?
         View::share('featuringCer', true === AppConfiguration::get('enable_exchange_rates', config('cer.enabled'))->data);
 

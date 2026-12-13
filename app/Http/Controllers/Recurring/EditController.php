@@ -157,10 +157,7 @@ final class EditController extends Controller
         $array['transactions'][0]['tags']   = $tags;
         $array['transactions'][0]['amount'] = round((float) $array['transactions'][0]['amount'], $array['transactions'][0]['currency_decimal_places']);
         if (null !== $array['transactions'][0]['foreign_amount'] && '' !== $array['transactions'][0]['foreign_amount']) {
-            $array['transactions'][0]['foreign_amount'] = round(
-                (float) $array['transactions'][0]['foreign_amount'],
-                $array['transactions'][0]['foreign_currency_decimal_places'] ?? 2
-            );
+            $array['transactions'][0]['foreign_amount'] = round((float) $array['transactions'][0]['foreign_amount'], $array['transactions'][0]['foreign_currency_decimal_places'] ?? 2);
         }
 
         return view('recurring.edit', [

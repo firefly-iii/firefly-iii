@@ -33,33 +33,33 @@ use Illuminate\Support\Facades\Schema;
  * @codeCoverageIgnore
  */
 return new class extends Migration {
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void {}
+  /**
+   * Reverse the migrations.
+   */
+  public function down(): void {}
 
-    /**
-     * Run the migrations.
-     *
-     * @SuppressWarnings("PHPMD.ShortMethodName")
+  /**
+   * Run the migrations.
+   *
+   * @SuppressWarnings("PHPMD.ShortMethodName")
+   */
+  public function up(): void
+  {
+    /*
+     * In 4.7.11, I changed the date field to a "datetimetz" field. This wreaks havoc
+     * because apparently MySQL is not actually capable of handling multiple time zones,
+     * only having a server wide time zone setting. Actual database schemes like Postgres
+     * handle this just fine but the combination is unpredictable. So we go back to
+     * datetime (without a time zone) for all database engines because MySQL refuses to play
+     * nice.
      */
-    public function up(): void
-    {
-        /*
-         * In 4.7.11, I changed the date field to a "datetimetz" field. This wreaks havoc
-         * because apparently MySQL is not actually capable of handling multiple time zones,
-         * only having a server wide time zone setting. Actual database schemes like Postgres
-         * handle this just fine but the combination is unpredictable. So we go back to
-         * datetime (without a time zone) for all database engines because MySQL refuses to play
-         * nice.
-         */
-        try {
-            Schema::table('transaction_journals', static function (Blueprint $table): void {
-                $table->dateTime('date')->change();
-            });
-        } catch (QueryException $e) {
-            app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-            app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-        }
+    try {
+      Schema::table('transaction_journals', static function (Blueprint $table): void {
+        $table->dateTime('date')->change();
+      });
+    } catch (QueryException $e) {
+      app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+      app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
     }
+  }
 };

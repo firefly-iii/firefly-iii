@@ -74,72 +74,78 @@ use NotificationChannels\Pushover\PushoverReceiver;
 use Override;
 use SensitiveParameter;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Notifications\DatabaseNotification;
+use Illuminate\Notifications\DatabaseNotificationCollection;
+use Illuminate\Support\Carbon;
+use Laravel\Passport\Client;
+use Laravel\Passport\Token;
 
 /**
- * @property null|UserGroup $userGroup
- * @property bool           $blocked
- * @property int $id
- * @property string|null $objectguid
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property string $email
- * @property string $password
- * @property string|null $remember_token
- * @property string|null $reset
- * @property string|null $blocked_code
- * @property string|null $mfa_secret
- * @property string|null $domain
- * @property int|null $user_group_id
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Account> $accounts
- * @property-read int|null $accounts_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Attachment> $attachments
- * @property-read int|null $attachments_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, AvailableBudget> $availableBudgets
- * @property-read int|null $available_budgets_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Bill> $bills
- * @property-read int|null $bills_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Budget> $budgets
- * @property-read int|null $budgets_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Category> $categories
- * @property-read int|null $categories_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Passport\Client> $clients
- * @property-read int|null $clients_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, TransactionCurrency> $currencies
- * @property-read int|null $currencies_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, CurrencyExchangeRate> $currencyExchangeRates
- * @property-read int|null $currency_exchange_rates_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, GroupMembership> $groupMemberships
- * @property-read int|null $group_memberships_count
- * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
- * @property-read int|null $notifications_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Passport\Client> $oauthApps
- * @property-read int|null $oauth_apps_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, ObjectGroup> $objectGroups
- * @property-read int|null $object_groups_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, PiggyBank> $piggyBanks
- * @property-read int|null $piggy_banks_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Preference> $preferences
- * @property-read int|null $preferences_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Recurrence> $recurrences
- * @property-read int|null $recurrences_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Role> $roles
- * @property-read int|null $roles_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, RuleGroup> $ruleGroups
- * @property-read int|null $rule_groups_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Rule> $rules
- * @property-read int|null $rules_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Tag> $tags
- * @property-read int|null $tags_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Passport\Token> $tokens
- * @property-read int|null $tokens_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, TransactionGroup> $transactionGroups
- * @property-read int|null $transaction_groups_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, TransactionJournal> $transactionJournals
- * @property-read int|null $transaction_journals_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Transaction> $transactions
- * @property-read int|null $transactions_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Webhook> $webhooks
- * @property-read int|null $webhooks_count
+ * @property null|UserGroup                                                      $userGroup
+ * @property bool                                                                $blocked
+ * @property int                                                                 $id
+ * @property null|string                                                         $objectguid
+ * @property null|Carbon                                                         $created_at
+ * @property null|Carbon                                                         $updated_at
+ * @property string                                                              $email
+ * @property string                                                              $password
+ * @property null|string                                                         $remember_token
+ * @property null|string                                                         $reset
+ * @property null|string                                                         $blocked_code
+ * @property null|string                                                         $mfa_secret
+ * @property null|string                                                         $domain
+ * @property null|int                                                            $user_group_id
+ * @property \Illuminate\Database\Eloquent\Collection<int, Account>              $accounts
+ * @property null|int                                                            $accounts_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Attachment>           $attachments
+ * @property null|int                                                            $attachments_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, AvailableBudget>      $availableBudgets
+ * @property null|int                                                            $available_budgets_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Bill>                 $bills
+ * @property null|int                                                            $bills_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Budget>               $budgets
+ * @property null|int                                                            $budgets_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Category>             $categories
+ * @property null|int                                                            $categories_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Client>               $clients
+ * @property null|int                                                            $clients_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, TransactionCurrency>  $currencies
+ * @property null|int                                                            $currencies_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, CurrencyExchangeRate> $currencyExchangeRates
+ * @property null|int                                                            $currency_exchange_rates_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, GroupMembership>      $groupMemberships
+ * @property null|int                                                            $group_memberships_count
+ * @property DatabaseNotificationCollection<int, DatabaseNotification>           $notifications
+ * @property null|int                                                            $notifications_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Client>               $oauthApps
+ * @property null|int                                                            $oauth_apps_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, ObjectGroup>          $objectGroups
+ * @property null|int                                                            $object_groups_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, PiggyBank>            $piggyBanks
+ * @property null|int                                                            $piggy_banks_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Preference>           $preferences
+ * @property null|int                                                            $preferences_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Recurrence>           $recurrences
+ * @property null|int                                                            $recurrences_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Role>                 $roles
+ * @property null|int                                                            $roles_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, RuleGroup>            $ruleGroups
+ * @property null|int                                                            $rule_groups_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Rule>                 $rules
+ * @property null|int                                                            $rules_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Tag>                  $tags
+ * @property null|int                                                            $tags_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Token>                $tokens
+ * @property null|int                                                            $tokens_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, TransactionGroup>     $transactionGroups
+ * @property null|int                                                            $transaction_groups_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, TransactionJournal>   $transactionJournals
+ * @property null|int                                                            $transaction_journals_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Transaction>          $transactions
+ * @property null|int                                                            $transactions_count
+ * @property \Illuminate\Database\Eloquent\Collection<int, Webhook>              $webhooks
+ * @property null|int                                                            $webhooks_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User query()
@@ -420,7 +426,7 @@ final class User extends Authenticatable implements OAuthenticatable
 
         return match ($driver) {
             'mail'  => $email,
-            default => null
+            default => null,
         };
     }
 
@@ -586,40 +592,19 @@ final class User extends Authenticatable implements OAuthenticatable
 
         $groupMemberships = $this->groupMemberships()->whereIn('user_role_id', $dbRolesIds)->where('user_group_id', $userGroup->id)->get();
         if (0 === $groupMemberships->count()) {
-            Log::error(sprintf(
-                'User #%d "%s" does not have roles %s in user group #%d "%s"',
-                $this->id,
-                $this->email,
-                implode(', ', $roles),
-                $userGroup->id,
-                $userGroup->title
-            ));
+            Log::error(sprintf('User #%d "%s" does not have roles %s in user group #%d "%s"', $this->id, $this->email, implode(', ', $roles), $userGroup->id, $userGroup->title));
 
             return false;
         }
         foreach ($groupMemberships as $membership) {
-            Log::debug(sprintf(
-                'User #%d "%s" has role "%s" in user group #%d "%s"',
-                $this->id,
-                $this->email,
-                $membership->userRole->title,
-                $userGroup->id,
-                $userGroup->title
-            ));
+            Log::debug(sprintf('User #%d "%s" has role "%s" in user group #%d "%s"', $this->id, $this->email, $membership->userRole->title, $userGroup->id, $userGroup->title));
             if (in_array($membership->userRole->title, $dbRolesTitles, strict: true)) {
                 Log::debug(sprintf('Return true, found role "%s"', $membership->userRole->title));
 
                 return true;
             }
         }
-        Log::error(sprintf(
-            'User #%d "%s" does not have roles %s in user group #%d "%s"',
-            $this->id,
-            $this->email,
-            implode(', ', $roles),
-            $userGroup->id,
-            $userGroup->title
-        ));
+        Log::error(sprintf('User #%d "%s" does not have roles %s in user group #%d "%s"', $this->id, $this->email, implode(', ', $roles), $userGroup->id, $userGroup->title));
 
         return false;
     }

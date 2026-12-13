@@ -106,12 +106,7 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
     #[Override]
     public function findSpecificLink(LinkType $linkType, TransactionJournal $inward, TransactionJournal $outward): ?TransactionJournalLink
     {
-        return TransactionJournalLink::query()
-            ->where('link_type_id', $linkType->id)
-            ->where('source_id', $inward->id)
-            ->where('destination_id', $outward->id)
-            ->first()
-        ;
+        return TransactionJournalLink::query()->where('link_type_id', $linkType->id)->where('source_id', $inward->id)->where('destination_id', $outward->id)->first();
     }
 
     #[Override]

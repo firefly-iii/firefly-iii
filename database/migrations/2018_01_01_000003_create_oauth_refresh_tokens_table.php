@@ -33,35 +33,33 @@ use Illuminate\Support\Facades\Schema;
  * @codeCoverageIgnore
  */
 return new class extends Migration {
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('oauth_refresh_tokens');
-    }
+  /**
+   * Reverse the migrations.
+   */
+  public function down(): void
+  {
+    Schema::dropIfExists('oauth_refresh_tokens');
+  }
 
-    /**
-     * Run the migrations.
-     *
-     * @SuppressWarnings("PHPMD.ShortMethodName")
-     */
-    public function up(): void
-    {
-        if (!Schema::hasTable('oauth_refresh_tokens')) {
-            try {
-                Schema::create('oauth_refresh_tokens', static function (Blueprint $table): void {
-                    $table->string('id', 100)->primary();
-                    $table->string('access_token_id', 100)->index();
-                    $table->boolean('revoked');
-                    $table->dateTime('expires_at')->nullable();
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "oauth_refresh_tokens": %s', $e->getMessage()));
-                app('log')->error(
-                    'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
-                );
-            }
-        }
+  /**
+   * Run the migrations.
+   *
+   * @SuppressWarnings("PHPMD.ShortMethodName")
+   */
+  public function up(): void
+  {
+    if (!Schema::hasTable('oauth_refresh_tokens')) {
+      try {
+        Schema::create('oauth_refresh_tokens', static function (Blueprint $table): void {
+          $table->string('id', 100)->primary();
+          $table->string('access_token_id', 100)->index();
+          $table->boolean('revoked');
+          $table->dateTime('expires_at')->nullable();
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not create table "oauth_refresh_tokens": %s', $e->getMessage()));
+        app('log')->error('If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.');
+      }
     }
+  }
 };

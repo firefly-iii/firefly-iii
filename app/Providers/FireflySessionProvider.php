@@ -52,10 +52,10 @@ final class FireflySessionProvider extends ServiceProvider
     private function registerSessionDriver(): void
     {
         $this->app->singleton('session.store', static fn ($app)
-            // First, we will create the session manager which is responsible for the
-            // creation of the various session drivers when they are needed by the
-            // application instance, and will resolve them on a lazy load basis.
-            => $app->make('session')->driver()
+          // First, we will create the session manager which is responsible for the
+          // creation of the various session drivers when they are needed by the
+          // application instance, and will resolve them on a lazy load basis.
+          => $app->make('session')->driver()
         );
     }
 

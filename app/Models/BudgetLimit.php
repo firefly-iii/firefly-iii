@@ -35,27 +35,29 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
  * Class BudgetLimit
  *
- * @property TransactionCurrency $transactionCurrency
- * @property Carbon              $start_date
- * @property null|Carbon         $end_date
- * @property string              $amount
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int $budget_id
- * @property int|null $transaction_currency_id
- * @property string|null $start_date_tz
- * @property string|null $end_date_tz
- * @property string|null $period
- * @property int $generated
- * @property string|null $native_amount
- * @property-read \FireflyIII\Models\Budget|null $budget
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
- * @property-read int|null $notes_count
+ * @property TransactionCurrency             $transactionCurrency
+ * @property Carbon                          $start_date
+ * @property null|Carbon                     $end_date
+ * @property string                          $amount
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property int                             $budget_id
+ * @property null|int                        $transaction_currency_id
+ * @property null|string                     $start_date_tz
+ * @property null|string                     $end_date_tz
+ * @property null|string                     $period
+ * @property int                             $generated
+ * @property null|string                     $native_amount
+ * @property null|Budget                     $budget
+ * @property Collection<int, Note>           $notes
+ * @property null|int                        $notes_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit query()
@@ -93,11 +95,7 @@ final class BudgetLimit extends Model
         }
         if (auth()->check()) {
             $budgetLimitId = clamp((int) $value, 0, 2_147_483_646);
-            $budgetLimit   = self::where('budget_limits.id', $budgetLimitId)
-                ->leftJoin('budgets', 'budgets.id', '=', 'budget_limits.budget_id')
-                ->where('budgets.user_id', auth()->user()->id)
-                ->first(['budget_limits.*'])
-            ;
+            $budgetLimit   = self::where('budget_limits.id', $budgetLimitId)->leftJoin('budgets', 'budgets.id', '=', 'budget_limits.budget_id')->where('budgets.user_id', auth()->user()->id)->first(['budget_limits.*']);
             if (null !== $budgetLimit) {
                 return $budgetLimit;
             }

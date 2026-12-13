@@ -33,6 +33,6 @@ final class SystemRequestedVersionCheck extends Event
     use SerializesModels;
 
     public function __construct(
-        public User $user
+        public User $user,
     ) {}
 }

@@ -139,15 +139,15 @@ final class ListController extends Controller
         $collector                                                                                = app(GroupCollectorInterface::class);
         $collector
             ->setUser($admin)
-            // include source + destination account name and type.
+          // include source + destination account name and type.
             ->setBill($bill)
-            // all info needed for the API:
+          // all info needed for the API:
             ->withAPIInformation()
-            // set page size:
+          // set page size:
             ->setLimit($limit)
-            // set page to retrieve
+          // set page to retrieve
             ->setPage($page)
-            // set types of transactions to return.
+          // set types of transactions to return.
             ->setTypes($types)
         ;
 

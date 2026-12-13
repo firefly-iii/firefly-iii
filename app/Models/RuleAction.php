@@ -35,16 +35,17 @@ use Override;
 use Symfony\Component\ExpressionLanguage\SyntaxError;
 
 /**
- * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int $rule_id
- * @property string $action_type
- * @property string $action_value
- * @property int $order
- * @property bool $active
- * @property bool $stop_processing
- * @property-read \FireflyIII\Models\Rule|null $rule
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property int                             $rule_id
+ * @property string                          $action_type
+ * @property string                          $action_value
+ * @property int                             $order
+ * @property bool                            $active
+ * @property bool                            $stop_processing
+ * @property null|Rule                       $rule
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction query()

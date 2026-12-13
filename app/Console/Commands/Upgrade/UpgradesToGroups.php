@@ -110,11 +110,7 @@ final class UpgradesToGroups extends Command
         $opposingTr     = $this->findOpposingTransaction($journal, $transaction);
 
         if (!$opposingTr instanceof Transaction) {
-            $this->friendlyError(sprintf(
-                'Journal #%d has no opposing transaction for transaction #%d. Cannot upgrade this entry.',
-                $journal->id,
-                $transaction->id
-            ));
+            $this->friendlyError(sprintf('Journal #%d has no opposing transaction for transaction #%d. Cannot upgrade this entry.', $journal->id, $transaction->id));
 
             return [];
         }
@@ -342,18 +338,8 @@ final class UpgradesToGroups extends Command
         ++$this->count;
 
         // report on result:
-        Log::debug(sprintf(
-            'Migrated journal #%d into group #%d with these journals: #%s',
-            $journal->id,
-            $group->id,
-            implode(', #', $group->transactionJournals->pluck('id')->toArray())
-        ));
-        $this->friendlyInfo(sprintf(
-            'Migrated journal #%d into group #%d with these journals: #%s',
-            $journal->id,
-            $group->id,
-            implode(', #', $group->transactionJournals->pluck('id')->toArray())
-        ));
+        Log::debug(sprintf('Migrated journal #%d into group #%d with these journals: #%s', $journal->id, $group->id, implode(', #', $group->transactionJournals->pluck('id')->toArray())));
+        $this->friendlyInfo(sprintf('Migrated journal #%d into group #%d with these journals: #%s', $journal->id, $group->id, implode(', #', $group->transactionJournals->pluck('id')->toArray())));
     }
 
     private function markAsMigrated(): void

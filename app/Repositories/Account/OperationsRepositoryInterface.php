@@ -63,13 +63,7 @@ interface OperationsRepositoryInterface
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
-    public function sumExpenses(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $expense = null,
-        ?TransactionCurrency $currency = null
-    ): array;
+    public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $expense = null, ?TransactionCurrency $currency = null): array;
 
     /**
      * Sum of withdrawal journals in period for a set of accounts, grouped per destination / currency. Amounts are
@@ -77,13 +71,7 @@ interface OperationsRepositoryInterface
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
-    public function sumExpensesByDestination(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $expense = null,
-        ?TransactionCurrency $currency = null
-    ): array;
+    public function sumExpensesByDestination(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $expense = null, ?TransactionCurrency $currency = null): array;
 
     /**
      * Sum of withdrawal journals in period for a set of accounts, grouped per source / currency. Amounts are always
@@ -91,26 +79,14 @@ interface OperationsRepositoryInterface
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
-    public function sumExpensesBySource(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $expense = null,
-        ?TransactionCurrency $currency = null
-    ): array;
+    public function sumExpensesBySource(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $expense = null, ?TransactionCurrency $currency = null): array;
 
     /**
      * Sum of income journals in period for a set of accounts, grouped per currency. Amounts are always positive.
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
-    public function sumIncome(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $revenue = null,
-        ?TransactionCurrency $currency = null
-    ): array;
+    public function sumIncome(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $revenue = null, ?TransactionCurrency $currency = null): array;
 
     /**
      * Sum of income journals in period for a set of accounts, grouped per destination + currency. Amounts are always
@@ -118,13 +94,7 @@ interface OperationsRepositoryInterface
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
-    public function sumIncomeByDestination(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $revenue = null,
-        ?TransactionCurrency $currency = null
-    ): array;
+    public function sumIncomeByDestination(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $revenue = null, ?TransactionCurrency $currency = null): array;
 
     /**
      * Sum of income journals in period for a set of accounts, grouped per source + currency. Amounts are always
@@ -132,13 +102,7 @@ interface OperationsRepositoryInterface
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
-    public function sumIncomeBySource(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $revenue = null,
-        ?TransactionCurrency $currency = null
-    ): array;
+    public function sumIncomeBySource(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $revenue = null, ?TransactionCurrency $currency = null): array;
 
     /**
      * Sum of transfers in period for a set of accounts, grouped per currency. Amounts are always positive.

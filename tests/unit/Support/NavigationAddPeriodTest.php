@@ -45,12 +45,8 @@ final class NavigationAddPeriodTest extends TestCase
     private Navigation $navigation;
 
     #[DataProvider('providePeriodsWithSkippingParam')]
-    public function testGivenAFrequencyAndSkipIntervalWhenCalculateTheDateThenReturnsTheSkippedDateSuccessful(
-        int $skip,
-        string $frequency,
-        Carbon $from,
-        Carbon $expected
-    ): void {
+    public function testGivenAFrequencyAndSkipIntervalWhenCalculateTheDateThenReturnsTheSkippedDateSuccessful(int $skip, string $frequency, Carbon $from, Carbon $expected): void
+    {
         $period = $this->navigation->addPeriod($from, $frequency, $skip);
         $this->assertSame($expected->toDateString(), $period->toDateString());
     }
@@ -276,11 +272,8 @@ final class NavigationAddPeriodTest extends TestCase
     }
 
     #[DataProvider('provideFrequencies')]
-    public function testGivenAIntervalWhenCallTheNextDateByIntervalMethodThenReturnsTheExpectedDateSuccessful(
-        Periodicity $periodicity,
-        Carbon $from,
-        Carbon $expected
-    ): void {
+    public function testGivenAIntervalWhenCallTheNextDateByIntervalMethodThenReturnsTheExpectedDateSuccessful(Periodicity $periodicity, Carbon $from, Carbon $expected): void
+    {
         $period = $this->navigation->nextDateByInterval($from, $periodicity);
         $this->assertSame($expected->toDateString(), $period->toDateString());
     }

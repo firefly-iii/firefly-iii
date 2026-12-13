@@ -297,13 +297,7 @@ trait PeriodOverview
             return new Collection();
         }
 
-        return $this->statistics->filter(
-            static fn (PeriodStatistic $statistic): bool => (
-                $statistic->start->eq($start)
-                && $statistic->end->eq($end)
-                && str_starts_with($statistic->type, $prefix)
-            )
-        );
+        return $this->statistics->filter(static fn (PeriodStatistic $statistic): bool => $statistic->start->eq($start) && $statistic->end->eq($end) && str_starts_with($statistic->type, $prefix));
     }
 
     private function filterStatistics(Carbon $start, Carbon $end, string $type): Collection
@@ -667,15 +661,7 @@ trait PeriodOverview
     private function saveGroupedAsStatistics(Model $model, Carbon $start, Carbon $end, string $type, array $array): void
     {
         unset($array['count']);
-        Log::debug(sprintf(
-            'saveGroupedAsStatistics(%s #%d, %s, %s, "%s", array(%d))',
-            $model::class,
-            $model->id,
-            $start->format('Y-m-d'),
-            $end->format('Y-m-d'),
-            $type,
-            count($array)
-        ));
+        Log::debug(sprintf('saveGroupedAsStatistics(%s #%d, %s, %s, "%s", array(%d))', $model::class, $model->id, $start->format('Y-m-d'), $end->format('Y-m-d'), $type, count($array)));
         foreach ($array as $entry) {
             $this->periodStatisticRepo->saveStatistic($model, $entry['currency_id'], $start, $end, $type, $entry['count'], $entry['amount']);
         }
@@ -688,14 +674,7 @@ trait PeriodOverview
     private function saveGroupedForPrefix(string $prefix, Carbon $start, Carbon $end, string $type, array $array): void
     {
         unset($array['count']);
-        Log::debug(sprintf(
-            'saveGroupedForPrefix("%s", %s, %s, "%s", array(%d))',
-            $prefix,
-            $start->format('Y-m-d'),
-            $end->format('Y-m-d'),
-            $type,
-            count($array)
-        ));
+        Log::debug(sprintf('saveGroupedForPrefix("%s", %s, %s, "%s", array(%d))', $prefix, $start->format('Y-m-d'), $end->format('Y-m-d'), $type, count($array)));
         foreach ($array as $entry) {
             $this->periodStatisticRepo->savePrefixedStatistic($prefix, $entry['currency_id'], $start, $end, $type, $entry['count'], $entry['amount']);
         }

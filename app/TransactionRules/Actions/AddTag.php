@@ -43,7 +43,7 @@ final class AddTag implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -60,11 +60,7 @@ final class AddTag implements ActionInterface
         $tag     = $factory->findOrCreate($tagName);
 
         $type    = $journal['transaction_type_type'];
-        if (
-            TransactionTypeEnum::OPENING_BALANCE->value === $type
-            || TransactionTypeEnum::LIABILITY_CREDIT->value === $type
-            || TransactionTypeEnum::INVALID->value === $type
-        ) {
+        if (TransactionTypeEnum::OPENING_BALANCE->value === $type || TransactionTypeEnum::LIABILITY_CREDIT->value === $type || TransactionTypeEnum::INVALID->value === $type) {
             // fail silently on invalid transaction types.
 
             return false;
@@ -94,12 +90,7 @@ final class AddTag implements ActionInterface
 
             return true;
         }
-        Log::debug(sprintf(
-            'RuleAction AddTag fired but tag %d ("%s") was already added to journal %d.',
-            $tag->id,
-            $tag->tag,
-            $journal['transaction_journal_id']
-        ));
+        Log::debug(sprintf('RuleAction AddTag fired but tag %d ("%s") was already added to journal %d.', $tag->id, $tag->tag, $journal['transaction_journal_id']));
         event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.tag_already_added', ['tag' => $tagName])));
 
         return false;

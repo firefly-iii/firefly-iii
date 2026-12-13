@@ -90,9 +90,7 @@ final class UserLogin extends Notification
         $ip   = Request::ip();
         $host = Steam::getHostName($ip);
 
-        return PushoverMessage::create((string) trans('email.slack_login_from_new_ip', ['ip' => $ip, 'host' => $host]))->title((string) trans(
-            'email.login_from_new_ip'
-        ));
+        return PushoverMessage::create((string) trans('email.slack_login_from_new_ip', ['ip' => $ip, 'host' => $host]))->title((string) trans('email.login_from_new_ip'));
     }
 
     /**
