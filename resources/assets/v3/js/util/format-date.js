@@ -68,7 +68,7 @@ export default function (date, formatStr = "PP", locale) {
             locale: locales[locale] ?? locales[locale.slice(0, 2)] ?? locales["enUS"],
         });
     } catch (e) {
-        console.warn("Could not format date.", e);
+        console.warn(`Could not format date with format '${formatStr}'.`, e);
     }
     return res;
 }

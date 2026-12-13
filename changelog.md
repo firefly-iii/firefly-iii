@@ -5,6 +5,14 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## v6.7.18 - 2026-12-xx
 
+### Fixed
+
+- #13419
+- #13420
+- #13424
+- Fix some minor issues in accounts overview.
+- Date display improved.
+
 ### Security
 
 - Fixed an issue reported by [AssistSec](https://assistsec.ai/) where the rule engine could inadvertently lead to system access (yes really).
