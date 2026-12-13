@@ -25,11 +25,11 @@ declare(strict_types=1);
 namespace FireflyIII\Models;
 
 use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Override;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Carbon;
+use Override;
 
 /**
  * @property int                              $id
