@@ -111,15 +111,23 @@ export function showMessageOrRedirectUser() {
         }
     }
     // grab base href
-    let baseHref = document.querySelector("base").getAttribute("href");
-    baseHref = baseHref.substring(0, baseHref.length - 1);
+    const baseHrefMeta = document.querySelector("base").getAttribute("href");
+    // console.log('baseHrefMeta', baseHrefMeta);
+    const baseHrefObject = new URL(baseHrefMeta);
+    // console.log('baseHrefObject', baseHrefObject);
+    const baseUrl = baseHrefObject.origin;
+    // console.log('baseUrl', baseUrl);
+    if(!baseHrefMeta.startsWith(baseUrl)) {
+        console.warn("The base href does not start with the base url, this is unexpected. Base href: " + baseHrefMeta + ", base url: " + baseUrl);
+    }
 
     // add some sanity checks:
     if (from.includes("@") || from.includes("://") || from.startsWith("//")) {
         from = "/";
     }
 
-    let finalFrom = baseHref + from;
+    let finalFrom = baseUrl + from;
+    // console.log('finalFrom', finalFrom);
 
     if ("" !== from) {
         if ("edit" === this.formBehaviour.formType && false === this.formStates.saveAsNewButton) {
