@@ -77,23 +77,6 @@ final class ProcessesUpdatedTransactionGroup
         Log::debug('Done with handle() for UpdatedSingleTransactionGroup');
     }
 
-    /**
-     * This method will make sure all source / destination accounts are the same.
-     */
-    private function unifyAccounts(UpdatedSingleTransactionGroup $updatedGroupEvent): int
-    {
-        Log::debug('Now in unifyAccounts()');
-        $effect = 0;
-
-        /** @var TransactionGroup $group */
-        foreach ($updatedGroupEvent->objects->transactionGroups as $group) {
-            $effect += $this->groupUnifyAccounts($group);
-        }
-        Log::debug(sprintf('Done with unifyAccounts(%d)', $effect));
-
-        return $effect;
-    }
-
     private function groupUnifyAccounts(TransactionGroup $group): int
     {
         if (1 === $group->transactionJournals->count()) {
@@ -146,6 +129,23 @@ final class ProcessesUpdatedTransactionGroup
             return 0;
         }
         Log::debug(sprintf('Updated %d transaction(s) in unifyAccounts(#%d)', $effect, $group->id));
+
+        return $effect;
+    }
+
+    /**
+     * This method will make sure all source / destination accounts are the same.
+     */
+    private function unifyAccounts(UpdatedSingleTransactionGroup $updatedGroupEvent): int
+    {
+        Log::debug('Now in unifyAccounts()');
+        $effect = 0;
+
+        /** @var TransactionGroup $group */
+        foreach ($updatedGroupEvent->objects->transactionGroups as $group) {
+            $effect += $this->groupUnifyAccounts($group);
+        }
+        Log::debug(sprintf('Done with unifyAccounts(%d)', $effect));
 
         return $effect;
     }
