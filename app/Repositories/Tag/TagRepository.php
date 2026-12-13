@@ -288,6 +288,18 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
     }
 
     #[Override]
+    public function groupSearchTags(string $query, int $limit): Collection
+    {
+        $tags = $this->userGroup->tags()->orderBy('tag', 'ASC');
+        if ('' !== $query) {
+            $search = sprintf('%%%s%%', $query);
+            $tags->whereLike('tag', $search);
+        }
+
+        return $tags->take($limit)->get(['tags.*']);
+    }
+
+    #[Override]
     public function store(array $data): Tag
     {
         /** @var TagFactory $factory */

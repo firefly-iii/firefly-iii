@@ -97,6 +97,8 @@ interface CategoryRepositoryInterface
 
     public function searchCategory(string $query, int $limit): Collection;
 
+    public function groupSearchCategory(string $query, int $limit): Collection;
+
     /**
      * @throws FireflyException
      */

@@ -90,6 +90,7 @@ interface RuleRepositoryInterface
     public function resetRuleOrder(RuleGroup $ruleGroup): bool;
 
     public function searchRule(string $query, int $limit): Collection;
+    public function groupSearchRule(string $query, int $limit): Collection;
 
     public function setOrder(Rule $rule, int $newOrder): void;
 

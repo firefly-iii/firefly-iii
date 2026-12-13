@@ -544,6 +544,18 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     }
 
     #[Override]
+    public function groupSearchRecurrence(string $query, int $limit): Collection
+    {
+        $search = $this->userGroup->recurrences();
+        if ('' !== $query) {
+            $search->whereLike('recurrences.title', sprintf('%%%s%%', $query));
+        }
+        $search->orderBy('recurrences.title', 'ASC');
+
+        return $search->take($limit)->get(['id', 'title', 'description', 'active']);
+    }
+
+    #[Override]
     public function setLatestDate(Recurrence $recurrence, ?Carbon $date): Recurrence
     {
         $recurrence->latest_date    = $date;

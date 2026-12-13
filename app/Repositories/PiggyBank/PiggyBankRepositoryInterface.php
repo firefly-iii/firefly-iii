@@ -132,6 +132,7 @@ interface PiggyBankRepositoryInterface
      * Search for piggy banks.
      */
     public function searchPiggyBank(string $query, int $limit): Collection;
+    public function groupSearchPiggyBank(string $query, int $limit): Collection;
 
     public function setCurrentAmount(PiggyBank $piggyBank, string $amount): PiggyBank;
 

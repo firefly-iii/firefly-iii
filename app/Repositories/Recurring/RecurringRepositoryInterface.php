@@ -147,6 +147,7 @@ interface RecurringRepositoryInterface
     public function repetitionDescription(RecurrenceRepetition $repetition): string;
 
     public function searchRecurrence(string $query, int $limit): Collection;
+    public function groupSearchRecurrence(string $query, int $limit): Collection;
 
     public function setLatestDate(Recurrence $recurrence, Carbon $date): Recurrence;
 

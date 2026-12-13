@@ -878,4 +878,30 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
         return $service->update($account, $data);
     }
+
+    public function groupSearchAccount(string $query, array $types, int $limit): Collection
+    {
+        $dbQuery = $this->userGroup->accounts()
+                              ->where('active', true)
+                              ->orderBy('accounts.account_type_id', 'ASC')
+                              ->orderBy('accounts.order', 'ASC')
+                              ->orderBy('accounts.updated_at', 'DESC')
+                              ->orderBy('accounts.name', 'ASC')
+                              ->with(['accountType'])
+        ;
+        if ('' !== $query) {
+            // split query on spaces just in case:
+            $parts = explode(' ', $query);
+            foreach ($parts as $part) {
+                $search = sprintf('%%%s%%', $part);
+                $dbQuery->whereLike('name', $search);
+            }
+        }
+        if (0 !== count($types)) {
+            $dbQuery->leftJoin('account_types', 'accounts.account_type_id', '=', 'account_types.id');
+            $dbQuery->whereIn('account_types.type', $types);
+        }
+
+        return $dbQuery->take($limit)->get(['accounts.*']);
+    }
 }

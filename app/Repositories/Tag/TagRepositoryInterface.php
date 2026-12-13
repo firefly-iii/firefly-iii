@@ -105,6 +105,7 @@ interface TagRepositoryInterface
      * Search the users tags.
      */
     public function searchTags(string $query, int $limit): Collection;
+    public function groupSearchTags(string $query, int $limit): Collection;
 
     /**
      * This method stores a tag.

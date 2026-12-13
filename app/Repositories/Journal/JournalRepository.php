@@ -267,6 +267,17 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     #[Override]
+    public function groupSearchJournalDescriptions(string $search, int $limit): Collection
+    {
+        $query = $this->userGroup->transactionJournals()->orderBy('date', 'DESC')->orderBy('id', 'DESC')->orderBy('description', 'ASC');
+        if ('' !== $search) {
+            $query->whereLike('description', sprintf('%%%s%%', $search));
+        }
+
+        return $query->take($limit)->get();
+    }
+
+    #[Override]
     public function unreconcileById(int $journalId): void
     {
         /** @var null|TransactionJournal $journal */

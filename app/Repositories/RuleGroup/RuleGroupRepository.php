@@ -333,6 +333,18 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
     }
 
     #[Override]
+    public function groupSearchRuleGroup(string $query, int $limit): Collection
+    {
+        $search = $this->userGroup->ruleGroups();
+        if ('' !== $query) {
+            $search->whereLike('rule_groups.title', sprintf('%%%s%%', $query));
+        }
+        $search->orderBy('rule_groups.order', 'ASC')->orderBy('rule_groups.title', 'ASC');
+
+        return $search->take($limit)->get(['id', 'title', 'description', 'active']);
+    }
+
+    #[Override]
     public function setOrder(RuleGroup $ruleGroup, int $newOrder): void
     {
         $oldOrder         = $ruleGroup->order;

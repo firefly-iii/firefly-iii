@@ -141,6 +141,7 @@ interface BillRepositoryInterface
     public function removeObjectGroup(Bill $bill): Bill;
 
     public function searchBill(string $query, int $limit): Collection;
+    public function groupSearchSubscription(string $query, int $limit): Collection;
 
     public function setObjectGroup(Bill $bill, string $objectGroupTitle): Bill;
 

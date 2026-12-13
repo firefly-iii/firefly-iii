@@ -789,4 +789,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
         return $service->update($bill, $data);
     }
+
+    public function groupSearchSubscription(string $query, int $limit): Collection
+    {
+        return $this->userGroup->bills()->orderBy('name', 'ASC')->whereLike('name', sprintf('%%%s%%', $query))->take($limit)->get();
+    }
 }

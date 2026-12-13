@@ -814,4 +814,15 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
             Log::debug(sprintf('Updated trigger %d: %s', $trigger->id, $trigger->trigger_value));
         }
     }
+
+    public function groupSearchBudget(string $query, int $limit): Collection
+    {
+        $search = $this->userGroup->budgets();
+        if ('' !== $query) {
+            $search->whereLike('name', sprintf('%%%s%%', $query));
+        }
+        $search->orderBy('order', 'ASC')->orderBy('name', 'ASC')->where('active', true);
+
+        return $search->take($limit)->get();
+    }
 }

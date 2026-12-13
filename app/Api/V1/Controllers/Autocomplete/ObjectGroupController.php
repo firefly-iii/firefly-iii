@@ -65,7 +65,7 @@ final class ObjectGroupController extends Controller
     public function objectGroups(AutocompleteGenericApiRequest $request): JsonResponse
     {
         $return = [];
-        $result = $this->repository->search($request->attributes->get('query'), $request->attributes->get('limit'));
+        $result = $this->repository->groupSearch($request->attributes->get('query'), $request->attributes->get('limit'));
 
         /** @var ObjectGroup $objectGroup */
         foreach ($result as $objectGroup) {

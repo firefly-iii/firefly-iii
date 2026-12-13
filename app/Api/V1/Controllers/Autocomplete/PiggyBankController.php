@@ -67,7 +67,7 @@ final class PiggyBankController extends Controller
 
     public function piggyBanks(AutocompleteApiRequest $request): JsonResponse
     {
-        $piggies  = $this->piggyRepository->searchPiggyBank($request->attributes->get('query'), $request->attributes->get('limit'));
+        $piggies  = $this->piggyRepository->groupSearchPiggyBank($request->attributes->get('query'), $request->attributes->get('limit'));
         $response = [];
 
         /** @var PiggyBank $piggy */
