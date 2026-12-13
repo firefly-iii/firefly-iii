@@ -9,7 +9,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 - [Issue 13419](https://github.com/firefly-iii/firefly-iii/issues/13419) ("Left to spend" widget stopped subtracting foreign currency expenses in 6.7.16+) reported by @absdjfh
 - [Issue 13420](https://github.com/firefly-iii/firefly-iii/issues/13420) (Preferences with mixed-case names (e.g. frontpageAccounts) never persist on PostgreSQL) reported by @absamue
-- #13422
+- [Discussion 13422](https://github.com/orgs/firefly-iii/discussions/13422) (DATE ERROR in date range selector) started by @cody42
 - [Issue 13424](https://github.com/firefly-iii/firefly-iii/issues/13424) (Mass delete from a transaction page redirects to a 404) reported by @tommygood
 - Fix some minor issues in accounts overview.
 - Date display improved.

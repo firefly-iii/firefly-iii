@@ -86,12 +86,12 @@ final class Preference extends Model
             $items       = config('firefly.admin_specific_prefs');
             if (null !== $userGroupId && in_array($value, $items, true)) {
                 // find a preference with a specific user_group_id
-                $value = strtolower($value);
+                $value      = strtolower($value);
                 $preference = $user->preferences()->where('user_group_id', $userGroupId)->where('name', $value)->first();
             }
             if (!in_array($value, $items, true)) {
                 // find any one.
-                $value = strtolower($value);
+                $value      = strtolower($value);
                 $preference = $user->preferences()->where('name', $value)->first();
             }
 
