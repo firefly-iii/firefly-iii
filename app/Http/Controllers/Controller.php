@@ -182,7 +182,7 @@ abstract class Controller extends BaseController
     {
         $current   = parse_url(URL::full());
         $from      = '/';
-        if(!Str::isUrl($current)) {
+        if(!Str::isUrl(URL::full())) {
             return $from;
         }
         if (array_key_exists('path', $current)) {
