@@ -49,8 +49,8 @@ export function showMessageOrRedirectUser() {
             this.notifications.success.text = i18next.t("firefly.stored_journal_js", {
                 description: this.groupProperties.title,
                 interpolation: {
-                    escapeValue: false
-                }
+                    escapeValue: false,
+                },
             });
             this.groupProperties.title = null;
 
@@ -58,7 +58,7 @@ export function showMessageOrRedirectUser() {
             if (this.formStates.resetButton) {
                 this.entries = [];
                 // make sure tags is empty.
-                document.querySelectorAll(".ac-tags").forEach(function(el) {
+                document.querySelectorAll(".ac-tags").forEach(function (el) {
                     Tags.getInstance(el).clear();
                     //console.log('el', el);
                     //el.innerHTML = '';
@@ -73,7 +73,7 @@ export function showMessageOrRedirectUser() {
                 title = this.entries[0].description;
             }
             this.notifications.success.text = i18next.t("firefly.updated_journal_js", {
-                description: title
+                description: title,
             });
         }
 
@@ -118,7 +118,6 @@ export function showMessageOrRedirectUser() {
     if (from.includes("@") || from.includes("://") || from.startsWith("//")) {
         from = "/";
     }
-
 
     let finalFrom = baseHref + from;
 

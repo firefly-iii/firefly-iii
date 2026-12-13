@@ -125,6 +125,8 @@ interface BillRepositoryInterface
 
     public function getYearAverage(Bill $bill, Carbon $date): array;
 
+    public function groupSearchSubscription(string $query, int $limit): Collection;
+
     /**
      * Link a set of journals to a bill.
      */
@@ -141,7 +143,6 @@ interface BillRepositoryInterface
     public function removeObjectGroup(Bill $bill): Bill;
 
     public function searchBill(string $query, int $limit): Collection;
-    public function groupSearchSubscription(string $query, int $limit): Collection;
 
     public function setObjectGroup(Bill $bill, string $objectGroupTitle): Bill;
 

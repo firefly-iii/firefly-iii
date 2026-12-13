@@ -83,6 +83,8 @@ interface CategoryRepositoryInterface
 
     public function getNoteText(Category $category): ?string;
 
+    public function groupSearchCategory(string $query, int $limit): Collection;
+
     /**
      * Return most recent transaction(journal) date or null when never used before.
      */
@@ -96,8 +98,6 @@ interface CategoryRepositoryInterface
     public function removeNotes(Category $category): void;
 
     public function searchCategory(string $query, int $limit): Collection;
-
-    public function groupSearchCategory(string $query, int $limit): Collection;
 
     /**
      * @throws FireflyException

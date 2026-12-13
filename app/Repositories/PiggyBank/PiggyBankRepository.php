@@ -330,6 +330,24 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
         return $piggyBank->piggyBankRepetitions()->first();
     }
 
+    public function groupSearchPiggyBank(string $query, int $limit): Collection
+    {
+        $search = PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
+            ->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')
+            ->where('accounts.user_group_id', $this->userGroup->id)
+            ->with(['objectGroups'])
+            ->orderBy('piggy_banks.order', 'ASC')
+            ->orderBy('piggy_banks.name', 'ASC')
+            ->distinct()
+        ;
+        if ('' !== $query) {
+            $search->whereLike('piggy_banks.name', sprintf('%%%s%%', $query));
+        }
+        $search->orderBy('piggy_banks.order', 'ASC')->orderBy('piggy_banks.name', 'ASC');
+
+        return $search->take($limit)->get(['piggy_banks.*']);
+    }
+
     /**
      * Get for piggy account what is left to put in piggies.
      */
@@ -401,24 +419,6 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
             ->orderBy('piggy_banks.order', 'ASC')
             ->orderBy('piggy_banks.name', 'ASC')
             ->distinct()
-        ;
-        if ('' !== $query) {
-            $search->whereLike('piggy_banks.name', sprintf('%%%s%%', $query));
-        }
-        $search->orderBy('piggy_banks.order', 'ASC')->orderBy('piggy_banks.name', 'ASC');
-
-        return $search->take($limit)->get(['piggy_banks.*']);
-    }
-
-    public function groupSearchPiggyBank(string $query, int $limit): Collection
-    {
-        $search = PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
-                           ->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')
-                           ->where('accounts.user_group_id', $this->userGroup->id)
-                           ->with(['objectGroups'])
-                           ->orderBy('piggy_banks.order', 'ASC')
-                           ->orderBy('piggy_banks.name', 'ASC')
-                           ->distinct()
         ;
         if ('' !== $query) {
             $search->whereLike('piggy_banks.name', sprintf('%%%s%%', $query));

@@ -26,8 +26,6 @@ use FireflyIII\Api\V1\Controllers\System\CronController;
 use FireflyIII\Api\V1\Controllers\System\ReleaseNotesController;
 use Illuminate\Support\Facades\Route;
 
-use function Safe\define;
-
 /*
  * ____    ____  __     .______        ______    __    __  .___________. _______     _______.
  * \   \  /   / /_ |    |   _  \      /  __  \  |  |  |  | |           ||   ____|   /       |

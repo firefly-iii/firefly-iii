@@ -19,12 +19,12 @@
  */
 
 export default () => ({
-  foo: "bar",
-  init() {
-    //console.log('init on sidebar')
-  },
-  logoutUser(e) {
-    e.preventDefault();
-    document.getElementById("logout-form").submit();
-  },
+    foo: "bar",
+    init() {
+        //console.log('init on sidebar')
+    },
+    logoutUser(e) {
+        e.preventDefault();
+        document.getElementById("logout-form").submit();
+    },
 });

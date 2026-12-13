@@ -80,6 +80,8 @@ interface TagRepositoryInterface
 
     public function getTagsInYear(?int $year): array;
 
+    public function groupSearchTags(string $query, int $limit): Collection;
+
     public function incomeInPeriod(Tag $tag, Carbon $start, Carbon $end): array;
 
     public function lastUseDate(Tag $tag): ?Carbon;
@@ -105,7 +107,6 @@ interface TagRepositoryInterface
      * Search the users tags.
      */
     public function searchTags(string $query, int $limit): Collection;
-    public function groupSearchTags(string $query, int $limit): Collection;
 
     /**
      * This method stores a tag.

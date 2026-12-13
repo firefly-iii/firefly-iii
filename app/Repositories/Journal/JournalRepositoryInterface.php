@@ -107,6 +107,8 @@ interface JournalRepositoryInterface
 
     public function getUncompletedJournals(): Collection;
 
+    public function groupSearchJournalDescriptions(string $search, int $limit): Collection;
+
     public function markAsCompleted(Collection $set): void;
 
     /**
@@ -118,7 +120,6 @@ interface JournalRepositoryInterface
      * Search in journal descriptions.
      */
     public function searchJournalDescriptions(string $search, int $limit): Collection;
-    public function groupSearchJournalDescriptions(string $search, int $limit): Collection;
 
     /**
      * TODO Maybe to account repository? Do this wen reconcile is API only.

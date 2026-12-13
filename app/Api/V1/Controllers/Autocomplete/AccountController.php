@@ -127,6 +127,7 @@ final class AccountController extends Controller
                 'account_currency_decimal_places' => $currency->decimal_places,
             ];
         }
+
         return response()->api($return);
     }
 }

@@ -239,6 +239,17 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     #[Override]
+    public function groupSearchJournalDescriptions(string $search, int $limit): Collection
+    {
+        $query = $this->userGroup->transactionJournals()->orderBy('date', 'DESC')->orderBy('id', 'DESC')->orderBy('description', 'ASC');
+        if ('' !== $search) {
+            $query->whereLike('description', sprintf('%%%s%%', $search));
+        }
+
+        return $query->take($limit)->get();
+    }
+
+    #[Override]
     public function markAsCompleted(Collection $set): void
     {
         TransactionJournal::query()->whereIn('id', $set->pluck('id')->toArray())->update(['completed' => true]);
@@ -259,17 +270,6 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     public function searchJournalDescriptions(string $search, int $limit): Collection
     {
         $query = $this->user->transactionJournals()->orderBy('date', 'DESC')->orderBy('id', 'DESC')->orderBy('description', 'ASC');
-        if ('' !== $search) {
-            $query->whereLike('description', sprintf('%%%s%%', $search));
-        }
-
-        return $query->take($limit)->get();
-    }
-
-    #[Override]
-    public function groupSearchJournalDescriptions(string $search, int $limit): Collection
-    {
-        $query = $this->userGroup->transactionJournals()->orderBy('date', 'DESC')->orderBy('id', 'DESC')->orderBy('description', 'ASC');
         if ('' !== $search) {
             $query->whereLike('description', sprintf('%%%s%%', $search));
         }

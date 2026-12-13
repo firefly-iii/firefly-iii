@@ -147,6 +147,8 @@ interface AccountRepositoryInterface
 
     public function getUsedCurrencies(Account $account): Collection;
 
+    public function groupSearchAccount(string $query, array $types, int $limit): Collection;
+
     public function isLiability(Account $account): bool;
 
     public function maxOrder(string $type): int;
@@ -169,7 +171,6 @@ interface AccountRepositoryInterface
     public function resetAccountOrder(): void;
 
     public function searchAccount(string $query, array $types, int $limit): Collection;
-    public function groupSearchAccount(string $query, array $types, int $limit): Collection;
 
     public function searchAccountIncludingInactive(string $query, array $types, int $limit): Collection;
 

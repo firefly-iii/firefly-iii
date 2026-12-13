@@ -21,29 +21,29 @@
 import { api } from "../../../boot/axios";
 
 export default class Get {
-  /**
-   *
-   * @param params
-   * @returns {Promise<AxiosResponse<any>>}
-   */
-  list(params) {
-    return api.get("/api/v1/transactions", {
-      params: params,
-    });
-  }
-  show(id, params) {
-    return api.get("/api/v1/transactions/" + parseInt(id), {
-      params: params,
-    });
-  }
-  showJournal(id, params) {
-    return api.get("/api/v1/transaction-journals/" + parseInt(id), {
-      params: params,
-    });
-  }
-  transactionLinks(id, params) {
-    return api.get("/api/v1/transaction-journals/" + parseInt(id) + "/links", {
-      params: params,
-    });
-  }
+    /**
+     *
+     * @param params
+     * @returns {Promise<AxiosResponse<any>>}
+     */
+    list(params) {
+        return api.get("/api/v1/transactions", {
+            params: params,
+        });
+    }
+    show(id, params) {
+        return api.get("/api/v1/transactions/" + parseInt(id), {
+            params: params,
+        });
+    }
+    showJournal(id, params) {
+        return api.get("/api/v1/transaction-journals/" + parseInt(id), {
+            params: params,
+        });
+    }
+    transactionLinks(id, params) {
+        return api.get("/api/v1/transaction-journals/" + parseInt(id) + "/links", {
+            params: params,
+        });
+    }
 }

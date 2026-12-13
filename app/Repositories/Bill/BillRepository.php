@@ -538,6 +538,16 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return $result;
     }
 
+    public function groupSearchSubscription(string $query, int $limit): Collection
+    {
+        return $this->userGroup->bills()
+            ->orderBy('name', 'ASC')
+            ->whereLike('name', sprintf('%%%s%%', $query))
+            ->take($limit)
+            ->get()
+        ;
+    }
+
     /**
      * Link a set of journals to a bill.
      */
@@ -788,10 +798,5 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         $service = app(BillUpdateService::class);
 
         return $service->update($bill, $data);
-    }
-
-    public function groupSearchSubscription(string $query, int $limit): Collection
-    {
-        return $this->userGroup->bills()->orderBy('name', 'ASC')->whereLike('name', sprintf('%%%s%%', $query))->take($limit)->get();
     }
 }

@@ -61,13 +61,14 @@ interface ObjectGroupRepositoryInterface
 
     public function getPiggyBanks(ObjectGroup $objectGroup): Collection;
 
+    public function groupSearch(string $query, int $limit): Collection;
+
     /**
      * Delete all.
      */
     public function resetOrder(): void;
 
     public function search(string $query, int $limit): Collection;
-    public function groupSearch(string $query, int $limit): Collection;
 
     public function setOrder(ObjectGroup $objectGroup, int $newOrder): ObjectGroup;
 

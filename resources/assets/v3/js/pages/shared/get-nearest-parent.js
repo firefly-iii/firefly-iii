@@ -19,11 +19,11 @@
  */
 
 export default function (htmlElementNode, tagName) {
-  while (htmlElementNode) {
-    htmlElementNode = htmlElementNode.parentNode;
-    if (tagName === htmlElementNode.tagName.toLowerCase()) {
-      return htmlElementNode;
+    while (htmlElementNode) {
+        htmlElementNode = htmlElementNode.parentNode;
+        if (tagName === htmlElementNode.tagName.toLowerCase()) {
+            return htmlElementNode;
+        }
     }
-  }
-  return undefined;
+    return undefined;
 }
