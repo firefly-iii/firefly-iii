@@ -35,6 +35,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
+use function Symfony\Component\String\s;
 
 /**
  * Class Preferences.
@@ -92,6 +93,7 @@ final class Preferences
 
     public function beginsWith(User $user, string $search): Collection
     {
+        $search = strtolower($search);
         $value = sprintf('%s%%', $search);
 
         return Preference::query()->where('user_id', $user->id)->whereLike('name', $value)->get();
@@ -140,11 +142,13 @@ final class Preferences
      */
     public function findByName(string $name): Collection
     {
+        $name              = strtolower($name);
         return Preference::query()->where('name', $name)->get();
     }
 
     public function forget(User $user, string $name): void
     {
+        $name              = strtolower($name);
         $key = sprintf('preference%s%s', $user->id, $name);
         Cache::forget($key);
         Cache::put($key, '', 5);
@@ -152,6 +156,7 @@ final class Preferences
 
     public function get(string $name, array|bool|int|string|null $default = null, bool $overrule = false): ?Preference
     {
+        $name              = strtolower($name);
         /** @var null|User $user */
         $user = auth()->user();
         if (null === $user) {
@@ -167,6 +172,7 @@ final class Preferences
 
     public function getArrayForUser(User $user, array $list): array
     {
+        $list = array_map('strtolower', $list);
         $result      = [];
         $preferences = Preference::query()
             ->where('user_id', $user->id)
@@ -193,6 +199,7 @@ final class Preferences
 
     public function getEncrypted(string $name, mixed $default = null): ?Preference
     {
+        $name              = strtolower($name);
         $result = $this->get($name, $default);
         if (!$result instanceof Preference) {
             return null;
@@ -220,6 +227,7 @@ final class Preferences
 
     public function getEncryptedForUser(User $user, string $name, array|bool|int|string|null $default = null): ?Preference
     {
+        $name              = strtolower($name);
         $result = $this->getForUser($user, $name, $default);
         if ('' === $result->data) {
             // Log::warning(sprintf('Empty encrypted preference found: "%s"', $name));
@@ -244,6 +252,7 @@ final class Preferences
 
     public function getForUser(User $user, string $name, array|bool|int|string|null $default = null, bool $overrule = false): ?Preference
     {
+        $name              = strtolower($name);
         // Log::debug(sprintf('getForUser(#%d, "%s")', $user->id, $name));
         // don't care about user group ID, except for some specific preferences.
         $userGroupId = $this->getUserGroupId($user, $name);
@@ -279,6 +288,7 @@ final class Preferences
 
     public function getFresh(string $name, array|bool|int|string|null $default = null): ?Preference
     {
+        $name              = strtolower($name);
         /** @var null|User $user */
         $user = auth()->user();
         if (null === $user) {
