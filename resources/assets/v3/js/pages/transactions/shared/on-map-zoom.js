@@ -19,6 +19,6 @@
  */
 
 export function onMapZoom(event) {
-    let index = parseInt(event.target._container.dataset.index);
-    this.entries[index].zoom_level = this.maps[index].getZoom();
+  let index = parseInt(event.target._container.dataset.index);
+  this.entries[index].zoom_level = this.maps[index].getZoom();
 }
