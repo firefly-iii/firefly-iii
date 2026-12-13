@@ -101,7 +101,7 @@ let index = function () {
       this.totalSubscriptions[group][code] = this.totalSubscriptions[group][code] ?? 0;
       this.totalExpectedSubscriptions[group][code] = this.totalExpectedSubscriptions[group][code] ?? 0;
       this.totalUnpaidSubscriptions[group][code] = this.totalUnpaidSubscriptions[group][code] ?? 0;
-      console.log("prepareSumArrays: Total is now", this.totalSubscriptions);
+      // console.log("prepareSumArrays: Total is now", this.totalSubscriptions);
     },
 
     init() {
@@ -155,7 +155,7 @@ let index = function () {
     },
 
     downloadObjects(tableId) {
-      console.log('Now in downloadObjects("' + tableId + '")');
+      // console.log('Now in downloadObjects("' + tableId + '")');
       this.convertToPrimary = window.store.get("convert_to_primary");
       let downloadParams = {};
       const locale = window.store.get("locale");
@@ -170,7 +170,7 @@ let index = function () {
       //            $end->addDays(90);
       //        }
 
-      console.log("Start and end are:", start, end);
+      // console.log("Start and end are:", start, end);
       let downloadedObjectGroups = {};
       const fallBackId = null === tableId ? "ungrouped" : tableId;
       let sort = this.getSortInstructions(tableId);
@@ -217,7 +217,7 @@ let index = function () {
           items: [],
         };
       }
-      console.log("Download parameters are:", downloadParams);
+      // console.log("Download parameters are:", downloadParams);
       new Get()
         .list(downloadParams)
         .then((response) => {

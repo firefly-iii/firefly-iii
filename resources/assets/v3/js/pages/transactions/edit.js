@@ -240,7 +240,8 @@ let transactions = function () {
 
     getTransactionGroup() {
       this.entries = [];
-      const page = window.location.href.split("/");
+        let path = window.location.href.split('?')[0]
+      const page = path.split("/");
       const groupId = parseInt(page[page.length - 1]);
       const getter = new Get();
       getter

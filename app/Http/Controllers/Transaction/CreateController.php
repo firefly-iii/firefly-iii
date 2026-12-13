@@ -102,44 +102,37 @@ final class CreateController extends Controller
     {
         Preferences::mark();
 
-        $sourceId             = (int) request()->get('source');
-        $destinationId        = (int) request()->get('destination');
+        //$sourceId             = (int) request()->get('source');
+        //$destinationId        = (int) request()->get('destination');
 
-        /** @var AccountRepositoryInterface $accountRepository */
-        $accountRepository    = app(AccountRepositoryInterface::class);
-        $cash                 = $accountRepository->getCashAccount();
-        $preFilled            = session()->has('preFilled') ? session('preFilled') : [];
+        ///** @var AccountRepositoryInterface $accountRepository */
+        //$accountRepository    = app(AccountRepositoryInterface::class);
+        //$cash                 = $accountRepository->getCashAccount();
+        //$preFilled            = session()->has('preFilled') ? session('preFilled') : [];
         $subTitle             = (string) trans(sprintf('breadcrumbs.create_%s', strtolower((string) $objectType)));
         $subTitleIcon         = 'bi-plus';
 
-        $allowedOpposingTypes = config('firefly.allowed_opposing_types');
-        $accountToTypes       = config('firefly.account_to_transaction');
-        $previousUrl          = $this->rememberPreviousUrl('transactions.create.url');
-        $parts                = parse_url((string) $previousUrl);
-        $search               = sprintf('?%s', $parts['query'] ?? '');
-        $previousUrl          = str_replace($search, '', $previousUrl);
+        //$allowedOpposingTypes = config('firefly.allowed_opposing_types');
+        //$accountToTypes       = config('firefly.account_to_transaction');
+        //$previousUrl          = $this->rememberPreviousUrl('transactions.create.url');
+        //$parts                = parse_url((string) $previousUrl);
+        //$search               = sprintf('?%s', $parts['query'] ?? '');
+        //$previousUrl          = str_replace($search, '', $previousUrl);
 
-        // map info:
-        $longitude            = config('firefly.default_location.longitude');
-        $latitude             = config('firefly.default_location.latitude');
-        $zoomLevel            = config('firefly.default_location.zoom_level');
 
-        session()->put('preFilled', $preFilled);
+        //session()->put('preFilled', $preFilled);
 
         return view('transactions.create', [
             'subTitleIcon'         => $subTitleIcon,
-            'cash'                 => $cash,
-            //            'longitude'            => $longitude,
-            //            'latitude'             => $latitude,
-            //            'zoomLevel'            => $zoomLevel,
+            //'cash'                 => $cash,
             'objectType'           => $objectType,
             'subTitle'             => $subTitle,
-            'previousUrl'          => $previousUrl,
-            'preFilled'            => $preFilled,
-            'allowedOpposingTypes' => $allowedOpposingTypes,
-            'accountToTypes'       => $accountToTypes,
-            'sourceId'             => $sourceId,
-            'destinationId'        => $destinationId,
+            //'previousUrl'          => $previousUrl,
+            //'preFilled'            => $preFilled,
+            //'allowedOpposingTypes' => $allowedOpposingTypes,
+            //'accountToTypes'       => $accountToTypes,
+            //'sourceId'             => $sourceId,
+            //'destinationId'        => $destinationId,
         ]);
     }
 }
