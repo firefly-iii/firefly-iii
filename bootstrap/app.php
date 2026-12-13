@@ -64,6 +64,7 @@ use PragmaRX\Google2FALaravel\Middleware as MFAMiddleware;
 */
 
 bcscale(12);
+const DATEFORMAT = '(19|20)[0-9]{2}-?[0-9]{2}-?[0-9]{2}';
 
 
 $app = Application::configure(basePath: dirname(__DIR__))

@@ -37,10 +37,6 @@ use function Safe\define;
  *     \__/      |_|    | _| `._____| \______/   \______/      |__|     |_______|_______/
  */
 
-const DATEFORMAT = '(19|20)[0-9]{2}-?[0-9]{2}-?[0-9]{2}';
-
-//if (!defined('DATEFORMAT')) {
-//}
 
 // API route for cron
 Route::group(

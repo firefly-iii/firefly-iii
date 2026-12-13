@@ -25,11 +25,6 @@ use Illuminate\Support\Facades\Route;
 
 use function Safe\define;
 
-const DATEFORMAT = '(19|20)[0-9]{2}-?[0-9]{2}-?[0-9]{2}';
-
-//if (!defined('DATEFORMAT')) {
-//    define('DATEFORMAT', '(19|20)[0-9]{2}-?[0-9]{2}-?[0-9]{2}');
-//}
 
 // new Passport routes.
 Route::group(
