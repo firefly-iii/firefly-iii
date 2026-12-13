@@ -104,7 +104,7 @@ final class ObjectGroup extends Model
     /**
      * @return MorphToMany
      */
-    public function accounts()
+    public function accounts(): MorphToMany
     {
         return $this->morphedByMany(Account::class, 'object_groupable');
     }
@@ -112,7 +112,7 @@ final class ObjectGroup extends Model
     /**
      * @return MorphToMany
      */
-    public function bills()
+    public function bills(): MorphToMany
     {
         return $this->morphedByMany(Bill::class, 'object_groupable');
     }
@@ -120,7 +120,7 @@ final class ObjectGroup extends Model
     /**
      * @return MorphToMany
      */
-    public function categories()
+    public function categories(): MorphToMany
     {
         return $this->morphedByMany(Category::class, 'object_groupable');
     }
@@ -133,7 +133,7 @@ final class ObjectGroup extends Model
     /**
      * @return MorphToMany
      */
-    public function piggyBanks()
+    public function piggyBanks(): MorphToMany
     {
         return $this->morphedByMany(PiggyBank::class, 'object_groupable');
     }

@@ -25,11 +25,13 @@ declare(strict_types=1);
 namespace FireflyIII\Api\V1\Controllers\Models\ObjectGroup;
 
 use FireflyIII\Api\V1\Controllers\Controller;
+use FireflyIII\Api\V1\Requests\Models\Account\ShowRequest;
 use FireflyIII\Models\ObjectGroup;
 use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
 use FireflyIII\Transformers\ObjectGroupTransformer;
 use FireflyIII\User;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;
 use League\Fractal\Resource\Collection as FractalCollection;
@@ -64,25 +66,28 @@ final class ShowController extends Controller
      *
      * Display a listing of the resource.
      */
-    public function index(): JsonResponse
+    public function index(ShowRequest $request): JsonResponse
     {
+        $allowedTypes = ['Account'];
+        $filteredType = '' !== (string)$request->input('contains') && in_array((string)$request->input('contains'), $allowedTypes) ? (string)$request->input('contains') : null;
+        [
+            'page'   => $page,
+            'limit'  => $limit,
+            'offset' => $offset,
+        ]            = $request->attributes->all();
+
         $manager      = $this->getManager();
-
-        // types to get, page size:
-        $pageSize     = $this->parameters->get('limit');
-
         $this->repository->resetOrder();
-        $collection   = $this->repository->get();
+        $collection   = $this->repository->groupGet($filteredType);
         $count        = $collection->count();
-        $objectGroups = $collection->slice(($this->parameters->get('page') - 1) * $pageSize, $pageSize);
+        $objectGroups = $collection->slice($offset, $limit);
 
         // make paginator:
-        $paginator    = new LengthAwarePaginator($objectGroups, $count, $pageSize, $this->parameters->get('page'));
+        $paginator    = new LengthAwarePaginator($objectGroups, $count, $limit, $page);
         $paginator->setPath(route('api.v1.object-groups.index').$this->buildParams());
 
         /** @var ObjectGroupTransformer $transformer */
         $transformer  = app(ObjectGroupTransformer::class);
-        $transformer->setParameters($this->parameters);
 
         $resource     = new FractalCollection($objectGroups, $transformer, 'object_groups');
         $resource->setPaginator(new IlluminatePaginatorAdapter($paginator));

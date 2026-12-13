@@ -24,6 +24,7 @@ declare(strict_types=1);
 
 namespace FireflyIII\Repositories\ObjectGroup;
 
+use FireflyIII\Models\Account;
 use FireflyIII\Models\ObjectGroup;
 use FireflyIII\Models\PiggyBank;
 use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
@@ -31,6 +32,7 @@ use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Override;
 
 /**
@@ -200,5 +202,19 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         $objectGroup->save();
 
         return $objectGroup;
+    }
+
+    public function groupGet(?string $containsObject = null): Collection
+    {
+        $set = $this->userGroup->objectGroups()->distinct()->with(['piggyBanks', 'bills', 'accounts', 'categories'])->orderBy('order', 'ASC')->orderBy('title', 'ASC');
+        if(null !== $containsObject) {
+            $set->leftJoin('object_groupables', 'object_groups.id', '=', 'object_groupables.object_group_id');
+            switch($containsObject) {
+                case 'Account':
+                    $set->where('object_groupables.object_groupable_type', Account::class);
+                    break;
+            }
+        }
+        return $set->get(['object_groups.*']);
     }
 }
