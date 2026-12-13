@@ -568,6 +568,12 @@ export function getSortInstructions(tableId) {
             sort = "asc" === this.defaultSortDirections[tableId] ? this.defaultSortColumns[tableId] : "-" + this.defaultSortColumns[tableId];
         }
     }
+    if('-undefined' === sort) {
+        sort = '-name';
+    }
+    if('undefined' === sort) {
+        sort = 'name';
+    }
 
     return sort;
 }

@@ -18,6 +18,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Fixed an issue reported by [AssistSec](https://assistsec.ai/) where the rule engine could inadvertently lead to system access (yes really).
 - Fixed issues in user registration and validation, found by AWS Security.
 
+### API
+
+- Autocomplete endpoints now use user groups, ready for future migrations.
+
 ## v6.7.17 - 2026-12-11
 
 <!-- summary: This release some security issues, and will be one of the last to support PHP 8.5 -->
