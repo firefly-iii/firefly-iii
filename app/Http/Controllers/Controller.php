@@ -41,8 +41,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
-
 use Illuminate\Support\Str;
+
 use function Safe\ini_get;
 use function Safe\parse_url;
 
@@ -182,7 +182,7 @@ abstract class Controller extends BaseController
     {
         $current   = parse_url(URL::full());
         $from      = '/';
-        if(!Str::isUrl(URL::full())) {
+        if (!Str::isUrl(URL::full())) {
             return $from;
         }
         if (array_key_exists('path', $current)) {

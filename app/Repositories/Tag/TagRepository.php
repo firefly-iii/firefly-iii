@@ -186,6 +186,18 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
     }
 
     #[Override]
+    public function groupSearchTags(string $query, int $limit): Collection
+    {
+        $tags = $this->userGroup->tags()->orderBy('tag', 'ASC');
+        if ('' !== $query) {
+            $search = sprintf('%%%s%%', $query);
+            $tags->whereLike('tag', $search);
+        }
+
+        return $tags->take($limit)->get(['tags.*']);
+    }
+
+    #[Override]
     public function incomeInPeriod(Tag $tag, Carbon $start, Carbon $end): array
     {
         /** @var GroupCollectorInterface $collector */
@@ -279,18 +291,6 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
     public function searchTags(string $query, int $limit): Collection
     {
         $tags = $this->user->tags()->orderBy('tag', 'ASC');
-        if ('' !== $query) {
-            $search = sprintf('%%%s%%', $query);
-            $tags->whereLike('tag', $search);
-        }
-
-        return $tags->take($limit)->get(['tags.*']);
-    }
-
-    #[Override]
-    public function groupSearchTags(string $query, int $limit): Collection
-    {
-        $tags = $this->userGroup->tags()->orderBy('tag', 'ASC');
         if ('' !== $query) {
             $search = sprintf('%%%s%%', $query);
             $tags->whereLike('tag', $search);

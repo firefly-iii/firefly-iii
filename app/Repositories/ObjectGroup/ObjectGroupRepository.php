@@ -104,6 +104,22 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
     }
 
     #[Override]
+    public function groupSearch(string $query, int $limit): Collection
+    {
+        $dbQuery = $this->userGroup->objectGroups()->orderBy('order', 'ASC')->orderBy('title', 'ASC');
+        if ('' !== $query) {
+            // split query on spaces just in case:
+            $parts = explode(' ', $query);
+            foreach ($parts as $part) {
+                $search = sprintf('%%%s%%', $part);
+                $dbQuery->whereLike('title', $search);
+            }
+        }
+
+        return $dbQuery->take($limit)->get(['object_groups.*']);
+    }
+
+    #[Override]
     public function resetOrder(): void
     {
         Log::debug('Now in resetOrder');
@@ -125,22 +141,6 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
     public function search(string $query, int $limit): Collection
     {
         $dbQuery = $this->user->objectGroups()->orderBy('order', 'ASC')->orderBy('title', 'ASC');
-        if ('' !== $query) {
-            // split query on spaces just in case:
-            $parts = explode(' ', $query);
-            foreach ($parts as $part) {
-                $search = sprintf('%%%s%%', $part);
-                $dbQuery->whereLike('title', $search);
-            }
-        }
-
-        return $dbQuery->take($limit)->get(['object_groups.*']);
-    }
-
-    #[Override]
-    public function groupSearch(string $query, int $limit): Collection
-    {
-        $dbQuery = $this->userGroup->objectGroups()->orderBy('order', 'ASC')->orderBy('title', 'ASC');
         if ('' !== $query) {
             // split query on spaces just in case:
             $parts = explode(' ', $query);

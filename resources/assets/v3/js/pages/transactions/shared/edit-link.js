@@ -19,7 +19,7 @@
  */
 
 export function editLink(e) {
-  let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
-  let index = parseInt(e.currentTarget.dataset.index);
-  this.links[index][rowIndex].editMode = true;
+    let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
+    let index = parseInt(e.currentTarget.dataset.index);
+    this.links[index][rowIndex].editMode = true;
 }

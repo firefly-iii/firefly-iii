@@ -262,6 +262,16 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
         return $dbNote?->text;
     }
 
+    public function groupSearchCategory(string $query, int $limit): Collection
+    {
+        $search = $this->userGroup->categories()->orderBy('name', 'ASC');
+        if ('' !== $query) {
+            $search->whereLike('name', sprintf('%%%s%%', $query));
+        }
+
+        return $search->take($limit)->get();
+    }
+
     /**
      * @throws Exception
      */
@@ -468,15 +478,5 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
         }
 
         return null;
-    }
-
-    public function groupSearchCategory(string $query, int $limit): Collection
-    {
-        $search = $this->userGroup->categories()->orderBy('name', 'ASC');
-        if ('' !== $query) {
-            $search->whereLike('name', sprintf('%%%s%%', $query));
-        }
-
-        return $search->take($limit)->get();
     }
 }

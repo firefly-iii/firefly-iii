@@ -21,25 +21,25 @@
 import { api } from "../../../boot/axios";
 
 export default class Get {
-  /**
-   * @returns {Promise<AxiosResponse<any>>}
-   */
-  get(id) {
-    const config = {
-      headers: {
-        "X-CSRF-TOKEN": document.head.querySelector('meta[name="csrf-token"]').content,
-      },
-    };
-    return api.get("/api/v1/accounts/" + parseInt(id), config);
-  }
+    /**
+     * @returns {Promise<AxiosResponse<any>>}
+     */
+    get(id) {
+        const config = {
+            headers: {
+                "X-CSRF-TOKEN": document.head.querySelector('meta[name="csrf-token"]').content,
+            },
+        };
+        return api.get("/api/v1/accounts/" + parseInt(id), config);
+    }
 
-  list(params) {
-    const headers = {
-      "X-CSRF-TOKEN": document.head.querySelector('meta[name="csrf-token"]').content,
-    };
-    return api.get("/api/v1/accounts", {
-      params: params,
-      headers: headers,
-    });
-  }
+    list(params) {
+        const headers = {
+            "X-CSRF-TOKEN": document.head.querySelector('meta[name="csrf-token"]').content,
+        };
+        return api.get("/api/v1/accounts", {
+            params: params,
+            headers: headers,
+        });
+    }
 }

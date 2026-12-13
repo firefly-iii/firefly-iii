@@ -20,15 +20,15 @@
 
 import { api } from "../../../boot/axios";
 export default class Get {
-  /**
-   * @returns {Promise<AxiosResponse<any>>}
-   */
-  get(id) {
-    return api.get(`/api/v1/categories/${id}`);
-  }
-  list(params) {
-    return api.get("/api/v1/categories", {
-      params: params,
-    });
-  }
+    /**
+     * @returns {Promise<AxiosResponse<any>>}
+     */
+    get(id) {
+        return api.get(`/api/v1/categories/${id}`);
+    }
+    list(params) {
+        return api.get("/api/v1/categories", {
+            params: params,
+        });
+    }
 }

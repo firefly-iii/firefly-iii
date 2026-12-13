@@ -21,16 +21,16 @@ import i18next from "i18next";
 import { spliceErrorsIntoTransactions } from "./splice-errors-into-transactions.js";
 
 export function parseErrors(data) {
-  // disable all messages:
-  this.notifications.error.show = true;
-  this.notifications.success.show = false;
-  this.notifications.wait.show = false;
-  this.formStates.isSubmitting = false;
-  this.notifications.error.text = i18next.t("firefly.errors_submission_v2", {
-    errorMessage: data.message,
-  });
+    // disable all messages:
+    this.notifications.error.show = true;
+    this.notifications.success.show = false;
+    this.notifications.wait.show = false;
+    this.formStates.isSubmitting = false;
+    this.notifications.error.text = i18next.t("firefly.errors_submission_v2", {
+        errorMessage: data.message,
+    });
 
-  if (Object.hasOwn(data, "errors")) {
-    this.entries = spliceErrorsIntoTransactions(data.errors, this.entries);
-  }
+    if (Object.hasOwn(data, "errors")) {
+        this.entries = spliceErrorsIntoTransactions(data.errors, this.entries);
+    }
 }

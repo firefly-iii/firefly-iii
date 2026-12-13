@@ -139,6 +139,8 @@ interface RecurringRepositoryInterface
      */
     public function getXOccurrencesSince(RecurrenceRepetition $repetition, Carbon $date, Carbon $afterDate, int $count): array;
 
+    public function groupSearchRecurrence(string $query, int $limit): Collection;
+
     public function markGroupsAsNow(Collection $groups): void;
 
     /**
@@ -147,7 +149,6 @@ interface RecurringRepositoryInterface
     public function repetitionDescription(RecurrenceRepetition $repetition): string;
 
     public function searchRecurrence(string $query, int $limit): Collection;
-    public function groupSearchRecurrence(string $query, int $limit): Collection;
 
     public function setLatestDate(Recurrence $recurrence, Carbon $date): Recurrence;
 

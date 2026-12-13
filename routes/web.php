@@ -23,9 +23,6 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 
-use function Safe\define;
-
-
 // new Passport routes.
 Route::group(
     [
