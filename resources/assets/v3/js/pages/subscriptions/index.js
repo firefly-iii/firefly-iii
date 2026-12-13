@@ -26,20 +26,29 @@ import formatMoney from "../../util/format-money.js";
 import formatDate from "../../util/format-date.js";
 import i18next from "i18next";
 import { getVariable } from "../../store/get-variable.js";
-import { getSortInstructions, initFromLocalStorage, initFromQueryParams, launchSortableTable, respondToSortChange, sortGroupedObjects, storeFilterAndSort, updateHistory } from "../shared/sortable-tables.js";
+import {
+    getSortInstructions,
+    initFromLocalStorage,
+    initFromQueryParams,
+    launchSortableTable,
+    respondToSortChange,
+    sortGroupedObjects,
+    storeFilterAndSort,
+    updateHistory
+} from "../shared/sortable-tables.js";
 import Get from "../../api/model/subscription/get.js";
 import Put from "../../api/model/subscription/put.js";
 import { addDrag } from "../shared/drag-and-droppable-rows.js";
 
 window.enableDates = false;
 
-let index = function () {
+let index = function() {
     return {
         // necessary for index
         listPageSize: 50,
         i18next: null,
         anonymous: false,
-        loadingPage: false,
+        loadingPage: true,
         convertToPrimary: false,
         active: true,
         dateFormat: "PP",
@@ -69,13 +78,13 @@ let index = function () {
         // default settings for sortable tables.
         storageKey: "subscriptions",
         defaultSortColumns: {
-            main: "order",
+            main: "order"
         },
         defaultSortDirections: {
-            main: "asc",
+            main: "asc"
         },
         defaultPages: {
-            main: 1,
+            main: 1
         },
         pageNavUrl: "./subscriptions/",
         filter: {},
@@ -109,7 +118,7 @@ let index = function () {
             new Get()
                 .list({
                     limit: 1,
-                    page: 1,
+                    page: 1
                 })
                 .then((response) => {
                     this.count = response.data.data.length;
@@ -138,11 +147,11 @@ let index = function () {
                                 // PUT new order to system.
                                 new Put().put(
                                     {
-                                        order: item.order,
+                                        order: item.order
                                     },
                                     {
-                                        id: item.id,
-                                    },
+                                        id: item.id
+                                    }
                                 );
 
                                 // save new order as current order in the row.
@@ -155,7 +164,7 @@ let index = function () {
         },
 
         downloadObjects(tableId) {
-            console.log('Now in downloadObjects("' + tableId + '")');
+            console.log("Now in downloadObjects(\"" + tableId + "\")");
             this.convertToPrimary = window.store.get("convert_to_primary");
             let downloadParams = {};
             const locale = window.store.get("locale");
@@ -193,7 +202,7 @@ let index = function () {
                     end: end,
                     limit: 1337,
                     page: page,
-                    filter: JSON.parse(JSON.stringify(this.filter))["main"],
+                    filter: JSON.parse(JSON.stringify(this.filter))["main"]
                 };
             }
 
@@ -211,10 +220,10 @@ let index = function () {
                     page: page,
                     start: start,
                     end: end,
-                    filter: filter, // same.
+                    filter: filter // same.
                 };
                 this.groupedObjects[tableId] = {
-                    items: [],
+                    items: []
                 };
             }
             console.log("Download parameters are:", downloadParams);
@@ -257,7 +266,7 @@ let index = function () {
                                     title: null === current.attributes.object_group_title ? "ungrouped" : current.attributes.object_group_title,
                                     order: null === current.attributes.object_group_order ? 0 : parseInt(current.attributes.object_group_order),
                                     items: [],
-                                    total: 0,
+                                    total: 0
                                 };
                             }
                             downloadedObjectGroups[group].total += 1;
@@ -319,7 +328,7 @@ let index = function () {
                                 end_date: null === current.attributes.end_date ? "" : formatDate(current.attributes.end_date, this.dateFormat, locale),
                                 extension_date: null === current.attributes.extension_date ? "" : formatDate(current.attributes.extension_date, this.dateFormat, locale),
                                 expired_end_date: expiredEndDate,
-                                expired_extension_date: expiredExtensionDate,
+                                expired_extension_date: expiredExtensionDate
 
                                 //last_activity: lastActivity,
                                 //no_last_activity: noLastActivity,
@@ -357,19 +366,25 @@ let index = function () {
                                     pc_amount: currentPaid.pc_amount,
                                     pc_amount_formatted: formatMoney(currentPaid.pc_amount, current.attributes.primary_currency_code),
                                     pc_foreign_amount: currentPaid.pc_foreign_amount,
-                                    pc_foreign_amount_formatted: formatMoney(currentPaid.pc_foreign_amount, current.attributes.primary_currency_code),
+                                    pc_foreign_amount_formatted: formatMoney(currentPaid.pc_foreign_amount, current.attributes.primary_currency_code)
                                 };
                                 subscription.paid_dates.push(item);
                             }
-                            for (let j = 0; j < current.attributes.pay_dates.length; j++) {
-                                subscription.pay_dates.push(formatDate(current.attributes.pay_dates[j], this.dateFormat, locale));
+                            if (subscription.active) {
+                                // to be paid:
+                                for (let j = 0; j < current.attributes.pay_dates.length; j++) {
+                                    // only add for the current period
+                                    if (current.attributes.pay_dates[j] >= start && current.attributes.pay_dates[j] <= end) {
+                                        subscription.pay_dates.push(formatDate(current.attributes.pay_dates[j], this.dateFormat, locale));
 
-                                // add to list of expected amounts for this period, if it is IN this period.
-                                if (!this.convertToPrimary && subscription.active && current.attributes.pay_dates[j] >= start && current.attributes.pay_dates[j] <= end) {
-                                    this.totalExpectedSubscriptions[group][cc] += subscription.amount;
-                                }
-                                if (this.convertToPrimary && subscription.active && current.attributes.pay_dates[j] >= start && current.attributes.pay_dates[j] <= end) {
-                                    this.totalExpectedSubscriptions[group][pcc] += subscription.pc_amount;
+                                        // add to list of expected amounts for this period, if it is IN this period.
+                                        if (!this.convertToPrimary) {
+                                            this.totalExpectedSubscriptions[group][cc] += subscription.amount;
+                                        }
+                                        if (this.convertToPrimary) {
+                                            this.totalExpectedSubscriptions[group][pcc] += subscription.pc_amount;
+                                        }
+                                    }
                                 }
                             }
 
@@ -385,7 +400,7 @@ let index = function () {
                             this.groupedObjects[tableId].items = downloadedObjectGroups[tableId].items;
                         } else {
                             this.groupedObjects[tableId] = {
-                                items: [],
+                                items: []
                             };
                         }
                     }
@@ -403,16 +418,16 @@ let index = function () {
                 })
                 .then(() => {
                     // check for collapsed boxes.
-                    document.querySelectorAll(".subscriptions-card").forEach(function (v) {
+                    document.querySelectorAll(".subscriptions-card").forEach(function(v) {
                         let configName = "subscription-card-collapse-" + v.dataset.group;
 
                         // also listen for close and open.
-                        v.addEventListener("collapsed.lte.card-widget", function (e) {
+                        v.addEventListener("collapsed.lte.card-widget", function(e) {
                             var box = e.currentTarget;
                             let configName = "subscription-card-collapse-" + box.dataset.group;
                             window.store.set(configName, "collapsed");
                         });
-                        v.addEventListener("expanded.lte.card-widget", function (e) {
+                        v.addEventListener("expanded.lte.card-widget", function(e) {
                             var box = e.currentTarget;
                             let configName = "subscription-card-collapse-" + box.dataset.group;
                             window.store.set(configName, "expanded");
@@ -423,6 +438,7 @@ let index = function () {
                             return;
                         }
                     });
+                    this.loadingPage = false;
                 });
         },
         submitInlineEdit(id, field, value) {
@@ -437,7 +453,7 @@ let index = function () {
                             let submission = {};
                             submission[field] = value;
                             put.put(submission, {
-                                id: id,
+                                id: id
                             })
                                 .then(() => {
                                     this.groupedObjects[tableId].items[i][field] = value;
@@ -481,14 +497,14 @@ let index = function () {
             }
             this.loadingRules[subscriptionId] = false;
             this.loadedRules[subscriptionId] = true;
-        },
+        }
     };
 };
 
 const comps = {
     index,
     sidebar,
-    dates,
+    dates
 };
 
 function loadPage(comps) {
