@@ -114,9 +114,9 @@ final class BasicController extends Controller
         // give new keys
         $return = [];
         foreach ($total as $entry) {
-            if ('' === $code || $code === $entry['currency_code']) {
-                $return[$entry['key']] = $entry;
-            }
+          if ('' === $code || $code === $entry['currency_code']) {
+            $return[$entry['key']] = $entry;
+          }
         }
 
         return response()->json($return);

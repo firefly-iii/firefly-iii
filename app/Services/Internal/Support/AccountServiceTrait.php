@@ -55,7 +55,7 @@ use Illuminate\Support\Facades\Validator;
  */
 trait AccountServiceTrait
 {
-    protected AccountRepositoryInterface $accountRepository;
+    private AccountRepositoryInterface $accountRepository;
 
     public function filterIban(?string $iban): ?string
     {

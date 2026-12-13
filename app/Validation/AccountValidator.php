@@ -212,7 +212,7 @@ final class AccountValidator
     }
 
     #[Override]
-    protected function canCreateTypes(array $accountTypes): bool
+    private function canCreateTypes(array $accountTypes): bool
     {
         Log::debug('Can we create any of these types?', $accountTypes);
 
@@ -237,7 +237,7 @@ final class AccountValidator
      * @SuppressWarnings("PHPMD.NPathComplexity")
      */
     #[Override]
-    protected function findExistingAccount(array $validTypes, array $data, bool $inverse = false): ?Account
+    private function findExistingAccount(array $validTypes, array $data, bool $inverse = false): ?Account
     {
         Log::debug('Now in findExistingAccount', [$validTypes, $data]);
         Log::debug('The search will be reversed!');

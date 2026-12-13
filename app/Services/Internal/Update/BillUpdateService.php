@@ -41,7 +41,7 @@ final class BillUpdateService
     use BillServiceTrait;
     use CreatesObjectGroups;
 
-    protected User $user;
+    private User $user;
 
     public function update(Bill $bill, array $data): Bill
     {

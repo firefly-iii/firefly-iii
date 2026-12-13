@@ -50,10 +50,10 @@ final class AccountFactory
     use CreatesObjectGroups;
     use LocationServiceTrait;
 
-    protected AccountRepositoryInterface $accountRepository;
+    private AccountRepositoryInterface $accountRepository;
     private array $validAssetFields;
     private array $validCCFields;
-    protected array $validFields;
+    private array $validFields;
     private array $canHaveOpeningBalance;
     private array $canHaveVirtual;
     private User $user;

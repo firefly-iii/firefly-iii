@@ -49,10 +49,10 @@ final class AccountUpdateService
     use AccountServiceTrait;
     use CreatesObjectGroups;
 
-    protected AccountRepositoryInterface $accountRepository;
-    protected array $validAssetFields;
-    protected array $validCCFields;
-    protected array $validFields;
+    private AccountRepositoryInterface $accountRepository;
+    private array $validAssetFields;
+    private array $validCCFields;
+    private array $validFields;
     private array $canHaveOpeningBalance;
     private User $user;
     private UserGroup $userGroup;

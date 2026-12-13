@@ -9,10 +9,10 @@ includes = ["vendor"]
 excludes = []
 
 [formatter]
-print-width = 160
-tab-width = 4
+print-width = 500
+tab-width = 2
 use-tabs = false
-trailing-comma = false
+trailing-comma = true
 method-chain-breaking-style = "same_line"
 preserve-breaking-array-like = true
 align-assignment-like = true
