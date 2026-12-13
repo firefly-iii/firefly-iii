@@ -247,7 +247,7 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     #[Override]
     public function getJournalIds(Recurrence $recurrence): array
     {
-        // @phpstan-ignore larastan.noUnnecessaryCollectionCall
+
         return TransactionJournalMeta::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'journal_meta.transaction_journal_id')
             ->where('transaction_journals.user_id', $this->user->id)
             ->where('journal_meta.name', '=', 'recurrence_id')
@@ -339,7 +339,6 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     #[Override]
     public function getTransactionPaginator(Recurrence $recurrence, int $page, int $pageSize): LengthAwarePaginator
     {
-        // @phpstan-ignore larastan.noUnnecessaryCollectionCall
         $journalMeta = TransactionJournalMeta::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'journal_meta.transaction_journal_id')
             ->whereNull('transaction_journals.deleted_at')
             ->where('transaction_journals.user_id', $this->user->id)
@@ -367,7 +366,6 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     #[Override]
     public function getTransactions(Recurrence $recurrence): Collection
     {
-        // @phpstan-ignore larastan.noUnnecessaryCollectionCall
         $journalMeta = TransactionJournalMeta::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'journal_meta.transaction_journal_id')
             ->whereNull('transaction_journals.deleted_at')
             ->where('transaction_journals.user_id', $this->user->id)

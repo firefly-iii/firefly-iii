@@ -31,6 +31,29 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $rt_id
+ * @property string $name
+ * @property string $value
+ * @property-read \FireflyIII\Models\RecurrenceTransaction|null $recurrenceTransaction
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta whereRtId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta whereValue($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransactionMeta withoutTrashed()
+ */
 final class RecurrenceTransactionMeta extends Model
 {
     use ReturnsIntegerIdTrait;

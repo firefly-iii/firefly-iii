@@ -120,10 +120,10 @@ final class PopupReport implements PopupReportInterface
         if (null !== $currency) {
             $collector->setCurrency($currency);
         }
-        if (null === $budget->id || 0 === $budget->id) {
+        if (0 === $budget->id) {
             $collector->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->withoutBudget();
         }
-        if (null !== $budget->id && 0 !== $budget->id) {
+        if (0 !== $budget->id) {
             $collector->setBudget($budget);
         }
 

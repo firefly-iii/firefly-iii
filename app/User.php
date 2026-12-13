@@ -78,6 +78,84 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 /**
  * @property null|UserGroup $userGroup
  * @property bool           $blocked
+ * @property int $id
+ * @property string|null $objectguid
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string $email
+ * @property string $password
+ * @property string|null $remember_token
+ * @property string|null $reset
+ * @property string|null $blocked_code
+ * @property string|null $mfa_secret
+ * @property string|null $domain
+ * @property int|null $user_group_id
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Account> $accounts
+ * @property-read int|null $accounts_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Attachment> $attachments
+ * @property-read int|null $attachments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, AvailableBudget> $availableBudgets
+ * @property-read int|null $available_budgets_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Bill> $bills
+ * @property-read int|null $bills_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Budget> $budgets
+ * @property-read int|null $budgets_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Category> $categories
+ * @property-read int|null $categories_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Passport\Client> $clients
+ * @property-read int|null $clients_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, TransactionCurrency> $currencies
+ * @property-read int|null $currencies_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, CurrencyExchangeRate> $currencyExchangeRates
+ * @property-read int|null $currency_exchange_rates_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, GroupMembership> $groupMemberships
+ * @property-read int|null $group_memberships_count
+ * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
+ * @property-read int|null $notifications_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Passport\Client> $oauthApps
+ * @property-read int|null $oauth_apps_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, ObjectGroup> $objectGroups
+ * @property-read int|null $object_groups_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, PiggyBank> $piggyBanks
+ * @property-read int|null $piggy_banks_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Preference> $preferences
+ * @property-read int|null $preferences_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Recurrence> $recurrences
+ * @property-read int|null $recurrences_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Role> $roles
+ * @property-read int|null $roles_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, RuleGroup> $ruleGroups
+ * @property-read int|null $rule_groups_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Rule> $rules
+ * @property-read int|null $rules_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Tag> $tags
+ * @property-read int|null $tags_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Passport\Token> $tokens
+ * @property-read int|null $tokens_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, TransactionGroup> $transactionGroups
+ * @property-read int|null $transaction_groups_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, TransactionJournal> $transactionJournals
+ * @property-read int|null $transaction_journals_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Transaction> $transactions
+ * @property-read int|null $transactions_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Webhook> $webhooks
+ * @property-read int|null $webhooks_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereBlocked($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereBlockedCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereDomain($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereEmail($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereMfaSecret($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereObjectguid($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePassword($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereRememberToken($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereReset($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereUserGroupId($value)
  */
 final class User extends Authenticatable implements OAuthenticatable
 {

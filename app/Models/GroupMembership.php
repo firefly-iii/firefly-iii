@@ -34,6 +34,25 @@ use Override;
 
 /**
  * @property User $user
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string|null $deleted_at
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property int $user_role_id
+ * @property-read \FireflyIII\Models\UserGroup $userGroup
+ * @property-read \FireflyIII\Models\UserRole $userRole
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUserRoleId($value)
  */
 final class GroupMembership extends Model
 {

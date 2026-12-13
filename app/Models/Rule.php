@@ -41,6 +41,43 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 /**
  * @property User                    $user
  * @property Collection<RuleTrigger> $ruleTriggers
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property int $rule_group_id
+ * @property string $title
+ * @property string|null $description
+ * @property int $order
+ * @property bool $active
+ * @property bool $stop_processing
+ * @property bool $strict
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\RuleAction> $ruleActions
+ * @property-read int|null $rule_actions_count
+ * @property-read \FireflyIII\Models\RuleGroup|null $ruleGroup
+ * @property-read int|null $rule_triggers_count
+ * @property-read \FireflyIII\Models\UserGroup|null $userGroup
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereRuleGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereStopProcessing($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereStrict($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule withoutTrashed()
  */
 #[ObservedBy([DeletedRuleObserver::class])]
 final class Rule extends Model

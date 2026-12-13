@@ -43,6 +43,35 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property Carbon              $start_date
  * @property Carbon              $end_date
  * @property string              $amount
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property int $transaction_currency_id
+ * @property string|null $start_date_tz
+ * @property string|null $end_date_tz
+ * @property string|null $native_amount
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereEndDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereEndDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereNativeAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereStartDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereStartDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereTransactionCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget withoutTrashed()
  */
 #[ObservedBy([AvailableBudgetObserver::class])]
 final class AvailableBudget extends Model

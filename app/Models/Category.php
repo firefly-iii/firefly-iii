@@ -39,6 +39,45 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property string $name
+ * @property string|null $color
+ * @property bool $encrypted
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
+ * @property-read int|null $attachments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
+ * @property-read int|null $notes_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\ObjectGroup> $objectGroups
+ * @property-read int|null $object_groups_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PeriodStatistic> $primaryPeriodStatistics
+ * @property-read int|null $primary_period_statistics_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournal> $transactionJournals
+ * @property-read int|null $transaction_journals_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Transaction> $transactions
+ * @property-read int|null $transactions_count
+ * @property-read User $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereColor($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereEncrypted($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category withoutTrashed()
+ */
 #[ObservedBy([DeletedCategoryObserver::class])]
 final class Category extends Model
 {

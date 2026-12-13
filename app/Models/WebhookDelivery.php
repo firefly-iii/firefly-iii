@@ -28,6 +28,21 @@ use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property int $key
+ * @property string $title
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookDelivery newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookDelivery newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookDelivery query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookDelivery whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookDelivery whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookDelivery whereKey($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookDelivery whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookDelivery whereUpdatedAt($value)
+ */
 final class WebhookDelivery extends Model
 {
     use ReturnsIntegerIdTrait;

@@ -35,6 +35,36 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int $id
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property string $title
+ * @property int $order
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Account> $accounts
+ * @property-read int|null $accounts_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Bill> $bills
+ * @property-read int|null $bills_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Category> $categories
+ * @property-read int|null $categories_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PiggyBank> $piggyBanks
+ * @property-read int|null $piggy_banks_count
+ * @property-read User $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereUserId($value)
+ */
 final class ObjectGroup extends Model
 {
     use ReturnsIntegerIdTrait;

@@ -46,6 +46,57 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property null|Carbon $latest_date
  * @property null|Carbon $repeat_until
  * @property User        $user
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property int $transaction_type_id
+ * @property string $title
+ * @property string $description
+ * @property string|null $first_date_tz
+ * @property string|null $repeat_until_tz
+ * @property string|null $latest_date_tz
+ * @property int $repetitions
+ * @property bool $apply_rules
+ * @property bool $active
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
+ * @property-read int|null $attachments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
+ * @property-read int|null $notes_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\RecurrenceMeta> $recurrenceMeta
+ * @property-read int|null $recurrence_meta_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\RecurrenceRepetition> $recurrenceRepetitions
+ * @property-read int|null $recurrence_repetitions_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\RecurrenceTransaction> $recurrenceTransactions
+ * @property-read int|null $recurrence_transactions_count
+ * @property-read \FireflyIII\Models\TransactionCurrency|null $transactionCurrency
+ * @property-read \FireflyIII\Models\TransactionType|null $transactionType
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereApplyRules($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereFirstDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereFirstDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereLatestDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereLatestDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereRepeatUntil($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereRepeatUntilTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereRepetitions($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereTransactionTypeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Recurrence withoutTrashed()
  */
 #[ObservedBy([DeletedRecurrenceObserver::class])]
 final class Recurrence extends Model

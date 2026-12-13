@@ -35,6 +35,29 @@ use Override;
 
 /**
  * @property string $current_amount
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property int $piggy_bank_id
+ * @property \Carbon\Carbon|null $start_date
+ * @property string|null $start_date_tz
+ * @property \Carbon\Carbon|null $target_date
+ * @property string|null $target_date_tz
+ * @property-read \FireflyIII\Models\PiggyBank|null $piggyBank
+ * @method static EloquentBuilder<static>|PiggyBankRepetition newModelQuery()
+ * @method static EloquentBuilder<static>|PiggyBankRepetition newQuery()
+ * @method static EloquentBuilder<static>|PiggyBankRepetition onDates(\Carbon\Carbon $start, \Carbon\Carbon $target)
+ * @method static EloquentBuilder<static>|PiggyBankRepetition query()
+ * @method static EloquentBuilder<static>|PiggyBankRepetition relevantOnDate(\Carbon\Carbon $date)
+ * @method static EloquentBuilder<static>|PiggyBankRepetition whereCreatedAt($value)
+ * @method static EloquentBuilder<static>|PiggyBankRepetition whereCurrentAmount($value)
+ * @method static EloquentBuilder<static>|PiggyBankRepetition whereId($value)
+ * @method static EloquentBuilder<static>|PiggyBankRepetition wherePiggyBankId($value)
+ * @method static EloquentBuilder<static>|PiggyBankRepetition whereStartDate($value)
+ * @method static EloquentBuilder<static>|PiggyBankRepetition whereStartDateTz($value)
+ * @method static EloquentBuilder<static>|PiggyBankRepetition whereTargetDate($value)
+ * @method static EloquentBuilder<static>|PiggyBankRepetition whereTargetDateTz($value)
+ * @method static EloquentBuilder<static>|PiggyBankRepetition whereUpdatedAt($value)
  */
 final class PiggyBankRepetition extends Model
 {

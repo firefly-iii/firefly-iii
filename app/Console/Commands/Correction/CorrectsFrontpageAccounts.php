@@ -66,7 +66,7 @@ final class CorrectsFrontpageAccounts extends Command
 
         /** @var AccountRepositoryInterface $repository */
         $repository = app(AccountRepositoryInterface::class);
-        if (null === $preference->user) {
+        if (null === $preference->user) { // it's been known to happen. @phpstan-ignore-line
             return;
         }
         $repository->setUser($preference->user);

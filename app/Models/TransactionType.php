@@ -32,6 +32,26 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property string $type
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournal> $transactionJournals
+ * @property-read int|null $transaction_journals_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType withoutTrashed()
+ */
 final class TransactionType extends Model
 {
     use ReturnsIntegerIdTrait;

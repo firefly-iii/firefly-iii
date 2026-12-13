@@ -244,9 +244,9 @@ trait RecurringTransactionTrait
             /** @var null|RecurrenceMeta $entry */
             $entry        = $transaction->recurrenceTransactionMeta()->where('name', 'piggy_bank_id')->first();
             if (null === $entry) {
-                $entry = RecurrenceTransactionMeta::create(['rt_id' => $transaction->id, 'name' => 'piggy_bank_id', 'value' => $piggyBank->id]);
+                $entry = RecurrenceTransactionMeta::create(['rt_id' => $transaction->id, 'name' => 'piggy_bank_id', 'value' => (string) $piggyBank->id]);
             }
-            $entry->value = $piggyBank->id;
+            $entry->value = (string) $piggyBank->id;
             $entry->save();
         }
         if (null === $piggyBank) {

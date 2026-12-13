@@ -29,6 +29,23 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string|null $deleted_at
+ * @property string $title
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\GroupMembership> $groupMemberships
+ * @property-read int|null $group_memberships_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserRole newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserRole newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserRole query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserRole whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserRole whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserRole whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserRole whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserRole whereUpdatedAt($value)
+ */
 final class UserRole extends Model
 {
     use ReturnsIntegerIdTrait;

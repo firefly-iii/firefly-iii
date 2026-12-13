@@ -42,6 +42,27 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property User                           $user
  * @property UserGroup                      $userGroup
  * @property Collection<TransactionJournal> $transactionJournals
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property string|null $title
+ * @property-read int|null $transaction_journals_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup withoutTrashed()
  */
 #[ObservedBy([DeletedTransactionGroupObserver::class])]
 final class TransactionGroup extends Model

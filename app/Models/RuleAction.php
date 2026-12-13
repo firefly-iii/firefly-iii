@@ -34,6 +34,30 @@ use Illuminate\Support\Facades\Log;
 use Override;
 use Symfony\Component\ExpressionLanguage\SyntaxError;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property int $rule_id
+ * @property string $action_type
+ * @property string $action_value
+ * @property int $order
+ * @property bool $active
+ * @property bool $stop_processing
+ * @property-read \FireflyIII\Models\Rule|null $rule
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction whereActionType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction whereActionValue($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction whereRuleId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction whereStopProcessing($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleAction whereUpdatedAt($value)
+ */
 final class RuleAction extends Model
 {
     use ReturnsIntegerIdTrait;

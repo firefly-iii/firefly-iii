@@ -34,6 +34,23 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * @property mixed $data
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property int $user_id
+ * @property int|null $user_group_id
+ * @property string $name
+ * @property-read User $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereData($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereUserId($value)
  */
 final class Preference extends Model
 {

@@ -37,6 +37,47 @@ use Override;
  * @property Carbon $start
  * @property Carbon $end
  * @property string $amount
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property int $user_group_id
+ * @property int|null $primary_statable_id
+ * @property string|null $primary_statable_type
+ * @property int|null $secondary_statable_id
+ * @property string|null $secondary_statable_type
+ * @property int|null $tertiary_statable_id
+ * @property string|null $tertiary_statable_type
+ * @property int $transaction_currency_id
+ * @property string|null $start_tz
+ * @property string|null $end_tz
+ * @property string $type
+ * @property int $count
+ * @property-read Model|\Illuminate\Database\Eloquent\Builder|null $primaryStatable
+ * @property-read Model|\Illuminate\Database\Eloquent\Builder|null $secondaryStatable
+ * @property-read Model|\Illuminate\Database\Eloquent\Builder|null $tertiaryStatable
+ * @property-read \FireflyIII\Models\UserGroup $userGroup
+ * @property-read int $user_id
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereCount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereEnd($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereEndTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic wherePrimaryStatableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic wherePrimaryStatableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereSecondaryStatableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereSecondaryStatableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereStart($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereStartTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereTertiaryStatableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereTertiaryStatableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereTransactionCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PeriodStatistic whereUserGroupId($value)
  */
 final class PeriodStatistic extends Model
 {

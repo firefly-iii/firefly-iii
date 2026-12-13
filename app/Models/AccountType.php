@@ -28,6 +28,21 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string $type
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Account> $accounts
+ * @property-read int|null $accounts_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType whereUpdatedAt($value)
+ */
 final class AccountType extends Model
 {
     use ReturnsIntegerIdTrait;

@@ -44,6 +44,54 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property null|Carbon         $start_date
  * @property TransactionCurrency $transactionCurrency
  * @property string              $target_amount
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int|null $account_id
+ * @property int|null $transaction_currency_id
+ * @property string $name
+ * @property string|null $start_date_tz
+ * @property string|null $target_date_tz
+ * @property int $order
+ * @property bool $active
+ * @property bool $encrypted
+ * @property string|null $native_target_amount
+ * @property-read \FireflyIII\Models\Account|null $account
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Account> $accounts
+ * @property-read int|null $accounts_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
+ * @property-read int|null $attachments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
+ * @property-read int|null $notes_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\ObjectGroup> $objectGroups
+ * @property-read int|null $object_groups_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PiggyBankEvent> $piggyBankEvents
+ * @property-read int|null $piggy_bank_events_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PiggyBankRepetition> $piggyBankRepetitions
+ * @property-read int|null $piggy_bank_repetitions_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereAccountId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereEncrypted($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereNativeTargetAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereStartDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereStartDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereTargetAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereTargetDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereTargetDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereTransactionCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBank withoutTrashed()
  */
 #[ObservedBy([PiggyBankObserver::class])]
 final class PiggyBank extends Model

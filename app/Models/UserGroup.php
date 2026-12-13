@@ -35,6 +35,59 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string|null $deleted_at
+ * @property string $title
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Account> $accounts
+ * @property-read int|null $accounts_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
+ * @property-read int|null $attachments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\AvailableBudget> $availableBudgets
+ * @property-read int|null $available_budgets_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Bill> $bills
+ * @property-read int|null $bills_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Budget> $budgets
+ * @property-read int|null $budgets_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Category> $categories
+ * @property-read int|null $categories_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionCurrency> $currencies
+ * @property-read int|null $currencies_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\CurrencyExchangeRate> $currencyExchangeRates
+ * @property-read int|null $currency_exchange_rates_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\GroupMembership> $groupMemberships
+ * @property-read int|null $group_memberships_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\ObjectGroup> $objectGroups
+ * @property-read int|null $object_groups_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PeriodStatistic> $periodStatistics
+ * @property-read int|null $period_statistics_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PiggyBank> $piggyBanks
+ * @property-read int|null $piggy_banks_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Recurrence> $recurrences
+ * @property-read int|null $recurrences_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\RuleGroup> $ruleGroups
+ * @property-read int|null $rule_groups_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Rule> $rules
+ * @property-read int|null $rules_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Tag> $tags
+ * @property-read int|null $tags_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionGroup> $transactionGroups
+ * @property-read int|null $transaction_groups_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournal> $transactionJournals
+ * @property-read int|null $transaction_journals_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Webhook> $webhooks
+ * @property-read int|null $webhooks_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserGroup newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserGroup newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserGroup query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserGroup whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserGroup whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserGroup whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserGroup whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserGroup whereUpdatedAt($value)
+ */
 final class UserGroup extends Model
 {
     use ReturnsIntegerIdTrait;

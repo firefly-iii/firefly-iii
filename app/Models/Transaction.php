@@ -44,6 +44,52 @@ use Override;
  * @property null|string              $balance_after
  * @property null|string              $foreign_amount
  * @property string                   $amount
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property bool $reconciled
+ * @property int $account_id
+ * @property int $transaction_journal_id
+ * @property string|null $description
+ * @property int|null $transaction_currency_id
+ * @property bool $balance_dirty
+ * @property int|null $foreign_currency_id
+ * @property int $identifier
+ * @property string|null $native_amount
+ * @property string|null $native_foreign_amount
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Budget> $budgets
+ * @property-read int|null $budgets_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Category> $categories
+ * @property-read int|null $categories_count
+ * @property-read \FireflyIII\Models\TransactionJournal|null $transactionJournal
+ * @method static Builder<static>|Transaction after(\Carbon\Carbon $date)
+ * @method static Builder<static>|Transaction before(\Carbon\Carbon $date)
+ * @method static Builder<static>|Transaction newModelQuery()
+ * @method static Builder<static>|Transaction newQuery()
+ * @method static Builder<static>|Transaction onlyTrashed()
+ * @method static Builder<static>|Transaction query()
+ * @method static Builder<static>|Transaction transactionTypes(array $types)
+ * @method static Builder<static>|Transaction whereAccountId($value)
+ * @method static Builder<static>|Transaction whereAmount($value)
+ * @method static Builder<static>|Transaction whereBalanceAfter($value)
+ * @method static Builder<static>|Transaction whereBalanceBefore($value)
+ * @method static Builder<static>|Transaction whereBalanceDirty($value)
+ * @method static Builder<static>|Transaction whereCreatedAt($value)
+ * @method static Builder<static>|Transaction whereDeletedAt($value)
+ * @method static Builder<static>|Transaction whereDescription($value)
+ * @method static Builder<static>|Transaction whereForeignAmount($value)
+ * @method static Builder<static>|Transaction whereForeignCurrencyId($value)
+ * @method static Builder<static>|Transaction whereId($value)
+ * @method static Builder<static>|Transaction whereIdentifier($value)
+ * @method static Builder<static>|Transaction whereNativeAmount($value)
+ * @method static Builder<static>|Transaction whereNativeForeignAmount($value)
+ * @method static Builder<static>|Transaction whereReconciled($value)
+ * @method static Builder<static>|Transaction whereTransactionCurrencyId($value)
+ * @method static Builder<static>|Transaction whereTransactionJournalId($value)
+ * @method static Builder<static>|Transaction whereUpdatedAt($value)
+ * @method static Builder<static>|Transaction withTrashed(bool $withTrashed = true)
+ * @method static Builder<static>|Transaction withoutTrashed()
  */
 #[ObservedBy([TransactionObserver::class])]
 final class Transaction extends Model

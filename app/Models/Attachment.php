@@ -38,6 +38,48 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property int $attachable_id
+ * @property string $attachable_type
+ * @property string $md5
+ * @property string $filename
+ * @property string|null $title
+ * @property string|null $description
+ * @property string $mime
+ * @property int $size
+ * @property bool $uploaded
+ * @property-read Model|\Illuminate\Database\Eloquent\Builder $attachable
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
+ * @property-read int|null $notes_count
+ * @property-read User $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereAttachableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereAttachableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereFilename($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereMd5($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereMime($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereSize($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereUploaded($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attachment withoutTrashed()
+ */
 #[ObservedBy([DeletedAttachmentObserver::class])]
 final class Attachment extends Model
 {

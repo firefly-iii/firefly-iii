@@ -37,6 +37,49 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property string $name
+ * @property bool $active
+ * @property bool $encrypted
+ * @property int $order
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
+ * @property-read int|null $attachments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\AutoBudget> $autoBudgets
+ * @property-read int|null $auto_budgets_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\BudgetLimit> $budgetlimits
+ * @property-read int|null $budgetlimits_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
+ * @property-read int|null $notes_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PeriodStatistic> $primaryPeriodStatistics
+ * @property-read int|null $primary_period_statistics_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournal> $transactionJournals
+ * @property-read int|null $transaction_journals_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Transaction> $transactions
+ * @property-read int|null $transactions_count
+ * @property-read User $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereEncrypted($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget withoutTrashed()
+ */
 final class Budget extends Model
 {
     use ReturnsIntegerIdTrait;

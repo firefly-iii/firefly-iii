@@ -49,6 +49,67 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property TransactionCurrency $transactionCurrency
  * @property string              $amount_min
  * @property string              $amount_max
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property int $transaction_currency_id
+ * @property string $name
+ * @property string $match
+ * @property string|null $date_tz
+ * @property string|null $end_date_tz
+ * @property string|null $extension_date_tz
+ * @property string $repeat_freq
+ * @property int $skip
+ * @property bool $automatch
+ * @property bool $active
+ * @property bool $name_encrypted
+ * @property bool $match_encrypted
+ * @property int $order
+ * @property string|null $native_amount_min
+ * @property string|null $native_amount_max
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
+ * @property-read int|null $attachments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
+ * @property-read int|null $notes_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\ObjectGroup> $objectGroups
+ * @property-read int|null $object_groups_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournal> $transactionJournals
+ * @property-read int|null $transaction_journals_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereAmountMax($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereAmountMin($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereAutomatch($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereEndDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereEndDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereExtensionDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereExtensionDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereMatch($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereMatchEncrypted($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereNameEncrypted($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereNativeAmountMax($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereNativeAmountMin($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereRepeatFreq($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereSkip($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereTransactionCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill withoutTrashed()
  */
 #[ObservedBy([BillObserver::class])]
 final class Bill extends Model

@@ -30,6 +30,31 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $noteable_id
+ * @property string $noteable_type
+ * @property string|null $title
+ * @property string|null $text
+ * @property-read Model|\Illuminate\Database\Eloquent\Builder $noteable
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note whereNoteableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note whereNoteableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note whereText($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Note withoutTrashed()
+ */
 final class Note extends Model
 {
     use ReturnsIntegerIdTrait;

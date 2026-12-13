@@ -36,6 +36,42 @@ use Illuminate\Support\Facades\Log;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property bool $enabled
+ * @property string $code
+ * @property string $name
+ * @property string $symbol
+ * @property int $decimal_places
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\BudgetLimit> $budgetLimits
+ * @property-read int|null $budget_limits_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournal> $transactionJournals
+ * @property-read int|null $transaction_journals_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Transaction> $transactions
+ * @property-read int|null $transactions_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\UserGroup> $userGroups
+ * @property-read int|null $user_groups_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, User> $users
+ * @property-read int|null $users_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency whereCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency whereDecimalPlaces($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency whereEnabled($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency whereSymbol($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionCurrency withoutTrashed()
+ */
 final class TransactionCurrency extends Model
 {
     use ReturnsIntegerIdTrait;

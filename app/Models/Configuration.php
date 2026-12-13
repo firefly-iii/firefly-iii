@@ -34,6 +34,23 @@ use function Safe\json_encode;
 
 /**
  * @property mixed $data
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property string $name
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereData($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration withoutTrashed()
  */
 final class Configuration extends Model
 {

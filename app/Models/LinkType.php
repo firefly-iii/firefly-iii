@@ -31,6 +31,32 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property string $name
+ * @property string $outward
+ * @property string $inward
+ * @property bool $editable
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournalLink> $transactionJournalLinks
+ * @property-read int|null $transaction_journal_links_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereEditable($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereInward($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereOutward($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType withoutTrashed()
+ */
 final class LinkType extends Model
 {
     use ReturnsIntegerIdTrait;

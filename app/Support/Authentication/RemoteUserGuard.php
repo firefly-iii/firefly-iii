@@ -143,11 +143,16 @@ final class RemoteUserGuard implements Guard
      * @SuppressWarnings("PHPMD.ShortMethodName")
      */
     #[Override]
-    public function id(): int|string|null
+    public function id(): int|null
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));
+        if(null === $this->user) {
+            Log::debug('User is NULL');
 
-        return $this->user?->id;
+            return null;
+        }
+
+        return (int) $this->user->id;
     }
 
     #[Override]

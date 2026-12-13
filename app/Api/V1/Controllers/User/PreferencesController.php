@@ -88,7 +88,7 @@ final class PreferencesController extends Controller
         $manager           = $this->getManager();
         $preference->name  = strtolower($preference->name);
         $preference->save();
-        if ('currencyPreference' === $preference->name) {
+        if ('currencypreference' === $preference->name) {
             throw new FireflyException('Please use api/v1/currencies/primary instead.');
         }
 

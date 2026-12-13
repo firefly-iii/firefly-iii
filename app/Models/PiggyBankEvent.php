@@ -36,6 +36,27 @@ use Override;
 /**
  * @property Carbon         $date
  * @property null|PiggyBank $piggyBank
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property int $piggy_bank_id
+ * @property int|null $transaction_journal_id
+ * @property string|null $date_tz
+ * @property string $amount
+ * @property string|null $native_amount
+ * @property-read \FireflyIII\Models\TransactionJournal|null $transactionJournal
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereNativeAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent wherePiggyBankId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereTransactionJournalId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereUpdatedAt($value)
  */
 #[ObservedBy([PiggyBankEventObserver::class])]
 final class PiggyBankEvent extends Model

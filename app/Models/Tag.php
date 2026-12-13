@@ -41,6 +41,48 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * @property null|Carbon $date
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property string $tag
+ * @property string $tag_mode
+ * @property string|null $date_tz
+ * @property string|null $description
+ * @property float|null $latitude
+ * @property float|null $longitude
+ * @property int|null $zoomLevel
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
+ * @property-read int|null $attachments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Location> $locations
+ * @property-read int|null $locations_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PeriodStatistic> $primaryPeriodStatistics
+ * @property-read int|null $primary_period_statistics_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournal> $transactionJournals
+ * @property-read int|null $transaction_journals_count
+ * @property-read User $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereLatitude($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereLongitude($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereTag($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereTagMode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag whereZoomLevel($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Tag withoutTrashed()
  */
 #[ObservedBy([DeletedTagObserver::class])]
 final class Tag extends Model

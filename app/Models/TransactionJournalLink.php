@@ -32,6 +32,30 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property int $link_type_id
+ * @property int $source_id
+ * @property int $destination_id
+ * @property string|null $comment
+ * @property-read \FireflyIII\Models\TransactionJournal|null $destination
+ * @property-read \FireflyIII\Models\LinkType|null $linkType
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
+ * @property-read int|null $notes_count
+ * @property-read \FireflyIII\Models\TransactionJournal|null $source
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereComment($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereDestinationId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereLinkTypeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereSourceId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereUpdatedAt($value)
+ */
 final class TransactionJournalLink extends Model
 {
     use ReturnsIntegerIdTrait;

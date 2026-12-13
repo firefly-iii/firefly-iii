@@ -35,6 +35,33 @@ use Override;
 
 /**
  * @property TransactionCurrency $transactionCurrency
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $budget_id
+ * @property int $transaction_currency_id
+ * @property int $auto_budget_type
+ * @property string $amount
+ * @property string $period
+ * @property string|null $native_amount
+ * @property-read \FireflyIII\Models\Budget|null $budget
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereAutoBudgetType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereBudgetId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereNativeAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget wherePeriod($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereTransactionCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget withoutTrashed()
  */
 #[ObservedBy([AutoBudgetObserver::class])]
 final class AutoBudget extends Model

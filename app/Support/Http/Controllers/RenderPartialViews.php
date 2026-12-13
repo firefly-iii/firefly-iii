@@ -121,6 +121,7 @@ trait RenderPartialViews
         if (null === $budget) {
             // transactions without a budget.
             $budget = new Budget();
+            $budget->id = 0;
         }
         $journals         = $popupHelper->byBudget($budget, $attributes);
 

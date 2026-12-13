@@ -31,6 +31,33 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $recurrence_id
+ * @property string $repetition_type
+ * @property string $repetition_moment
+ * @property int $repetition_skip
+ * @property int $weekend
+ * @property-read \FireflyIII\Models\Recurrence|null $recurrence
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereRecurrenceId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereRepetitionMoment($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereRepetitionSkip($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereRepetitionType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereWeekend($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition withoutTrashed()
+ */
 final class RecurrenceRepetition extends Model
 {
     use ReturnsIntegerIdTrait;

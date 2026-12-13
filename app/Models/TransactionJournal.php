@@ -45,12 +45,85 @@ use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * @method        EloquentBuilder|static before()
- * @method        EloquentBuilder|static after()
+ * @method EloquentBuilder|static before()
+ * @method EloquentBuilder|static after()
  * @method static EloquentBuilder|static query()
- *
  * @property null|TransactionGroup $transactionGroup
  * @property Carbon                $date
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $user_id
+ * @property int $user_group_id
+ * @property int $transaction_type_id
+ * @property int|null $transaction_group_id
+ * @property int|null $bill_id
+ * @property int|null $transaction_currency_id
+ * @property string $description
+ * @property string|null $date_tz
+ * @property \Illuminate\Support\Carbon|null $interest_date
+ * @property \Illuminate\Support\Carbon|null $book_date
+ * @property \Illuminate\Support\Carbon|null $process_date
+ * @property int $order
+ * @property int $tag_count
+ * @property bool $encrypted
+ * @property bool $completed
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Attachment> $attachments
+ * @property-read int|null $attachments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\AuditLogEntry> $auditLogEntries
+ * @property-read int|null $audit_log_entries_count
+ * @property-read \FireflyIII\Models\Bill|null $bill
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Budget> $budgets
+ * @property-read int|null $budgets_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Category> $categories
+ * @property-read int|null $categories_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournalLink> $destJournalLinks
+ * @property-read int|null $dest_journal_links_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Location> $locations
+ * @property-read int|null $locations_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Note> $notes
+ * @property-read int|null $notes_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\PiggyBankEvent> $piggyBankEvents
+ * @property-read int|null $piggy_bank_events_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournalLink> $sourceJournalLinks
+ * @property-read int|null $source_journal_links_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Tag> $tags
+ * @property-read int|null $tags_count
+ * @property-read \FireflyIII\Models\TransactionCurrency|null $transactionCurrency
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\TransactionJournalMeta> $transactionJournalMeta
+ * @property-read int|null $transaction_journal_meta_count
+ * @property-read \FireflyIII\Models\TransactionType|null $transactionType
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\Transaction> $transactions
+ * @property-read int|null $transactions_count
+ * @property-read User $user
+ * @property-read \FireflyIII\Models\UserGroup|null $userGroup
+ * @method static EloquentBuilder<static>|TransactionJournal newModelQuery()
+ * @method static EloquentBuilder<static>|TransactionJournal newQuery()
+ * @method static EloquentBuilder<static>|TransactionJournal onlyTrashed()
+ * @method static EloquentBuilder<static>|TransactionJournal transactionTypes(array $types)
+ * @method static EloquentBuilder<static>|TransactionJournal whereBillId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereBookDate($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereCompleted($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereCreatedAt($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereDate($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereDateTz($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereDeletedAt($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereDescription($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereEncrypted($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereInterestDate($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereOrder($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereProcessDate($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereTagCount($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereTransactionCurrencyId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereTransactionGroupId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereTransactionTypeId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereUpdatedAt($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereUserGroupId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereUserId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal withTrashed(bool $withTrashed = true)
+ * @method static EloquentBuilder<static>|TransactionJournal withoutTrashed()
  */
 #[ObservedBy([DeletedTransactionJournalObserver::class])]
 final class TransactionJournal extends Model

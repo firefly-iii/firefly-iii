@@ -31,6 +31,38 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $auditable_id
+ * @property string $auditable_type
+ * @property int $changer_id
+ * @property string $changer_type
+ * @property string $action
+ * @property array<array-key, mixed>|null $before
+ * @property array<array-key, mixed>|null $after
+ * @property-read Model|\Illuminate\Database\Eloquent\Builder $auditable
+ * @property-read Model|\Illuminate\Database\Eloquent\Builder $changer
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereAction($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereAfter($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereAuditableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereAuditableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereBefore($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereChangerId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereChangerType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry withoutTrashed()
+ */
 final class AuditLogEntry extends Model
 {
     use ReturnsIntegerIdTrait;

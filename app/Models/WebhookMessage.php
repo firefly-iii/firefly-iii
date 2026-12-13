@@ -38,6 +38,29 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * @property array|string $message
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string|null $deleted_at
+ * @property bool $sent
+ * @property bool $errored
+ * @property int $webhook_id
+ * @property string $uuid
+ * @property-read \FireflyIII\Models\Webhook|null $webhook
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \FireflyIII\Models\WebhookAttempt> $webhookAttempts
+ * @property-read int|null $webhook_attempts_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereErrored($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereMessage($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereSent($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereUuid($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereWebhookId($value)
  */
 #[ObservedBy([DeletedWebhookMessageObserver::class])]
 final class WebhookMessage extends Model
