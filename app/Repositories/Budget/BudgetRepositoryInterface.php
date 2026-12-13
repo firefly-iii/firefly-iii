@@ -86,7 +86,6 @@ interface BudgetRepositoryInterface
     public function firstUseDate(Budget $budget): ?Carbon;
 
     public function getActiveBudgets(): Collection;
-    public function groupGetActiveBudgets(): Collection;
 
     public function getAttachments(Budget $budget): Collection;
 
@@ -104,6 +103,8 @@ interface BudgetRepositoryInterface
     public function getMaxOrder(): int;
 
     public function getNoteText(Budget $budget): ?string;
+
+    public function groupGetActiveBudgets(): Collection;
 
     public function groupSearchBudget(string $query, int $limit): Collection;
 
