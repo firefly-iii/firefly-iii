@@ -5,6 +5,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## v6.7.18 - 2026-12-14
 
+<!-- summary: This release fixes some minor bugs, and credits the right people for the security issues they found. -->
+
 ### Fixed
 
 - [Issue 13419](https://github.com/firefly-iii/firefly-iii/issues/13419) ("Left to spend" widget stopped subtracting foreign currency expenses in 6.7.16+) reported by @absdjfh
