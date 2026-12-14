@@ -130,10 +130,10 @@ export default () => ({
         let mtd = this.mtd();
         let ytd = this.ytd();
 
-        console.log('this.range', this.range);
-        console.log('this.defaultRange', this.defaultRange);
-        console.log('nextRange', nextRange);
-        console.log('prevRange', prevRange);
+        console.log("this.range", this.range);
+        console.log("this.defaultRange", this.defaultRange);
+        console.log("nextRange", nextRange);
+        console.log("prevRange", prevRange);
 
         // set the title:
         let element = document.getElementsByClassName("daterange-holder")[0];
