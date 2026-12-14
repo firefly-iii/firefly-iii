@@ -145,7 +145,7 @@ final class UserController extends Controller
             'codes'          => $codes,
             'currentUser'    => $currentUser,
             'isAdmin'        => $isAdmin,
-            'from'          => $this->requestFrom,
+            'from'           => $this->requestFrom,
         ]);
     }
 
@@ -230,7 +230,7 @@ final class UserController extends Controller
     public function update(UserFormRequest $request, User $user)
     {
         Log::debug('Actually here');
-        $data     = $request->getUserData();
+        $data = $request->getUserData();
 
         // var_dump($data);
 

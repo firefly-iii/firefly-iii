@@ -185,14 +185,14 @@ final class EditController extends Controller
             return $this->redirectAccountToAccount($account);
         }
 
-        $data     = $request->getAccountData();
+        $data  = $request->getAccountData();
         $this->repository->update($account, $data);
         Log::channel('audit')->info(sprintf('Updated account #%d.', $account->id), $data);
         $request->session()->flash('success', (string) trans('firefly.updated_account', ['name' => $account->name]));
 
         // store new attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachments->saveAttachmentsForModel($account, $files);
         }

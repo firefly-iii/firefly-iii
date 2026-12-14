@@ -100,6 +100,7 @@ final class CreateController extends Controller
         Preferences::mark();
         $subTitle     = (string) trans(sprintf('breadcrumbs.create_%s', strtolower((string) $objectType)));
         $subTitleIcon = 'bi-plus';
+
         return view('transactions.create', [
             'subTitleIcon' => $subTitleIcon,
             'objectType'   => $objectType,

@@ -65,6 +65,7 @@ final class DeleteController extends Controller
     public function delete(Budget $budget): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle = (string) trans('firefly.delete_budget', ['name' => $budget->name]);
+
         return view('budgets.delete', ['budget' => $budget, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 

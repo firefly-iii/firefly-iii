@@ -151,7 +151,7 @@ final class EditController extends Controller
      */
     public function update(RuleFormRequest $request, Rule $rule)
     {
-        $data     = $request->getRuleData();
+        $data = $request->getRuleData();
 
         $this->ruleRepos->update($rule, $data);
 

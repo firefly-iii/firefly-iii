@@ -101,7 +101,7 @@ final class DeleteController extends Controller
             return $this->redirectGroupToAccount($group);
         }
 
-        /** @var TransactionJournal|null $journal */
+        /** @var null|TransactionJournal $journal */
         $journal    = $group->transactionJournals->first();
         if (null === $journal) {
             throw new NotFoundHttpException();

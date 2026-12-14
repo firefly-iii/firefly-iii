@@ -159,6 +159,7 @@ final class CreateController extends Controller
         if (1 === (int) $request->input('create_another')) {
             return redirect(route('accounts.create', [$request->input('objectType')]).'?_from='.$this->requestFrom)->withInput();
         }
+
         // multi-tab redirect
         return redirect(route('index').$this->postFrom);
     }

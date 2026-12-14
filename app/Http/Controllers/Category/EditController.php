@@ -84,7 +84,7 @@ final class EditController extends Controller
      */
     public function update(CategoryFormRequest $request, Category $category): RedirectResponse
     {
-        $data     = $request->getCategoryData();
+        $data  = $request->getCategoryData();
         $this->repository->update($category, $data);
 
         $request->session()->flash('success', (string) trans('firefly.updated_category', ['name' => $category->name]));
@@ -92,7 +92,7 @@ final class EditController extends Controller
 
         // store new attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachments->saveAttachmentsForModel($category, $files);
         }
@@ -109,6 +109,7 @@ final class EditController extends Controller
         if (1 === (int) $request->input('return_to_edit')) {
             return redirect(route('accounts.edit', [$category->id]))->withInput(['return_to_edit' => 1]);
         }
+
         return redirect(route('index').$this->postFrom);
     }
 }
