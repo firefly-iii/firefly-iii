@@ -14,7 +14,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - [Discussion 13422](https://github.com/orgs/firefly-iii/discussions/13422) (DATE ERROR in date range selector) started by @cody42
 - [Issue 13424](https://github.com/firefly-iii/firefly-iii/issues/13424) (Mass delete from a transaction page redirects to a 404) reported by @tommygood
 - [Issue 13434](https://github.com/firefly-iii/firefly-iii/issues/13434) (Transaction edit redirects to duplicated base path when Firefly III is installed in a subdirectory) reported by @lverissimo
-- #13437
+- [Issue 13437](https://github.com/firefly-iii/firefly-iii/issues/13437) (Return after updating clears form when combined with store as new transaction) reported by @FuckThisAlias
 - Fix some minor issues in accounts overview.
 - Date display improved.
 
