@@ -69,11 +69,6 @@ final class EditController extends Controller
     public function edit(Request $request, Category $category): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle  = (string) trans('firefly.edit_category', ['name' => $category->name]);
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('categories.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('categories.edit.url');
-        }
-        $request->session()->forget('categories.edit.fromUpdate');
 
         $preFilled = [
             'notes'        => $request->old('notes') ?? $this->repository->getNoteText($category),

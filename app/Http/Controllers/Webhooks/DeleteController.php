@@ -64,8 +64,7 @@ final class DeleteController extends Controller
         }
         Log::channel('audit')->info('User visits webhook delete page.');
         $subTitle = (string) trans('firefly.delete_webhook', ['title' => $webhook->title]);
-        $this->rememberPreviousUrl('webhooks.delete.url');
 
-        return view('webhooks.delete', ['webhook' => $webhook, 'subTitle' => $subTitle]);
+        return view('webhooks.delete', ['webhook' => $webhook, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 }

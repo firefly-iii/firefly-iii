@@ -63,8 +63,7 @@ final class EditController extends Controller
         }
         Log::channel('audit')->info('User visits webhook edit page.');
         $subTitle = (string) trans('firefly.edit_webhook', ['title' => $webhook->title]);
-        $this->rememberPreviousUrl('webhooks.edit.url');
 
-        return view('webhooks.edit', ['webhook' => $webhook, 'subTitle' => $subTitle]);
+        return view('webhooks.edit', ['webhook' => $webhook, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 }

@@ -64,8 +64,7 @@ final class CreateController extends Controller
             throw new NotFoundHttpException('Webhooks are not enabled.');
         }
         Log::channel('audit')->info('User visits webhook create page.');
-        $previousUrl = $this->rememberPreviousUrl('webhooks.create.url');
 
-        return view('webhooks.create', ['previousUrl' => $previousUrl]);
+        return view('webhooks.create', ['from' => $this->requestFrom]);
     }
 }

@@ -86,11 +86,6 @@ final class CreateController extends Controller
         $oldRepetitionType = $request->old('repetition_type');
         $tomorrow->addDay();
 
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('recurring.create.fromStore')) {
-            $this->rememberPreviousUrl('recurring.create.url');
-        }
-        $request->session()->forget('recurring.create.fromStore');
         $repetitionEnds    = [
             'forever'    => (string) trans('firefly.repeat_forever'),
             'until_date' => (string) trans('firefly.repeat_until_date'),
@@ -119,6 +114,7 @@ final class CreateController extends Controller
             'preFilled'         => $preFilled,
             'repetitionEnds'    => $repetitionEnds,
             'budgets'           => $budgets,
+            'from'              => $this->requestFrom,
         ]);
     }
 
@@ -211,6 +207,7 @@ final class CreateController extends Controller
             'preFilled'         => $preFilled,
             'repetitionEnds'    => $repetitionEnds,
             'budgets'           => $budgets,
+            'from'              => $this->requestFrom,
         ]);
     }
 

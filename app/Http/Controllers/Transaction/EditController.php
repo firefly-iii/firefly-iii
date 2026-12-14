@@ -92,10 +92,6 @@ final class EditController extends Controller
         $subTitle                   = (string) trans('firefly.edit_transaction_title', ['description' => $title]);
         $subTitleIcon               = 'bi-plus';
         $cash                       = $repository->getCashAccount();
-        $previousUrl                = $this->rememberPreviousUrl('transactions.edit.url');
-        $parts                      = parse_url((string) $previousUrl);
-        $search                     = sprintf('?%s', $parts['query'] ?? '');
-        $previousUrl                = str_replace($search, '', $previousUrl);
 
         // settings necessary for v2
         $optionalFields             = Preferences::get('transaction_journal_optional_fields', [])->data;
@@ -134,7 +130,6 @@ final class EditController extends Controller
             'transactionGroup'     => $transactionGroup,
             'allowedOpposingTypes' => $allowedOpposingTypes,
             'accountToTypes'       => $accountToTypes,
-            'previousUrl'          => $previousUrl,
         ]);
     }
 

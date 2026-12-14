@@ -94,17 +94,12 @@ final class EditController extends Controller
         }
         session()->flash('preFilled', $preFilled);
 
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('piggy-banks.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('piggy-banks.edit.url');
-        }
-        session()->forget('piggy-banks.edit.fromUpdate');
-
         return view('piggy-banks.edit', [
             'subTitle'     => $subTitle,
             'subTitleIcon' => $subTitleIcon,
             'piggyBank'    => $piggyBank,
             'preFilled'    => $preFilled,
+            'from'         => $this->requestFrom,
         ]);
     }
 
@@ -141,14 +136,10 @@ final class EditController extends Controller
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {
             $request->session()->flash('info', $this->attachments->getMessages()->get('attachments'));
         }
-        $redirect  = redirect($this->getPreviousUrl('piggy-banks.edit.url'));
-
         if (1 === (int) $request->input('return_to_edit')) {
-            session()->put('piggy-banks.edit.fromUpdate', true);
-
-            $redirect = redirect(route('piggy-banks.edit', [$piggyBank->id]));
+            return redirect(route('piggy-banks.edit', [$piggyBank->id]));
         }
 
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

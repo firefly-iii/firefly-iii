@@ -78,8 +78,6 @@ final class MassController extends Controller
         $subTitle = (string) trans('firefly.mass_delete_journals');
 
         // put previous url in session
-        $this->rememberPreviousUrl('transactions.mass-delete.url');
-
         return view('transactions.mass.delete', ['journals' => $journals, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
@@ -151,15 +149,13 @@ final class MassController extends Controller
             $journals[$index]['foreign_amount'] = null === $journal['foreign_amount'] ? null : Steam::positive($journal['foreign_amount']);
         }
 
-        $this->rememberPreviousUrl('transactions.mass-edit.url');
-
         return view('transactions.mass.edit', [
             'journals'            => $journals,
             'subTitle'            => $subTitle,
             'withdrawalSources'   => $withdrawalSources,
             'depositDestinations' => $depositDestinations,
             'budgets'             => $budgets,
-            'from'                => $this->from,
+            'from'                => $this->requestFrom,
         ]);
     }
 

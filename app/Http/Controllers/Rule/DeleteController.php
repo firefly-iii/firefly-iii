@@ -65,11 +65,7 @@ final class DeleteController extends Controller
     public function delete(Rule $rule): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle = (string) trans('firefly.delete_rule', ['title' => $rule->title]);
-
-        // put previous url in session
-        $this->rememberPreviousUrl('rules.delete.url');
-
-        return view('rules.rule.delete', ['rule' => $rule, 'subTitle' => $subTitle]);
+        return view('rules.rule.delete', ['rule' => $rule, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -83,6 +79,6 @@ final class DeleteController extends Controller
         session()->flash('success', (string) trans('firefly.deleted_rule', ['title' => $title]));
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('rules.delete.url'));
+        return redirect(route('index').$this->postFrom);
     }
 }

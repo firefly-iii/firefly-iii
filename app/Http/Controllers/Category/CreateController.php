@@ -68,13 +68,9 @@ final class CreateController extends Controller
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
-        if (true !== session('categories.create.fromStore')) {
-            $this->rememberPreviousUrl('categories.create.url');
-        }
-        $request->session()->forget('categories.create.fromStore');
         $subTitle = (string) trans('firefly.create_new_category');
 
-        return view('categories.create', ['subTitle' => $subTitle]);
+        return view('categories.create', ['subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**

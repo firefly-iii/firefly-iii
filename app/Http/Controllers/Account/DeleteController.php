@@ -39,8 +39,7 @@ use Illuminate\View\View;
  */
 final class DeleteController extends Controller
 {
-    /** @var AccountRepositoryInterface The account repository */
-    private $repository;
+    private AccountRepositoryInterface $repository;
 
     /**
      * DeleteController constructor.
@@ -77,10 +76,7 @@ final class DeleteController extends Controller
         $objectType  = $typeName;
         unset($accountList[$account->id]);
 
-        // put previous url in session
-        $this->rememberPreviousUrl('accounts.delete.url');
-
-        return view('accounts.delete', ['account' => $account, 'subTitle' => $subTitle, 'accountList' => $accountList, 'objectType' => $objectType]);
+        return view('accounts.delete', ['account' => $account, 'subTitle' => $subTitle, 'accountList' => $accountList, 'objectType' => $objectType, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -102,6 +98,6 @@ final class DeleteController extends Controller
         $request->session()->flash('success', (string) trans(sprintf('firefly.%s_deleted', $typeName), ['name' => $name]));
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('accounts.delete.url'));
+        return redirect(route('index').$this->postFrom);
     }
 }

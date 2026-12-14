@@ -72,9 +72,8 @@ final class LinkController extends Controller
     {
         $subTitleIcon = 'bi-link';
         $subTitle     = (string) trans('breadcrumbs.delete_journal_link');
-        $this->rememberPreviousUrl('journal_links.delete.url');
 
-        return view('transactions.links.delete', ['link' => $link, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon]);
+        return view('transactions.links.delete', ['link' => $link, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'from' => $this->requestFrom]);
     }
 
     /**
