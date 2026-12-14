@@ -31,7 +31,6 @@ use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
 use FireflyIII\Transformers\ObjectGroupTransformer;
 use FireflyIII\User;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;
 use League\Fractal\Resource\Collection as FractalCollection;
@@ -69,12 +68,12 @@ final class ShowController extends Controller
     public function index(ShowRequest $request): JsonResponse
     {
         $allowedTypes = ['Account'];
-        $filteredType = '' !== (string)$request->input('contains') && in_array((string)$request->input('contains'), $allowedTypes) ? (string)$request->input('contains') : null;
+        $filteredType = '' !== (string) $request->input('contains') && in_array((string) $request->input('contains'), $allowedTypes, true) ? (string) $request->input('contains') : null;
         [
             'page'   => $page,
             'limit'  => $limit,
             'offset' => $offset,
-        ]            = $request->attributes->all();
+        ]             = $request->attributes->all();
 
         $manager      = $this->getManager();
         $this->repository->resetOrder();
