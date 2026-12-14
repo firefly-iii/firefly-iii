@@ -100,6 +100,14 @@ export default () => ({
     },
 
     getTitle(start, end) {
+        if(null === start || undefined === start) {
+            console.warn('Start date is null or undefined, using value from store.');
+            start = new Date(window.store.get("start"));
+        }
+        if(null === end || undefined === end) {
+            console.warn('End date is null or undefined, using value from store.');
+            end = new Date(window.store.get("end"));
+        }
         const locale = window.store.get("locale");
         const formatString = i18next.t("config.month_and_day_fns", { lng: locale });
         // is start to end a full month? If so, use the month format.
@@ -124,23 +132,27 @@ export default () => ({
 
         // set the title:
         let element = document.getElementsByClassName("daterange-holder")[0];
+        console.log('getTitle(main)');
         element.textContent = this.getTitle(this.range.start, this.range.end);
         element.setAttribute("data-start", formatDate(this.range.start, this.preferredFormat, "en-US"));
         element.setAttribute("data-end", formatDate(this.range.end, this.preferredFormat, "en-US"));
 
         // set the current one
+        console.log('getTitle(current)');
         element = document.getElementsByClassName("daterange-current")[0];
         element.textContent = this.getTitle(this.defaultRange.start, this.defaultRange.end);
         element.setAttribute("data-start", formatDate(this.defaultRange.start, this.preferredFormat, "en-US"));
         element.setAttribute("data-end", formatDate(this.defaultRange.end, this.preferredFormat, "en-US"));
 
         // generate next range
+        console.log('getTitle(next)');
         element = document.getElementsByClassName("daterange-next")[0];
         element.textContent = this.getTitle(nextRange.start, nextRange.end);
         element.setAttribute("data-start", formatDate(nextRange.start, this.preferredFormat, "en-US"));
         element.setAttribute("data-end", formatDate(nextRange.end, this.preferredFormat, "en-US"));
 
         // previous range.
+        console.log('getTitle(prev)');
         element = document.getElementsByClassName("daterange-prev")[0];
         element.textContent = this.getTitle(prevRange.start, prevRange.end);
         element.setAttribute("data-start", formatDate(prevRange.start, this.preferredFormat, "en-US"));
