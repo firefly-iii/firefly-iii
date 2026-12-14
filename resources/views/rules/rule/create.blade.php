@@ -3,6 +3,7 @@
 
     <form method="POST" action="{{ route('rules.store') }}" accept-charset="UTF-8" class="form-horizontal" id="store">
         <input name="_token" type="hidden" value="{{ csrf_token() }}">
+        <input type="hidden" name="_from" value="{{ $from }}" />
         <input type="hidden" name="rule_group_id" value="{{ $ruleGroup?->id }}"/>
         <input type="hidden" name="return_to_bill" value="@if($returnToBill??false)true @else false @endif"/>
         <input type="hidden" name="bill_id" value="@if(null !== ($bill??null)){{ $bill->id }} @else 0 @endif"/>

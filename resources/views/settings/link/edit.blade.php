@@ -5,6 +5,7 @@
           enctype="multipart/form-data">
         <input type="hidden" name="id" value="{{ $linkType->id }}"/>
         <input name="_token" type="hidden" value="{{ csrf_token() }}">
+        <input type="hidden" name="_from" value="{{ $from }}" />
         <div class="row">
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <div class="card mb-2">

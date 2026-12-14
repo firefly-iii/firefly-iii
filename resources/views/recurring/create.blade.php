@@ -4,6 +4,7 @@
     <form action="{{ route('recurring.store') }}" method="post" id="store" class="form-horizontal"
           enctype="multipart/form-data" x-data="create">
         <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
+        <input type="hidden" name="_from" value="{{ $from }}" />
         <input type="hidden" name="transaction_type" value="withdrawal">
         {{-- row with recurrence information --}}
         <div class="row">

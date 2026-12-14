@@ -2,6 +2,7 @@
 @section('content')
     <form method="POST" action="{{ route('budgets.store') }}" accept-charset="UTF-8" class="form-horizontal" id="store" enctype="multipart/form-data">
         <input name="_token" type="hidden" value="{{ csrf_token() }}">
+        <input type="hidden" name="_from" value="{{ $from }}" />
         <input name="active" type="hidden" value="1">
 
         <div class="row">

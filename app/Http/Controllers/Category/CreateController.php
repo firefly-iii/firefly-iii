@@ -103,13 +103,10 @@ final class CreateController extends Controller
             $request->session()->flash('info', $this->attachments->getMessages()->get('attachments'));
         }
 
-        $redirect = redirect(route('categories.index'));
         if (1 === (int) $request->input('create_another')) {
-            $request->session()->put('categories.create.fromStore', true);
-
-            $redirect = redirect(route('categories.create'))->withInput();
+            return redirect(route('categories.create'))->withInput();
         }
 
-        return $redirect;
+        return redirect(route('categories.index'));
     }
 }
