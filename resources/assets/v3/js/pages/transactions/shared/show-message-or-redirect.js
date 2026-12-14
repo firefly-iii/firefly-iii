@@ -45,36 +45,28 @@ export function showMessageOrRedirectUser() {
         this.notifications.success.url = "transactions/show/" + parseInt(this.groupProperties.id);
 
         // title depends on form role.
-        if ("create" === this.formBehaviour.formType || true === this.formStates.saveAsNewButton) {
-            this.notifications.success.text = i18next.t("firefly.stored_journal_js", {
-                description: this.groupProperties.title,
-                interpolation: {
-                    escapeValue: false,
-                },
-            });
+        if ("create" === this.formBehaviour.formType) {
+            this.notifications.success.text = i18next.t("firefly.stored_journal_js", { description: this.groupProperties.title, interpolation: { escapeValue: false, }, });
+        }
+        if ("edit" === this.formBehaviour.formType) {
+            let title = this.groupProperties.title;
+            if ("" === title || null === title) {
+                title = this.entries[0].description;
+            }
+            this.notifications.success.text = i18next.t("firefly.updated_journal_js", { description: title, });
+        }
+        if(true === this.formStates.saveAsNewButton) {
             this.groupProperties.title = null;
-
             // reset the form.
-            if (this.formStates.resetButton) {
+            if (true === this.formStates.resetButton) {
                 this.entries = [];
                 // make sure tags is empty.
                 document.querySelectorAll(".ac-tags").forEach(function (el) {
                     Tags.getInstance(el).clear();
-                    //console.log('el', el);
-                    //el.innerHTML = '';
                 });
                 this.addSplit();
                 this.groupProperties.totalAmount = 0;
             }
-        }
-        if ("edit" === this.formBehaviour.formType) {
-            let title = this.groupProperties.title;
-            if ("" === title) {
-                title = this.entries[0].description;
-            }
-            this.notifications.success.text = i18next.t("firefly.updated_journal_js", {
-                description: title,
-            });
         }
 
         return;

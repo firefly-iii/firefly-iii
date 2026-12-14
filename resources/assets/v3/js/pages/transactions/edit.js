@@ -101,7 +101,7 @@ let transactions = function () {
             isSubmitting: false,
             returnHereButton: false,
             saveAsNewButton: false, // edit form only
-            resetButton: true,
+            resetButton: false,
             rulesButton: true,
             webhooksButton: true,
             categorySelectVisible: false,
