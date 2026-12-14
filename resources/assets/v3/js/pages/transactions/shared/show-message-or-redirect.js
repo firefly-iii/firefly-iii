@@ -117,7 +117,7 @@ export function showMessageOrRedirectUser() {
     // console.log('baseHrefObject', baseHrefObject);
     const baseUrl = baseHrefObject.origin;
     // console.log('baseUrl', baseUrl);
-    if(!baseHrefMeta.startsWith(baseUrl)) {
+    if (!baseHrefMeta.startsWith(baseUrl)) {
         console.warn("The base href does not start with the base url, this is unexpected. Base href: " + baseHrefMeta + ", base url: " + baseUrl);
     }
 

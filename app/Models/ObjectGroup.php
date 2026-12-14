@@ -101,25 +101,16 @@ final class ObjectGroup extends Model
         throw new AuthenticationException();
     }
 
-    /**
-     * @return MorphToMany
-     */
     public function accounts(): MorphToMany
     {
         return $this->morphedByMany(Account::class, 'object_groupable');
     }
 
-    /**
-     * @return MorphToMany
-     */
     public function bills(): MorphToMany
     {
         return $this->morphedByMany(Bill::class, 'object_groupable');
     }
 
-    /**
-     * @return MorphToMany
-     */
     public function categories(): MorphToMany
     {
         return $this->morphedByMany(Category::class, 'object_groupable');
@@ -130,9 +121,6 @@ final class ObjectGroup extends Model
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
-    /**
-     * @return MorphToMany
-     */
     public function piggyBanks(): MorphToMany
     {
         return $this->morphedByMany(PiggyBank::class, 'object_groupable');
