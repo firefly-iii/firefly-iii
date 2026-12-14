@@ -113,15 +113,15 @@
                                 <ul class="dropdown-menu">
                                     <li>
                                         <a class="dropdown-item"
-                                           href="{{ route('transactions.create', ['withdrawal']) }}?source={{ $data['account']['id'] }}">{{ __('firefly.create_new_withdrawal') }}</a>
+                                           href="{{ route('transactions.create', ['withdrawal']) }}?source={{ $data['account']['id'] }}&_from={{ urlencode($FF3_FROM) }}">{{ __('firefly.create_new_withdrawal') }}</a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item"
-                                           href="{{ route('transactions.create', ['deposit']) }}?destination={{ $data['account']['id'] }}">{{ __('firefly.create_new_deposit') }}</a>
+                                           href="{{ route('transactions.create', ['deposit']) }}?destination={{ $data['account']['id'] }}&_from={{ urlencode($FF3_FROM) }}">{{ __('firefly.create_new_deposit') }}</a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item"
-                                           href="{{ route('transactions.create', ['transfer']) }}?source={{ $data['account']['id'] }}">{{ __('firefly.create_new_transfer') }}</a>
+                                           href="{{ route('transactions.create', ['transfer']) }}?source={{ $data['account']['id'] }}&_from={{ urlencode($FF3_FROM) }}">{{ __('firefly.create_new_transfer') }}</a>
                                     </li>
                                 </ul>
                             </div>
