@@ -136,9 +136,7 @@ final class BulkController extends Controller
         event(new UserRequestedBatchProcessing($flags, $objects));
 
         // multi-tab redirect
-        $from                   = $request->input('_from', '');
-
-        return redirect(route('index').$from);
+        return redirect(route('index').$this->postFrom);
     }
 
     private function updateJournalBudget(TransactionJournal $journal, bool $ignoreUpdate, int $budgetId): bool

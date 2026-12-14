@@ -91,13 +91,7 @@ final class TagController extends Controller
             ],
         ];
 
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('tags.create.fromStore')) {
-            $this->rememberPreviousUrl('tags.create.url');
-        }
-        session()->forget('tags.create.fromStore');
-
-        return view('tags.create', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'locations' => $locations]);
+        return view('tags.create', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'locations' => $locations, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -108,11 +102,7 @@ final class TagController extends Controller
     public function delete(Tag $tag): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle = (string) trans('breadcrumbs.delete_tag', ['tag' => $tag->tag]);
-
-        // put previous url in session
-        $this->rememberPreviousUrl('tags.delete.url');
-
-        return view('tags.delete', ['tag' => $tag, 'subTitle' => $subTitle]);
+        return view('tags.delete', ['tag' => $tag, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -126,7 +116,8 @@ final class TagController extends Controller
         session()->flash('success', (string) trans('firefly.deleted_tag', ['tag' => $tagName]));
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('tags.delete.url'));
+        // multi-tab redirect
+        return redirect(route('index').$this->postFrom);
     }
 
     /**
@@ -153,13 +144,7 @@ final class TagController extends Controller
             ],
         ];
 
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('tags.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('tags.edit.url');
-        }
-        session()->forget('tags.edit.fromUpdate');
-
-        return view('tags.edit', ['tag' => $tag, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'locations' => $locations]);
+        return view('tags.edit', ['tag' => $tag, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'locations' => $locations, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -358,14 +343,11 @@ final class TagController extends Controller
         if (count($this->attachmentsHelper->getErrors()->get('attachments')) > 0) {
             $request->session()->flash('error', $this->attachmentsHelper->getErrors()->get('attachments'));
         }
-        $redirect = redirect($this->getPreviousUrl('tags.create.url'));
         if (1 === (int) $request->input('create_another')) {
-            session()->put('tags.create.fromStore', true);
-
-            $redirect = redirect(route('tags.create'))->withInput();
+            return redirect(route('tags.create'))->withInput();
         }
-
-        return $redirect;
+        // multi-tab redirect
+        return redirect(route('index').$this->postFrom);
     }
 
     /**
@@ -396,14 +378,11 @@ final class TagController extends Controller
         if (count($this->attachmentsHelper->getErrors()->get('attachments')) > 0) {
             $request->session()->flash('error', $this->attachmentsHelper->getErrors()->get('attachments'));
         }
-        $redirect = redirect($this->getPreviousUrl('tags.edit.url'));
         if (1 === (int) $request->input('return_to_edit')) {
-            session()->put('tags.edit.fromUpdate', true);
-
-            $redirect = redirect(route('tags.edit', [$tag->id]))->withInput(['return_to_edit' => 1]);
+            return redirect(route('tags.edit', [$tag->id]))->withInput(['return_to_edit' => 1]);
         }
 
-        // redirect to previous URL.
-        return $redirect;
+        // multi-tab redirect
+        return redirect(route('index').$this->postFrom);
     }
 }

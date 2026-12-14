@@ -8,6 +8,7 @@
     <form method="POST" action="{{ route('tags.store') }}" accept-charset="UTF-8" class="form-horizontal" id="store"
           enctype="multipart/form-data">
         <input name="_token" type="hidden" value="{{ csrf_token() }}">
+        <input type="hidden" name="_from" value="{{ $from }}" />
         <div class="row">
             <div class="col-lg-5 col-md-5 col-sm-12">
                 <div class="card mb-2">

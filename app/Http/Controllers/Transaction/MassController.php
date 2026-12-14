@@ -120,10 +120,7 @@ final class MassController extends Controller
         event(new DestroyedSingleTransactionGroup($flags, $objects));
         event(new WebhookMessagesRequestSending());
 
-        // multi-tab redirect
-        $from    = $request->input('_from', '');
-
-        return redirect(route('index').$from);
+        return redirect(route('index').$this->postFrom);
     }
 
     /**
@@ -162,7 +159,7 @@ final class MassController extends Controller
             'withdrawalSources'   => $withdrawalSources,
             'depositDestinations' => $depositDestinations,
             'budgets'             => $budgets,
-            'from'                => $this->requestFrom,
+            'from'                => $this->from,
         ]);
     }
 
@@ -195,10 +192,7 @@ final class MassController extends Controller
         Preferences::mark();
         session()->flash('success', trans_choice('firefly.mass_edited_transactions_success', $count));
 
-        // multi-tab redirect
-        $from       = $request->input('_from', '');
-
-        return redirect(route('index').$from);
+        return redirect(route('index').$this->postFrom);
     }
 
     private function getDateFromRequest(MassEditJournalRequest $request, int $journalId, string $key): ?Carbon

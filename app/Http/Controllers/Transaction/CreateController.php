@@ -81,11 +81,11 @@ final class CreateController extends Controller
                     return response()->json(['redirect' => route('transactions.edit', [$newGroup->id]).'?_from='.urlencode($this->requestFrom)]);
                 }
 
-                return response()->json(['redirect' => route('index').$this->requestFrom]);
+                return response()->json(['redirect' => route('index').$this->postFrom]);
             }
         }
 
-        return response()->json(['redirect' => route('index').$this->requestFrom]);
+        return response()->json(['redirect' => route('index').$this->postFrom]);
     }
 
     /**
