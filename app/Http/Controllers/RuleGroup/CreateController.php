@@ -84,7 +84,6 @@ final class CreateController extends Controller
         Preferences::mark();
 
         if (1 === (int) $request->input('create_another')) {
-
             return redirect(route('rule-groups.create'))->withInput();
         }
 
