@@ -61,8 +61,8 @@ if (!store.get("start") || !store.get("end")) {
 }
 // always set defaultStart and defaultEnd
 store.set("viewrange", preferences.viewrange);
-store.set("defaultStart", range.start);
-store.set("defaultEnd", range.end);
+store.set("defaultstart", range.start);
+store.set("defaultend", range.end);
 store.set("anonymous", preferences.anonymous);
 //
 if ("equal" === preferences.locale) {

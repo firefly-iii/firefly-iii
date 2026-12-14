@@ -201,8 +201,8 @@ export default () => ({
     },
 
     getTodayRange() {
-        let start = window.store.get("defaultStart");
-        let end = window.store.get("defaultEnd");
+        let start = window.store.get("defaultstart");
+        let end = window.store.get("defaultend");
         return {
             start: start,
             end: end,
