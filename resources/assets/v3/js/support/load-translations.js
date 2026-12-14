@@ -30,7 +30,7 @@ function loadTranslations(language, locale) {
         // console.log('Will load languages', language, locale);
         let devMode = false;
         loaded = true;
-        const expireTime = devMode ? 1 : 7 * 24 * 60 * 60 * 1000;
+        const expireTime = devMode ? 1 : 24 * 60 * 60 * 1000;
         let unique = [...new Set([language, locale, "en-US"])];
         // console.log('Set of languages', unique);
         let options = {
