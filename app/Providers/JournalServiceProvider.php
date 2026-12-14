@@ -64,7 +64,7 @@ final class JournalServiceProvider extends ServiceProvider
             /** @var GroupCollectorInterface $collector */
             $collector = app(GroupCollector::class);
             if ($app->auth->check()) {
-                $collector->setUser(auth()->user());
+                $collector->setUserGroup(auth()->user()->userGroup);
             }
 
             return $collector;

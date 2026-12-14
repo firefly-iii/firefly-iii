@@ -60,22 +60,13 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
     {
         Log::channel('audit')->info('Delete all piggy banks through destroyAll');
 
-        PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
-            ->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')
-            ->where('accounts.user_id', $this->user->id)
-            ->delete()
-        ;
+        PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')->where('accounts.user_id', $this->user->id)->delete();
     }
 
     #[Override]
     public function find(int $piggyBankId): ?PiggyBank
     {
-        return PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
-            ->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')
-            ->where('accounts.user_id', $this->user->id)
-            ->where('piggy_banks.id', $piggyBankId)
-            ->first(['piggy_banks.*'])
-        ;
+        return PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')->where('accounts.user_id', $this->user->id)->where('piggy_banks.id', $piggyBankId)->first(['piggy_banks.*']);
     }
 
     /**
@@ -84,12 +75,7 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
     #[Override]
     public function findByName(string $name): ?PiggyBank
     {
-        return PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
-            ->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')
-            ->where('accounts.user_id', $this->user->id)
-            ->where('piggy_banks.name', $name)
-            ->first(['piggy_banks.*'])
-        ;
+        return PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')->where('accounts.user_id', $this->user->id)->where('piggy_banks.name', $name)->first(['piggy_banks.*']);
     }
 
     #[Override]
@@ -149,13 +135,7 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
             $amount = '' === $amount ? '0' : $amount;
             $sum    = bcadd($sum, $amount);
         }
-        Log::debug(sprintf(
-            'Current amount (at %s) in piggy bank #%d ("%s") is %s',
-            now(config('app.timezone'))->toW3cString(),
-            $piggyBank->id,
-            $piggyBank->name,
-            $sum
-        ));
+        Log::debug(sprintf('Current amount (at %s) in piggy bank #%d ("%s") is %s', now(config('app.timezone'))->toW3cString(), $piggyBank->id, $piggyBank->name, $sum));
 
         return $sum;
     }
@@ -310,12 +290,7 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
     #[Override]
     public function getPiggyBanks(): Collection
     {
-        $query = PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')->leftJoin(
-            'accounts',
-            'accounts.id',
-            '=',
-            'account_piggy_bank.account_id'
-        );
+        $query = PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id');
         if (!$this->user instanceof User) {
             $query->where('accounts.user_group_id', $this->userGroup->id);
         }
@@ -353,6 +328,24 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
 
         /** @var null|PiggyBankRepetition */
         return $piggyBank->piggyBankRepetitions()->first();
+    }
+
+    public function groupSearchPiggyBank(string $query, int $limit): Collection
+    {
+        $search = PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
+            ->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')
+            ->where('accounts.user_group_id', $this->userGroup->id)
+            ->with(['objectGroups'])
+            ->orderBy('piggy_banks.order', 'ASC')
+            ->orderBy('piggy_banks.name', 'ASC')
+            ->distinct()
+        ;
+        if ('' !== $query) {
+            $search->whereLike('piggy_banks.name', sprintf('%%%s%%', $query));
+        }
+        $search->orderBy('piggy_banks.order', 'ASC')->orderBy('piggy_banks.name', 'ASC');
+
+        return $search->take($limit)->get(['piggy_banks.*']);
     }
 
     /**

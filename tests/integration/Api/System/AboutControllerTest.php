@@ -56,10 +56,7 @@ final class AboutControllerTest extends TestCase
         $response = $this->getJson(route('api.v1.about.user'));
 
         $response->assertOk();
-        $response->assertJson(fn (AssertableJson $json): AssertableJson => $json->where('data.attributes.email', $this->user->email)->where(
-            'data.attributes.role',
-            $this->user->role
-        ));
+        $response->assertJson(fn (AssertableJson $json): AssertableJson => $json->where('data.attributes.email', $this->user->email)->where('data.attributes.role', $this->user->role));
     }
 
     #[Override]

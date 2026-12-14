@@ -25,12 +25,44 @@ declare(strict_types=1);
 namespace FireflyIII\Models;
 
 use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Carbon;
 use Override;
 
+/**
+ * @property int                                 $id
+ * @property null|Carbon                         $created_at
+ * @property null|Carbon                         $updated_at
+ * @property null|Carbon                         $deleted_at
+ * @property int                                 $locatable_id
+ * @property string                              $locatable_type
+ * @property null|float                          $latitude
+ * @property null|float                          $longitude
+ * @property null|int                            $zoom_level
+ * @property Collection<int, Account>            $accounts
+ * @property null|int                            $accounts_count
+ * @property Builder|Model                       $locatable
+ * @property Collection<int, TransactionJournal> $transactionJournals
+ * @property null|int                            $transaction_journals_count
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location whereLatitude($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location whereLocatableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location whereLocatableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location whereLongitude($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Location whereZoomLevel($value)
+ */
 final class Location extends Model
 {
     use ReturnsIntegerIdTrait;

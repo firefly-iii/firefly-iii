@@ -181,10 +181,7 @@ final class RecurrenceUpdateService
         $currency        = null;
         $foreignCurrency = null;
         if (array_key_exists('currency_id', $submitted) || array_key_exists('currency_code', $submitted)) {
-            $currency = $currencyFactory->find(
-                array_key_exists('currency_id', $submitted) ? (int) $submitted['currency_id'] : null,
-                $submitted['currency_code'] ?? null
-            );
+            $currency = $currencyFactory->find(array_key_exists('currency_id', $submitted) ? (int) $submitted['currency_id'] : null, $submitted['currency_code'] ?? null);
         }
         if (null === $currency) {
             unset($submitted['currency_id'], $submitted['currency_code']);
@@ -193,10 +190,7 @@ final class RecurrenceUpdateService
             $submitted['currency_id'] = $currency->id;
         }
         if (array_key_exists('foreign_currency_id', $submitted) || array_key_exists('foreign_currency_code', $submitted)) {
-            $foreignCurrency = $currencyFactory->find(
-                array_key_exists('foreign_currency_id', $submitted) ? (int) $submitted['foreign_currency_id'] : null,
-                $submitted['foreign_currency_code'] ?? null
-            );
+            $foreignCurrency = $currencyFactory->find(array_key_exists('foreign_currency_id', $submitted) ? (int) $submitted['foreign_currency_id'] : null, $submitted['foreign_currency_code'] ?? null);
         }
         if (null === $foreignCurrency) {
             unset($submitted['foreign_currency_id'], $currency['foreign_currency_code']);

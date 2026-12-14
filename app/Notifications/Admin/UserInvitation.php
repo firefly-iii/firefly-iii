@@ -44,7 +44,7 @@ final class UserInvitation extends Notification
     use Queueable;
 
     public function __construct(
-        private InvitedUser $invitee
+        private InvitedUser $invitee,
     ) {}
 
     /**

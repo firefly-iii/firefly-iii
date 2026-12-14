@@ -111,6 +111,8 @@ interface PiggyBankRepositoryInterface
 
     public function getRepetition(PiggyBank $piggyBank, bool $overrule = false): ?PiggyBankRepetition;
 
+    public function groupSearchPiggyBank(string $query, int $limit): Collection;
+
     /**
      * Get for piggy account what is left to put in piggies.
      */

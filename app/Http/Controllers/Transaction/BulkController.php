@@ -84,7 +84,7 @@ final class BulkController extends Controller
         $budgetRepos = app(BudgetRepositoryInterface::class);
         $budgetList  = app('expandedform')->makeSelectListWithEmpty($budgetRepos->getActiveBudgets());
 
-        return view('transactions.bulk.edit', ['journals' => $journals, 'subTitle' => $subTitle, 'budgetList' => $budgetList]);
+        return view('transactions.bulk.edit', ['journals' => $journals, 'subTitle' => $subTitle, 'budgetList' => $budgetList, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -135,8 +135,10 @@ final class BulkController extends Controller
         $flags->skipUnify       = true;
         event(new UserRequestedBatchProcessing($flags, $objects));
 
-        // redirect to previous URL:
-        return redirect($this->getPreviousUrl('transactions.bulk-edit.url'));
+        // multi-tab redirect
+        $from                   = $request->input('_from', '');
+
+        return redirect(route('index').$from);
     }
 
     private function updateJournalBudget(TransactionJournal $journal, bool $ignoreUpdate, int $budgetId): bool

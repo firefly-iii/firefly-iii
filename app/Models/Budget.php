@@ -28,15 +28,61 @@ use FireflyIII\Support\Models\ReturnsIntegerUserIdTrait;
 use FireflyIII\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int                                 $id
+ * @property null|Carbon                         $created_at
+ * @property null|Carbon                         $updated_at
+ * @property null|Carbon                         $deleted_at
+ * @property int                                 $user_id
+ * @property int                                 $user_group_id
+ * @property string                              $name
+ * @property bool                                $active
+ * @property bool                                $encrypted
+ * @property int                                 $order
+ * @property Collection<int, Attachment>         $attachments
+ * @property null|int                            $attachments_count
+ * @property Collection<int, AutoBudget>         $autoBudgets
+ * @property null|int                            $auto_budgets_count
+ * @property Collection<int, BudgetLimit>        $budgetlimits
+ * @property null|int                            $budgetlimits_count
+ * @property Collection<int, Note>               $notes
+ * @property null|int                            $notes_count
+ * @property Collection<int, PeriodStatistic>    $primaryPeriodStatistics
+ * @property null|int                            $primary_period_statistics_count
+ * @property Collection<int, TransactionJournal> $transactionJournals
+ * @property null|int                            $transaction_journals_count
+ * @property Collection<int, Transaction>        $transactions
+ * @property null|int                            $transactions_count
+ * @property User                                $user
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereEncrypted($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget withoutTrashed()
+ */
 final class Budget extends Model
 {
     use ReturnsIntegerIdTrait;

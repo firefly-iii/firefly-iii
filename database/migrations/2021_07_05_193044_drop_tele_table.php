@@ -29,21 +29,21 @@ use Illuminate\Support\Facades\Schema;
  * Class DropTeleTable
  */
 return new class extends Migration {
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('telemetry');
-    }
+  /**
+   * Reverse the migrations.
+   */
+  public function down(): void
+  {
+    Schema::dropIfExists('telemetry');
+  }
 
-    /**
-     * Run the migrations.
-     *
-     * @SuppressWarnings("PHPMD.ShortMethodName")
-     */
-    public function up(): void
-    {
-        Schema::dropIfExists('telemetry');
-    }
+  /**
+   * Run the migrations.
+   *
+   * @SuppressWarnings("PHPMD.ShortMethodName")
+   */
+  public function up(): void
+  {
+    Schema::dropIfExists('telemetry');
+  }
 };

@@ -28,12 +28,58 @@ use FireflyIII\Handlers\Observer\DeletedRecurrenceTransactionObserver;
 use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 
+/**
+ * @property int                                        $id
+ * @property null|Carbon                                $created_at
+ * @property null|Carbon                                $updated_at
+ * @property null|Carbon                                $deleted_at
+ * @property int                                        $recurrence_id
+ * @property int                                        $transaction_currency_id
+ * @property null|int                                   $transaction_type_id
+ * @property null|int                                   $foreign_currency_id
+ * @property int                                        $source_id
+ * @property int                                        $destination_id
+ * @property string                                     $amount
+ * @property string                                     $foreign_amount
+ * @property string                                     $description
+ * @property null|Account                               $destinationAccount
+ * @property null|TransactionCurrency                   $foreignCurrency
+ * @property null|Recurrence                            $recurrence
+ * @property Collection<int, RecurrenceTransactionMeta> $recurrenceTransactionMeta
+ * @property null|int                                   $recurrence_transaction_meta_count
+ * @property null|Account                               $sourceAccount
+ * @property null|TransactionCurrency                   $transactionCurrency
+ * @property null|TransactionType                       $transactionType
+ * @property int                                        $user_id
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereDestinationId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereForeignAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereForeignCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereRecurrenceId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereSourceId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereTransactionCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereTransactionTypeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceTransaction withoutTrashed()
+ */
 #[ObservedBy([DeletedRecurrenceTransactionObserver::class])]
 final class RecurrenceTransaction extends Model
 {

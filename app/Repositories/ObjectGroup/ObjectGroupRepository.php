@@ -24,6 +24,7 @@ declare(strict_types=1);
 
 namespace FireflyIII\Repositories\ObjectGroup;
 
+use FireflyIII\Models\Account;
 use FireflyIII\Models\ObjectGroup;
 use FireflyIII\Models\PiggyBank;
 use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
@@ -103,6 +104,44 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         return $objectGroup->piggyBanks;
     }
 
+    public function groupGet(?string $containsObject = null): Collection
+    {
+        $set = $this->userGroup->objectGroups()
+            ->distinct()
+            ->with(['piggyBanks', 'bills', 'accounts', 'categories'])
+            ->orderBy('order', 'ASC')
+            ->orderBy('title', 'ASC')
+        ;
+        if (null !== $containsObject) {
+            $set->leftJoin('object_groupables', 'object_groups.id', '=', 'object_groupables.object_group_id');
+
+            switch ($containsObject) {
+                case 'Account':
+                    $set->where('object_groupables.object_groupable_type', Account::class);
+
+                    break;
+            }
+        }
+
+        return $set->get(['object_groups.*']);
+    }
+
+    #[Override]
+    public function groupSearch(string $query, int $limit): Collection
+    {
+        $dbQuery = $this->userGroup->objectGroups()->orderBy('order', 'ASC')->orderBy('title', 'ASC');
+        if ('' !== $query) {
+            // split query on spaces just in case:
+            $parts = explode(' ', $query);
+            foreach ($parts as $part) {
+                $search = sprintf('%%%s%%', $part);
+                $dbQuery->whereLike('title', $search);
+            }
+        }
+
+        return $dbQuery->take($limit)->get(['object_groups.*']);
+    }
+
     #[Override]
     public function resetOrder(): void
     {
@@ -113,13 +152,7 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         /** @var ObjectGroup $objectGroup */
         foreach ($list as $objectGroup) {
             if ($index !== $objectGroup->order) {
-                Log::debug(sprintf(
-                    'objectGroup #%d ("%s"): order should %d be but is %d.',
-                    $objectGroup->id,
-                    $objectGroup->title,
-                    $index,
-                    $objectGroup->order
-                ));
+                Log::debug(sprintf('objectGroup #%d ("%s"): order should %d be but is %d.', $objectGroup->id, $objectGroup->title, $index, $objectGroup->order));
                 $objectGroup->order = $index;
                 $objectGroup->save();
             }

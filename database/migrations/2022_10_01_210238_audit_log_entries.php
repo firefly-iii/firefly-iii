@@ -28,44 +28,42 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('audit_log_entries');
+  /**
+   * Reverse the migrations.
+   */
+  public function down(): void
+  {
+    Schema::dropIfExists('audit_log_entries');
+  }
+
+  /**
+   * Run the migrations.
+   *
+   * @SuppressWarnings("PHPMD.ShortMethodName")
+   */
+  public function up(): void
+  {
+    if (!Schema::hasTable('audit_log_entries')) {
+      try {
+        Schema::create('audit_log_entries', static function (Blueprint $table): void {
+          $table->id();
+          $table->timestamps();
+          $table->softDeletes();
+
+          $table->integer('auditable_id', false, true);
+          $table->string('auditable_type');
+
+          $table->integer('changer_id', false, true);
+          $table->string('changer_type');
+
+          $table->string('action', 255);
+          $table->text('before')->nullable();
+          $table->text('after')->nullable();
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not create table "audit_log_entries": %s', $e->getMessage()));
+        app('log')->error('If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.');
+      }
     }
-
-    /**
-     * Run the migrations.
-     *
-     * @SuppressWarnings("PHPMD.ShortMethodName")
-     */
-    public function up(): void
-    {
-        if (!Schema::hasTable('audit_log_entries')) {
-            try {
-                Schema::create('audit_log_entries', static function (Blueprint $table): void {
-                    $table->id();
-                    $table->timestamps();
-                    $table->softDeletes();
-
-                    $table->integer('auditable_id', false, true);
-                    $table->string('auditable_type');
-
-                    $table->integer('changer_id', false, true);
-                    $table->string('changer_type');
-
-                    $table->string('action', 255);
-                    $table->text('before')->nullable();
-                    $table->text('after')->nullable();
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "audit_log_entries": %s', $e->getMessage()));
-                app('log')->error(
-                    'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
-                );
-            }
-        }
-    }
+  }
 };

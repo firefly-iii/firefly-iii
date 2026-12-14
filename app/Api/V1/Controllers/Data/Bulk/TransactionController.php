@@ -55,8 +55,8 @@ final class TransactionController extends Controller
         $this->middleware(function (Request $request, $next) {
             $this->validateUserGroup($request);
             $this->repository = app(AccountRepositoryInterface::class);
-            $this->repository->setUserGroup($this->userGroup);
             $this->repository->setUser($this->user);
+            $this->repository->setUserGroup($this->userGroup);
 
             return $next($request);
         });

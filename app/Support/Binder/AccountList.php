@@ -67,14 +67,7 @@ final class AccountList implements BinderInterface
                 $list       = array_map(fn (int $n): int => clamp($n, 0, 2_147_483_646), $list);
 
                 /** @var Collection $collection */
-                $collection = auth()
-                    ->user()
-                    ->accounts()
-                    ->leftJoin('account_types', 'account_types.id', '=', 'accounts.account_type_id')
-                    ->whereIn('accounts.id', $list)
-                    ->orderBy('accounts.name', 'ASC')
-                    ->get(['accounts.*'])
-                ;
+                $collection = auth()->user()->accounts()->leftJoin('account_types', 'account_types.id', '=', 'accounts.account_type_id')->whereIn('accounts.id', $list)->orderBy('accounts.name', 'ASC')->get(['accounts.*']);
             }
 
             if ($collection->count() > 0) {

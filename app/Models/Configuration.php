@@ -27,13 +27,32 @@ use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 
 use function Safe\json_decode;
 use function Safe\json_encode;
 
 /**
- * @property mixed $data
+ * @property mixed       $data
+ * @property int         $id
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
+ * @property null|Carbon $deleted_at
+ * @property string      $name
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereData($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration withoutTrashed()
  */
 final class Configuration extends Model
 {

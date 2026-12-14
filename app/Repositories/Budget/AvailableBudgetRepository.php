@@ -59,20 +59,14 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
             $end          = $availableBudget->end_date->format('Y-m-d');
             $key          = sprintf('%s-%s-%s', $availableBudget->transaction_currency_id, $start, $end);
             if (array_key_exists($key, $exists)) {
-                Log::debug(sprintf(
-                    'Found duplicate AB: %s %s, %s-%s. Has been deleted',
-                    $availableBudget->transaction_currency_id,
-                    $availableBudget->amount,
-                    $start,
-                    $end
-                ));
+                Log::debug(sprintf('Found duplicate AB: %s %s, %s-%s. Has been deleted', $availableBudget->transaction_currency_id, $availableBudget->amount, $start, $end));
                 $availableBudget->delete();
             }
             $exists[$key] = true;
         }
 
         // grab budget limit currencies.
-        $currencies       = BudgetLimit::leftJoin('budgets', 'budgets.id', '=', 'budget_limits.budget_id') // @phpstan-ignore larastan.noUnnecessaryCollectionCall
+        $currencies       = BudgetLimit::leftJoin('budgets', 'budgets.id', '=', 'budget_limits.budget_id')
             ->where('budgets.user_id', $this->user->id)
             ->distinct()
             ->get(['budget_limits.transaction_currency_id'])
@@ -127,7 +121,7 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         /** @var Collection */
         return $this->user->availableBudgets()
             ->where('transaction_currency_id', $currency->id)
-            // start date OR end date must be the same or equal to start or END respectively.
+          // start date OR end date must be the same or equal to start or END respectively.
             ->where(function ($q1) use ($start, $end): void {
                 $q1->whereBetween('start_date', [$start, $end]);
                 $q1->orWhereBetween('end_date', [$start, $end]);
@@ -226,9 +220,7 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
         /** @var AvailableBudget $availableBudget */
         foreach ($availableBudgets as $availableBudget) {
-            $currencyId          = $convertToPrimary && $availableBudget->transaction_currency_id !== $primary->id
-                ? $primary->id
-                : $availableBudget->transaction_currency_id;
+            $currencyId          = $convertToPrimary && $availableBudget->transaction_currency_id !== $primary->id ? $primary->id : $availableBudget->transaction_currency_id;
             $field               = $convertToPrimary && $availableBudget->transaction_currency_id !== $primary->id ? 'native_amount' : 'amount';
             $return[$currencyId] ??= '0';
             $amount              = '' === (string) $availableBudget->{$field} ? '0' : (string) $availableBudget->{$field};
@@ -257,12 +249,7 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         Log::debug(sprintf('Now in recalculateAmount(#%d)', $availableBudget->id));
         $newAmount    = '0';
         $period       = Period::make($availableBudget->start_date, $availableBudget->end_date, Precision::DAY());
-        Log::debug(sprintf(
-            'Now recalculating available budget #%d, (%s to %s)',
-            $availableBudget->id,
-            $availableBudget->start_date->format('Y-m-d'),
-            $availableBudget->end_date->format('Y-m-d')
-        ));
+        Log::debug(sprintf('Now recalculating available budget #%d, (%s to %s)', $availableBudget->id, $availableBudget->start_date->format('Y-m-d'), $availableBudget->end_date->format('Y-m-d')));
         // have to recalculate everything just in case.
         $blRepository = app(BudgetLimitRepositoryInterface::class);
         $blRepository->setUser($this->user);
@@ -383,12 +370,7 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         $blRepository = app(BudgetLimitRepositoryInterface::class);
         $blRepository->setUser($this->user);
 
-        Log::debug(sprintf(
-            'Found interesting budget limit #%d (%s to %s)',
-            $budgetLimit->id,
-            $budgetLimit->start_date->format('Y-m-d'),
-            $budgetLimit->end_date->format('Y-m-d')
-        ));
+        Log::debug(sprintf('Found interesting budget limit #%d (%s to %s)', $budgetLimit->id, $budgetLimit->start_date->format('Y-m-d'), $budgetLimit->end_date->format('Y-m-d')));
         // overlap in days:
         $limitPeriod  = Period::make($budgetLimit->start_date, $budgetLimit->end_date, precision: Precision::DAY(), boundaries: Boundaries::EXCLUDE_NONE());
         // if both equal each other, amount from this BL must be added to the AB

@@ -1,4 +1,8 @@
-Welcome to release %version of Firefly III. It contains the latest fixes, translations and features. Docker users can find this release under the `latest` tag.
+Welcome to release %version of Firefly III. 
+
+"Firefly III" is a (self-hosted) manager for your personal finances. It can help you keep track of your expenses and income, so you can spend less and save more. It runs as a web app, so it needs a web server or a Docker installation.
+
+This release contains the latest fixes, translations and features. Docker users can find this release under the `latest` tag.
 
 ## Changelog
 

@@ -60,7 +60,7 @@ final class RecurrenceController extends Controller
 
     public function recurring(AutocompleteApiRequest $request): JsonResponse
     {
-        $recurrences = $this->repository->searchRecurrence($request->attributes->get('query'), $request->attributes->get('limit'));
+        $recurrences = $this->repository->groupSearchRecurrence($request->attributes->get('query'), $request->attributes->get('limit'));
         $response    = [];
 
         /** @var Recurrence $recurrence */

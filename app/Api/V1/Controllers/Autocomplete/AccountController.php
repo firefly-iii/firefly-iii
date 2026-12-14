@@ -91,7 +91,7 @@ final class AccountController extends Controller
         $date->endOfDay();
 
         $return                                                                    = [];
-        $result                                                                    = $this->repository->searchAccount((string) $query, $types, $limit);
+        $result                                                                    = $this->repository->groupSearchAccount((string) $query, $types, $limit);
         $allBalances                                                               = Steam::accountsBalancesOptimized($result, $date, $this->primaryCurrency, $this->convertToPrimary);
 
         /** @var Account $account */
@@ -127,15 +127,6 @@ final class AccountController extends Controller
                 'account_currency_decimal_places' => $currency->decimal_places,
             ];
         }
-
-        // custom order.
-        //        usort($return, static function (array $left, array $right): int {
-        //            $order = [AccountTypeEnum::ASSET->value, AccountTypeEnum::REVENUE->value, AccountTypeEnum::EXPENSE->value];
-        //            $posA  = (int) array_search($left['type'], $order, true);
-        //            $posB  = (int) array_search($right['type'], $order, true);
-        //
-        //            return $posA - $posB;
-        //        });
 
         return response()->api($return);
     }

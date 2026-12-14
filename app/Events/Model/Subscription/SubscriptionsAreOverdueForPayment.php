@@ -34,6 +34,6 @@ final class SubscriptionsAreOverdueForPayment extends Event
 
     public function __construct(
         public User $user,
-        public array $overdue
+        public array $overdue,
     ) {}
 }

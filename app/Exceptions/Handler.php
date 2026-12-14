@@ -294,10 +294,7 @@ final class Handler extends ExceptionHandler
         $previous = Steam::getSafePreviousUrl();
         $redirect = $this->getRedirectUrl($exception);
 
-        return redirect($redirect ?? $previous)
-            ->withInput(Arr::except($request->input(), $this->dontFlash))
-            ->withErrors($exception->errors(), $request->input('_error_bag', $exception->errorBag))
-        ;
+        return redirect($redirect ?? $previous)->withInput(Arr::except($request->input(), $this->dontFlash))->withErrors($exception->errors(), $request->input('_error_bag', $exception->errorBag));
     }
 
     /**

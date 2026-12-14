@@ -107,6 +107,8 @@ interface JournalRepositoryInterface
 
     public function getUncompletedJournals(): Collection;
 
+    public function groupSearchJournalDescriptions(string $search, int $limit): Collection;
+
     public function markAsCompleted(Collection $set): void;
 
     /**

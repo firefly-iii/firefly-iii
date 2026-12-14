@@ -49,24 +49,12 @@ final class ConvertsAmountToPrimaryAmount
             return;
         }
         if (null === $params->originalCurrency) {
-            Log::debug(sprintf(
-                'Original currency field is empty, no need to convert %s and store it in field %s for %s #%d.',
-                $params->amountField,
-                $params->primaryAmountField,
-                get_class($params->model),
-                $params->model->id
-            ));
+            Log::debug(sprintf('Original currency field is empty, no need to convert %s and store it in field %s for %s #%d.', $params->amountField, $params->primaryAmountField, get_class($params->model), $params->model->id));
 
             return;
         }
         $primaryCurrency                      = Amount::getPrimaryCurrencyByUserGroup($params->user->userGroup);
-        Log::debug(sprintf(
-            'Will convert amount in field %s from %s to %s and store it in %s',
-            $params->originalCurrency->code,
-            $primaryCurrency->code,
-            $params->amountField,
-            $params->primaryAmountField
-        ));
+        Log::debug(sprintf('Will convert amount in field %s from %s to %s and store it in %s', $params->originalCurrency->code, $primaryCurrency->code, $params->amountField, $params->primaryAmountField));
         if ($params->originalCurrency->id === $primaryCurrency->id) {
             Log::debug('Both currencies are the same, do nothing.');
 
@@ -89,16 +77,6 @@ final class ConvertsAmountToPrimaryAmount
         $newAmount                            = $converter->convert($params->originalCurrency, $primaryCurrency, $params->date, $amount);
         $params->model->{$primaryAmountField} = $newAmount;
         $params->model->saveQuietly();
-        Log::debug(sprintf(
-            'Converted field "%s" of %s #%d from %s %s to %s %s (in field "%s")',
-            $amountField,
-            get_class($params->model),
-            $params->model->id,
-            $params->originalCurrency->code,
-            $amount,
-            $primaryCurrency->code,
-            $newAmount,
-            $primaryAmountField
-        ));
+        Log::debug(sprintf('Converted field "%s" of %s #%d from %s %s to %s %s (in field "%s")', $amountField, get_class($params->model), $params->model->id, $params->originalCurrency->code, $amount, $primaryCurrency->code, $newAmount, $primaryAmountField));
     }
 }

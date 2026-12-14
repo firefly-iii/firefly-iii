@@ -32,6 +32,7 @@ use FireflyIII\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -42,13 +43,75 @@ use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * @property Carbon              $date
- * @property null|Carbon         $end_date
- * @property null|Carbon         $extension_date
- * @property User                $user
- * @property TransactionCurrency $transactionCurrency
- * @property string              $amount_min
- * @property string              $amount_max
+ * @property Carbon                              $date
+ * @property null|Carbon                         $end_date
+ * @property null|Carbon                         $extension_date
+ * @property User                                $user
+ * @property TransactionCurrency                 $transactionCurrency
+ * @property string                              $amount_min
+ * @property string                              $amount_max
+ * @property int                                 $id
+ * @property null|\Illuminate\Support\Carbon     $created_at
+ * @property null|\Illuminate\Support\Carbon     $updated_at
+ * @property null|\Illuminate\Support\Carbon     $deleted_at
+ * @property int                                 $user_id
+ * @property int                                 $user_group_id
+ * @property int                                 $transaction_currency_id
+ * @property string                              $name
+ * @property string                              $match
+ * @property null|string                         $date_tz
+ * @property null|string                         $end_date_tz
+ * @property null|string                         $extension_date_tz
+ * @property string                              $repeat_freq
+ * @property int                                 $skip
+ * @property bool                                $automatch
+ * @property bool                                $active
+ * @property bool                                $name_encrypted
+ * @property bool                                $match_encrypted
+ * @property int                                 $order
+ * @property null|string                         $native_amount_min
+ * @property null|string                         $native_amount_max
+ * @property Collection<int, Attachment>         $attachments
+ * @property null|int                            $attachments_count
+ * @property Collection<int, Note>               $notes
+ * @property null|int                            $notes_count
+ * @property Collection<int, ObjectGroup>        $objectGroups
+ * @property null|int                            $object_groups_count
+ * @property Collection<int, TransactionJournal> $transactionJournals
+ * @property null|int                            $transaction_journals_count
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereAmountMax($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereAmountMin($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereAutomatch($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereEndDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereEndDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereExtensionDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereExtensionDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereMatch($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereMatchEncrypted($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereNameEncrypted($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereNativeAmountMax($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereNativeAmountMin($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereRepeatFreq($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereSkip($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereTransactionCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Bill withoutTrashed()
  */
 #[ObservedBy([BillObserver::class])]
 final class Bill extends Model

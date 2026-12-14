@@ -87,18 +87,8 @@ final class UpgradesTransferCurrencies extends Command
      */
     private function fixDestinationUnmatchedCurrency(): void
     {
-        if (
-            $this->destinationCurrency instanceof TransactionCurrency
-            && null === $this->destinationTransaction->foreign_amount
-            && (int) $this->destinationTransaction->transaction_currency_id !== $this->destinationCurrency->id
-        ) {
-            $message                                               = sprintf(
-                'Transaction #%d has a currency setting #%d that should be #%d. Amount remains %s, currency is changed.',
-                $this->destinationTransaction->id,
-                $this->destinationTransaction->transaction_currency_id,
-                $this->destinationAccount->id,
-                $this->destinationTransaction->amount
-            );
+        if ($this->destinationCurrency instanceof TransactionCurrency && null === $this->destinationTransaction->foreign_amount && (int) $this->destinationTransaction->transaction_currency_id !== $this->destinationCurrency->id) {
+            $message                                               = sprintf('Transaction #%d has a currency setting #%d that should be #%d. Amount remains %s, currency is changed.', $this->destinationTransaction->id, $this->destinationTransaction->transaction_currency_id, $this->destinationAccount->id, $this->destinationTransaction->amount);
             $this->friendlyWarning($message);
             ++$this->count;
             $this->destinationTransaction->transaction_currency_id = $this->destinationCurrency->id;
@@ -131,11 +121,7 @@ final class UpgradesTransferCurrencies extends Command
             $this->destinationTransaction->foreign_amount = bcmul($this->sourceTransaction->foreign_amount, '-1');
             $this->destinationTransaction->save();
             ++$this->count;
-            $this->friendlyInfo(sprintf(
-                'Restored foreign amount of destination transaction #%d to %s',
-                $this->destinationTransaction->id,
-                $this->destinationTransaction->foreign_amount
-            ));
+            $this->friendlyInfo(sprintf('Restored foreign amount of destination transaction #%d to %s', $this->destinationTransaction->id, $this->destinationTransaction->foreign_amount));
         }
     }
 
@@ -175,11 +161,7 @@ final class UpgradesTransferCurrencies extends Command
             $this->sourceTransaction->save();
             $this->destinationTransaction->save();
             ++$this->count;
-            $this->friendlyInfo(sprintf(
-                'Verified foreign currency ID of transaction #%d and #%d',
-                $this->sourceTransaction->id,
-                $this->destinationTransaction->id
-            ));
+            $this->friendlyInfo(sprintf('Verified foreign currency ID of transaction #%d and #%d', $this->sourceTransaction->id, $this->destinationTransaction->id));
         }
     }
 
@@ -208,11 +190,7 @@ final class UpgradesTransferCurrencies extends Command
             $this->sourceTransaction->foreign_amount = bcmul($this->destinationTransaction->foreign_amount, '-1');
             $this->sourceTransaction->save();
             ++$this->count;
-            $this->friendlyInfo(sprintf(
-                'Restored foreign amount of source transaction #%d to %s',
-                $this->sourceTransaction->id,
-                $this->sourceTransaction->foreign_amount
-            ));
+            $this->friendlyInfo(sprintf('Restored foreign amount of source transaction #%d to %s', $this->sourceTransaction->id, $this->sourceTransaction->foreign_amount));
         }
     }
 
@@ -222,18 +200,8 @@ final class UpgradesTransferCurrencies extends Command
      */
     private function fixSourceUnmatchedCurrency(): void
     {
-        if (
-            $this->sourceCurrency instanceof TransactionCurrency
-            && null === $this->sourceTransaction->foreign_amount
-            && (int) $this->sourceTransaction->transaction_currency_id !== $this->sourceCurrency->id
-        ) {
-            $message                                          = sprintf(
-                'Transaction #%d has a currency setting #%d that should be #%d. Amount remains %s, currency is changed.',
-                $this->sourceTransaction->id,
-                $this->sourceTransaction->transaction_currency_id,
-                $this->sourceAccount->id,
-                $this->sourceTransaction->amount
-            );
+        if ($this->sourceCurrency instanceof TransactionCurrency && null === $this->sourceTransaction->foreign_amount && (int) $this->sourceTransaction->transaction_currency_id !== $this->sourceCurrency->id) {
+            $message                                          = sprintf('Transaction #%d has a currency setting #%d that should be #%d. Amount remains %s, currency is changed.', $this->sourceTransaction->id, $this->sourceTransaction->transaction_currency_id, $this->sourceAccount->id, $this->sourceTransaction->amount);
             $this->friendlyWarning($message);
             ++$this->count;
             $this->sourceTransaction->transaction_currency_id = $this->sourceCurrency->id;
@@ -249,13 +217,7 @@ final class UpgradesTransferCurrencies extends Command
         if ((int) $journal->transaction_currency_id !== $this->sourceCurrency->id) {
             $oldCurrencyCode                  = $journal->transactionCurrency->code ?? '(nothing)';
             $journal->transaction_currency_id = $this->sourceCurrency->id;
-            $message                          = sprintf(
-                'Transfer #%d ("%s") has been updated to use %s instead of %s.',
-                $journal->id,
-                $journal->description,
-                $this->sourceCurrency->code,
-                $oldCurrencyCode
-            );
+            $message                          = sprintf('Transfer #%d ("%s") has been updated to use %s instead of %s.', $journal->id, $journal->description, $this->sourceCurrency->code, $oldCurrencyCode);
             ++$this->count;
             $this->friendlyInfo($message);
             $journal->save();
@@ -319,11 +281,7 @@ final class UpgradesTransferCurrencies extends Command
      */
     private function isEmptyTransactions(): bool
     {
-        return
-            !$this->sourceTransaction instanceof Transaction
-            || !$this->destinationTransaction instanceof Transaction
-            || !$this->sourceAccount instanceof Account
-            || !$this->destinationAccount instanceof Account;
+        return !$this->sourceTransaction instanceof Transaction || !$this->destinationTransaction instanceof Transaction || !$this->sourceAccount instanceof Account || !$this->destinationAccount instanceof Account;
     }
 
     private function isExecuted(): bool
@@ -346,11 +304,7 @@ final class UpgradesTransferCurrencies extends Command
 
         // destination account must have a currency preference.
         if (!$this->destinationCurrency instanceof TransactionCurrency) {
-            $message = sprintf(
-                'Account #%d ("%s") must have currency preference but has none.',
-                $this->destinationAccount->id,
-                $this->destinationAccount->name
-            );
+            $message = sprintf('Account #%d ("%s") must have currency preference but has none.', $this->destinationAccount->id, $this->destinationAccount->name);
             Log::error($message);
             $this->friendlyError($message);
 
@@ -442,10 +396,7 @@ final class UpgradesTransferCurrencies extends Command
         // both accounts must have currency preference:
 
         if ($this->isNoCurrencyPresent()) {
-            $this->friendlyError(sprintf(
-                'Source or destination accounts for transaction journal #%d have no currency information. Cannot fix this one.',
-                $transfer->id
-            ));
+            $this->friendlyError(sprintf('Source or destination accounts for transaction journal #%d have no currency information. Cannot fix this one.', $transfer->id));
 
             return;
         }

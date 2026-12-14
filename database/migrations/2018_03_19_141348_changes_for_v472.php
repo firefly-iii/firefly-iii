@@ -33,61 +33,61 @@ use Illuminate\Support\Facades\Schema;
  * @codeCoverageIgnore
  */
 return new class extends Migration {
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        if (!Schema::hasColumn('attachments', 'notes')) {
-            try {
-                Schema::table('attachments', static function (Blueprint $table): void {
-                    $table->text('notes')->nullable();
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
-
-        if (Schema::hasColumn('transactions', 'order')) {
-            try {
-                Schema::table('budgets', static function (Blueprint $table): void {
-                    $table->dropColumn('order');
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
+  /**
+   * Reverse the migrations.
+   */
+  public function down(): void
+  {
+    if (!Schema::hasColumn('attachments', 'notes')) {
+      try {
+        Schema::table('attachments', static function (Blueprint $table): void {
+          $table->text('notes')->nullable();
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
     }
 
-    /**
-     * Run the migrations.
-     *
-     * @SuppressWarnings("PHPMD.ShortMethodName")
-     */
-    public function up(): void
-    {
-        if (Schema::hasColumn('attachments', 'notes')) {
-            try {
-                Schema::table('attachments', static function (Blueprint $table): void {
-                    $table->dropColumn('notes');
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
-
-        if (!Schema::hasColumn('budgets', 'order')) {
-            try {
-                Schema::table('budgets', static function (Blueprint $table): void {
-                    $table->mediumInteger('order', false, true)->default(0);
-                });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
-                app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
-            }
-        }
+    if (Schema::hasColumn('transactions', 'order')) {
+      try {
+        Schema::table('budgets', static function (Blueprint $table): void {
+          $table->dropColumn('order');
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
     }
+  }
+
+  /**
+   * Run the migrations.
+   *
+   * @SuppressWarnings("PHPMD.ShortMethodName")
+   */
+  public function up(): void
+  {
+    if (Schema::hasColumn('attachments', 'notes')) {
+      try {
+        Schema::table('attachments', static function (Blueprint $table): void {
+          $table->dropColumn('notes');
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
+    }
+
+    if (!Schema::hasColumn('budgets', 'order')) {
+      try {
+        Schema::table('budgets', static function (Blueprint $table): void {
+          $table->mediumInteger('order', false, true)->default(0);
+        });
+      } catch (QueryException $e) {
+        app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
+      }
+    }
+  }
 };

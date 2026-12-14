@@ -30,6 +30,7 @@ use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -37,13 +38,60 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * @property null|Account             $account
- * @property TransactionCurrency      $transactionCurrency
- * @property null|TransactionCurrency $foreignCurrency
- * @property null|string              $balance_before
- * @property null|string              $balance_after
- * @property null|string              $foreign_amount
- * @property string                   $amount
+ * @property null|Account                    $account
+ * @property TransactionCurrency             $transactionCurrency
+ * @property null|TransactionCurrency        $foreignCurrency
+ * @property null|string                     $balance_before
+ * @property null|string                     $balance_after
+ * @property null|string                     $foreign_amount
+ * @property string                          $amount
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property null|\Illuminate\Support\Carbon $deleted_at
+ * @property bool                            $reconciled
+ * @property int                             $account_id
+ * @property int                             $transaction_journal_id
+ * @property null|string                     $description
+ * @property null|int                        $transaction_currency_id
+ * @property bool                            $balance_dirty
+ * @property null|int                        $foreign_currency_id
+ * @property int                             $identifier
+ * @property null|string                     $native_amount
+ * @property null|string                     $native_foreign_amount
+ * @property Collection<int, Budget>         $budgets
+ * @property null|int                        $budgets_count
+ * @property Collection<int, Category>       $categories
+ * @property null|int                        $categories_count
+ * @property null|TransactionJournal         $transactionJournal
+ *
+ * @method static Builder<static>|Transaction after(\Carbon\Carbon $date)
+ * @method static Builder<static>|Transaction before(\Carbon\Carbon $date)
+ * @method static Builder<static>|Transaction newModelQuery()
+ * @method static Builder<static>|Transaction newQuery()
+ * @method static Builder<static>|Transaction onlyTrashed()
+ * @method static Builder<static>|Transaction query()
+ * @method static Builder<static>|Transaction transactionTypes(array $types)
+ * @method static Builder<static>|Transaction whereAccountId($value)
+ * @method static Builder<static>|Transaction whereAmount($value)
+ * @method static Builder<static>|Transaction whereBalanceAfter($value)
+ * @method static Builder<static>|Transaction whereBalanceBefore($value)
+ * @method static Builder<static>|Transaction whereBalanceDirty($value)
+ * @method static Builder<static>|Transaction whereCreatedAt($value)
+ * @method static Builder<static>|Transaction whereDeletedAt($value)
+ * @method static Builder<static>|Transaction whereDescription($value)
+ * @method static Builder<static>|Transaction whereForeignAmount($value)
+ * @method static Builder<static>|Transaction whereForeignCurrencyId($value)
+ * @method static Builder<static>|Transaction whereId($value)
+ * @method static Builder<static>|Transaction whereIdentifier($value)
+ * @method static Builder<static>|Transaction whereNativeAmount($value)
+ * @method static Builder<static>|Transaction whereNativeForeignAmount($value)
+ * @method static Builder<static>|Transaction whereReconciled($value)
+ * @method static Builder<static>|Transaction whereTransactionCurrencyId($value)
+ * @method static Builder<static>|Transaction whereTransactionJournalId($value)
+ * @method static Builder<static>|Transaction whereUpdatedAt($value)
+ * @method static Builder<static>|Transaction withTrashed(bool $withTrashed = true)
+ * @method static Builder<static>|Transaction withoutTrashed()
  */
 #[ObservedBy([TransactionObserver::class])]
 final class Transaction extends Model

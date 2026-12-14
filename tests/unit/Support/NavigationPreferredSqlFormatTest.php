@@ -44,11 +44,8 @@ final class NavigationPreferredSqlFormatTest extends TestCase
     private Navigation $navigation;
 
     #[DataProvider('provideDates')]
-    public function testGivenStartAndEndDatesWhenCallPreferredSqlFormatThenReturnsTheExpectedFormatSuccessful(
-        Carbon $start,
-        Carbon $end,
-        string $expected
-    ): void {
+    public function testGivenStartAndEndDatesWhenCallPreferredSqlFormatThenReturnsTheExpectedFormatSuccessful(Carbon $start, Carbon $end, string $expected): void
+    {
         $formatPeriod = $this->navigation->preferredSqlFormat($start, $end);
         $this->assertSame($expected, $formatPeriod);
     }

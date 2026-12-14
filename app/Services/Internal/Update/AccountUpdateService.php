@@ -49,10 +49,10 @@ final class AccountUpdateService
     use AccountServiceTrait;
     use CreatesObjectGroups;
 
-    protected AccountRepositoryInterface $accountRepository;
-    protected array $validAssetFields;
-    protected array $validCCFields;
-    protected array $validFields;
+    private AccountRepositoryInterface $accountRepository;
+    private array $validAssetFields;
+    private array $validCCFields;
+    private array $validFields;
     private array $canHaveOpeningBalance;
     private User $user;
     private UserGroup $userGroup;
@@ -170,11 +170,7 @@ final class AccountUpdateService
         }
         // skip if not of orderable type.
         $type           = $account->accountType->type;
-        if (!in_array(
-            $type,
-            [AccountTypeEnum::ASSET->value, AccountTypeEnum::MORTGAGE->value, AccountTypeEnum::LOAN->value, AccountTypeEnum::DEBT->value],
-            true
-        )) {
+        if (!in_array($type, [AccountTypeEnum::ASSET->value, AccountTypeEnum::MORTGAGE->value, AccountTypeEnum::LOAN->value, AccountTypeEnum::DEBT->value], true)) {
             Log::debug('Will not change order of this account.');
 
             return $account;

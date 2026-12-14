@@ -103,6 +103,7 @@ final class DestroyController extends Controller
             AccountTypeEnum::LOAN->value,
             AccountTypeEnum::MORTGAGE->value,
             AccountTypeEnum::RECONCILIATION->value,
+            AccountTypeEnum::REVENUE->value,
         ];
         $liabilities     = [AccountTypeEnum::DEBT->value, AccountTypeEnum::LOAN->value, AccountTypeEnum::MORTGAGE->value, AccountTypeEnum::CREDITCARD->value];
         $transactions    = [
@@ -131,7 +132,7 @@ final class DestroyController extends Controller
             'withdrawals'            => $this->destroyTransactions([TransactionTypeEnum::WITHDRAWAL->value]),
             'deposits'               => $this->destroyTransactions([TransactionTypeEnum::DEPOSIT->value]),
             'transfers'              => $this->destroyTransactions([TransactionTypeEnum::TRANSFER->value]),
-            default                  => throw new FireflyException(sprintf('200033: This endpoint can\'t handle object "%s"', $objects))
+            default                  => throw new FireflyException(sprintf('200033: This endpoint can\'t handle object "%s"', $objects)),
         };
 
         Preferences::mark();

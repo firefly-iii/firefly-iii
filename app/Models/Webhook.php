@@ -33,14 +33,60 @@ use FireflyIII\Support\Models\ReturnsIntegerUserIdTrait;
 use FireflyIII\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int                              $id
+ * @property null|Carbon                      $created_at
+ * @property null|Carbon                      $updated_at
+ * @property null|Carbon                      $deleted_at
+ * @property int                              $user_id
+ * @property int                              $user_group_id
+ * @property string                           $title
+ * @property string                           $secret
+ * @property bool                             $active
+ * @property int                              $trigger
+ * @property int                              $response
+ * @property int                              $delivery
+ * @property string                           $url
+ * @property User                             $user
+ * @property Collection<int, WebhookDelivery> $webhookDeliveries
+ * @property null|int                         $webhook_deliveries_count
+ * @property Collection<int, WebhookMessage>  $webhookMessages
+ * @property null|int                         $webhook_messages_count
+ * @property Collection<int, WebhookResponse> $webhookResponses
+ * @property null|int                         $webhook_responses_count
+ * @property Collection<int, WebhookTrigger>  $webhookTriggers
+ * @property null|int                         $webhook_triggers_count
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereDelivery($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereResponse($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereSecret($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereTrigger($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereUrl($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Webhook withoutTrashed()
+ */
 #[ObservedBy([DeletedWebhookObserver::class])]
 final class Webhook extends Model
 {

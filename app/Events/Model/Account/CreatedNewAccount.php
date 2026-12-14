@@ -36,6 +36,6 @@ final class CreatedNewAccount extends Event
      * Create a new event instance.
      */
     public function __construct(
-        public Account $account
+        public Account $account,
     ) {}
 }

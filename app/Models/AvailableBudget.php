@@ -38,11 +38,41 @@ use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * @property User                $user
- * @property TransactionCurrency $transactionCurrency
- * @property Carbon              $start_date
- * @property Carbon              $end_date
- * @property string              $amount
+ * @property User                            $user
+ * @property TransactionCurrency             $transactionCurrency
+ * @property Carbon                          $start_date
+ * @property Carbon                          $end_date
+ * @property string                          $amount
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property null|\Illuminate\Support\Carbon $deleted_at
+ * @property int                             $user_id
+ * @property int                             $user_group_id
+ * @property int                             $transaction_currency_id
+ * @property null|string                     $start_date_tz
+ * @property null|string                     $end_date_tz
+ * @property null|string                     $native_amount
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereEndDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereEndDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereNativeAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereStartDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereStartDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereTransactionCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AvailableBudget withoutTrashed()
  */
 #[ObservedBy([AvailableBudgetObserver::class])]
 final class AvailableBudget extends Model
@@ -99,18 +129,12 @@ final class AvailableBudget extends Model
 
     public function endDate(): Attribute
     {
-        return Attribute::make(
-            get: static fn (string $value): Carbon => Carbon::parse($value),
-            set: static fn (Carbon $value): string => $value->format('Y-m-d')
-        );
+        return Attribute::make(get: static fn (string $value): Carbon => Carbon::parse($value), set: static fn (Carbon $value): string => $value->format('Y-m-d'));
     }
 
     public function startDate(): Attribute
     {
-        return Attribute::make(
-            get: static fn (string $value): Carbon => Carbon::parse($value),
-            set: static fn (Carbon $value): string => $value->format('Y-m-d')
-        );
+        return Attribute::make(get: static fn (string $value): Carbon => Carbon::parse($value), set: static fn (Carbon $value): string => $value->format('Y-m-d'));
     }
 
     public function transactionCurrency(): BelongsTo

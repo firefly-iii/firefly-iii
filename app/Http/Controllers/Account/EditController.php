@@ -76,11 +76,8 @@ final class EditController extends Controller
      *
      * @return Factory|RedirectResponse|View
      */
-    public function edit(
-        Request $request,
-        Account $account,
-        AccountRepositoryInterface $repository
-    ): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse {
+    public function edit(Request $request, Account $account, AccountRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
+    {
         if (!$this->isEditableAccount($account)) {
             return $this->redirectAccountToAccount($account);
         }

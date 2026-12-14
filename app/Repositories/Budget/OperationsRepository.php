@@ -79,13 +79,8 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
     }
 
     #[Override]
-    public function collectExpenses(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $budgets = null,
-        ?TransactionCurrency $currency = null
-    ): array {
+    public function collectExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $budgets = null, ?TransactionCurrency $currency = null): array
+    {
         // Log::debug(sprintf('Start of %s(%s, %s, array, array, "%s").', __METHOD__, $start->toW3cString(), $end->toW3cString(), $currency?->code));
         // this collector excludes all transfers TO liabilities (which are also withdrawals)
         // because those expenses only become expenses once they move from the liability to the friend.
@@ -108,7 +103,7 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         $collector
             ->setUser($this->user)
             ->setRange($start, $end)
-            // ->excludeDestinationAccounts($selection)
+          // ->excludeDestinationAccounts($selection)
             ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
         ;
 
@@ -184,7 +179,7 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
     {
         /** @var GroupCollectorInterface $collector */
         $collector             = app(GroupCollectorInterface::class);
-        $collector->setUser($this->user)->setRange($start, $end)->setTypes([TransactionTypeEnum::WITHDRAWAL->value]);
+        $collector->setUserGroup($this->userGroup)->setRange($start, $end)->setTypes([TransactionTypeEnum::WITHDRAWAL->value]);
         if ($accounts instanceof Collection && $accounts->count() > 0) {
             $collector->setAccounts($accounts);
         }
@@ -272,22 +267,14 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
     }
 
     #[Override]
-    public function sumCollectedExpenses(
-        array $expenses,
-        Carbon $start,
-        Carbon $end,
-        TransactionCurrency $transactionCurrency,
-        bool $convertToPrimary = false
-    ): array {
+    public function sumCollectedExpenses(array $expenses, Carbon $start, Carbon $end, TransactionCurrency $transactionCurrency, bool $convertToPrimary = false): array
+    {
         //        Log::debug(sprintf('Start of %s.', __METHOD__));
         $summarizer = new TransactionSummarizer($this->user);
         $summarizer->setConvertToPrimary($convertToPrimary);
 
         // filter $journals by range AND currency if it is present.
-        $expenses   = array_filter(
-            $expenses,
-            static fn (array $expense): bool => $expense['date']->between($start, $end) && $expense['currency_id'] === $transactionCurrency->id
-        );
+        $expenses   = array_filter($expenses, static fn (array $expense): bool => $expense['date']->between($start, $end) && $expense['currency_id'] === $transactionCurrency->id);
 
         return $summarizer->groupByCurrencyId($expenses, 'negative', false);
     }
@@ -309,15 +296,9 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      */
     #[Override]
-    public function sumExpenses(
-        Carbon $start,
-        Carbon $end,
-        ?Collection $accounts = null,
-        ?Collection $budgets = null,
-        ?TransactionCurrency $currency = null,
-        bool $convertToPrimary = false
-    ): array {
-        //        Log::debug(sprintf('Start of %s(date, date, array, array, "%s", %s).', __METHOD__, $currency?->code, var_export($convertToPrimary, true)));
+    public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $budgets = null, ?TransactionCurrency $currency = null, bool $convertToPrimary = false): array
+    {
+        Log::debug(sprintf('Start of %s(%s, %s, array, array, "%s", %s).', __METHOD__, $start->toDateString(), $end->toDateString(), $currency?->code, var_export($convertToPrimary, true)));
         // this collector excludes all transfers TO liabilities (which are also withdrawals)
         // because those expenses only become expenses once they move from the liability to the friend.
         // 2024-12-24 disable the exclusion for now.
@@ -339,7 +320,7 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         $collector
             ->setUser($this->user)
             ->setRange($start, $end)
-            // ->excludeDestinationAccounts($selection)
+          // ->excludeDestinationAccounts($selection)
             ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
         ;
 
@@ -357,11 +338,12 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
             $collector->setBudgets($budgets);
         }
         $journals   = $collector->getExtractedJournals();
+        Log::debug(sprintf('Found %d journal(s)', count($journals)));
 
         // same but for transactions in the foreign currency:
-        if ($currency instanceof TransactionCurrency) {
-            Log::debug('STOP looking for transactions in the foreign currency.');
-        }
+        //        if ($currency instanceof TransactionCurrency) {
+        //            Log::debug('STOP looking for transactions in the foreign currency.');
+        //        }
         $summarizer = new TransactionSummarizer($this->user);
         // 2025-04-21 overrule "convertToPrimary" because in this particular view, we never want to do this.
         $summarizer->setConvertToPrimary($convertToPrimary);

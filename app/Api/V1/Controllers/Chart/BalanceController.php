@@ -85,7 +85,7 @@ final class BalanceController extends Controller
     public function balance(ChartRequest $request): JsonResponse
     {
         $queryParameters = $request->getParameters();
-        $accounts        = $this->getAccountList($queryParameters);
+        $accounts        = $this->groupGetAccountList($queryParameters);
 
         // get journals for entire period:
 

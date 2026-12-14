@@ -47,14 +47,7 @@ final class PopupReport implements PopupReportInterface
     {
         /** @var GroupCollectorInterface $collector */
         $collector = app(GroupCollectorInterface::class);
-        $collector
-            ->setAccounts(new Collection()->push($account))
-            ->withAccountInformation()
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-            ->setRange($attributes['startDate'], $attributes['endDate'])
-            ->setBudget($budget)
-        ;
+        $collector->setAccounts(new Collection()->push($account))->withAccountInformation()->withBudgetInformation()->withCategoryInformation()->setRange($attributes['startDate'], $attributes['endDate'])->setBudget($budget);
 
         return $collector->getExtractedJournals();
     }
@@ -76,14 +69,7 @@ final class PopupReport implements PopupReportInterface
 
         /** @var GroupCollectorInterface $collector */
         $collector  = app(GroupCollectorInterface::class);
-        $collector
-            ->setAccounts(new Collection()->push($account))
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
-            ->withAccountInformation()
-            ->withCategoryInformation()
-            ->setRange($attributes['startDate'], $attributes['endDate'])
-            ->withoutBudget()
-        ;
+        $collector->setAccounts(new Collection()->push($account))->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->withAccountInformation()->withCategoryInformation()->setRange($attributes['startDate'], $attributes['endDate'])->withoutBudget();
 
         if (null !== $currency) {
             $collector->setCurrency($currency);
@@ -109,21 +95,15 @@ final class PopupReport implements PopupReportInterface
 
         /** @var GroupCollectorInterface $collector */
         $collector  = app(GroupCollectorInterface::class);
-        $collector
-            ->setAccounts($attributes['accounts'])
-            ->withAccountInformation()
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-            ->setRange($attributes['startDate'], $attributes['endDate'])
-        ;
+        $collector->setAccounts($attributes['accounts'])->withAccountInformation()->withBudgetInformation()->withCategoryInformation()->setRange($attributes['startDate'], $attributes['endDate']);
 
         if (null !== $currency) {
             $collector->setCurrency($currency);
         }
-        if (null === $budget->id || 0 === $budget->id) {
+        if (0 === $budget->id) {
             $collector->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->withoutBudget();
         }
-        if (null !== $budget->id && 0 !== $budget->id) {
+        if (0 !== $budget->id) {
             $collector->setBudget($budget);
         }
 
@@ -148,15 +128,7 @@ final class PopupReport implements PopupReportInterface
         /** @var GroupCollectorInterface $collector */
         $collector  = app(GroupCollectorInterface::class);
 
-        $collector
-            ->setAccounts($attributes['accounts'])
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::TRANSFER->value, TransactionTypeEnum::DEPOSIT->value])
-            ->withAccountInformation()
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-            ->setRange($attributes['startDate'], $attributes['endDate'])
-            ->withAccountInformation()
-        ;
+        $collector->setAccounts($attributes['accounts'])->setTypes([TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::TRANSFER->value, TransactionTypeEnum::DEPOSIT->value])->withAccountInformation()->withBudgetInformation()->withCategoryInformation()->setRange($attributes['startDate'], $attributes['endDate'])->withAccountInformation();
 
         if ($category instanceof Category) {
             $collector->setCategory($category);
@@ -200,15 +172,7 @@ final class PopupReport implements PopupReportInterface
         // the source account must be in the set.
         $set               = $attributes['accounts'] ?? new Collection();
 
-        $collector
-            ->setDestinationAccounts(new Collection()->push($account))
-            ->setSourceAccounts($set)
-            ->setRange($attributes['startDate'], $attributes['endDate'])
-            ->withAccountInformation()
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::TRANSFER->value])
-        ;
+        $collector->setDestinationAccounts(new Collection()->push($account))->setSourceAccounts($set)->setRange($attributes['startDate'], $attributes['endDate'])->withAccountInformation()->withBudgetInformation()->withCategoryInformation()->setTypes([TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::TRANSFER->value]);
 
         if (null !== $currency) {
             $collector->setCurrency($currency);
@@ -229,16 +193,7 @@ final class PopupReport implements PopupReportInterface
 
         /** @var GroupCollectorInterface $collector */
         $collector  = app(GroupCollectorInterface::class);
-        $collector
-            ->setSourceAccounts(new Collection()->push($account))
-            ->setDestinationAccounts($attributes['accounts'])
-            ->setRange($attributes['startDate'], $attributes['endDate'])
-            ->setTypes([TransactionTypeEnum::DEPOSIT->value, TransactionTypeEnum::TRANSFER->value])
-            ->withAccountInformation()
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-            ->withAccountInformation()
-        ;
+        $collector->setSourceAccounts(new Collection()->push($account))->setDestinationAccounts($attributes['accounts'])->setRange($attributes['startDate'], $attributes['endDate'])->setTypes([TransactionTypeEnum::DEPOSIT->value, TransactionTypeEnum::TRANSFER->value])->withAccountInformation()->withBudgetInformation()->withCategoryInformation()->withAccountInformation();
 
         return $collector->getExtractedJournals();
     }

@@ -60,7 +60,7 @@ final class TagController extends Controller
 
     public function tags(AutocompleteApiRequest $request): JsonResponse
     {
-        $result = $this->repository->searchTags($request->attributes->get('query'), $request->attributes->get('limit'));
+        $result = $this->repository->groupSearchTags($request->attributes->get('query'), $request->attributes->get('limit'));
         $array  = [];
 
         /** @var Tag $tag */

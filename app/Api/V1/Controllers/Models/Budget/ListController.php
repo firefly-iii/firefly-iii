@@ -151,15 +151,15 @@ final class ListController extends Controller
         $collector    = app(GroupCollectorInterface::class);
         $collector
             ->setUser($admin)
-            // filter on budget.
+          // filter on budget.
             ->setBudget($budget)
-            // all info needed for the API:
+          // all info needed for the API:
             ->withAPIInformation()
-            // set page size:
+          // set page size:
             ->setLimit($pageSize)
-            // set page to retrieve
+          // set page to retrieve
             ->setPage($this->parameters->get('page'))
-            // set types of transactions to return.
+          // set types of transactions to return.
             ->setTypes($types)
         ;
 
@@ -211,17 +211,17 @@ final class ListController extends Controller
         $collector    = app(GroupCollectorInterface::class);
         $collector
             ->setUser($admin)
-            // withdrawals only
+          // withdrawals only
             ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
-            // filter on budget.
+          // filter on budget.
             ->withoutBudget()
-            // all info needed for the API:
+          // all info needed for the API:
             ->withAPIInformation()
-            // set page size:
+          // set page size:
             ->setLimit($pageSize)
-            // set page to retrieve
+          // set page to retrieve
             ->setPage($this->parameters->get('page'))
-            // set types of transactions to return.
+          // set types of transactions to return.
             ->setTypes($types)
         ;
 

@@ -78,11 +78,8 @@ final class ReconcileController extends Controller
      *
      * @throws FireflyException
      *                                              */
-    public function reconcile(
-        Account $account,
-        ?Carbon $start = null,
-        ?Carbon $end = null
-    ): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse {
+    public function reconcile(Account $account, ?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
+    {
         if (!$this->isEditableAccount($account)) {
             return $this->redirectAccountToAccount($account);
         }
@@ -127,14 +124,8 @@ final class ReconcileController extends Controller
 
         // 2025-10-08 replace with accountsBalancesOptimized
         // no longer need to do subday->endofday on $start, set inclusive = false for the same effect.
-        $startBalance    = Steam::bcround(
-            Steam::accountsBalancesOptimized(new Collection()->push($account), $start, convertToPrimary: null, inclusive: false)[$account->id]['balance'],
-            $currency->decimal_places
-        );
-        $endBalance      = Steam::bcround(
-            Steam::accountsBalancesOptimized(new Collection()->push($account), $end)[$account->id]['balance'],
-            $currency->decimal_places
-        );
+        $startBalance    = Steam::bcround(Steam::accountsBalancesOptimized(new Collection()->push($account), $start, convertToPrimary: null, inclusive: false)[$account->id]['balance'], $currency->decimal_places);
+        $endBalance      = Steam::bcround(Steam::accountsBalancesOptimized(new Collection()->push($account), $end)[$account->id]['balance'], $currency->decimal_places);
 
         $subTitleIcon    = config(sprintf('firefly.subIconsByIdentifier.%s', $account->accountType->type));
         $subTitle        = (string) trans('firefly.reconcile_account', ['account' => $account->name]);

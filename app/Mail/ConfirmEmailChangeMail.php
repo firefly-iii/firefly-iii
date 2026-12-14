@@ -43,7 +43,7 @@ final class ConfirmEmailChangeMail extends Mailable
     public function __construct(
         public string $newEmail,
         public string $oldEmail,
-        public string $url
+        public string $url,
     ) {}
 
     /**
@@ -54,8 +54,8 @@ final class ConfirmEmailChangeMail extends Mailable
     public function build(): self
     {
         return $this
-            // ->view('emails.confirm-email-change-html')
-            // ->text('emails.confirm-email-change-text')
+          // ->view('emails.confirm-email-change-html')
+          // ->text('emails.confirm-email-change-text')
             ->markdown('emails.confirm-email-change')
             ->subject((string) trans('email.email_change_subject'))
         ;

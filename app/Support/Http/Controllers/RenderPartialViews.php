@@ -120,7 +120,8 @@ trait RenderPartialViews
         $budget           = $budgetRepository->find((int) $attributes['budgetId']);
         if (null === $budget) {
             // transactions without a budget.
-            $budget = new Budget();
+            $budget     = new Budget();
+            $budget->id = 0;
         }
         $journals         = $popupHelper->byBudget($budget, $attributes);
 
@@ -214,15 +215,7 @@ trait RenderPartialViews
             // loop revenue, find same account:
             /** @var Account $otherAccount */
             foreach ($revenue as $otherAccount) {
-                if (
-                    (
-                        $otherAccount->name === $account->name
-                        || null !== $account->iban
-                        && null !== $otherAccount->iban
-                        && $otherAccount->iban === $account->iban
-                    )
-                    && $otherAccount->id !== $account->id
-                ) {
+                if (($otherAccount->name === $account->name || null !== $account->iban && null !== $otherAccount->iban && $otherAccount->iban === $account->iban) && $otherAccount->id !== $account->id) {
                     $set[(int) $account->id] = $account;
                 }
             }

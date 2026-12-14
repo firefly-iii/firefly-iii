@@ -88,15 +88,12 @@ final class PreferencesController extends Controller
         $manager           = $this->getManager();
         $preference->name  = strtolower($preference->name);
         $preference->save();
-        if ('currencyPreference' === $preference->name) {
+        if ('currencypreference' === $preference->name) {
             throw new FireflyException('Please use api/v1/currencies/primary instead.');
         }
 
         $hiddenPreferences = config('firefly.api_hidden_preference_keys');
-        if (
-            in_array($preference->name, $hiddenPreferences, true)
-            || array_any($hiddenPreferences, fn (string $arrayValue) => str_starts_with($preference->name, $arrayValue))
-        ) {
+        if (in_array($preference->name, $hiddenPreferences, true) || array_any($hiddenPreferences, fn (string $arrayValue) => str_starts_with($preference->name, $arrayValue))) {
             throw new NotFoundHttpException();
         }
 

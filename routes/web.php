@@ -23,12 +23,6 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 
-use function Safe\define;
-
-if (!defined('DATEFORMAT')) {
-    define('DATEFORMAT', '(19|20)[0-9]{2}-?[0-9]{2}-?[0-9]{2}');
-}
-
 // new Passport routes.
 Route::group(
     [
@@ -139,7 +133,8 @@ Route::group(
         Route::get('password/reset', ['uses' => 'Auth\ForgotPasswordController@showLinkRequestForm', 'as' => 'password.reset.request']);
 
         // Change email routes:
-        Route::get('profile/confirm-email-change/{token}', ['uses' => 'ProfileController@confirmEmailChange', 'as' => 'profile.confirm-email-change']);
+        Route::get('profile/confirm-email-change/{token}', ['uses' => 'Profile\ChangeEmailController@confirmEmailChange', 'as' => 'profile.confirm-email-change']);
+        Route::post('profile/confirm-email-change', ['uses' => 'Profile\ChangeEmailController@postConfirmEmailChange', 'as' => 'profile.confirm-email-change.post']);
         Route::get('profile/undo-email-change/{token}/{oldAddressHash}', ['uses' => 'ProfileController@undoEmailChange', 'as' => 'profile.undo-email-change']);
     }
 );
@@ -867,13 +862,11 @@ Route::group(
     ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'profile', 'as' => 'profile.'],
     static function (): void {
         Route::get('', ['uses' => 'ProfileController@index', 'as' => 'index']);
-        Route::get('change-email', ['uses' => 'ProfileController@changeEmail', 'as' => 'change-email']);
         Route::get('change-password', ['uses' => 'ProfileController@changePassword', 'as' => 'change-password']);
         Route::get('delete-account', ['uses' => 'ProfileController@deleteAccount', 'as' => 'delete-account']);
 
         Route::post('delete-account', ['uses' => 'ProfileController@postDeleteAccount', 'as' => 'delete-account.post']);
         Route::post('change-password', ['uses' => 'ProfileController@postChangePassword', 'as' => 'change-password.post']);
-        Route::post('change-email', ['uses' => 'ProfileController@postChangeEmail', 'as' => 'change-email.post']);
         Route::post('regenerate', ['uses' => 'ProfileController@regenerate', 'as' => 'regenerate']);
 
         Route::get('logout-others', ['uses' => 'ProfileController@logoutOtherSessions', 'as' => 'logout-others']);
@@ -881,6 +874,11 @@ Route::group(
 
         // new oauth pages
         Route::get('oauth', ['uses' => 'Profile\OAuthController@index', 'as' => 'oauth.index']);
+
+        // new controll for change email
+        Route::get('change-email', ['uses' => 'Profile\ChangeEmailController@changeEmail', 'as' => 'change-email']);
+        Route::post('change-email', ['uses' => 'Profile\ChangeEmailController@postChangeEmail', 'as' => 'change-email.post']);
+
     }
 );
 

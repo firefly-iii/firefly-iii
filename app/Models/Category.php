@@ -30,15 +30,57 @@ use FireflyIII\Support\Models\ReturnsIntegerUserIdTrait;
 use FireflyIII\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int                                 $id
+ * @property null|Carbon                         $created_at
+ * @property null|Carbon                         $updated_at
+ * @property null|Carbon                         $deleted_at
+ * @property int                                 $user_id
+ * @property int                                 $user_group_id
+ * @property string                              $name
+ * @property null|string                         $color
+ * @property bool                                $encrypted
+ * @property Collection<int, Attachment>         $attachments
+ * @property null|int                            $attachments_count
+ * @property Collection<int, Note>               $notes
+ * @property null|int                            $notes_count
+ * @property Collection<int, ObjectGroup>        $objectGroups
+ * @property null|int                            $object_groups_count
+ * @property Collection<int, PeriodStatistic>    $primaryPeriodStatistics
+ * @property null|int                            $primary_period_statistics_count
+ * @property Collection<int, TransactionJournal> $transactionJournals
+ * @property null|int                            $transaction_journals_count
+ * @property Collection<int, Transaction>        $transactions
+ * @property null|int                            $transactions_count
+ * @property User                                $user
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereColor($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereEncrypted($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category withoutTrashed()
+ */
 #[ObservedBy([DeletedCategoryObserver::class])]
 final class Category extends Model
 {

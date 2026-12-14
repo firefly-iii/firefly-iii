@@ -104,13 +104,7 @@ final class AccountDestroyService
     private function destroyOpeningBalance(Account $account): void
     {
         Log::debug(sprintf('Searching for opening balance for account #%d "%s"', $account->id, $account->name));
-        $set = $account
-            ->transactions()
-            ->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
-            ->leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id')
-            ->where('transaction_types.type', TransactionTypeEnum::OPENING_BALANCE->value)
-            ->get(['transactions.transaction_journal_id'])
-        ;
+        $set = $account->transactions()->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')->leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id')->where('transaction_types.type', TransactionTypeEnum::OPENING_BALANCE->value)->get(['transactions.transaction_journal_id']);
         if ($set->count() > 0) {
             $journalId    = $set->first()->transaction_journal_id;
             Log::debug(sprintf('Found opening balance journal with ID #%d', $journalId));
@@ -141,7 +135,7 @@ final class AccountDestroyService
 
     private function destroyRecurrences(Account $account): void
     {
-        $recurrences    = RecurrenceTransaction::query() // @phpstan-ignore larastan.noUnnecessaryCollectionCall
+        $recurrences    = RecurrenceTransaction::query()
             ->where(static function (Builder $q) use ($account): void {
                 $q->where('source_id', $account->id);
                 $q->orWhere('destination_id', $account->id);

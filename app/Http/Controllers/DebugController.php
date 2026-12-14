@@ -220,17 +220,7 @@ final class DebugController extends Controller
         /** @var \Illuminate\Routing\Route $route */
         foreach ($routes as $route) {
             // skip API and other routes.
-            if (
-                str_starts_with($route->uri(), 'api')
-                || str_starts_with($route->uri(), '_debugbar')
-                || str_starts_with($route->uri(), '_ignition')
-                || str_starts_with($route->uri(), 'oauth')
-                || str_starts_with($route->uri(), 'chart')
-                || str_starts_with($route->uri(), 'v1/jscript')
-                || str_starts_with($route->uri(), 'v2/jscript')
-                || str_starts_with($route->uri(), 'json')
-                || str_starts_with($route->uri(), 'sanctum')
-            ) {
+            if (str_starts_with($route->uri(), 'api') || str_starts_with($route->uri(), '_debugbar') || str_starts_with($route->uri(), '_ignition') || str_starts_with($route->uri(), 'oauth') || str_starts_with($route->uri(), 'chart') || str_starts_with($route->uri(), 'v1/jscript') || str_starts_with($route->uri(), 'v2/jscript') || str_starts_with($route->uri(), 'json') || str_starts_with($route->uri(), 'sanctum')) {
                 continue;
             }
             // skip non GET routes

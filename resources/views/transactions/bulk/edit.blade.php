@@ -2,6 +2,7 @@
 @section('content')
     <form method="POST" action="{{ route('transactions.bulk.update') }}" accept-charset="UTF-8" class="form-horizontal" id="update" x-data="edit">
         <input name="_token" type="hidden" value="{{ csrf_token() }}">
+        <input name="_from" type="hidden" value="{{ $from }}">
 
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">

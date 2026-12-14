@@ -120,10 +120,7 @@ final class BudgetController extends Controller
                         'currency_decimal_places' => $currency['currency_decimal_places'],
                         'sum'                     => '0',
                     ];
-                    $report[$sourceAccountId]['currencies'][$currencyId]['sum'] = bcadd(
-                        $report[$sourceAccountId]['currencies'][$currencyId]['sum'],
-                        (string) $journal['amount']
-                    );
+                    $report[$sourceAccountId]['currencies'][$currencyId]['sum'] = bcadd($report[$sourceAccountId]['currencies'][$currencyId]['sum'], (string) $journal['amount']);
                     $sums[$currencyId]['sum']                                   = bcadd($sums[$currencyId]['sum'], (string) $journal['amount']);
                 }
             }
@@ -222,10 +219,7 @@ final class BudgetController extends Controller
                         'currency_name'           => $currency['currency_name'],
                         'currency_decimal_places' => $currency['currency_decimal_places'],
                     ];
-                    $report[$budgetId]['currencies'][$currencyId]['sum'] = bcadd(
-                        $report[$budgetId]['currencies'][$currencyId]['sum'],
-                        (string) $journal['amount']
-                    );
+                    $report[$budgetId]['currencies'][$currencyId]['sum'] = bcadd($report[$budgetId]['currencies'][$currencyId]['sum'], (string) $journal['amount']);
                     $sums[$currencyId]['sum']                            = bcadd($sums[$currencyId]['sum'], (string) $journal['amount']);
                 }
             }
@@ -302,11 +296,7 @@ final class BudgetController extends Controller
                     // skip transactions between two asset / liability accounts.
                     // #12223
                     // must also be of the same type to be skipped
-                    if (
-                        in_array($journal['source_account_type'], config('firefly.valid_currency_account_types'), true)
-                        && in_array($journal['destination_account_type'], config('firefly.valid_currency_account_types'), true)
-                        && $journal['source_account_type'] === $journal['destination_account_type']
-                    ) {
+                    if (in_array($journal['source_account_type'], config('firefly.valid_currency_account_types'), true) && in_array($journal['destination_account_type'], config('firefly.valid_currency_account_types'), true) && $journal['source_account_type'] === $journal['destination_account_type']) {
                         continue;
                     }
 

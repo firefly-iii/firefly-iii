@@ -109,11 +109,7 @@ trait RecurringTransactionTrait
                 $currency = Amount::getPrimaryCurrencyByUserGroup($recurrence->user->userGroup);
             }
 
-            Log::debug(sprintf(
-                'Will set the validator type to %s based on the type of the recurrence (#%d).',
-                $recurrence->transactionType->type,
-                $recurrence->id
-            ));
+            Log::debug(sprintf('Will set the validator type to %s based on the type of the recurrence (#%d).', $recurrence->transactionType->type, $recurrence->id));
 
             // once the accounts have been determined, we still verify their validity:
             /** @var AccountValidator $validator */
@@ -244,9 +240,9 @@ trait RecurringTransactionTrait
             /** @var null|RecurrenceMeta $entry */
             $entry        = $transaction->recurrenceTransactionMeta()->where('name', 'piggy_bank_id')->first();
             if (null === $entry) {
-                $entry = RecurrenceTransactionMeta::create(['rt_id' => $transaction->id, 'name' => 'piggy_bank_id', 'value' => $piggyBank->id]);
+                $entry = RecurrenceTransactionMeta::create(['rt_id' => $transaction->id, 'name' => 'piggy_bank_id', 'value' => (string) $piggyBank->id]);
             }
-            $entry->value = $piggyBank->id;
+            $entry->value = (string) $piggyBank->id;
             $entry->save();
         }
         if (null === $piggyBank) {

@@ -123,26 +123,14 @@ final class UpgradesVariousCurrencyInformation extends Command
             case TransactionTypeEnum::OPENING_BALANCE->value:
                 // whichever isn't an initial balance account:
                 /** @var null|Transaction $lead */
-                $lead = $journal
-                    ->transactions()
-                    ->leftJoin('accounts', 'transactions.account_id', '=', 'accounts.id')
-                    ->leftJoin('account_types', 'accounts.account_type_id', '=', 'account_types.id')
-                    ->where('account_types.type', '!=', AccountTypeEnum::INITIAL_BALANCE->value)
-                    ->first(['transactions.*'])
-                ;
+                $lead = $journal->transactions()->leftJoin('accounts', 'transactions.account_id', '=', 'accounts.id')->leftJoin('account_types', 'accounts.account_type_id', '=', 'account_types.id')->where('account_types.type', '!=', AccountTypeEnum::INITIAL_BALANCE->value)->first(['transactions.*']);
 
                 break;
 
             case TransactionTypeEnum::RECONCILIATION->value:
                 // whichever isn't the reconciliation account:
                 /** @var null|Transaction $lead */
-                $lead = $journal
-                    ->transactions()
-                    ->leftJoin('accounts', 'transactions.account_id', '=', 'accounts.id')
-                    ->leftJoin('account_types', 'accounts.account_type_id', '=', 'account_types.id')
-                    ->where('account_types.type', '!=', AccountTypeEnum::RECONCILIATION->value)
-                    ->first(['transactions.*'])
-                ;
+                $lead = $journal->transactions()->leftJoin('accounts', 'transactions.account_id', '=', 'accounts.id')->leftJoin('account_types', 'accounts.account_type_id', '=', 'account_types.id')->where('account_types.type', '!=', AccountTypeEnum::RECONCILIATION->value)->first(['transactions.*']);
 
                 break;
         }
@@ -204,12 +192,7 @@ final class UpgradesVariousCurrencyInformation extends Command
         $currency        = $this->getCurrency($account);
         $isMultiCurrency = $this->isMultiCurrency($account);
         if (!$currency instanceof TransactionCurrency) {
-            $this->friendlyError(sprintf(
-                'Account #%d ("%s") has no currency preference, so transaction journal #%d can\'t be corrected',
-                $account->id,
-                $account->name,
-                $journal->id
-            ));
+            $this->friendlyError(sprintf('Account #%d ("%s") has no currency preference, so transaction journal #%d can\'t be corrected', $account->id, $account->name, $journal->id));
             ++$this->count;
 
             return;

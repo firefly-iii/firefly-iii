@@ -57,11 +57,7 @@ final class RemovesEmptyJournals extends Command
     private function deleteEmptyJournals(): void
     {
         $count = 0;
-        $set   = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->groupBy('transaction_journals.id')
-            ->whereNull('transactions.transaction_journal_id')
-            ->get(['transaction_journals.id'])
-        ;
+        $set   = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->groupBy('transaction_journals.id')->whereNull('transactions.transaction_journal_id')->get(['transaction_journals.id']);
 
         foreach ($set as $entry) {
             try {
@@ -108,10 +104,7 @@ final class RemovesEmptyJournals extends Command
                 }
 
                 Transaction::query()->where('transaction_journal_id', $row->transaction_journal_id)->delete();
-                $this->friendlyWarning(sprintf(
-                    'Deleted transaction journal #%d because it had an uneven number of transactions.',
-                    $row->transaction_journal_id
-                ));
+                $this->friendlyWarning(sprintf('Deleted transaction journal #%d because it had an uneven number of transactions.', $row->transaction_journal_id));
                 ++$total;
             }
         }

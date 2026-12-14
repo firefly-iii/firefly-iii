@@ -66,7 +66,7 @@ final class CorrectsFrontpageAccounts extends Command
 
         /** @var AccountRepositoryInterface $repository */
         $repository = app(AccountRepositoryInterface::class);
-        if (null === $preference->user) {
+        if (null === $preference->user) { // it's been known to happen. @phpstan-ignore-line
             return;
         }
         $repository->setUser($preference->user);
@@ -76,15 +76,7 @@ final class CorrectsFrontpageAccounts extends Command
             foreach ($data as $accountId) {
                 $accountIdInt = (int) $accountId;
                 $account      = $repository->find($accountIdInt);
-                if (
-                    null !== $account
-                    && in_array(
-                        $account->accountType->type,
-                        [AccountTypeEnum::ASSET->value, AccountTypeEnum::DEBT->value, AccountTypeEnum::LOAN->value, AccountTypeEnum::MORTGAGE->value],
-                        true
-                    )
-                    && true === $account->active
-                ) {
+                if (null !== $account && in_array($account->accountType->type, [AccountTypeEnum::ASSET->value, AccountTypeEnum::DEBT->value, AccountTypeEnum::LOAN->value, AccountTypeEnum::MORTGAGE->value], true) && true === $account->active) {
                     $fixed[] = $account->id;
                 }
             }

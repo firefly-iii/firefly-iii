@@ -125,6 +125,8 @@ interface BillRepositoryInterface
 
     public function getYearAverage(Bill $bill, Carbon $date): array;
 
+    public function groupSearchSubscription(string $query, int $limit): Collection;
+
     /**
      * Link a set of journals to a bill.
      */

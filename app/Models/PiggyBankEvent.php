@@ -34,8 +34,30 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * @property Carbon         $date
- * @property null|PiggyBank $piggyBank
+ * @property Carbon                          $date
+ * @property null|PiggyBank                  $piggyBank
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property int                             $piggy_bank_id
+ * @property null|int                        $transaction_journal_id
+ * @property null|string                     $date_tz
+ * @property string                          $amount
+ * @property null|string                     $native_amount
+ * @property null|TransactionJournal         $transactionJournal
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereNativeAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent wherePiggyBankId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereTransactionJournalId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PiggyBankEvent whereUpdatedAt($value)
  */
 #[ObservedBy([PiggyBankEventObserver::class])]
 final class PiggyBankEvent extends Model

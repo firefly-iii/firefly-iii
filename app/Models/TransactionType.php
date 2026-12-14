@@ -26,12 +26,35 @@ namespace FireflyIII\Models;
 use FireflyIII\Enums\TransactionTypeEnum;
 use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int                                 $id
+ * @property null|Carbon                         $created_at
+ * @property null|Carbon                         $updated_at
+ * @property null|Carbon                         $deleted_at
+ * @property string                              $type
+ * @property Collection<int, TransactionJournal> $transactionJournals
+ * @property null|int                            $transaction_journals_count
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionType withoutTrashed()
+ */
 final class TransactionType extends Model
 {
     use ReturnsIntegerIdTrait;

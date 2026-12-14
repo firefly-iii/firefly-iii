@@ -36,7 +36,7 @@ final class NodeGroup extends Node
      */
     public function __construct(
         private readonly array $nodes,
-        bool $prohibited = false
+        bool $prohibited = false,
     ) {
         $this->prohibited = $prohibited;
     }

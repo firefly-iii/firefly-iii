@@ -226,13 +226,7 @@ final class ReconcileController extends Controller
         /** @var GroupCollectorInterface $collector */
         $collector      = app(GroupCollectorInterface::class);
 
-        $collector
-            ->setAccounts(new Collection()->push($account))
-            ->setRange($selectionStart, $selectionEnd)
-            ->withBudgetInformation()
-            ->withCategoryInformation()
-            ->withAccountInformation()
-        ;
+        $collector->setAccounts(new Collection()->push($account))->setRange($selectionStart, $selectionEnd)->withBudgetInformation()->withCategoryInformation()->withAccountInformation();
         $array          = $collector->getExtractedJournals();
         $journals       = $this->processTransactions($account, $array);
 

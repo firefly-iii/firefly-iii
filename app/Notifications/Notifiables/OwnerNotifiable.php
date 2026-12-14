@@ -52,7 +52,7 @@ final class OwnerNotifiable
 
         return match ($driver) {
             'mail'  => (string) config('firefly.site_owner'),
-            default => null
+            default => null,
         };
     }
 

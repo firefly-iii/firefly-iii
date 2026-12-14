@@ -29,8 +29,33 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 
+/**
+ * @property int             $id
+ * @property null|Carbon     $created_at
+ * @property null|Carbon     $updated_at
+ * @property null|Carbon     $deleted_at
+ * @property int             $recurrence_id
+ * @property string          $name
+ * @property string          $value
+ * @property null|Recurrence $recurrence
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta whereRecurrenceId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta whereValue($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceMeta withoutTrashed()
+ */
 final class RecurrenceMeta extends Model
 {
     use ReturnsIntegerIdTrait;

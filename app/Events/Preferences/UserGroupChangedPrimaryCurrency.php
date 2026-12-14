@@ -34,7 +34,7 @@ final class UserGroupChangedPrimaryCurrency extends Event
     use SerializesModels;
 
     public function __construct(
-        public UserGroup $userGroup
+        public UserGroup $userGroup,
     ) {
         Log::debug('User group changed primary currency.');
     }

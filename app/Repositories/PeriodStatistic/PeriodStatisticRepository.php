@@ -154,15 +154,8 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
     }
 
     #[Override]
-    public function savePrefixedStatistic(
-        string $prefix,
-        int $currencyId,
-        Carbon $start,
-        Carbon $end,
-        string $type,
-        int $count,
-        string $amount
-    ): PeriodStatistic {
+    public function savePrefixedStatistic(string $prefix, int $currencyId, Carbon $start, Carbon $end, string $type, int $count, string $amount): PeriodStatistic
+    {
         Log::debug(sprintf('Store as type "%s"', sprintf('%s_%s', $prefix, $type)));
         $stat                          = new PeriodStatistic();
         $stat->transaction_currency_id = $currencyId;
@@ -176,16 +169,7 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
         $stat->type                    = sprintf('%s_%s', $prefix, $type);
         $stat->save();
 
-        Log::debug(sprintf(
-            'Saved #%d [currency #%d, type "%s", %s to %s, %d, %s] as new statistic.',
-            $stat->id,
-            $stat->transaction_currency_id,
-            $stat->type,
-            $stat->start->toW3cString(),
-            $stat->end->toW3cString(),
-            $count,
-            $amount
-        ));
+        Log::debug(sprintf('Saved #%d [currency #%d, type "%s", %s to %s, %d, %s] as new statistic.', $stat->id, $stat->transaction_currency_id, $stat->type, $stat->start->toW3cString(), $stat->end->toW3cString(), $count, $amount));
 
         return $stat;
     }
@@ -206,17 +190,7 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
         $stat->type                    = $type;
         $stat->save();
 
-        Log::debug(sprintf(
-            'Saved #%d [currency #%d, Model %s #%d, %s to %s, %d, %s] as new statistic.',
-            $stat->id,
-            $model::class,
-            $model->id,
-            $stat->transaction_currency_id,
-            $stat->start->toW3cString(),
-            $stat->end->toW3cString(),
-            $count,
-            $amount
-        ));
+        Log::debug(sprintf('Saved #%d [currency #%d, Model %s #%d, %s to %s, %d, %s] as new statistic.', $stat->id, $model::class, $model->id, $stat->transaction_currency_id, $stat->start->toW3cString(), $stat->end->toW3cString(), $count, $amount));
 
         return $stat;
     }

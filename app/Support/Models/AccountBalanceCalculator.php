@@ -62,7 +62,7 @@ final class AccountBalanceCalculator
             ->whereNull('transactions.deleted_at')
             ->where('transactions.transaction_currency_id', $currencyId)
             ->whereNull('transaction_journals.deleted_at')
-            // this order is the same as GroupCollector
+          // this order is the same as GroupCollector
             ->orderBy('transaction_journals.date', 'DESC')
             ->orderBy('transaction_journals.order', 'ASC')
             ->orderBy('transaction_journals.id', 'DESC') // from ASC to DESC to fix #12862
@@ -89,12 +89,7 @@ final class AccountBalanceCalculator
         }
 
         $balance = (string) ($first->balance_after ?? '0');
-        Log::debug(sprintf(
-            'getLatestBalance: found balance: %s in transaction #%d on moment %s',
-            Steam::bcround($balance, 2),
-            $first->id ?? 0,
-            $notBefore->format('Y-m-d H:i:s')
-        ));
+        Log::debug(sprintf('getLatestBalance: found balance: %s in transaction #%d on moment %s', Steam::bcround($balance, 2), $first->id ?? 0, $notBefore->format('Y-m-d H:i:s')));
         //        Log::debug($query->toSql());
         //        Log::debug($query->toRawSql());
 
@@ -117,7 +112,7 @@ final class AccountBalanceCalculator
         $query    = Transaction::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
             ->whereNull('transactions.deleted_at')
             ->whereNull('transaction_journals.deleted_at')
-            // this order is the same as GroupCollector, but in the exact reverse.
+          // this order is the same as GroupCollector, but in the exact reverse.
             ->orderBy('transaction_journals.date', 'asc')
             ->orderBy('transaction_journals.order', 'desc')
             ->orderBy('transaction_journals.id', 'asc') // ASC, because it must be reversed.

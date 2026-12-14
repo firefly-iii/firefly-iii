@@ -56,26 +56,16 @@ final class Steam
      * Calls accountsBalancesOptimized for the given accounts and makes sure that inclusive is set to false, so it
      * properly gets the balance of a range.
      */
-    public function accountsBalancesInRange(
-        Collection $accounts,
-        Carbon $start,
-        Carbon $end,
-        ?TransactionCurrency $primary = null,
-        ?bool $convertToPrimary = null
-    ): array {
+    public function accountsBalancesInRange(Collection $accounts, Carbon $start, Carbon $end, ?TransactionCurrency $primary = null, ?bool $convertToPrimary = null): array
+    {
         return [
             $this->accountsBalancesOptimized($accounts, $start, $primary, $convertToPrimary, inclusive: false),
             $this->accountsBalancesOptimized($accounts, $end, $primary, $convertToPrimary),
         ];
     }
 
-    public function accountsBalancesOptimized(
-        Collection $accounts,
-        Carbon $date,
-        ?TransactionCurrency $primary = null,
-        ?bool $convertToPrimary = null,
-        bool $inclusive = true
-    ): array {
+    public function accountsBalancesOptimized(Collection $accounts, Carbon $date, ?TransactionCurrency $primary = null, ?bool $convertToPrimary = null, bool $inclusive = true): array
+    {
         // Log::debug(sprintf('accountsBalancesOptimized: Called for %d account(s) with date/time "%s" (inclusive: %s)', $accounts->count(), $date->toIso8601String(), var_export($inclusive, true)));
         $result      = [];
         $convertToPrimary ??= Amount::convertToPrimary();
@@ -124,6 +114,9 @@ final class Steam
             $accountSums          = array_filter($arrayOfSums, static fn (array $entry): bool => $entry['account_id'] === $account->id);
             if (0 === count($accountSums)) {
                 // Log::debug('No sums in transactions, so return whatever we have now.', $return);
+                if (!$convertToPrimary) {
+                    unset($return['pc_balance']);
+                }
                 $result[$account->id] = $return;
 
                 continue;
@@ -356,13 +349,8 @@ final class Steam
         --> "pc_balance": balance in the user's primary currency, with all amounts converted to the primary currency.
         "EUR": balance in EUR (or whatever currencies the account has balance in)
         TXT)]
-    public function finalAccountBalance(
-        Account $account,
-        Carbon $date,
-        ?TransactionCurrency $primary = null,
-        ?bool $convertToPrimary = null,
-        bool $inclusive = true
-    ): array {
+    public function finalAccountBalance(Account $account, Carbon $date, ?TransactionCurrency $primary = null, ?bool $convertToPrimary = null, bool $inclusive = true): array
+    {
         $cache             = new CacheProperties();
         $cache->addProperty($account->id);
         $cache->addProperty($date);
@@ -487,11 +475,7 @@ final class Steam
                 $converter                            = new ExchangeRateConverter();
                 $converted                            = $converter->convert($accountCurrency, $primaryCurrency, $start, $startBalance[$accountCurrency->code]);
                 $startBalance[$primaryCurrency->code] = $converted;
-                Log::debug(sprintf(
-                    '[c] Also set start balance in %s to %s because convertToPrimary = true, and this account is not in that currency.',
-                    $primaryCurrency->code,
-                    $converted
-                ));
+                Log::debug(sprintf('[c] Also set start balance in %s to %s because convertToPrimary = true, and this account is not in that currency.', $primaryCurrency->code, $converted));
             }
             if ($accountCurrency->id !== $primaryCurrency->id && !$convertToPrimary) {
                 $startBalance[$primaryCurrency->code] = (string) ('' === (string) $account->virtual_balance ? '0' : $account->virtual_balance);
@@ -626,13 +610,7 @@ final class Steam
     public function formatAmountBySymbol(string $amount, ?string $symbol = null, ?int $decimalPlaces = null, ?bool $coloured = null): string
     {
         if (null === $symbol) {
-            $message  = sprintf(
-                'formatAmountBySymbol("%s", %s, %d, %s) was called without a symbol. Please browse to /flush to clear your cache.',
-                $amount,
-                var_export($symbol, true),
-                $decimalPlaces,
-                var_export($coloured, true)
-            );
+            $message  = sprintf('formatAmountBySymbol("%s", %s, %d, %s) was called without a symbol. Please browse to /flush to clear your cache.', $amount, var_export($symbol, true), $decimalPlaces, var_export($coloured, true));
             Log::error($message);
             $currency = Amount::getPrimaryCurrency();
         }

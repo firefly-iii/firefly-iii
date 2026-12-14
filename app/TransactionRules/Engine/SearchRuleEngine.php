@@ -108,10 +108,7 @@ final class SearchRuleEngine implements RuleEngineInterface
             foreach ($this->rules as $rule) {
                 $result = $this->fireRule($rule);
                 if ($result && true === $rule->stop_processing) {
-                    Log::debug(sprintf(
-                        'Rule #%d has triggered and executed, but calls to stop processing. Since not in the context of a group, do not stop.',
-                        $rule->id
-                    ));
+                    Log::debug(sprintf('Rule #%d has triggered and executed, but calls to stop processing. Since not in the context of a group, do not stop.', $rule->id));
                 }
                 if (false === $result && true === $rule->stop_processing) {
                     Log::debug(sprintf('Rule #%d has triggered and changed nothing, but calls to stop processing. Do not stop.', $rule->id));
@@ -229,13 +226,7 @@ final class SearchRuleEngine implements RuleEngineInterface
 
         /** @var RuleTrigger $ruleTrigger */
         foreach ($triggers as $ruleTrigger) {
-            Log::debug(sprintf(
-                'Now at rule trigger #%d: %s:"%s" (%s).',
-                $ruleTrigger->id,
-                $ruleTrigger->trigger_type,
-                $ruleTrigger->trigger_value,
-                var_export($ruleTrigger->stop_processing, true)
-            ));
+            Log::debug(sprintf('Now at rule trigger #%d: %s:"%s" (%s).', $ruleTrigger->id, $ruleTrigger->trigger_type, $ruleTrigger->trigger_value, var_export($ruleTrigger->stop_processing, true)));
             if (false === $ruleTrigger->active) {
                 Log::debug('Trigger is not active, continue.');
 
@@ -540,12 +531,7 @@ final class SearchRuleEngine implements RuleEngineInterface
         $journalId   = $transaction['transaction_journal_id'] ?? 0;
         if ($result) {
             $this->resultCount[$journalId] = array_key_exists($journalId, $this->resultCount) ? $this->resultCount[$journalId]++ : 1;
-            Log::debug(sprintf(
-                'Action "%s" on journal #%d was executed, so count a result. Updated transaction journal count is now %d.',
-                $ruleAction->action_type,
-                $transaction['transaction_journal_id'] ?? 0,
-                count($this->resultCount)
-            ));
+            Log::debug(sprintf('Action "%s" on journal #%d was executed, so count a result. Updated transaction journal count is now %d.', $ruleAction->action_type, $transaction['transaction_journal_id'] ?? 0, count($this->resultCount)));
         }
         if (false === $result) {
             Log::debug(sprintf('Action "%s" reports NO changes were made.', $ruleAction->action_type));

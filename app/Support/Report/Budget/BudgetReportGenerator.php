@@ -266,10 +266,7 @@ final class BudgetReportGenerator
 
             $this->report[$sourceAccountId]['currencies'][$currencyId]['budgets'][$budgetId] ??= '0';
 
-            $this->report[$sourceAccountId]['currencies'][$currencyId]['budgets'][$budgetId] = bcadd(
-                $this->report[$sourceAccountId]['currencies'][$currencyId]['budgets'][$budgetId],
-                (string) $journal['amount']
-            );
+            $this->report[$sourceAccountId]['currencies'][$currencyId]['budgets'][$budgetId] = bcadd($this->report[$sourceAccountId]['currencies'][$currencyId]['budgets'][$budgetId], (string) $journal['amount']);
         }
     }
 

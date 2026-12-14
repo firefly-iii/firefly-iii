@@ -34,13 +34,52 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * @property User                    $user
- * @property Collection<RuleTrigger> $ruleTriggers
+ * @property User                                                      $user
+ * @property Collection<RuleTrigger>                                   $ruleTriggers
+ * @property int                                                       $id
+ * @property null|Carbon                                               $created_at
+ * @property null|Carbon                                               $updated_at
+ * @property null|Carbon                                               $deleted_at
+ * @property int                                                       $user_id
+ * @property int                                                       $user_group_id
+ * @property int                                                       $rule_group_id
+ * @property string                                                    $title
+ * @property null|string                                               $description
+ * @property int                                                       $order
+ * @property bool                                                      $active
+ * @property bool                                                      $stop_processing
+ * @property bool                                                      $strict
+ * @property \Illuminate\Database\Eloquent\Collection<int, RuleAction> $ruleActions
+ * @property null|int                                                  $rule_actions_count
+ * @property null|RuleGroup                                            $ruleGroup
+ * @property null|int                                                  $rule_triggers_count
+ * @property null|UserGroup                                            $userGroup
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereRuleGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereStopProcessing($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereStrict($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Rule withoutTrashed()
  */
 #[ObservedBy([DeletedRuleObserver::class])]
 final class Rule extends Model

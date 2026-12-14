@@ -221,12 +221,7 @@ final class AccountController extends Controller
 
         /** @var GroupCollectorInterface $collector */
         $collector = app(GroupCollectorInterface::class);
-        $collector
-            ->setAccounts(new Collection()->push($account))
-            ->setRange($start, $end)
-            ->withBudgetInformation()
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
-        ;
+        $collector->setAccounts(new Collection()->push($account))->setRange($start, $end)->withBudgetInformation()->setTypes([TransactionTypeEnum::WITHDRAWAL->value]);
         $journals  = $collector->getExtractedJournals();
         $chartData = [];
         $result    = [];
@@ -309,12 +304,7 @@ final class AccountController extends Controller
 
         /** @var GroupCollectorInterface $collector */
         $collector = app(GroupCollectorInterface::class);
-        $collector
-            ->setAccounts(new Collection()->push($account))
-            ->setRange($start, $end)
-            ->withCategoryInformation()
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
-        ;
+        $collector->setAccounts(new Collection()->push($account))->setRange($start, $end)->withCategoryInformation()->setTypes([TransactionTypeEnum::WITHDRAWAL->value]);
         $journals  = $collector->getExtractedJournals();
         $result    = [];
         $chartData = [];
@@ -420,12 +410,7 @@ final class AccountController extends Controller
         /** @var GroupCollectorInterface $collector */
         $collector = app(GroupCollectorInterface::class);
 
-        $collector
-            ->setAccounts(new Collection()->push($account))
-            ->setRange($start, $end)
-            ->withCategoryInformation()
-            ->setTypes([TransactionTypeEnum::DEPOSIT->value])
-        ;
+        $collector->setAccounts(new Collection()->push($account))->setRange($start, $end)->withCategoryInformation()->setTypes([TransactionTypeEnum::DEPOSIT->value]);
         $journals  = $collector->getExtractedJournals();
         $result    = [];
         $chartData = [];

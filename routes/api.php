@@ -26,8 +26,6 @@ use FireflyIII\Api\V1\Controllers\System\CronController;
 use FireflyIII\Api\V1\Controllers\System\ReleaseNotesController;
 use Illuminate\Support\Facades\Route;
 
-use function Safe\define;
-
 /*
  * ____    ____  __     .______        ______    __    __  .___________. _______     _______.
  * \   \  /   / /_ |    |   _  \      /  __  \  |  |  |  | |           ||   ____|   /       |
@@ -37,9 +35,6 @@ use function Safe\define;
  *     \__/      |_|    | _| `._____| \______/   \______/      |__|     |_______|_______/
  */
 
-if (!defined('DATEFORMAT')) {
-    define('DATEFORMAT', '(19|20)[0-9]{2}-?[0-9]{2}-?[0-9]{2}');
-}
 
 // API route for cron
 Route::group(

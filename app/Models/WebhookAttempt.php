@@ -31,8 +31,35 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int            $id
+ * @property null|Carbon    $created_at
+ * @property null|Carbon    $updated_at
+ * @property null|Carbon    $deleted_at
+ * @property int            $webhook_message_id
+ * @property int            $status_code
+ * @property null|string    $logs
+ * @property null|string    $response
+ * @property WebhookMessage $webhookMessage
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt whereLogs($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt whereResponse($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt whereStatusCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt whereWebhookMessageId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookAttempt withoutTrashed()
+ */
 final class WebhookAttempt extends Model
 {
     use ReturnsIntegerIdTrait;

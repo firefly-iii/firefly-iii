@@ -38,7 +38,7 @@ final class UserKeepsFailingMFA extends Event
 
     public function __construct(
         Authenticatable|User|null $user,
-        public int $count
+        public int $count,
     ) {
         if ($user instanceof User) {
             $this->user = $user;

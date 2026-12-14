@@ -61,6 +61,10 @@ interface ObjectGroupRepositoryInterface
 
     public function getPiggyBanks(ObjectGroup $objectGroup): Collection;
 
+    public function groupGet(?string $containsObject = null): Collection;
+
+    public function groupSearch(string $query, int $limit): Collection;
+
     /**
      * Delete all.
      */

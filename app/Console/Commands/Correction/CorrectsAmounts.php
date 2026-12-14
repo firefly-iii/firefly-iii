@@ -195,12 +195,7 @@ final class CorrectsAmounts extends Command
         /** @var AccountRepositoryInterface $repository */
         $repository = app(AccountRepositoryInterface::class);
         $type       = TransactionType::query()->where('type', TransactionTypeEnum::TRANSFER->value)->first();
-        $journals   = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->whereNotNull('transactions.foreign_amount')
-            ->where('transaction_journals.transaction_type_id', $type->id)
-            ->distinct()
-            ->get(['transaction_journals.*'])
-        ;
+        $journals   = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->whereNotNull('transactions.foreign_amount')->where('transaction_journals.transaction_type_id', $type->id)->distinct()->get(['transaction_journals.*']);
 
         /** @var TransactionJournal $journal */
         foreach ($journals as $journal) {
@@ -237,49 +232,25 @@ final class CorrectsAmounts extends Command
 
             // validate source transaction
             if ($destCurrency->id !== $source->foreign_currency_id) {
-                Log::debug(sprintf(
-                    '[a] Journal #%d: transaction #%d refers to foreign currency "%s" but should refer to "%s".',
-                    $journal->id,
-                    $source->id,
-                    $source->foreignCurrency->code,
-                    $destCurrency->code
-                ));
+                Log::debug(sprintf('[a] Journal #%d: transaction #%d refers to foreign currency "%s" but should refer to "%s".', $journal->id, $source->id, $source->foreignCurrency->code, $destCurrency->code));
                 $source->foreign_currency_id = $destCurrency->id;
                 $source->save();
             }
             if ($sourceCurrency->id !== $source->transaction_currency_id) {
-                Log::debug(sprintf(
-                    '[b] Journal #%d: transaction #%d refers to currency "%s" but should refer to "%s".',
-                    $journal->id,
-                    $source->id,
-                    $source->transactionCurrency->code,
-                    $sourceCurrency->code
-                ));
+                Log::debug(sprintf('[b] Journal #%d: transaction #%d refers to currency "%s" but should refer to "%s".', $journal->id, $source->id, $source->transactionCurrency->code, $sourceCurrency->code));
                 $source->transaction_currency_id = $sourceCurrency->id;
                 $source->save();
             }
 
             // validate destination:
             if ($sourceCurrency->id !== $destination->foreign_currency_id) {
-                Log::debug(sprintf(
-                    '[c] Journal #%d: transaction #%d refers to foreign currency "%s" but should refer to "%s".',
-                    $journal->id,
-                    $destination->id,
-                    $destination->foreignCurrency->code,
-                    $sourceCurrency->code
-                ));
+                Log::debug(sprintf('[c] Journal #%d: transaction #%d refers to foreign currency "%s" but should refer to "%s".', $journal->id, $destination->id, $destination->foreignCurrency->code, $sourceCurrency->code));
                 $destination->foreign_currency_id = $sourceCurrency->id;
                 $destination->save();
             }
 
             if ($destCurrency->id !== $destination->transaction_currency_id) {
-                Log::debug(sprintf(
-                    '[d] Journal #%d: transaction #%d refers to currency "%s" but should refer to "%s".',
-                    $journal->id,
-                    $destination->id,
-                    $destination->transactionCurrency->code,
-                    $destCurrency->code
-                ));
+                Log::debug(sprintf('[d] Journal #%d: transaction #%d refers to currency "%s" but should refer to "%s".', $journal->id, $destination->id, $destination->transactionCurrency->code, $destCurrency->code));
                 $destination->transaction_currency_id = $destCurrency->id;
                 $destination->save();
             }
@@ -391,12 +362,7 @@ final class CorrectsAmounts extends Command
         try {
             $check = bccomp((string) $item->trigger_value, '0');
         } catch (ValueError) {
-            $this->friendlyError(sprintf(
-                'Rule #%d contained invalid %s-trigger "%s". The trigger has been removed, and the rule is disabled.',
-                $item->rule_id,
-                $item->trigger_type,
-                $item->trigger_value
-            ));
+            $this->friendlyError(sprintf('Rule #%d contained invalid %s-trigger "%s". The trigger has been removed, and the rule is disabled.', $item->rule_id, $item->trigger_type, $item->trigger_value));
             $item->rule->active = false;
             $item->rule->save();
             $this->genericService->deleteRuleTrigger($item);

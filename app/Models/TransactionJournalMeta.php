@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 
 use function Safe\json_decode;
@@ -35,6 +36,29 @@ use function Safe\json_encode;
 
 /**
  * @property TransactionJournal $transactionJournal
+ * @property int                $id
+ * @property null|Carbon        $created_at
+ * @property null|Carbon        $updated_at
+ * @property int                $transaction_journal_id
+ * @property string             $name
+ * @property null|mixed         $data
+ * @property string             $hash
+ * @property null|Carbon        $deleted_at
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta whereData($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta whereHash($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta whereTransactionJournalId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalMeta withoutTrashed()
  */
 final class TransactionJournalMeta extends Model
 {

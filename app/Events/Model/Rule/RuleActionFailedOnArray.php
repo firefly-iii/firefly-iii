@@ -38,7 +38,7 @@ final class RuleActionFailedOnArray
     public function __construct(
         public RuleAction $ruleAction,
         public array $journal,
-        public string $error
+        public string $error,
     ) {
         Log::debug('Created new RuleActionFailedOnArray');
     }

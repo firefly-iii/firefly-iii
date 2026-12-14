@@ -43,7 +43,6 @@ use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -67,7 +66,7 @@ final class ProfileController extends Controller
      * ProfileController constructor.
      */
     public function __construct(
-        protected ValidationFactory $validation
+        protected ValidationFactory $validation,
     ) {
         parent::__construct();
 
@@ -82,25 +81,6 @@ final class ProfileController extends Controller
         Log::debug(sprintf('ProfileController::__construct(). Authentication guard is "%s"', $authGuard));
 
         $this->middleware(IsDemoUser::class)->except(['index']);
-    }
-
-    /**
-     * Change your email address.
-     */
-    public function changeEmail(Request $request): Factory|RedirectResponse|View
-    {
-        if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
-
-            return redirect(route('profile.index'));
-        }
-
-        $title        = auth()->user()->email;
-        $email        = auth()->user()->email;
-        $subTitle     = (string) trans('firefly.change_your_email');
-        $subTitleIcon = 'bi-envelope';
-
-        return view('profile.change-email', ['title' => $title, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'email' => $email]);
     }
 
     /**
@@ -121,49 +101,6 @@ final class ProfileController extends Controller
         $subTitleIcon = 'bi-key';
 
         return view('profile.change-password', ['title' => $title, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon]);
-    }
-
-    /**
-     * Screen to confirm email change.
-     *
-     * @throws FireflyException
-     */
-    public function confirmEmailChange(UserRepositoryInterface $repository, #[SensitiveParameter] string $token): RedirectResponse
-    {
-        if (!$this->internalAuth) {
-            throw new FireflyException(trans('firefly.external_user_mgt_disabled'));
-        }
-
-        // find preference with this token value.
-        /** @var Collection $set */
-        $set  = Preferences::findByName('email_change_confirm_token');
-
-        /** @var null|User $user */
-        $user = null;
-
-        /** @var Preference $preference */
-        foreach ($set as $preference) {
-            if (hash_equals($preference->data, $token)) {
-                $user = $preference->user;
-            }
-        }
-        // update user to clear blocked and blocked_code.
-        if (null === $user) {
-            throw new FireflyException('[a] Invalid token.');
-        }
-        if ('email_changed' !== $user->blocked_code) {
-            throw new FireflyException('[b] Invalid token.');
-        }
-        $repository->unblockUser($user);
-        // also remove the "remote_guard_alt_email" preference.
-        Preferences::deleteForUser($user, 'remote_guard_alt_email', true);
-        // remove undo token.
-        Preferences::deleteForUser($user, 'email_change_undo_token', true);
-
-        // return to log in.
-        session()->flash('success', (string) trans('firefly.login_with_new_email'));
-
-        return redirect(route('login'));
     }
 
     /**

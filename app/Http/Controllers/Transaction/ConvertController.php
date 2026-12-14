@@ -223,11 +223,7 @@ final class ConvertController extends Controller
             $sourceCurrency = $this->accountRepository->getAccountCurrency($source);
             $dest           = $this->accountRepository->find((int) $destinationId);
             $destCurrency   = $this->accountRepository->getAccountCurrency($dest);
-            if (
-                $sourceCurrency instanceof TransactionCurrency
-                && $destCurrency instanceof TransactionCurrency
-                && $sourceCurrency->code !== $destCurrency->code
-            ) {
+            if ($sourceCurrency instanceof TransactionCurrency && $destCurrency instanceof TransactionCurrency && $sourceCurrency->code !== $destCurrency->code) {
                 $update['currency_id']         = $sourceCurrency->id;
                 $update['foreign_currency_id'] = $destCurrency->id;
                 $update['foreign_amount']      = Steam::positive($amount); // not the best solution but at this point the amount is hard to get.
@@ -240,11 +236,7 @@ final class ConvertController extends Controller
             $sourceCurrency = $this->accountRepository->getAccountCurrency($source);
             $dest           = $this->accountRepository->find((int) $destinationId);
             $destCurrency   = $this->accountRepository->getAccountCurrency($dest);
-            if (
-                $sourceCurrency instanceof TransactionCurrency
-                && $destCurrency instanceof TransactionCurrency
-                && $sourceCurrency->code !== $destCurrency->code
-            ) {
+            if ($sourceCurrency instanceof TransactionCurrency && $destCurrency instanceof TransactionCurrency && $sourceCurrency->code !== $destCurrency->code) {
                 $update['currency_id']         = $sourceCurrency->id;
                 $update['foreign_currency_id'] = $destCurrency->id;
                 $update['foreign_amount']      = Steam::positive($amount); // not the best solution but at this point the amount is hard to get.

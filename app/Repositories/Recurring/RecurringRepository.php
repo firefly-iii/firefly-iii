@@ -139,12 +139,7 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     public function getAll(): Collection
     {
         // grab ALL recurring transactions:
-        return Recurrence::query()
-            ->with(['TransactionCurrency', 'TransactionType', 'RecurrenceRepetitions', 'RecurrenceTransactions'])
-            ->orderBy('active', 'DESC')
-            ->orderBy('title', 'ASC')
-            ->get()
-        ;
+        return Recurrence::query()->with(['TransactionCurrency', 'TransactionType', 'RecurrenceRepetitions', 'RecurrenceTransactions'])->orderBy('active', 'DESC')->orderBy('title', 'ASC')->get();
     }
 
     #[Override]
@@ -247,7 +242,6 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     #[Override]
     public function getJournalIds(Recurrence $recurrence): array
     {
-        // @phpstan-ignore larastan.noUnnecessaryCollectionCall
         return TransactionJournalMeta::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'journal_meta.transaction_journal_id')
             ->where('transaction_journals.user_id', $this->user->id)
             ->where('journal_meta.name', '=', 'recurrence_id')
@@ -339,7 +333,6 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     #[Override]
     public function getTransactionPaginator(Recurrence $recurrence, int $page, int $pageSize): LengthAwarePaginator
     {
-        // @phpstan-ignore larastan.noUnnecessaryCollectionCall
         $journalMeta = TransactionJournalMeta::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'journal_meta.transaction_journal_id')
             ->whereNull('transaction_journals.deleted_at')
             ->where('transaction_journals.user_id', $this->user->id)
@@ -367,7 +360,6 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     #[Override]
     public function getTransactions(Recurrence $recurrence): Collection
     {
-        // @phpstan-ignore larastan.noUnnecessaryCollectionCall
         $journalMeta = TransactionJournalMeta::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'journal_meta.transaction_journal_id')
             ->whereNull('transaction_journals.deleted_at')
             ->where('transaction_journals.user_id', $this->user->id)
@@ -470,6 +462,18 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     }
 
     #[Override]
+    public function groupSearchRecurrence(string $query, int $limit): Collection
+    {
+        $search = $this->userGroup->recurrences();
+        if ('' !== $query) {
+            $search->whereLike('recurrences.title', sprintf('%%%s%%', $query));
+        }
+        $search->orderBy('recurrences.title', 'ASC');
+
+        return $search->take($limit)->get(['id', 'title', 'description', 'active']);
+    }
+
+    #[Override]
     public function markGroupsAsNow(Collection $groups): void
     {
         /** @var TransactionGroup $group */
@@ -511,18 +515,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         }
         if ('monthly' === $repetition->repetition_type) {
             if ($repetition->repetition_skip > 0) {
-                return (string) trans(
-                    'firefly.recurring_monthly_skip',
-                    ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip + 1],
-                    $language
-                );
+                return (string) trans('firefly.recurring_monthly_skip', ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip + 1], $language);
             }
 
-            return (string) trans(
-                'firefly.recurring_monthly',
-                ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip - 1],
-                $language
-            );
+            return (string) trans('firefly.recurring_monthly', ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip - 1], $language);
         }
         if ('ndom' === $repetition->repetition_type) {
             $parts     = explode(',', $repetition->repetition_moment);

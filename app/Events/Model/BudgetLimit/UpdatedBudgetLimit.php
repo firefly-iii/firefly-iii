@@ -35,7 +35,7 @@ final class UpdatedBudgetLimit extends Event
 
     public function __construct(
         public BudgetLimit $budgetLimit,
-        public bool $createWebhookMessages
+        public bool $createWebhookMessages,
     ) {
         Log::debug(sprintf('UpdatedBudgetLimit(#%d) Event', $budgetLimit->id));
     }

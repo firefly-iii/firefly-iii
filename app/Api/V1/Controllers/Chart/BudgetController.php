@@ -93,7 +93,7 @@ final class BudgetController extends Controller
         $end     = $request->attributes->get('end');
 
         // code from FrontpageChartGenerator, but not in separate class
-        $budgets = $this->repository->getActiveBudgets();
+        $budgets = $this->repository->groupGetActiveBudgets();
         $data    = [];
 
         /** @var Budget $budget */
@@ -117,7 +117,7 @@ final class BudgetController extends Controller
         $end     = $request->attributes->get('end');
 
         // code from FrontpageChartGenerator, but not in separate class
-        $budgets = $this->repository->getActiveBudgets();
+        $budgets = $this->repository->groupGetActiveBudgets();
         $data    = [];
 
         /** @var Budget $budget */
@@ -147,14 +147,7 @@ final class BudgetController extends Controller
                     // convert and then add it.
                     $converted = $converter->convert($current->transactionCurrency, $this->primaryCurrency, $current->start_date, $current->amount);
                     $amount    = bcadd($amount, $converted);
-                    Log::debug(sprintf(
-                        'Budgeted in limit #%d: %s %s, converted to %s %s',
-                        $current->id,
-                        $current->transactionCurrency->code,
-                        $current->amount,
-                        $this->primaryCurrency->code,
-                        $converted
-                    ));
+                    Log::debug(sprintf('Budgeted in limit #%d: %s %s, converted to %s %s', $current->id, $current->transactionCurrency->code, $current->amount, $this->primaryCurrency->code, $converted));
                     Log::debug(sprintf('Set amount in limit to %s', $amount));
                 }
             }
@@ -339,12 +332,7 @@ final class BudgetController extends Controller
         // is always an array
         $return      = [];
         foreach ($rows as $row) {
-            $label    = sprintf(
-                '%s (%s - %s)',
-                $budget->name,
-                $row['start']->isoFormat($this->monthAndDayFormat),
-                $row['end']->isoFormat($this->monthAndDayFormat)
-            );
+            $label    = sprintf('%s (%s - %s)', $budget->name, $row['start']->isoFormat($this->monthAndDayFormat), $row['end']->isoFormat($this->monthAndDayFormat));
             if ($row['start']->isSameDay($start) && $row['end']->isSameDay($end)) {
                 $label = $budget->name;
             }

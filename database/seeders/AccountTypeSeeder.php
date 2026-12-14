@@ -34,16 +34,16 @@ use PDOException;
  */
 final class AccountTypeSeeder extends Seeder
 {
-    public function run(): void
-    {
-        foreach (AccountTypeEnum::cases() as $type) {
-            if (null === AccountType::query()->where('type', $type->value)->first()) {
-                try {
-                    AccountType::create(['type' => $type->value]);
-                } catch (PDOException) {
-                    Log::debug(sprintf('Account type with value "%s" already exists and that is OK.', $type->value));
-                }
-            }
+  public function run(): void
+  {
+    foreach (AccountTypeEnum::cases() as $type) {
+      if (null === AccountType::query()->where('type', $type->value)->first()) {
+        try {
+          AccountType::create(['type' => $type->value]);
+        } catch (PDOException) {
+          Log::debug(sprintf('Account type with value "%s" already exists and that is OK.', $type->value));
         }
+      }
     }
+  }
 }

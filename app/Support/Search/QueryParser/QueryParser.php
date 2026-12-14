@@ -154,10 +154,7 @@ final class QueryParser implements QueryParserInterface
                     if ($isSubquery) {
                         ++$this->position;
 
-                        return new NodeResult(
-                            '' !== $tokenUnderConstruction ? $this->createNode($tokenUnderConstruction, $fieldName, $prohibited) : null,
-                            true
-                        );
+                        return new NodeResult('' !== $tokenUnderConstruction ? $this->createNode($tokenUnderConstruction, $fieldName, $prohibited) : null, true);
                     }
                     // In any other location, it's just a normal character
                     $tokenUnderConstruction .= $char;

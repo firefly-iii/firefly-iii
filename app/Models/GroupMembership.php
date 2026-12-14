@@ -30,10 +30,31 @@ use FireflyIII\User;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 use Override;
 
 /**
- * @property User $user
+ * @property User        $user
+ * @property int         $id
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
+ * @property null|string $deleted_at
+ * @property int         $user_id
+ * @property int         $user_group_id
+ * @property int         $user_role_id
+ * @property UserGroup   $userGroup
+ * @property UserRole    $userRole
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUserRoleId($value)
  */
 final class GroupMembership extends Model
 {

@@ -42,7 +42,7 @@ final class MoveDescriptionToNotes implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]

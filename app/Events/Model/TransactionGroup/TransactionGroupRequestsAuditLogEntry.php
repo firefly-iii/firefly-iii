@@ -37,6 +37,6 @@ final class TransactionGroupRequestsAuditLogEntry extends Event
         public Model $auditable,
         public string $field,
         public mixed $before,
-        public mixed $after
+        public mixed $after,
     ) {}
 }

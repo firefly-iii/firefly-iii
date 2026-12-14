@@ -10,6 +10,11 @@
                 </div>
             </div>
         </template>
+        <template x-if="false === loadingPage && 0 === count && true === active">
+            <div>
+                <x-empty-page :route="route('accounts.create', [$objectType])" type="accounts" :object-type="$objectType" />
+            </div>
+        </template>
         <template x-for="(data, tableId) in groupedObjects" :key="tableId">
             <div class="col-lg-12 col-md-12 col-sm-12 data-holder mb-2">
                 <div class="card" :id="'account-index-{{ $objectType }}-' + tableId">

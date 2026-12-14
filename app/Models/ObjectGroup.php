@@ -29,12 +29,45 @@ use FireflyIII\Support\Models\ReturnsIntegerUserIdTrait;
 use FireflyIII\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int                        $id
+ * @property int                        $user_id
+ * @property int                        $user_group_id
+ * @property null|Carbon                $created_at
+ * @property null|Carbon                $updated_at
+ * @property null|Carbon                $deleted_at
+ * @property string                     $title
+ * @property int                        $order
+ * @property Collection<int, Account>   $accounts
+ * @property null|int                   $accounts_count
+ * @property Collection<int, Bill>      $bills
+ * @property null|int                   $bills_count
+ * @property Collection<int, Category>  $categories
+ * @property null|int                   $categories_count
+ * @property Collection<int, PiggyBank> $piggyBanks
+ * @property null|int                   $piggy_banks_count
+ * @property User                       $user
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ObjectGroup whereUserId($value)
+ */
 final class ObjectGroup extends Model
 {
     use ReturnsIntegerIdTrait;
@@ -68,26 +101,17 @@ final class ObjectGroup extends Model
         throw new AuthenticationException();
     }
 
-    /**
-     * @return MorphToMany
-     */
-    public function accounts()
+    public function accounts(): MorphToMany
     {
         return $this->morphedByMany(Account::class, 'object_groupable');
     }
 
-    /**
-     * @return MorphToMany
-     */
-    public function bills()
+    public function bills(): MorphToMany
     {
         return $this->morphedByMany(Bill::class, 'object_groupable');
     }
 
-    /**
-     * @return MorphToMany
-     */
-    public function categories()
+    public function categories(): MorphToMany
     {
         return $this->morphedByMany(Category::class, 'object_groupable');
     }
@@ -97,10 +121,7 @@ final class ObjectGroup extends Model
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
-    /**
-     * @return MorphToMany
-     */
-    public function piggyBanks()
+    public function piggyBanks(): MorphToMany
     {
         return $this->morphedByMany(PiggyBank::class, 'object_groupable');
     }

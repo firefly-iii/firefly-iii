@@ -60,7 +60,7 @@ final class RuleController extends Controller
 
     public function rules(AutocompleteApiRequest $request): JsonResponse
     {
-        $rules    = $this->repository->searchRule($request->attributes->get('query'), $request->attributes->get('limit'));
+        $rules    = $this->repository->groupSearchRule($request->attributes->get('query'), $request->attributes->get('limit'));
         $response = [];
 
         /** @var Rule $rule */

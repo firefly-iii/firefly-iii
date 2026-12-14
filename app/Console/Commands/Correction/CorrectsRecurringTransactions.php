@@ -82,12 +82,7 @@ final class CorrectsRecurringTransactions extends Command
         $type        = $recurrence->transactionType;
         $link        = config(sprintf('firefly.account_to_transaction.%s.%s', $source->accountType->type, $destination->accountType->type));
         if (null !== $link && strtolower((string) $type->type) !== strtolower($link)) {
-            $this->friendlyWarning(sprintf(
-                'Recurring transaction #%d should be a "%s" but is a "%s" and will be corrected.',
-                $recurrence->id,
-                $link,
-                $type->type
-            ));
+            $this->friendlyWarning(sprintf('Recurring transaction #%d should be a "%s" but is a "%s" and will be corrected.', $recurrence->id, $link, $type->type));
             $transactionType = TransactionType::whereType($link)->first();
             if (null !== $transactionType) {
                 $recurrence->transaction_type_id = $transactionType->id;

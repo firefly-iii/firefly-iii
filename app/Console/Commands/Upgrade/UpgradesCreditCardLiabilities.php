@@ -74,9 +74,7 @@ final class UpgradesCreditCardLiabilities extends Command
             $this->friendlyInfo(sprintf('Converted credit card liability account "%s" (#%d) to generic debt liability.', $account->name, $account->id));
         }
         if ($accounts->count() > 0) {
-            $this->friendlyWarning(
-                'Credit card liability types are no longer supported and have been converted to generic debts. See: https://bit.ly/FF3-credit-cards'
-            );
+            $this->friendlyWarning('Credit card liability types are no longer supported and have been converted to generic debts. See: https://bit.ly/FF3-credit-cards');
         }
         $this->markAsExecuted();
 

@@ -29,8 +29,37 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 
+/**
+ * @property int             $id
+ * @property null|Carbon     $created_at
+ * @property null|Carbon     $updated_at
+ * @property null|Carbon     $deleted_at
+ * @property int             $recurrence_id
+ * @property string          $repetition_type
+ * @property string          $repetition_moment
+ * @property int             $repetition_skip
+ * @property int             $weekend
+ * @property null|Recurrence $recurrence
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereRecurrenceId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereRepetitionMoment($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereRepetitionSkip($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereRepetitionType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition whereWeekend($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RecurrenceRepetition withoutTrashed()
+ */
 final class RecurrenceRepetition extends Model
 {
     use ReturnsIntegerIdTrait;

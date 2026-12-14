@@ -99,15 +99,7 @@ final class NoCategoryController extends Controller
 
         /** @var GroupCollectorInterface $collector */
         $collector = app(GroupCollectorInterface::class);
-        $collector
-            ->setRange($start, $end)
-            ->setLimit($pageSize)
-            ->setPage($page)
-            ->withoutCategory()
-            ->withAccountInformation()
-            ->withBudgetInformation()
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::DEPOSIT->value, TransactionTypeEnum::TRANSFER->value])
-        ;
+        $collector->setRange($start, $end)->setLimit($pageSize)->setPage($page)->withoutCategory()->withAccountInformation()->withBudgetInformation()->setTypes([TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::DEPOSIT->value, TransactionTypeEnum::TRANSFER->value]);
         $groups    = $collector->getPaginatedGroups();
         $groups->setPath(route('categories.no-category', [$start->format('Y-m-d'), $end->format('Y-m-d')]));
 
@@ -147,15 +139,7 @@ final class NoCategoryController extends Controller
 
         /** @var GroupCollectorInterface $collector */
         $collector = app(GroupCollectorInterface::class);
-        $collector
-            ->setRange($start, $end)
-            ->setLimit($pageSize)
-            ->setPage($page)
-            ->withoutCategory()
-            ->withAccountInformation()
-            ->withBudgetInformation()
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::DEPOSIT->value, TransactionTypeEnum::TRANSFER->value])
-        ;
+        $collector->setRange($start, $end)->setLimit($pageSize)->setPage($page)->withoutCategory()->withAccountInformation()->withBudgetInformation()->setTypes([TransactionTypeEnum::WITHDRAWAL->value, TransactionTypeEnum::DEPOSIT->value, TransactionTypeEnum::TRANSFER->value]);
         $groups    = $collector->getPaginatedGroups();
         $groups->setPath(route('categories.no-category.all'));
 

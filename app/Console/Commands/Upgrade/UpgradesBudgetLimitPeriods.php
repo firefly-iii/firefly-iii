@@ -65,12 +65,7 @@ final class UpgradesBudgetLimitPeriods extends Command
         $period        = $this->getLimitPeriod($limit);
 
         if (null === $period) {
-            $message = sprintf(
-                'Could not guesstimate budget limit #%d (%s - %s) period.',
-                $limit->id,
-                $limit->start_date->format('Y-m-d'),
-                $limit->end_date->format('Y-m-d')
-            );
+            $message = sprintf('Could not guesstimate budget limit #%d (%s - %s) period.', $limit->id, $limit->start_date->format('Y-m-d'), $limit->end_date->format('Y-m-d'));
             $this->friendlyWarning($message);
             Log::warning($message);
 
@@ -79,13 +74,7 @@ final class UpgradesBudgetLimitPeriods extends Command
         $limit->period = $period;
         $limit->saveQuietly();
 
-        $msg           = sprintf(
-            'Budget limit #%d (%s - %s) period is "%s".',
-            $limit->id,
-            $limit->start_date->format('Y-m-d'),
-            $limit->end_date->format('Y-m-d'),
-            $period
-        );
+        $msg           = sprintf('Budget limit #%d (%s - %s) period is "%s".', $limit->id, $limit->start_date->format('Y-m-d'), $limit->end_date->format('Y-m-d'), $period);
         Log::debug($msg);
     }
 
@@ -96,11 +85,7 @@ final class UpgradesBudgetLimitPeriods extends Command
             return 'daily';
         }
         // is weekly
-        if (
-            '1' === $limit->start_date->format('N')
-            && '7' === $limit->end_date->format('N')
-            && 6 === (int) $limit->end_date->diffInDays($limit->start_date, true)
-        ) {
+        if ('1' === $limit->start_date->format('N') && '7' === $limit->end_date->format('N') && 6 === (int) $limit->end_date->diffInDays($limit->start_date, true)) {
             return 'weekly';
         }
 

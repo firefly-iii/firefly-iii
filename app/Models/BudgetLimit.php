@@ -30,6 +30,7 @@ use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -39,10 +40,40 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 /**
  * Class BudgetLimit
  *
- * @property TransactionCurrency $transactionCurrency
- * @property Carbon              $start_date
- * @property null|Carbon         $end_date
- * @property string              $amount
+ * @property TransactionCurrency             $transactionCurrency
+ * @property Carbon                          $start_date
+ * @property null|Carbon                     $end_date
+ * @property string                          $amount
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property int                             $budget_id
+ * @property null|int                        $transaction_currency_id
+ * @property null|string                     $start_date_tz
+ * @property null|string                     $end_date_tz
+ * @property null|string                     $period
+ * @property int                             $generated
+ * @property null|string                     $native_amount
+ * @property null|Budget                     $budget
+ * @property Collection<int, Note>           $notes
+ * @property null|int                        $notes_count
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereBudgetId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereEndDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereEndDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereGenerated($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereNativeAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit wherePeriod($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereStartDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereStartDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereTransactionCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereUpdatedAt($value)
  */
 #[ObservedBy([BudgetLimitObserver::class])]
 final class BudgetLimit extends Model
@@ -64,11 +95,7 @@ final class BudgetLimit extends Model
         }
         if (auth()->check()) {
             $budgetLimitId = clamp((int) $value, 0, 2_147_483_646);
-            $budgetLimit   = self::where('budget_limits.id', $budgetLimitId)
-                ->leftJoin('budgets', 'budgets.id', '=', 'budget_limits.budget_id')
-                ->where('budgets.user_id', auth()->user()->id)
-                ->first(['budget_limits.*'])
-            ;
+            $budgetLimit   = self::where('budget_limits.id', $budgetLimitId)->leftJoin('budgets', 'budgets.id', '=', 'budget_limits.budget_id')->where('budgets.user_id', auth()->user()->id)->first(['budget_limits.*']);
             if (null !== $budgetLimit) {
                 return $budgetLimit;
             }

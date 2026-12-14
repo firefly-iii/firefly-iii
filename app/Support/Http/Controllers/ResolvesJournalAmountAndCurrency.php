@@ -48,9 +48,7 @@ trait ResolvesJournalAmountAndCurrency
             $currencySymbol        = $this->primaryCurrency->symbol;
             $currencyCode          = $this->primaryCurrency->code;
             $currencyDecimalPlaces = $this->primaryCurrency->decimal_places;
-            $amount                = (int) ($journal['foreign_currency_id'] ?? 0) === $this->primaryCurrency->id
-                ? (string) ($journal['foreign_amount'] ?? '0')
-                : (string) ($journal['pc_amount'] ?? '0');
+            $amount                = (int) ($journal['foreign_currency_id'] ?? 0) === $this->primaryCurrency->id ? (string) ($journal['foreign_amount'] ?? '0') : (string) ($journal['pc_amount'] ?? '0');
         }
 
         return [

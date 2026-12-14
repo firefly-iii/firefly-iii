@@ -168,7 +168,7 @@ trait RequestInformation
      * @throws ValidationException
      */
     final protected function validatePassword(User $user, string $current, string $new): bool
-    { // get request info
+    {
         if (!Hash::check($current, $user->password)) {
             throw new ValidationException((string) trans('firefly.invalid_current_password'));
         }

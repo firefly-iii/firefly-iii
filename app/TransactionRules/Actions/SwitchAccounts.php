@@ -42,7 +42,7 @@ final class SwitchAccounts implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -67,11 +67,7 @@ final class SwitchAccounts implements ActionInterface
 
         $type                          = $object->transactionType->type;
         if (TransactionTypeEnum::TRANSFER->value !== $type) {
-            Log::error(sprintf(
-                'Journal #%d is NOT a transfer (rule #%d), cannot switch accounts.',
-                $journal['transaction_journal_id'],
-                $this->action->rule_id
-            ));
+            Log::error(sprintf('Journal #%d is NOT a transfer (rule #%d), cannot switch accounts.', $journal['transaction_journal_id'], $this->action->rule_id));
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.is_not_transfer')));
 
             return false;
@@ -83,11 +79,7 @@ final class SwitchAccounts implements ActionInterface
         /** @var null|Transaction $destTransaction */
         $destTransaction               = $object->transactions()->where('amount', '>', 0)->first();
         if (null === $sourceTransaction || null === $destTransaction) {
-            Log::error(sprintf(
-                'Journal #%d has no source or destination transaction (rule #%d), cannot switch accounts.',
-                $journal['transaction_journal_id'],
-                $this->action->rule_id
-            ));
+            Log::error(sprintf('Journal #%d has no source or destination transaction (rule #%d), cannot switch accounts.', $journal['transaction_journal_id'], $this->action->rule_id));
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.cannot_find_accounts')));
 
             return false;
@@ -95,18 +87,8 @@ final class SwitchAccounts implements ActionInterface
         $sourceAccountId               = $sourceTransaction->account_id;
         $destinationAccountId          = $destTransaction->account_id;
 
-        Log::debug(sprintf(
-            'Source transaction #%d will get account #%d ("%s")',
-            $sourceTransaction->id,
-            $destinationAccountId,
-            $destTransaction->account->name
-        ));
-        Log::debug(sprintf(
-            'Destination transaction #%d will get account #%d ("%s")',
-            $destTransaction->id,
-            $sourceAccountId,
-            $sourceTransaction->account->name
-        ));
+        Log::debug(sprintf('Source transaction #%d will get account #%d ("%s")', $sourceTransaction->id, $destinationAccountId, $destTransaction->account->name));
+        Log::debug(sprintf('Destination transaction #%d will get account #%d ("%s")', $destTransaction->id, $sourceAccountId, $sourceTransaction->account->name));
 
         $sourceTransaction->account_id = $destinationAccountId;
         $destTransaction->account_id   = $sourceAccountId;

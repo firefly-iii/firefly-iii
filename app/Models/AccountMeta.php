@@ -27,11 +27,31 @@ use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 use Override;
 
 use function Safe\json_decode;
 use function Safe\json_encode;
 
+/**
+ * @property int          $id
+ * @property null|Carbon  $created_at
+ * @property null|Carbon  $updated_at
+ * @property int          $account_id
+ * @property string       $name
+ * @property string       $data
+ * @property null|Account $account
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereAccountId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereData($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereUpdatedAt($value)
+ */
 final class AccountMeta extends Model
 {
     use ReturnsIntegerIdTrait;
@@ -48,10 +68,7 @@ final class AccountMeta extends Model
 
     public function data(): Attribute
     {
-        return Attribute::make(
-            get: static fn (mixed $value): string => (string) json_decode((string) $value, true),
-            set: static fn (mixed $value): array => ['data' => json_encode($value)]
-        );
+        return Attribute::make(get: static fn (mixed $value): string => (string) json_decode((string) $value, true), set: static fn (mixed $value): array => ['data' => json_encode($value)]);
     }
 
     #[Override]

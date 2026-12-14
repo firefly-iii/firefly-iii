@@ -68,12 +68,7 @@ final class PiggyBankFactory
         }
         // first find by ID:
         if ($piggyBankId > 0) {
-            $piggyBank = PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
-                ->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')
-                ->where('accounts.user_id', $this->user->id)
-                ->where('piggy_banks.id', $piggyBankId)
-                ->first(['piggy_banks.*'])
-            ;
+            $piggyBank = PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')->where('accounts.user_id', $this->user->id)->where('piggy_banks.id', $piggyBankId)->first(['piggy_banks.*']);
             if (null !== $piggyBank) {
                 return $piggyBank;
             }
@@ -93,12 +88,7 @@ final class PiggyBankFactory
 
     public function findByName(string $name): ?PiggyBank
     {
-        return PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
-            ->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')
-            ->where('accounts.user_id', $this->user->id)
-            ->where('piggy_banks.name', $name)
-            ->first(['piggy_banks.*'])
-        ;
+        return PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')->where('accounts.user_id', $this->user->id)->where('piggy_banks.name', $name)->first(['piggy_banks.*']);
     }
 
     public function linkToAccountIds(PiggyBank $piggyBank, array $accounts): void
@@ -235,14 +225,7 @@ final class PiggyBankFactory
         $piggyBankData                            = $data;
 
         // unset some fields
-        unset(
-            $piggyBankData['object_group_title'],
-            $piggyBankData['transaction_currency_code'],
-            $piggyBankData['transaction_currency_id'],
-            $piggyBankData['accounts'],
-            $piggyBankData['object_group_id'],
-            $piggyBankData['notes']
-        );
+        unset($piggyBankData['object_group_title'], $piggyBankData['transaction_currency_code'], $piggyBankData['transaction_currency_id'], $piggyBankData['accounts'], $piggyBankData['object_group_id'], $piggyBankData['notes']);
 
         // validate amount:
         if (array_key_exists('target_amount', $piggyBankData) && '' === trim((string) $piggyBankData['target_amount'])) {

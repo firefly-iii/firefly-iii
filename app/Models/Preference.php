@@ -29,11 +29,30 @@ use FireflyIII\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * @property mixed $data
+ * @property mixed       $data
+ * @property int         $id
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
+ * @property int         $user_id
+ * @property null|int    $user_group_id
+ * @property string      $name
+ * @property User        $user
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereData($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Preference whereUserId($value)
  */
 final class Preference extends Model
 {
@@ -67,10 +86,12 @@ final class Preference extends Model
             $items       = config('firefly.admin_specific_prefs');
             if (null !== $userGroupId && in_array($value, $items, true)) {
                 // find a preference with a specific user_group_id
+                $value      = strtolower($value);
                 $preference = $user->preferences()->where('user_group_id', $userGroupId)->where('name', $value)->first();
             }
             if (!in_array($value, $items, true)) {
                 // find any one.
+                $value      = strtolower($value);
                 $preference = $user->preferences()->where('name', $value)->first();
             }
 
@@ -89,7 +110,7 @@ final class Preference extends Model
             $default     = config('firefly.default_preferences');
             if (array_key_exists($value, $default)) {
                 $preference                = new self();
-                $preference->name          = $value;
+                $preference->name          = strtolower($value);
                 $preference->data          = $default[$value];
                 $preference->user_id       = (int) $user->id;
                 $preference->user_group_id = in_array($value, $items, true) ? $userGroupId : null;

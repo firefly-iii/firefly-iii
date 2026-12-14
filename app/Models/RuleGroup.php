@@ -34,13 +34,44 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * @property User       $user
- * @property Collection $rules
+ * @property User        $user
+ * @property Collection  $rules
+ * @property int         $id
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
+ * @property null|Carbon $deleted_at
+ * @property int         $user_id
+ * @property int         $user_group_id
+ * @property string      $title
+ * @property null|string $description
+ * @property int         $order
+ * @property bool        $active
+ * @property bool        $stop_processing
+ * @property null|int    $rules_count
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup whereStopProcessing($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleGroup withoutTrashed()
  */
 #[ObservedBy([DeletedRuleGroupObserver::class])]
 final class RuleGroup extends Model

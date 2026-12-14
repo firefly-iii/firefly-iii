@@ -64,11 +64,7 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     #[Override]
     public function countByMeta(string $field, string $value, bool $includeDeleted): int
     {
-        $search = TransactionJournalMeta::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'journal_meta.transaction_journal_id')
-            ->where('name', $field)
-            ->where('data', json_encode($value))
-            ->where('transaction_journals.user_id', $this->user->id)
-        ;
+        $search = TransactionJournalMeta::leftJoin('transaction_journals', 'transaction_journals.id', '=', 'journal_meta.transaction_journal_id')->where('name', $field)->where('data', json_encode($value))->where('transaction_journals.user_id', $this->user->id);
         if ($includeDeleted) {
             $search->withTrashed();
         }
@@ -79,12 +75,7 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     #[Override]
     public function countByNotes(string $value, bool $includeDeleted): int
     {
-        $search = Note::query()
-            ->where('noteable_type', TransactionJournal::class)
-            ->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'notes.noteable_id')
-            ->where('transaction_journals.user_id', $this->user->id)
-            ->where('text', 'LIKE', sprintf('%%%s%%', $value))
-        ;
+        $search = Note::query()->where('noteable_type', TransactionJournal::class)->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'notes.noteable_id')->where('transaction_journals.user_id', $this->user->id)->where('text', 'LIKE', sprintf('%%%s%%', $value));
         if ($includeDeleted) {
             $search->withTrashed();
         }
@@ -121,11 +112,7 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     #[Override]
     public function findByType(array $types): Collection
     {
-        return $this->user->transactionJournals()
-            ->leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id')
-            ->whereIn('transaction_types.type', $types)
-            ->get(['transaction_journals.*'])
-        ;
+        return $this->user->transactionJournals()->leftJoin('transaction_types', 'transaction_types.id', '=', 'transaction_journals.transaction_type_id')->whereIn('transaction_types.type', $types)->get(['transaction_journals.*']);
     }
 
     /**
@@ -249,6 +236,17 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     public function getUncompletedJournals(): Collection
     {
         return $this->userGroup->transactionJournals()->where('completed', false)->get(['transaction_journals.*']);
+    }
+
+    #[Override]
+    public function groupSearchJournalDescriptions(string $search, int $limit): Collection
+    {
+        $query = $this->userGroup->transactionJournals()->orderBy('date', 'DESC')->orderBy('id', 'DESC')->orderBy('description', 'ASC');
+        if ('' !== $search) {
+            $query->whereLike('description', sprintf('%%%s%%', $search));
+        }
+
+        return $query->take($limit)->get();
     }
 
     #[Override]

@@ -149,36 +149,14 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
             $id                             = (int) $availableBudget->id;
             $currencyId                     = $this->currencyIds[$id];
             $currency                       = $this->currencies[$currencyId];
-            $filteredSpentInBudgets         = $this->opsRepository->sumCollectedExpenses(
-                $spentInBudgets,
-                $availableBudget->start_date,
-                $availableBudget->end_date,
-                $currency
-            );
-            $filteredSpentOutsideBudgets    = $this->opsRepository->sumCollectedExpenses(
-                $spentOutsideBudgets,
-                $availableBudget->start_date,
-                $availableBudget->end_date,
-                $currency
-            );
+            $filteredSpentInBudgets         = $this->opsRepository->sumCollectedExpenses($spentInBudgets, $availableBudget->start_date, $availableBudget->end_date, $currency);
+            $filteredSpentOutsideBudgets    = $this->opsRepository->sumCollectedExpenses($spentOutsideBudgets, $availableBudget->start_date, $availableBudget->end_date, $currency);
             $this->spentInBudgets[$id]      = array_values($filteredSpentInBudgets);
             $this->spentOutsideBudgets[$id] = array_values($filteredSpentOutsideBudgets);
 
             if ($this->convertToPrimary) {
-                $pcFilteredSpentInBudgets         = $this->opsRepository->sumCollectedExpenses(
-                    $spentInBudgets,
-                    $availableBudget->start_date,
-                    $availableBudget->end_date,
-                    $currency,
-                    true
-                );
-                $pcFilteredSpentOutsideBudgets    = $this->opsRepository->sumCollectedExpenses(
-                    $spentOutsideBudgets,
-                    $availableBudget->start_date,
-                    $availableBudget->end_date,
-                    $currency,
-                    true
-                );
+                $pcFilteredSpentInBudgets         = $this->opsRepository->sumCollectedExpenses($spentInBudgets, $availableBudget->start_date, $availableBudget->end_date, $currency, true);
+                $pcFilteredSpentOutsideBudgets    = $this->opsRepository->sumCollectedExpenses($spentOutsideBudgets, $availableBudget->start_date, $availableBudget->end_date, $currency, true);
                 $this->pcSpentInBudgets[$id]      = array_values($pcFilteredSpentInBudgets);
                 $this->pcSpentOutsideBudgets[$id] = array_values($pcFilteredSpentOutsideBudgets);
             }

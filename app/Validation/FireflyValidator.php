@@ -602,12 +602,7 @@ final class FireflyValidator extends Validator
             $accountId = (int) ($parameters[0] ?? 0.0);
         }
 
-        $query     = AccountMeta::leftJoin('accounts', 'accounts.id', '=', 'account_meta.account_id')
-            ->whereNull('accounts.deleted_at')
-            ->where('accounts.user_id', auth()->user()->id)
-            ->where('account_meta.name', 'account_number')
-            ->where('account_meta.data', json_encode($value))
-        ;
+        $query     = AccountMeta::leftJoin('accounts', 'accounts.id', '=', 'account_meta.account_id')->whereNull('accounts.deleted_at')->where('accounts.user_id', auth()->user()->id)->where('account_meta.name', 'account_number')->where('account_meta.data', json_encode($value));
 
         if ($accountId > 0) {
             // exclude current account from check.
@@ -774,11 +769,7 @@ final class FireflyValidator extends Validator
     public function validateUniqueObjectGroup($attribute, $value, $parameters): bool
     {
         $exclude = $parameters[0] ?? null;
-        $query   = DB::table('object_groups')
-            ->whereNull('object_groups.deleted_at')
-            ->where('object_groups.user_id', auth()->user()->id)
-            ->where('object_groups.title', $value)
-        ;
+        $query   = DB::table('object_groups')->whereNull('object_groups.deleted_at')->where('object_groups.user_id', auth()->user()->id)->where('object_groups.title', $value);
         if (null !== $exclude) {
             $query->where('object_groups.id', '!=', (int) $exclude);
         }
@@ -796,10 +787,7 @@ final class FireflyValidator extends Validator
     public function validateUniquePiggyBankForUser($attribute, $value, $parameters): bool
     {
         $exclude = $parameters[0] ?? null;
-        $query   = PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
-            ->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')
-            ->where('accounts.user_id', auth()->user()->id)
-        ;
+        $query   = PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')->leftJoin('accounts', 'accounts.id', '=', 'account_piggy_bank.account_id')->where('accounts.user_id', auth()->user()->id);
         if (null !== $exclude) {
             $query->where('piggy_banks.id', '!=', (int) $exclude);
         }

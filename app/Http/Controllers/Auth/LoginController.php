@@ -190,10 +190,7 @@ final class LoginController extends Controller
     public function showLoginForm(Request $request): Factory|Redirector|RedirectResponse|View
     {
         if ('remote_user_guard' === config('auth.defaults.guard')) {
-            $message = sprintf(
-                'Firefly III is configured to use the "remote user guard", but was unable to link you to a user. Are you sure the "%s" header is in place?',
-                config('auth.guard_header')
-            );
+            $message = sprintf('Firefly III is configured to use the "remote user guard", but was unable to link you to a user. Are you sure the "%s" header is in place?', config('auth.guard_header'));
 
             return view('errors.error', ['message' => $message]);
         }

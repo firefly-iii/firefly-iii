@@ -53,7 +53,7 @@ final class SummaryBalanceGrouped
                 'sum'     => 'balance',
                 'expense' => 'spent',
                 'income'  => 'earned',
-                default   => 'something'
+                default   => 'something',
             };
 
             $return[] = [
@@ -81,7 +81,7 @@ final class SummaryBalanceGrouped
                     'sum'     => 'balance',
                     'expense' => 'spent',
                     'income'  => 'earned',
-                    default   => 'something'
+                    default   => 'something',
                 };
                 $return[] = [
                     'key'                     => sprintf('%s-in-%s', $title, $currency->code),

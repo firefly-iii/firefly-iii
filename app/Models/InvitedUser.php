@@ -36,7 +36,30 @@ use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * @property Carbon $expires
+ * @property Carbon                          $expires
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property int                             $user_id
+ * @property string                          $email
+ * @property string                          $invite_code
+ * @property null|string                     $expires_tz
+ * @property bool                            $redeemed
+ * @property User                            $user
+ * @property int                             $user_group_id
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser whereEmail($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser whereExpires($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser whereExpiresTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser whereInviteCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser whereRedeemed($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvitedUser whereUserId($value)
  */
 final class InvitedUser extends Model
 {

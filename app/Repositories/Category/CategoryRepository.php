@@ -262,6 +262,16 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
         return $dbNote?->text;
     }
 
+    public function groupSearchCategory(string $query, int $limit): Collection
+    {
+        $search = $this->userGroup->categories()->orderBy('name', 'ASC');
+        if ('' !== $query) {
+            $search->whereLike('name', sprintf('%%%s%%', $query));
+        }
+
+        return $search->take($limit)->get();
+    }
+
     /**
      * @throws Exception
      */
@@ -426,11 +436,7 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
     private function getFirstTransactionDate(Category $category): ?Carbon
     {
         // check transactions:
-        $query           = $category
-            ->transactions()
-            ->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
-            ->orderBy('transaction_journals.date', 'ASC')
-        ;
+        $query           = $category->transactions()->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')->orderBy('transaction_journals.date', 'ASC');
 
         $lastTransaction = $query->first(['transaction_journals.*']);
         if (null !== $lastTransaction) {
@@ -460,11 +466,7 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
     private function getLastTransactionDate(Category $category, Collection $accounts): ?Carbon
     {
         // check transactions:
-        $query           = $category
-            ->transactions()
-            ->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
-            ->orderBy('transaction_journals.date', 'DESC')
-        ;
+        $query           = $category->transactions()->leftJoin('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')->orderBy('transaction_journals.date', 'DESC');
         if ($accounts->count() > 0) {
             // filter journals:
             $query->whereIn('transactions.account_id', $accounts->pluck('id')->toArray());

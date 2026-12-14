@@ -184,13 +184,6 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     }
 
     #[Override]
-    public function findForGroup(int $accountId): ?Account
-    {
-        /** @var null|Account */
-        return $this->userGroup->accounts()->find($accountId);
-    }
-
-    #[Override]
     public function getAccountCurrency(Account $account): ?TransactionCurrency
     {
         $type       = $account->accountType->type;
@@ -212,21 +205,6 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     public function getAccountsById(array $accountIds): Collection
     {
         $query = $this->user->accounts();
-
-        if (0 !== count($accountIds)) {
-            $query->whereIn('accounts.id', $accountIds);
-        }
-        $query->orderBy('accounts.order', 'ASC');
-        $query->orderBy('accounts.active', 'DESC');
-        $query->orderBy('accounts.name', 'ASC');
-
-        return $query->get(['accounts.*']);
-    }
-
-    #[Override]
-    public function getAccountsByIdForGroup(array $accountIds): Collection
-    {
-        $query = $this->userGroup->accounts();
 
         if (0 !== count($accountIds)) {
             $query->whereIn('accounts.id', $accountIds);
@@ -327,45 +305,6 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->get(['accounts.*']);
     }
 
-    #[Override]
-    public function getAccountsByTypeForGroup(array $types, ?array $sort = []): Collection
-    {
-        $res     = array_intersect([
-            AccountTypeEnum::ASSET->value,
-            AccountTypeEnum::MORTGAGE->value,
-            AccountTypeEnum::LOAN->value,
-            AccountTypeEnum::DEBT->value,
-        ], $types);
-        $query   = $this->userGroup->accounts();
-        if (0 !== count($types)) {
-            $query->accountTypeIn($types);
-        }
-
-        // add sort parameters
-        $allowed = config('firefly.allowed_db_sort_parameters.Account', []);
-        $sorted  = 0;
-        if (0 !== count($sort)) {
-            foreach ($sort as $param) {
-                if (in_array($param[0], $allowed, true)) {
-                    $query->orderBy($param[0], $param[1]);
-                    ++$sorted;
-                }
-            }
-        }
-
-        if (0 === $sorted) {
-            if (0 !== count($res)) {
-                $query->orderBy('accounts.order', 'ASC');
-            }
-            $query->orderBy('accounts.active', 'DESC');
-            $query->orderBy('accounts.name', 'ASC');
-            $query->orderBy('accounts.account_type_id', 'ASC');
-            $query->orderBy('accounts.id', 'ASC');
-        }
-
-        return $query->get(['accounts.*']);
-    }
-
     /**
      * Return account type or null if not found.
      */
@@ -433,11 +372,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     #[Override]
     public function getCreditTransactionGroup(Account $account): ?TransactionGroup
     {
-        $journal = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->where('transactions.account_id', $account->id)
-            ->transactionTypes([TransactionTypeEnum::LIABILITY_CREDIT->value])
-            ->first(['transaction_journals.*'])
-        ;
+        $journal = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->where('transactions.account_id', $account->id)->transactionTypes([TransactionTypeEnum::LIABILITY_CREDIT->value])->first(['transaction_journals.*']);
 
         return $journal?->transactionGroup;
     }
@@ -497,11 +432,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     #[Override]
     public function getOpeningBalance(Account $account): ?TransactionJournal
     {
-        return TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->where('transactions.account_id', $account->id)
-            ->transactionTypes([TransactionTypeEnum::OPENING_BALANCE->value])
-            ->first(['transaction_journals.*'])
-        ;
+        return TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->where('transactions.account_id', $account->id)->transactionTypes([TransactionTypeEnum::OPENING_BALANCE->value])->first(['transaction_journals.*']);
     }
 
     /**
@@ -510,11 +441,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     #[Override]
     public function getOpeningBalanceAmount(Account $account, bool $convertToPrimary): ?string
     {
-        $journal     = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->where('transactions.account_id', $account->id)
-            ->transactionTypes([TransactionTypeEnum::OPENING_BALANCE->value, TransactionTypeEnum::LIABILITY_CREDIT->value])
-            ->first(['transaction_journals.*'])
-        ;
+        $journal     = TransactionJournal::leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')->where('transactions.account_id', $account->id)->transactionTypes([TransactionTypeEnum::OPENING_BALANCE->value, TransactionTypeEnum::LIABILITY_CREDIT->value])->first(['transaction_journals.*']);
         if (null === $journal) {
             return null;
         }
@@ -609,13 +536,146 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     }
 
     #[Override]
+    public function groupFindById(int $accountId): ?Account
+    {
+        /** @var null|Account */
+        return $this->userGroup->accounts()->find($accountId);
+    }
+
+    #[Override]
+    public function groupGetAccountsById(array $accountIds): Collection
+    {
+        $query = $this->userGroup->accounts();
+
+        if (0 !== count($accountIds)) {
+            $query->whereIn('accounts.id', $accountIds);
+        }
+        $query->orderBy('accounts.order', 'ASC');
+        $query->orderBy('accounts.active', 'DESC');
+        $query->orderBy('accounts.name', 'ASC');
+
+        return $query->get(['accounts.*']);
+    }
+
+    #[Override]
+    public function groupGetAccountsByType(array $types, ?array $sort = [], ?array $filter = [], ?bool $filterActive = null): Collection
+    {
+        $res     = array_intersect([
+            AccountTypeEnum::ASSET->value,
+            AccountTypeEnum::MORTGAGE->value,
+            AccountTypeEnum::LOAN->value,
+            AccountTypeEnum::DEBT->value,
+        ], $types);
+        $query   = $this->userGroup->accounts();
+        if (0 !== count($types)) {
+            $query->accountTypeIn($types);
+        }
+        if (null !== $filterActive) {
+            $query->where('accounts.active', $filterActive);
+        }
+
+        // add sort parameters
+        $allowed = config('firefly.allowed_db_sort_parameters.Account', []);
+        $sorted  = 0;
+        $sort   ??= [];
+        $filter ??= [];
+        if (0 !== count($sort)) {
+            foreach ($sort as $param) {
+                // basic sort:
+                if (in_array($param[0], $allowed, true)) {
+                    $query->orderBy($param[0], $param[1]);
+                    ++$sorted;
+                }
+            }
+        }
+        // add filter parameters.
+        $allowed = config('firefly.allowed_filter_parameters.Account', []);
+        if (0 !== count($filter)) {
+            foreach ($filter as $field => $search) {
+                if ('object_group_id' === $field) {
+                    // left join object_groupables ON object_groupables.object_groupable_id = accounts.id AND object_groupables.object_groupable_type = "FireflyIII\\Models\\Account"
+                    // where object_groupables.object_group_id=1
+                    $query->leftJoin('object_groupables', function (JoinClause $join): void {
+                        $join->on('accounts.id', '=', 'object_groupables.object_groupable_id');
+                        $join->on('object_groupables.object_groupable_type', '=', DB::raw("'FireflyIII\\\\Models\\\\Account'"));
+                    });
+                    $search = (int) $search;
+                    if (0 !== $search) {
+                        $query->where('object_groupables.object_group_id', $search);
+                    }
+                    if (0 === $search) {
+                        $query->whereNull('object_groupables.object_group_id');
+                    }
+
+                    continue;
+                }
+
+                if ('account_number_and_iban' === $field) {
+                    $query->leftJoin('account_meta', function (JoinClause $join): void {
+                        $join->on('accounts.id', '=', 'account_meta.account_id');
+                        $join->on('account_meta.name', '=', DB::raw("'account_number'"));
+                    });
+
+                    $query->where(function (EloquentBuilder $q1) use ($search): void {
+                        $q1->whereLike('account_meta.data', sprintf('%%%s%%', $search));
+                        $q1->orWhereLike('accounts.iban', sprintf('%%%s%%', $search));
+                    });
+
+                    continue;
+                }
+                if (in_array($field, $allowed, true)) {
+                    if ('' !== (string) $search) {
+                        $query->whereLike(sprintf('accounts.%s', $field), sprintf('%%%s%%', $search));
+                    }
+                }
+            }
+        }
+
+        if (0 === $sorted) {
+            if (0 !== count($res)) {
+                $query->orderBy('accounts.order', 'ASC');
+            }
+            $query->orderBy('accounts.active', 'DESC');
+            $query->orderBy('accounts.name', 'ASC');
+            $query->orderBy('accounts.account_type_id', 'ASC');
+            $query->orderBy('accounts.id', 'ASC');
+        }
+
+        // add post-db filter:
+
+        return $query->get(['accounts.*']);
+    }
+
+    public function groupSearchAccount(string $query, array $types, int $limit): Collection
+    {
+        $dbQuery = $this->userGroup->accounts()
+            ->where('active', true)
+            ->orderBy('accounts.account_type_id', 'ASC')
+            ->orderBy('accounts.order', 'ASC')
+            ->orderBy('accounts.updated_at', 'DESC')
+            ->orderBy('accounts.name', 'ASC')
+            ->with(['accountType'])
+        ;
+        if ('' !== $query) {
+            // split query on spaces just in case:
+            $parts = explode(' ', $query);
+            foreach ($parts as $part) {
+                $search = sprintf('%%%s%%', $part);
+                $dbQuery->whereLike('name', $search);
+            }
+        }
+        if (0 !== count($types)) {
+            $dbQuery->leftJoin('account_types', 'accounts.account_type_id', '=', 'account_types.id');
+            $dbQuery->whereIn('account_types.type', $types);
+        }
+
+        return $dbQuery->take($limit)->get(['accounts.*']);
+    }
+
+    #[Override]
     public function isLiability(Account $account): bool
     {
-        return in_array(
-            $account->accountType->type,
-            [AccountTypeEnum::CREDITCARD->value, AccountTypeEnum::LOAN->value, AccountTypeEnum::DEBT->value, AccountTypeEnum::MORTGAGE->value],
-            true
-        );
+        return in_array($account->accountType->type, [AccountTypeEnum::CREDITCARD->value, AccountTypeEnum::LOAN->value, AccountTypeEnum::DEBT->value, AccountTypeEnum::MORTGAGE->value], true);
     }
 
     #[Override]

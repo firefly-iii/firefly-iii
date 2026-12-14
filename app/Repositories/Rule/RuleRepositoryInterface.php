@@ -83,6 +83,8 @@ interface RuleRepositoryInterface
      */
     public function getUpdateRules(): Collection;
 
+    public function groupSearchRule(string $query, int $limit): Collection;
+
     public function maxOrder(RuleGroup $ruleGroup): int;
 
     public function moveRule(Rule $rule, RuleGroup $ruleGroup, int $order): Rule;

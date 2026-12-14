@@ -74,8 +74,6 @@ interface AccountRepositoryInterface
 
     public function findByName(string $name, array $types): ?Account;
 
-    public function findForGroup(int $accountId): ?Account;
-
     public function getAccountCurrency(Account $account): ?TransactionCurrency;
 
     /**
@@ -83,16 +81,7 @@ interface AccountRepositoryInterface
      */
     public function getAccountsById(array $accountIds): Collection;
 
-    public function getAccountsByIdForGroup(array $accountIds): Collection;
-
-    /**
-     * @param array<int, int|string> $types
-     *
-     * @deprecated
-     */
     public function getAccountsByType(array $types, ?array $sort = [], ?array $filter = [], ?bool $filterActive = null): Collection;
-
-    public function getAccountsByTypeForGroup(array $types, ?array $sort = []): Collection;
 
     /**
      * Return account type or null if not found.
@@ -146,6 +135,14 @@ interface AccountRepositoryInterface
     public function getReconciliation(Account $account): Account;
 
     public function getUsedCurrencies(Account $account): Collection;
+
+    public function groupFindById(int $accountId): ?Account;
+
+    public function groupGetAccountsById(array $accountIds): Collection;
+
+    public function groupGetAccountsByType(array $types, ?array $sort = [], ?array $filter = [], ?bool $filterActive = null): Collection;
+
+    public function groupSearchAccount(string $query, array $types, int $limit): Collection;
 
     public function isLiability(Account $account): bool;
 

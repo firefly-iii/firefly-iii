@@ -51,7 +51,7 @@ use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
 use PragmaRX\Google2FALaravel\Middleware as MFAMiddleware;
-
+use function Safe\define;
 /*
 |--------------------------------------------------------------------------
 | Create The Application
@@ -64,6 +64,9 @@ use PragmaRX\Google2FALaravel\Middleware as MFAMiddleware;
 */
 
 bcscale(12);
+if(!defined('DATEFORMAT')) {
+    define('DATEFORMAT', '(19|20)[0-9]{2}-?[0-9]{2}-?[0-9]{2}');
+}
 
 
 $app = Application::configure(basePath: dirname(__DIR__))

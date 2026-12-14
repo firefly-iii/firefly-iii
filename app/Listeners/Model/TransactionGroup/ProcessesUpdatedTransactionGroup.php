@@ -77,24 +77,7 @@ final class ProcessesUpdatedTransactionGroup
         Log::debug('Done with handle() for UpdatedSingleTransactionGroup');
     }
 
-    /**
-     * This method will make sure all source / destination accounts are the same.
-     */
-    private function unifyAccounts(UpdatedSingleTransactionGroup $updatedGroupEvent): int
-    {
-        Log::debug('Now in unifyAccounts()');
-        $effect = 0;
-
-        /** @var TransactionGroup $group */
-        foreach ($updatedGroupEvent->objects->transactionGroups as $group) {
-            $effect += $this->unifyAccountsForGroup($group);
-        }
-        Log::debug(sprintf('Done with unifyAccounts(%d)', $effect));
-
-        return $effect;
-    }
-
-    private function unifyAccountsForGroup(TransactionGroup $group): int
+    private function groupUnifyAccounts(TransactionGroup $group): int
     {
         if (1 === $group->transactionJournals->count()) {
             // Log::debug('Nothing to do in unifyAccounts()');
@@ -104,14 +87,7 @@ final class ProcessesUpdatedTransactionGroup
 
         // first journal:
         /** @var null|TransactionJournal $first */
-        $first         = $group
-            ->transactionJournals()
-            ->orderBy('transaction_journals.date', 'DESC')
-            ->orderBy('transaction_journals.order', 'ASC')
-            ->orderBy('transaction_journals.id', 'DESC')
-            ->orderBy('transaction_journals.description', 'DESC')
-            ->first()
-        ;
+        $first         = $group->transactionJournals()->orderBy('transaction_journals.date', 'DESC')->orderBy('transaction_journals.order', 'ASC')->orderBy('transaction_journals.id', 'DESC')->orderBy('transaction_journals.description', 'DESC')->first();
 
         if (null === $first) {
             Log::warning(sprintf('Group #%d has no transaction journals.', $group->id));
@@ -141,21 +117,11 @@ final class ProcessesUpdatedTransactionGroup
         $effect        = 0;
         if (TransactionTypeEnum::TRANSFER->value === $type || TransactionTypeEnum::WITHDRAWAL->value === $type) {
             // set all source transactions to source account:
-            $effect += Transaction::query()
-                ->whereIn('transaction_journal_id', $all)
-                ->where('account_id', '!=', $sourceAccount->id)
-                ->where('amount', '<', 0)
-                ->update(['account_id' => $sourceAccount->id])
-            ;
+            $effect += Transaction::query()->whereIn('transaction_journal_id', $all)->where('account_id', '!=', $sourceAccount->id)->where('amount', '<', 0)->update(['account_id' => $sourceAccount->id]);
         }
         if (TransactionTypeEnum::TRANSFER->value === $type || TransactionTypeEnum::DEPOSIT->value === $type) {
             // set all destination transactions to destination account:
-            $effect += Transaction::query()
-                ->whereIn('transaction_journal_id', $all)
-                ->where('account_id', '!=', $destAccount->id)
-                ->where('amount', '>', 0)
-                ->update(['account_id' => $destAccount->id])
-            ;
+            $effect += Transaction::query()->whereIn('transaction_journal_id', $all)->where('account_id', '!=', $destAccount->id)->where('amount', '>', 0)->update(['account_id' => $destAccount->id]);
         }
         if (0 === $effect) {
             // Log::debug(sprintf('Had nothing to do in unifyAccounts(#%d)', $group->id));
@@ -163,6 +129,23 @@ final class ProcessesUpdatedTransactionGroup
             return 0;
         }
         Log::debug(sprintf('Updated %d transaction(s) in unifyAccounts(#%d)', $effect, $group->id));
+
+        return $effect;
+    }
+
+    /**
+     * This method will make sure all source / destination accounts are the same.
+     */
+    private function unifyAccounts(UpdatedSingleTransactionGroup $updatedGroupEvent): int
+    {
+        Log::debug('Now in unifyAccounts()');
+        $effect = 0;
+
+        /** @var TransactionGroup $group */
+        foreach ($updatedGroupEvent->objects->transactionGroups as $group) {
+            $effect += $this->groupUnifyAccounts($group);
+        }
+        Log::debug(sprintf('Done with unifyAccounts(%d)', $effect));
 
         return $effect;
     }

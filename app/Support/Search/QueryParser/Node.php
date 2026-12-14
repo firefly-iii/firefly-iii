@@ -42,11 +42,7 @@ abstract class Node
         }
         if ($compare instanceof NodeGroup && $this instanceof NodeGroup) {
             if (count($compare->getNodes()) !== count($this->getNodes())) {
-                Log::debug(sprintf(
-                    'Return false because node count is different. Original is %d, compare is %d',
-                    count($this->getNodes()),
-                    count($compare->getNodes())
-                ));
+                Log::debug(sprintf('Return false because node count is different. Original is %d, compare is %d', count($this->getNodes()), count($compare->getNodes())));
 
                 return false;
             }

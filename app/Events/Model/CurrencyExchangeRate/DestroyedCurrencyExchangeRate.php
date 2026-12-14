@@ -39,7 +39,7 @@ final class DestroyedCurrencyExchangeRate extends Event
         public TransactionCurrency $from,
         public TransactionCurrency $to,
         public UserGroup $userGroup,
-        public Carbon $date
+        public Carbon $date,
     ) {
         Log::debug(sprintf('DestroyedCurrencyExchangeRate(%s, %s) Event', $from->code, $to->code));
     }

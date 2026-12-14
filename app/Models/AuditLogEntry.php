@@ -25,12 +25,47 @@ declare(strict_types=1);
 namespace FireflyIII\Models;
 
 use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 
+/**
+ * @property int                          $id
+ * @property null|Carbon                  $created_at
+ * @property null|Carbon                  $updated_at
+ * @property null|Carbon                  $deleted_at
+ * @property int                          $auditable_id
+ * @property string                       $auditable_type
+ * @property int                          $changer_id
+ * @property string                       $changer_type
+ * @property string                       $action
+ * @property null|array<array-key, mixed> $before
+ * @property null|array<array-key, mixed> $after
+ * @property Builder|Model                $auditable
+ * @property Builder|Model                $changer
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereAction($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereAfter($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereAuditableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereAuditableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereBefore($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereChangerId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereChangerType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditLogEntry withoutTrashed()
+ */
 final class AuditLogEntry extends Model
 {
     use ReturnsIntegerIdTrait;

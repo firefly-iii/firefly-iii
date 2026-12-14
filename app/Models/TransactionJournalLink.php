@@ -26,12 +26,39 @@ namespace FireflyIII\Models;
 use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int                     $id
+ * @property null|Carbon             $created_at
+ * @property null|Carbon             $updated_at
+ * @property int                     $link_type_id
+ * @property int                     $source_id
+ * @property int                     $destination_id
+ * @property null|string             $comment
+ * @property null|TransactionJournal $destination
+ * @property null|LinkType           $linkType
+ * @property Collection<int, Note>   $notes
+ * @property null|int                $notes_count
+ * @property null|TransactionJournal $source
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereComment($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereDestinationId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereLinkTypeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereSourceId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionJournalLink whereUpdatedAt($value)
+ */
 final class TransactionJournalLink extends Model
 {
     use ReturnsIntegerIdTrait;

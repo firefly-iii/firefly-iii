@@ -104,6 +104,10 @@ interface BudgetRepositoryInterface
 
     public function getNoteText(Budget $budget): ?string;
 
+    public function groupGetActiveBudgets(): Collection;
+
+    public function groupSearchBudget(string $query, int $limit): Collection;
+
     public function searchBudget(string $query, int $limit): Collection;
 
     public function setBudgetOrder(Budget $budget, int $order): void;

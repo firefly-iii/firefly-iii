@@ -123,14 +123,7 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
                 $amount                          = bcmul(bcdiv((string) $limit->amount, (string) $total), (string) $days);
                 $return[$currencyCode]['sum']    = bcadd($return[$currencyCode]['sum'], $amount);
                 $return[$currencyCode]['pc_sum'] = bcmul($rate, $return[$currencyCode]['sum']);
-                Log::debug(sprintf(
-                    'Amount per day: %s (%s over %d days). Total amount for %d days: %s',
-                    bcdiv((string) $limit->amount, (string) $total),
-                    $limit->amount,
-                    $total,
-                    $days,
-                    $amount
-                ));
+                Log::debug(sprintf('Amount per day: %s (%s over %d days). Total amount for %d days: %s', bcdiv((string) $limit->amount, (string) $total), $limit->amount, $total, $days, $amount));
             }
         }
 
@@ -180,14 +173,7 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
             $days                         = $this->daysInOverlap($limit, $start, $end);
             $amount                       = bcmul(bcdiv((string) $limit->amount, (string) $total), (string) $days);
             $return[$currency->id]['sum'] = bcadd($return[$currency->id]['sum'], $amount);
-            Log::debug(sprintf(
-                'Amount per day: %s (%s over %d days). Total amount for %d days: %s',
-                bcdiv((string) $limit->amount, (string) $total),
-                $limit->amount,
-                $total,
-                $days,
-                $amount
-            ));
+            Log::debug(sprintf('Amount per day: %s (%s over %d days). Total amount for %d days: %s', bcdiv((string) $limit->amount, (string) $total), $limit->amount, $total, $days, $amount));
         }
 
         return $return;
@@ -420,6 +406,28 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
     }
 
     #[Override]
+    public function groupGetActiveBudgets(): Collection
+    {
+        return $this->userGroup->budgets()
+            ->where('active', true)
+            ->orderBy('order', 'ASC')
+            ->orderBy('name', 'ASC')
+            ->get()
+        ;
+    }
+
+    public function groupSearchBudget(string $query, int $limit): Collection
+    {
+        $search = $this->userGroup->budgets();
+        if ('' !== $query) {
+            $search->whereLike('name', sprintf('%%%s%%', $query));
+        }
+        $search->orderBy('order', 'ASC')->orderBy('name', 'ASC')->where('active', true);
+
+        return $search->take($limit)->get();
+    }
+
+    #[Override]
     public function searchBudget(string $query, int $limit): Collection
     {
         $search = $this->user->budgets();
@@ -461,13 +469,7 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         // start collecting:
         /** @var GroupCollectorInterface $collector */
         $collector  = app(GroupCollectorInterface::class);
-        $collector
-            ->setUser($this->user)
-            ->setRange($start, $end)
-            ->excludeDestinationAccounts($selection)
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
-            ->setBudgets($this->getActiveBudgets())
-        ;
+        $collector->setUser($this->user)->setRange($start, $end)->excludeDestinationAccounts($selection)->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->setBudgets($this->getActiveBudgets());
 
         $journals   = $collector->getExtractedJournals();
         $array      = [];
@@ -525,13 +527,7 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         // start collecting:
         /** @var GroupCollectorInterface $collector */
         $collector  = app(GroupCollectorInterface::class);
-        $collector
-            ->setUser($this->user)
-            ->setRange($start, $end)
-            ->excludeDestinationAccounts($selection)
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
-            ->setBudget($budget)
-        ;
+        $collector->setUser($this->user)->setRange($start, $end)->excludeDestinationAccounts($selection)->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->setBudget($budget);
 
         $journals   = $collector->getExtractedJournals();
         $array      = [];
@@ -816,12 +812,7 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
     private function updateRuleActions(string $oldName, string $newName): void
     {
         $types   = ['set_budget'];
-        $actions = RuleAction::leftJoin('rules', 'rules.id', '=', 'rule_actions.rule_id')
-            ->where('rules.user_id', $this->user->id)
-            ->whereIn('rule_actions.action_type', $types)
-            ->where('rule_actions.action_value', $oldName)
-            ->get(['rule_actions.*'])
-        ;
+        $actions = RuleAction::leftJoin('rules', 'rules.id', '=', 'rule_actions.rule_id')->where('rules.user_id', $this->user->id)->whereIn('rule_actions.action_type', $types)->where('rule_actions.action_value', $oldName)->get(['rule_actions.*']);
         Log::debug(sprintf('Found %d actions to update.', $actions->count()));
 
         /** @var RuleAction $action */
@@ -835,12 +826,7 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
     private function updateRuleTriggers(string $oldName, string $newName): void
     {
         $types    = ['budget_is'];
-        $triggers = RuleTrigger::leftJoin('rules', 'rules.id', '=', 'rule_triggers.rule_id')
-            ->where('rules.user_id', $this->user->id)
-            ->whereIn('rule_triggers.trigger_type', $types)
-            ->where('rule_triggers.trigger_value', $oldName)
-            ->get(['rule_triggers.*'])
-        ;
+        $triggers = RuleTrigger::leftJoin('rules', 'rules.id', '=', 'rule_triggers.rule_id')->where('rules.user_id', $this->user->id)->whereIn('rule_triggers.trigger_type', $types)->where('rule_triggers.trigger_value', $oldName)->get(['rule_triggers.*']);
         Log::debug(sprintf('Found %d triggers to update.', $triggers->count()));
 
         /** @var RuleTrigger $trigger */

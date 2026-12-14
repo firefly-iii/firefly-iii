@@ -30,12 +30,15 @@ use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Mail\ConfirmEmailChangeMail;
 use FireflyIII\Mail\UndoEmailChangeMail;
 use FireflyIII\Support\Facades\Preferences;
+use FireflyIII\Support\System\ValidatesHost;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 final class HandlesChangeOfUserEmailAddress implements ShouldQueue
 {
+    use ValidatesHost;
+
     public function handle(UserChangedEmailAddress $event): void
     {
         $this->sendEmailChangeConfirmMail($event);
@@ -55,6 +58,7 @@ final class HandlesChangeOfUserEmailAddress implements ShouldQueue
         $user     = $event->user;
         $token    = Preferences::getForUser($user, 'email_change_confirm_token', 'invalid', true);
         $url      = route('profile.confirm-email-change', [$token->data]);
+        $this->validateHost($url);
 
         try {
             Mail::to($newEmail)->send(new ConfirmEmailChangeMail($newEmail, $oldEmail, $url));
@@ -80,6 +84,7 @@ final class HandlesChangeOfUserEmailAddress implements ShouldQueue
         $token    = Preferences::getForUser($user, 'email_change_undo_token', 'invalid', true);
         $hashed   = hash('sha256', sprintf('%s%s', (string) config('app.key'), $oldEmail));
         $url      = route('profile.undo-email-change', [$token->data, $hashed]);
+        $this->validateHost($url);
 
         try {
             Mail::to($oldEmail)->send(new UndoEmailChangeMail($newEmail, $oldEmail, $url));

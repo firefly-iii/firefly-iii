@@ -42,7 +42,7 @@ final class SetAmount implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private RuleAction $action
+        private RuleAction $action,
     ) {}
 
     #[Override]
@@ -94,8 +94,8 @@ final class SetAmount implements ActionInterface
                         'currency_symbol' => $object->transactionCurrency->symbol,
                         'decimal_places'  => $object->transactionCurrency->decimal_places,
                         'amount'          => $value,
-                    ]
-                )
+                    ],
+                ),
             );
         }
 

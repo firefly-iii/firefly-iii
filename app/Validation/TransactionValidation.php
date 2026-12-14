@@ -227,13 +227,7 @@ trait TransactionValidation
     protected function sanityCheckReconciliation(Validator $validator, string $transactionType, int $index, array $source, array $destination): void
     {
         Log::debug('Now in sanityCheckReconciliation');
-        if (
-            TransactionTypeEnum::RECONCILIATION->value === ucfirst($transactionType)
-            && null === $source['id']
-            && null === $source['name']
-            && null === $destination['id']
-            && null === $destination['name']
-        ) {
+        if (TransactionTypeEnum::RECONCILIATION->value === ucfirst($transactionType) && null === $source['id'] && null === $source['name'] && null === $destination['id'] && null === $destination['name']) {
             Log::debug('Both are NULL, error!');
             $validator->errors()->add(sprintf('transactions.%d.source_id', $index), trans('validation.reconciliation_either_account'));
             $validator->errors()->add(sprintf('transactions.%d.source_name', $index), trans('validation.reconciliation_either_account'));
@@ -241,11 +235,7 @@ trait TransactionValidation
             $validator->errors()->add(sprintf('transactions.%d.destination_name', $index), trans('validation.reconciliation_either_account'));
         }
 
-        if (
-            TransactionTypeEnum::RECONCILIATION->value === $transactionType
-            && (null !== $source['id'] || null !== $source['name'])
-            && (null !== $destination['id'] || null !== $destination['name'])
-        ) {
+        if (TransactionTypeEnum::RECONCILIATION->value === $transactionType && (null !== $source['id'] || null !== $source['name']) && (null !== $destination['id'] || null !== $destination['name'])) {
             Log::debug('Both are not NULL, error!');
             $validator->errors()->add(sprintf('transactions.%d.source_id', $index), trans('validation.reconciliation_either_account'));
             $validator->errors()->add(sprintf('transactions.%d.source_name', $index), trans('validation.reconciliation_either_account'));
@@ -313,12 +303,7 @@ trait TransactionValidation
         Log::debug('Now validating single account update in validateSingleUpdate()');
 
         // if no account types are given, just skip the check.
-        if (
-            !array_key_exists('source_id', $transaction)
-            && !array_key_exists('source_name', $transaction)
-            && !array_key_exists('destination_id', $transaction)
-            && !array_key_exists('destination_name', $transaction)
-        ) {
+        if (!array_key_exists('source_id', $transaction) && !array_key_exists('source_name', $transaction) && !array_key_exists('destination_id', $transaction) && !array_key_exists('destination_name', $transaction)) {
             Log::debug('No account data has been submitted so will not validating account info.');
 
             return;
@@ -337,12 +322,7 @@ trait TransactionValidation
         $accountValidator->setTransactionType($transactionType);
 
         // validate if the submitted source ID/name/iban/number are valid
-        if (
-            array_key_exists('source_id', $transaction)
-            || array_key_exists('source_name', $transaction)
-            || array_key_exists('source_iban', $transaction)
-            || array_key_exists('source_number', $transaction)
-        ) {
+        if (array_key_exists('source_id', $transaction) || array_key_exists('source_name', $transaction) || array_key_exists('source_iban', $transaction) || array_key_exists('source_number', $transaction)) {
             Log::debug('Will try to validate source account information.');
             $sourceId     = (int) ($transaction['source_id'] ?? 0);
             $sourceName   = $transaction['source_name'] ?? null;
@@ -373,12 +353,7 @@ trait TransactionValidation
             Log::debug('Source account info is valid.');
         }
 
-        if (
-            array_key_exists('destination_id', $transaction)
-            || array_key_exists('destination_name', $transaction)
-            || array_key_exists('destination_iban', $transaction)
-            || array_key_exists('destination_number', $transaction)
-        ) {
+        if (array_key_exists('destination_id', $transaction) || array_key_exists('destination_name', $transaction) || array_key_exists('destination_iban', $transaction) || array_key_exists('destination_number', $transaction)) {
             Log::debug('Will try to validate destination account information.');
             // at this point the validator may not have a source account, because it was never submitted for validation.
             // must add it ourselves or the validator can never check if the destination is correct.
@@ -442,7 +417,7 @@ trait TransactionValidation
         return match ($type) {
             default    => $this->compareAccountDataWithdrawal($comparison),
             'deposit'  => $this->compareAccountDataDeposit($comparison),
-            'transfer' => $this->compareAccountDataTransfer($comparison)
+            'transfer' => $this->compareAccountDataTransfer($comparison),
         };
     }
 
@@ -594,13 +569,8 @@ trait TransactionValidation
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      * @SuppressWarnings("PHPMD.NPathComplexity")
      */
-    private function sanityCheckForeignCurrency(
-        Validator $validator,
-        AccountValidator $accountValidator,
-        array $transaction,
-        string $transactionType,
-        int $index
-    ): void {
+    private function sanityCheckForeignCurrency(Validator $validator, AccountValidator $accountValidator, array $transaction, string $transactionType, int $index): void
+    {
         Log::debug('Now in sanityCheckForeignCurrency()');
         if (0 !== $validator->errors()->count()) {
             Log::debug('Already have errors, return');

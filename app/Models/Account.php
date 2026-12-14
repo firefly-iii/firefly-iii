@@ -33,6 +33,7 @@ use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -41,13 +42,70 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * @property AccountType $accountType
- * @property User        $user
- * @property UserGroup   $userGroup
+ * @property AccountType                      $accountType
+ * @property User                             $user
+ * @property UserGroup                        $userGroup
+ * @property int                              $id
+ * @property null|Carbon                      $created_at
+ * @property null|Carbon                      $updated_at
+ * @property null|Carbon                      $deleted_at
+ * @property int                              $user_id
+ * @property int                              $user_group_id
+ * @property int                              $account_type_id
+ * @property string                           $name
+ * @property string                           $virtual_balance
+ * @property null|string                      $iban
+ * @property bool                             $active
+ * @property bool                             $encrypted
+ * @property int                              $order
+ * @property null|string                      $native_virtual_balance
+ * @property int                              $account_id
+ * @property Collection<int, AccountMeta>     $accountMeta
+ * @property null|int                         $account_meta_count
+ * @property mixed                            $account_number
+ * @property Collection<int, Attachment>      $attachments
+ * @property null|int                         $attachments_count
+ * @property mixed                            $edit_name
+ * @property Collection<int, Location>        $locations
+ * @property null|int                         $locations_count
+ * @property Collection<int, Note>            $notes
+ * @property null|int                         $notes_count
+ * @property Collection<int, ObjectGroup>     $objectGroups
+ * @property null|int                         $object_groups_count
+ * @property Collection<int, PiggyBank>       $piggyBanks
+ * @property null|int                         $piggy_banks_count
+ * @property Collection<int, PeriodStatistic> $primaryPeriodStatistics
+ * @property null|int                         $primary_period_statistics_count
+ * @property Collection<int, Transaction>     $transactions
+ * @property null|int                         $transactions_count
+ *
+ * @method static EloquentBuilder<static>|Account    accountTypeIn(array $types)
+ * @method static \Database\Factories\AccountFactory factory($count = null, $state = [])
+ * @method static EloquentBuilder<static>|Account    newModelQuery()
+ * @method static EloquentBuilder<static>|Account    newQuery()
+ * @method static EloquentBuilder<static>|Account    onlyTrashed()
+ * @method static EloquentBuilder<static>|Account    query()
+ * @method static EloquentBuilder<static>|Account    whereAccountTypeId($value)
+ * @method static EloquentBuilder<static>|Account    whereActive($value)
+ * @method static EloquentBuilder<static>|Account    whereCreatedAt($value)
+ * @method static EloquentBuilder<static>|Account    whereDeletedAt($value)
+ * @method static EloquentBuilder<static>|Account    whereEncrypted($value)
+ * @method static EloquentBuilder<static>|Account    whereIban($value)
+ * @method static EloquentBuilder<static>|Account    whereId($value)
+ * @method static EloquentBuilder<static>|Account    whereName($value)
+ * @method static EloquentBuilder<static>|Account    whereNativeVirtualBalance($value)
+ * @method static EloquentBuilder<static>|Account    whereOrder($value)
+ * @method static EloquentBuilder<static>|Account    whereUpdatedAt($value)
+ * @method static EloquentBuilder<static>|Account    whereUserGroupId($value)
+ * @method static EloquentBuilder<static>|Account    whereUserId($value)
+ * @method static EloquentBuilder<static>|Account    whereVirtualBalance($value)
+ * @method static EloquentBuilder<static>|Account    withTrashed(bool $withTrashed = true)
+ * @method static EloquentBuilder<static>|Account    withoutTrashed()
  */
 #[ObservedBy([DeletedAccountObserver::class])]
 final class Account extends Model

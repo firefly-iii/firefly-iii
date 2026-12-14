@@ -34,65 +34,65 @@ use Illuminate\Database\Seeder;
  */
 final class ExchangeRateSeeder extends Seeder
 {
-    public function run(): void
-    {
-        $count = User::count();
-        if (0 === $count) {
-            app('log')->debug('Will not seed exchange rates yet.');
+  public function run(): void
+  {
+    $count = User::count();
+    if (0 === $count) {
+      app('log')->debug('Will not seed exchange rates yet.');
 
-            return;
-        }
-        $users  = User::get();
-        $date   = config('cer.date');
-        $rates  = config('cer.rates');
-        $usable = [];
-        $euro   = $this->getCurrency('EUR');
-        if (null === $euro) {
-            return;
-        }
-        foreach ($rates as $currencyCode => $rate) {
-            // grab opposing currency
-            $foreign = $this->getCurrency($currencyCode);
-            if (null !== $foreign) {
-                // save rate in array:
-                $usable[] = [$foreign, $rate];
-            }
-        }
-        unset($rates, $foreign, $rate);
-
-        // for each user, for each rate, check and save
-        /** @var User $user */
-        foreach ($users as $user) {
-            foreach ($usable as $rate) {
-                if (!$this->hasRate($user, $euro, $rate[0], $date)) {
-                    $this->addRate($user, $euro, $rate[0], $date, $rate[1]);
-                }
-            }
-        }
+      return;
     }
-
-    /**
-     * @SuppressWarnings("PHPMD.ExcessiveParameterList")
-     */
-    private function addRate(User $user, TransactionCurrency $from, TransactionCurrency $to, string $date, float $rate): void
-    {
-        CurrencyExchangeRate::create([
-            'user_id'          => $user->id,
-            'user_group_id'    => $user->user_group_id ?? null,
-            'from_currency_id' => $from->id,
-            'to_currency_id'   => $to->id,
-            'date'             => $date,
-            'rate'             => $rate
-        ]);
+    $users  = User::get();
+    $date   = config('cer.date');
+    $rates  = config('cer.rates');
+    $usable = [];
+    $euro   = $this->getCurrency('EUR');
+    if (null === $euro) {
+      return;
     }
-
-    private function getCurrency(string $code): null|TransactionCurrency
-    {
-        return TransactionCurrency::query()->whereNull('deleted_at')->where('code', $code)->first();
+    foreach ($rates as $currencyCode => $rate) {
+      // grab opposing currency
+      $foreign = $this->getCurrency($currencyCode);
+      if (null !== $foreign) {
+        // save rate in array:
+        $usable[] = [$foreign, $rate];
+      }
     }
+    unset($rates, $foreign, $rate);
 
-    private function hasRate(User $user, TransactionCurrency $from, TransactionCurrency $to, string $date): bool
-    {
-        return $user->currencyExchangeRates()->where('from_currency_id', $from->id)->where('to_currency_id', $to->id)->where('date', $date)->count() > 0;
+    // for each user, for each rate, check and save
+    /** @var User $user */
+    foreach ($users as $user) {
+      foreach ($usable as $rate) {
+        if (!$this->hasRate($user, $euro, $rate[0], $date)) {
+          $this->addRate($user, $euro, $rate[0], $date, $rate[1]);
+        }
+      }
     }
+  }
+
+  /**
+   * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+   */
+  private function addRate(User $user, TransactionCurrency $from, TransactionCurrency $to, string $date, float $rate): void
+  {
+    CurrencyExchangeRate::create([
+      'user_id'          => $user->id,
+      'user_group_id'    => $user->user_group_id ?? null,
+      'from_currency_id' => $from->id,
+      'to_currency_id'   => $to->id,
+      'date'             => $date,
+      'rate'             => $rate,
+    ]);
+  }
+
+  private function getCurrency(string $code): null|TransactionCurrency
+  {
+    return TransactionCurrency::query()->whereNull('deleted_at')->where('code', $code)->first();
+  }
+
+  private function hasRate(User $user, TransactionCurrency $from, TransactionCurrency $to, string $date): bool
+  {
+    return $user->currencyExchangeRates()->where('from_currency_id', $from->id)->where('to_currency_id', $to->id)->where('date', $date)->count() > 0;
+  }
 }

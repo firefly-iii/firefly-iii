@@ -41,7 +41,7 @@ final class RemoveTag implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -55,22 +55,14 @@ final class RemoveTag implements ActionInterface
 
         // if tag does not exist, no need to continue:
         if (null === $tag) {
-            Log::debug(sprintf(
-                'RuleAction RemoveTag tried to remove tag "%s" from journal #%d but no such tag exists.',
-                $name,
-                $journal['transaction_journal_id']
-            ));
+            Log::debug(sprintf('RuleAction RemoveTag tried to remove tag "%s" from journal #%d but no such tag exists.', $name, $journal['transaction_journal_id']));
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.cannot_find_tag', ['tag' => $name])));
 
             return false;
         }
         $count  = DB::table('tag_transaction_journal')->where('transaction_journal_id', $journal['transaction_journal_id'])->where('tag_id', $tag->id)->count();
         if (0 === $count) {
-            Log::debug(sprintf(
-                'RuleAction RemoveTag tried to remove tag "%s" from journal #%d but no such tag is linked.',
-                $name,
-                $journal['transaction_journal_id']
-            ));
+            Log::debug(sprintf('RuleAction RemoveTag tried to remove tag "%s" from journal #%d but no such tag is linked.', $name, $journal['transaction_journal_id']));
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.cannot_unlink_tag', ['tag' => $name])));
 
             return false;

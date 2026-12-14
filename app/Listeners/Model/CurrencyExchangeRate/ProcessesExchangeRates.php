@@ -61,7 +61,6 @@ final class ProcessesExchangeRates
             Log::debug(sprintf('Will now convert amounts to primary currency for currency %s after %s.', $currency->code, $date->format('Y-m-d')));
 
             $calculator->recalculateForGroupAndCurrency($userGroup, $currency);
-            //            $calculator->recalculateForGroup($userGroup);
 
             return;
         }

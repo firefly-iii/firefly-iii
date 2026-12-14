@@ -301,13 +301,7 @@ final class TransactionJournalFactory
         $foreignCurrency       = $this->getForeignByAccount($type->type, $foreignCurrency, $destinationAccount);
         $description           = $this->getDescription($description);
 
-        Log::debug(sprintf(
-            'Currency is #%d "%s", foreign currency is #%d "%s"',
-            $currency->id,
-            $currency->code,
-            $foreignCurrency?->id,
-            $foreignCurrency?->code
-        ));
+        Log::debug(sprintf('Currency is #%d "%s", foreign currency is #%d "%s"', $currency->id, $currency->code, $foreignCurrency?->id, $foreignCurrency?->code));
         Log::debug(sprintf('Date: %s (%s)', $carbon->toW3cString(), $carbon->getTimezone()->getName()));
 
         /** Create a basic journal. */
@@ -359,11 +353,7 @@ final class TransactionJournalFactory
         // see the currency they expect to see.
         $amount                = (string) $row['amount'];
         $foreignAmount         = (string) $row['foreign_amount'];
-        if (
-            $foreignCurrency instanceof TransactionCurrency
-            && $foreignCurrency->id !== $currency->id
-            && (TransactionTypeEnum::TRANSFER->value === $type->type || $this->isBetweenAssetAndLiability($sourceAccount, $destinationAccount))
-        ) {
+        if ($foreignCurrency instanceof TransactionCurrency && $foreignCurrency->id !== $currency->id && (TransactionTypeEnum::TRANSFER->value === $type->type || $this->isBetweenAssetAndLiability($sourceAccount, $destinationAccount))) {
             $transactionFactory->setCurrency($foreignCurrency);
             $transactionFactory->setForeignCurrency($currency);
             $amount        = (string) $row['foreign_amount'];
@@ -482,7 +472,7 @@ final class TransactionJournalFactory
 
         return match ($type) {
             default                             => $this->getCurrency($currency, $source),
-            TransactionTypeEnum::DEPOSIT->value => $this->getCurrency($currency, $destination)
+            TransactionTypeEnum::DEPOSIT->value => $this->getCurrency($currency, $destination),
         };
     }
 

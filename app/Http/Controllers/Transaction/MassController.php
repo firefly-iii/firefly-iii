@@ -80,7 +80,7 @@ final class MassController extends Controller
         // put previous url in session
         $this->rememberPreviousUrl('transactions.mass-delete.url');
 
-        return view('transactions.mass.delete', ['journals' => $journals, 'subTitle' => $subTitle]);
+        return view('transactions.mass.delete', ['journals' => $journals, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     public function destroy(MassDeleteJournalRequest $request): RedirectResponse
@@ -120,8 +120,10 @@ final class MassController extends Controller
         event(new DestroyedSingleTransactionGroup($flags, $objects));
         event(new WebhookMessagesRequestSending());
 
-        // redirect to previous URL:
-        return redirect($this->getPreviousUrl('transactions.mass-delete.url'));
+        // multi-tab redirect
+        $from    = $request->input('_from', '');
+
+        return redirect(route('index').$from);
     }
 
     /**
@@ -160,6 +162,7 @@ final class MassController extends Controller
             'withdrawalSources'   => $withdrawalSources,
             'depositDestinations' => $depositDestinations,
             'budgets'             => $budgets,
+            'from'                => $this->requestFrom,
         ]);
     }
 
@@ -192,8 +195,10 @@ final class MassController extends Controller
         Preferences::mark();
         session()->flash('success', trans_choice('firefly.mass_edited_transactions_success', $count));
 
-        // redirect to previous URL:
-        return redirect($this->getPreviousUrl('transactions.mass-edit.url'));
+        // multi-tab redirect
+        $from       = $request->input('_from', '');
+
+        return redirect(route('index').$from);
     }
 
     private function getDateFromRequest(MassEditJournalRequest $request, int $journalId, string $key): ?Carbon

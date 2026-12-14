@@ -125,10 +125,7 @@ trait GroupValidation
             }
             foreach ($forbidden as $key) {
                 if (array_key_exists($key, $row)) {
-                    $validator->errors()->add(
-                        sprintf('transactions.%d.%s', $index, $key),
-                        (string) trans('validation.reconciled_forbidden_field', ['field' => $key])
-                    );
+                    $validator->errors()->add(sprintf('transactions.%d.%s', $index, $key), (string) trans('validation.reconciled_forbidden_field', ['field' => $key]));
                 }
             }
         }
@@ -156,10 +153,7 @@ trait GroupValidation
 
         // no valid descriptions?
         if (0 === $validDescriptions) {
-            $validator->errors()->add(
-                'transactions.0.description',
-                (string) trans('validation.filled', ['attribute' => (string) trans('validation.attributes.description')])
-            );
+            $validator->errors()->add('transactions.0.description', (string) trans('validation.filled', ['attribute' => (string) trans('validation.attributes.description')]));
         }
     }
 

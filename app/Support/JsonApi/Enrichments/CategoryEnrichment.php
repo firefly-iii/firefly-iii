@@ -152,12 +152,7 @@ final class CategoryEnrichment implements EnrichmentInterface
 
     private function collectLastActivity(): void
     {
-        $query = TransactionJournal::query()
-            ->leftJoin('category_transaction_journal', 'transaction_journals.id', '=', 'category_transaction_journal.transaction_journal_id')
-            ->whereIn('category_transaction_journal.category_id', $this->ids)
-            ->selectRaw('category_transaction_journal.category_id, MAX(transaction_journals.date) as last_activity')
-            ->groupBy('category_transaction_journal.category_id')
-        ;
+        $query = TransactionJournal::query()->leftJoin('category_transaction_journal', 'transaction_journals.id', '=', 'category_transaction_journal.transaction_journal_id')->whereIn('category_transaction_journal.category_id', $this->ids)->selectRaw('category_transaction_journal.category_id, MAX(transaction_journals.date) as last_activity')->groupBy('category_transaction_journal.category_id');
         if (null !== $this->end) {
             $query->where('transaction_journals.date', '<=', $this->end);
         }
@@ -191,11 +186,7 @@ final class CategoryEnrichment implements EnrichmentInterface
     // TODO this method is duplicate over all enrichments.
     private function collectObjectGroups(): void
     {
-        $set    = DB::table('object_groupables')
-            ->whereIn('object_groupable_id', $this->ids)
-            ->where('object_groupable_type', Category::class)
-            ->get(['object_groupable_id', 'object_group_id'])
-        ;
+        $set    = DB::table('object_groupables')->whereIn('object_groupable_id', $this->ids)->where('object_groupable_type', Category::class)->get(['object_groupable_id', 'object_group_id']);
 
         $ids    = array_unique($set->pluck('object_group_id')->toArray());
 
@@ -249,13 +240,7 @@ final class CategoryEnrichment implements EnrichmentInterface
                     throw new FireflyException(sprintf('Category enrichment cannot sort on field "%s"', $field));
 
                 case 'last_activity':
-                    $this->collection = $this->collection->sortBy(
-                        static fn (Category $category) => null === $category->meta['last_activity']
-                            ? '0000-00-00 00:00:00'
-                            : $category->meta['last_activity']->format('Y-m-d H:i:s'),
-                        SORT_REGULAR,
-                        'desc' === $parameter[1]
-                    );
+                    $this->collection = $this->collection->sortBy(static fn (Category $category) => null === $category->meta['last_activity'] ? '0000-00-00 00:00:00' : $category->meta['last_activity']->format('Y-m-d H:i:s'), SORT_REGULAR, 'desc' === $parameter[1]);
 
                     break;
             }

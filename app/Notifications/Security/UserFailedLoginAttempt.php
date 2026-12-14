@@ -40,7 +40,7 @@ final class UserFailedLoginAttempt extends Notification
     use Queueable;
 
     public function __construct(
-        private User $user
+        private User $user,
     ) {}
 
     public function toArray(User $notifiable): array
@@ -92,9 +92,7 @@ final class UserFailedLoginAttempt extends Notification
     {
         $ip = Request::ip();
 
-        return PushoverMessage::create((string) trans('email.failed_login_message', ['ip' => $ip, 'email' => $this->user->email]))->title((string) trans(
-            'email.failed_login_subject'
-        ));
+        return PushoverMessage::create((string) trans('email.failed_login_message', ['ip' => $ip, 'email' => $this->user->email]))->title((string) trans('email.failed_login_subject'));
     }
 
     /**

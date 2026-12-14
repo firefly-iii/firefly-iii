@@ -27,8 +27,34 @@ use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 use Override;
 
+/**
+ * @property int         $id
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
+ * @property int         $rule_id
+ * @property string      $trigger_type
+ * @property string      $trigger_value
+ * @property int         $order
+ * @property bool        $active
+ * @property bool        $stop_processing
+ * @property null|Rule   $rule
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger whereActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger whereRuleId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger whereStopProcessing($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger whereTriggerType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger whereTriggerValue($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|RuleTrigger whereUpdatedAt($value)
+ */
 final class RuleTrigger extends Model
 {
     use ReturnsIntegerIdTrait;

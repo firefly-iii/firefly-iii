@@ -33,6 +33,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Override;
@@ -42,6 +43,28 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property User                           $user
  * @property UserGroup                      $userGroup
  * @property Collection<TransactionJournal> $transactionJournals
+ * @property int                            $id
+ * @property null|Carbon                    $created_at
+ * @property null|Carbon                    $updated_at
+ * @property null|Carbon                    $deleted_at
+ * @property int                            $user_id
+ * @property int                            $user_group_id
+ * @property null|string                    $title
+ * @property null|int                       $transaction_journals_count
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TransactionGroup withoutTrashed()
  */
 #[ObservedBy([DeletedTransactionGroupObserver::class])]
 final class TransactionGroup extends Model
@@ -72,12 +95,7 @@ final class TransactionGroup extends Model
             Log::debug(sprintf('User authenticated as %s', $user->email));
 
             /** @var null|TransactionGroup $group */
-            $group   = $user
-                ->transactionGroups()
-                ->with(['transactionJournals', 'transactionJournals.transactions'])
-                ->where('transaction_groups.id', $groupId)
-                ->first(['transaction_groups.*'])
-            ;
+            $group   = $user->transactionGroups()->with(['transactionJournals', 'transactionJournals.transactions'])->where('transaction_groups.id', $groupId)->first(['transaction_groups.*']);
             if (null !== $group) {
                 Log::debug(sprintf('Found group #%d.', $group->id));
 

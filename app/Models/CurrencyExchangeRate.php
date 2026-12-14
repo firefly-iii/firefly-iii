@@ -35,8 +35,41 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * @property Carbon $date
- * @property string $rate
+ * @property Carbon                          $date
+ * @property string                          $rate
+ * @property int                             $id
+ * @property null|\Illuminate\Support\Carbon $created_at
+ * @property null|\Illuminate\Support\Carbon $updated_at
+ * @property null|\Illuminate\Support\Carbon $deleted_at
+ * @property int                             $user_id
+ * @property int                             $user_group_id
+ * @property int                             $from_currency_id
+ * @property int                             $to_currency_id
+ * @property null|string                     $date_tz
+ * @property string                          $user_rate
+ * @property null|TransactionCurrency        $fromCurrency
+ * @property null|TransactionCurrency        $toCurrency
+ * @property User                            $user
+ * @property null|UserGroup                  $userGroup
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereDateTz($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereFromCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereRate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereToCurrencyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereUserGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate whereUserRate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CurrencyExchangeRate withoutTrashed()
  */
 final class CurrencyExchangeRate extends Model
 {

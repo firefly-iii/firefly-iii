@@ -44,7 +44,7 @@ final class UpdatePiggyBank implements ActionInterface
      * TriggerInterface constructor.
      */
     public function __construct(
-        private readonly RuleAction $action
+        private readonly RuleAction $action,
     ) {}
 
     #[Override]
@@ -73,12 +73,7 @@ final class UpdatePiggyBank implements ActionInterface
 
         // piggy bank already has an event for this transaction journal?
         if ($this->alreadyEventPresent($piggyBank, $journal)) {
-            Log::info(sprintf(
-                'Piggy bank #%d ("%s") already has an event for transaction journal #%d, so no action will be taken.',
-                $piggyBank->id,
-                $piggyBank->name,
-                $journalObj->id
-            ));
+            Log::info(sprintf('Piggy bank #%d ("%s") already has an event for transaction journal #%d, so no action will be taken.', $piggyBank->id, $piggyBank->name, $journalObj->id));
 
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.cannot_find_piggy', ['name' => $actionValue])));
 
@@ -122,20 +117,12 @@ final class UpdatePiggyBank implements ActionInterface
             return true;
         }
         if ($this->isConnected($piggyBank, $accounts['source']) && $this->isConnected($piggyBank, $accounts['destination'])) {
-            Log::info(sprintf(
-                'Piggy bank is linked to BOTH source ("#%d") and destination ("#%d"), so no action will be taken.',
-                $accounts['source']->id,
-                $accounts['destination']->id
-            ));
+            Log::info(sprintf('Piggy bank is linked to BOTH source ("#%d") and destination ("#%d"), so no action will be taken.', $accounts['source']->id, $accounts['destination']->id));
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.no_link_piggy', ['name' => $actionValue])));
 
             return false;
         }
-        Log::info(sprintf(
-            'Piggy bank is not linked to source ("#%d") or destination ("#%d"), so no action will be taken.',
-            $accounts['source']->id,
-            $accounts['destination']->id
-        ));
+        Log::info(sprintf('Piggy bank is not linked to source ("#%d") or destination ("#%d"), so no action will be taken.', $accounts['source']->id, $accounts['destination']->id));
         event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.no_link_piggy', ['name' => $actionValue])));
 
         return false;

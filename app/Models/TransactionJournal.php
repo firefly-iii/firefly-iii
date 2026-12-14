@@ -35,6 +35,7 @@ use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -49,8 +50,83 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @method        EloquentBuilder|static after()
  * @method static EloquentBuilder|static query()
  *
- * @property null|TransactionGroup $transactionGroup
- * @property Carbon                $date
+ * @property null|TransactionGroup                   $transactionGroup
+ * @property Carbon                                  $date
+ * @property int                                     $id
+ * @property null|\Illuminate\Support\Carbon         $created_at
+ * @property null|\Illuminate\Support\Carbon         $updated_at
+ * @property null|\Illuminate\Support\Carbon         $deleted_at
+ * @property int                                     $user_id
+ * @property int                                     $user_group_id
+ * @property int                                     $transaction_type_id
+ * @property null|int                                $transaction_group_id
+ * @property null|int                                $bill_id
+ * @property null|int                                $transaction_currency_id
+ * @property string                                  $description
+ * @property null|string                             $date_tz
+ * @property null|\Illuminate\Support\Carbon         $interest_date
+ * @property null|\Illuminate\Support\Carbon         $book_date
+ * @property null|\Illuminate\Support\Carbon         $process_date
+ * @property int                                     $order
+ * @property int                                     $tag_count
+ * @property bool                                    $encrypted
+ * @property bool                                    $completed
+ * @property Collection<int, Attachment>             $attachments
+ * @property null|int                                $attachments_count
+ * @property Collection<int, AuditLogEntry>          $auditLogEntries
+ * @property null|int                                $audit_log_entries_count
+ * @property null|Bill                               $bill
+ * @property Collection<int, Budget>                 $budgets
+ * @property null|int                                $budgets_count
+ * @property Collection<int, Category>               $categories
+ * @property null|int                                $categories_count
+ * @property Collection<int, TransactionJournalLink> $destJournalLinks
+ * @property null|int                                $dest_journal_links_count
+ * @property Collection<int, Location>               $locations
+ * @property null|int                                $locations_count
+ * @property Collection<int, Note>                   $notes
+ * @property null|int                                $notes_count
+ * @property Collection<int, PiggyBankEvent>         $piggyBankEvents
+ * @property null|int                                $piggy_bank_events_count
+ * @property Collection<int, TransactionJournalLink> $sourceJournalLinks
+ * @property null|int                                $source_journal_links_count
+ * @property Collection<int, Tag>                    $tags
+ * @property null|int                                $tags_count
+ * @property null|TransactionCurrency                $transactionCurrency
+ * @property Collection<int, TransactionJournalMeta> $transactionJournalMeta
+ * @property null|int                                $transaction_journal_meta_count
+ * @property null|TransactionType                    $transactionType
+ * @property Collection<int, Transaction>            $transactions
+ * @property null|int                                $transactions_count
+ * @property User                                    $user
+ * @property null|UserGroup                          $userGroup
+ *
+ * @method static EloquentBuilder<static>|TransactionJournal newModelQuery()
+ * @method static EloquentBuilder<static>|TransactionJournal newQuery()
+ * @method static EloquentBuilder<static>|TransactionJournal onlyTrashed()
+ * @method static EloquentBuilder<static>|TransactionJournal transactionTypes(array $types)
+ * @method static EloquentBuilder<static>|TransactionJournal whereBillId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereBookDate($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereCompleted($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereCreatedAt($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereDate($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereDateTz($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereDeletedAt($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereDescription($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereEncrypted($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereInterestDate($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereOrder($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereProcessDate($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereTagCount($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereTransactionCurrencyId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereTransactionGroupId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereTransactionTypeId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereUpdatedAt($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereUserGroupId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal whereUserId($value)
+ * @method static EloquentBuilder<static>|TransactionJournal withTrashed(bool $withTrashed = true)
+ * @method static EloquentBuilder<static>|TransactionJournal withoutTrashed()
  */
 #[ObservedBy([DeletedTransactionJournalObserver::class])]
 final class TransactionJournal extends Model

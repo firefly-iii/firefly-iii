@@ -84,6 +84,8 @@ interface RuleGroupRepositoryInterface
 
     public function getRules(RuleGroup $group): Collection;
 
+    public function groupSearchRuleGroup(string $query, int $limit): Collection;
+
     /**
      * Get highest possible order for a rule group.
      */

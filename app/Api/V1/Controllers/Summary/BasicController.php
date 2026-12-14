@@ -105,10 +105,10 @@ final class BasicController extends Controller
         $billData                                           = $this->getSubscriptionInformation($start, $end);
         $spentData                                          = $this->getLeftToSpendInfo($start, $end);
         $netWorthData                                       = $this->getNetWorthInfo($end);
-        //        $balanceData = [];
-        //        $billData    = [];
-        //                $spentData    = [];
-        //        $netWorthData = [];
+        //                $balanceData = [];
+        //                $billData    = [];
+        //                        $spentData    = [];
+        //                $netWorthData = [];
         $total                                              = array_merge($balanceData, $billData, $spentData, $netWorthData);
 
         // give new keys
@@ -144,12 +144,7 @@ final class BasicController extends Controller
         // collect expenses of user using the new group collector.
         /** @var GroupCollectorInterface $collector */
         $collector        = app(GroupCollectorInterface::class);
-        $set              = $collector
-            ->setRange($start, $end)
-            ->setPage($this->parameters->get('page'))
-            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
-            ->getExtractedJournals()
-        ;
+        $set              = $collector->setRange($start, $end)->setPage($this->parameters->get('page'))->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->getExtractedJournals();
         $expenses         = $summarizer->groupByCurrencyId($set, 'negative', false);
 
         // if convert to primary, do so right now.
@@ -248,9 +243,7 @@ final class BasicController extends Controller
                 'currency_symbol'         => $currency->symbol,
                 'currency_decimal_places' => $currency->decimal_places,
                 'value_parsed'            => Amount::formatAnything($currency, $sums[$currencyId]['sum'] ?? '0', false),
-                'sub_title'               => Amount::formatAnything($currency, $expenses[$currencyId]['sum'] ?? '0', false)
-                        .' + '
-                        .Amount::formatAnything($currency, $incomes[$currencyId]['sum'] ?? '0', false),
+                'sub_title'               => Amount::formatAnything($currency, $expenses[$currencyId]['sum'] ?? '0', false).' + '.Amount::formatAnything($currency, $incomes[$currencyId]['sum'] ?? '0', false),
             ];
             $return[] = [
                 'key'                     => sprintf('spent-in-%s', $currency->code),
@@ -340,29 +333,14 @@ final class BasicController extends Controller
             $currencyId                            = (int) $limit->transaction_currency_id;
             $currencies[$currencyId] ??= $this->currencyRepos->find($currencyId);
             $amount                                = (string) $limit->amount;
-            $spent                                 = $this->opsRepository->sumExpenses(
-                $limit->start_date,
-                $limit->end_date,
-                null,
-                new Collection([$limit->budget]),
-                $currencies[$currencyId],
-                true
-            );
+            $spent                                 = $this->opsRepository->sumExpenses($limit->start_date, $limit->end_date, null, new Collection([$limit->budget]), $currencies[$currencyId], $this->convertToPrimary);
             $spentInCurrency                       = $spent[$currencyId]['sum'] ?? '0';
-            Log::debug(sprintf(
-                'Processing budget limit #%d (budget "%s") from %s to %s, with amount %s %s and spent %s',
-                $limit->id,
-                $limit->budget->name,
-                $limit->start_date->format('Y-m-d'),
-                $limit->end_date->format('Y-m-d'),
-                $currencies[$currencyId]->code,
-                $amount,
-                $spentInCurrency
-            ));
+            Log::debug(sprintf('Processing budget limit #%d (budget "%s") from %s to %s, with amount %s %s and spent %s', $limit->id, $limit->budget->name, $limit->start_date->format('Y-m-d'), $limit->end_date->format('Y-m-d'), $currencies[$currencyId]->code, $amount, $spentInCurrency));
             if ($this->convertToPrimary) {
                 $currencyId = $this->primaryCurrency->id;
                 $currencies[$currencyId] ??= $this->currencyRepos->find($currencyId);
                 $amount     = $converter->convert($limit->transactionCurrency, $this->primaryCurrency, $limit->start_date, $limit->amount);
+                Log::debug(sprintf('ConvertToPrimary, so new amount is %s %s', $currencies[$currencyId]->code, $amount));
             }
             $return[$currencyId]     ??= [
                 'key'                     => sprintf('left-to-spend-in-%s', $currencies[$currencyId]->code),
@@ -378,18 +356,8 @@ final class BasicController extends Controller
             ];
             $return[$currencyId]['monetary_value'] = bcadd($return[$currencyId]['monetary_value'], $amount);
             $return[$currencyId]['monetary_value'] = bcadd($return[$currencyId]['monetary_value'], $spentInCurrency);
-            $return[$currencyId]['value_parsed']   = Amount::formatFlat(
-                $currencies[$currencyId]->symbol,
-                $currencies[$currencyId]->decimal_places,
-                $return[$currencyId]['monetary_value'],
-                false
-            );
-            $return[$currencyId]['sub_title']      = Amount::formatFlat(
-                $currencies[$currencyId]->symbol,
-                $currencies[$currencyId]->decimal_places,
-                bcdiv($return[$currencyId]['monetary_value'], (string) $days),
-                false
-            );
+            $return[$currencyId]['value_parsed']   = Amount::formatFlat($currencies[$currencyId]->symbol, $currencies[$currencyId]->decimal_places, $return[$currencyId]['monetary_value'], false);
+            $return[$currencyId]['sub_title']      = Amount::formatFlat($currencies[$currencyId]->symbol, $currencies[$currencyId]->decimal_places, bcdiv($return[$currencyId]['monetary_value'], (string) $days), false);
         }
         unset($spentInCurrency);
         // in this case we DO use the original start and end date.

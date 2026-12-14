@@ -45,7 +45,7 @@ final class TransactionSummarizer
 
     public function groupByCurrencyId(array $journals, string $method = 'negative', bool $includeForeign = true): array
     {
-        // Log::debug(sprintf('Now in groupByCurrencyId([%d journals], "%s", %s)', count($journals), $method, var_export($includeForeign, true)));
+        Log::debug(sprintf('Now in groupByCurrencyId([%d journals], "%s", %s)', count($journals), $method, var_export($includeForeign, true)));
         $array = [];
         foreach ($journals as $journal) {
             $field                        = 'amount';
@@ -93,11 +93,7 @@ final class TransactionSummarizer
                 // use foreign amount?
                 $foreignCurrencyId = (int) $journal['foreign_currency_id'];
                 if (0 !== $foreignCurrencyId) {
-                    Log::debug(sprintf(
-                        'Journal #%d also includes foreign amount (foreign is "%s")',
-                        $journal['transaction_journal_id'],
-                        $journal['foreign_currency_code']
-                    ));
+                    Log::debug(sprintf('Journal #%d also includes foreign amount (foreign is "%s")', $journal['transaction_journal_id'], $journal['foreign_currency_code']));
                     $foreignCurrencyName          = $journal['foreign_currency_name'];
                     $foreignCurrencySymbol        = $journal['foreign_currency_symbol'];
                     $foreignCurrencyCode          = $journal['foreign_currency_code'];
@@ -196,24 +192,12 @@ final class TransactionSummarizer
 
             // add the data from the $field to the array.
             $array[$key]['sum']    = bcadd($array[$key]['sum'], (string) Steam::{$method}((string) ($journal[$field] ?? '0')));
-            Log::debug(sprintf(
-                'Field for transaction #%d is "%s" (%s). Sum: %s',
-                $journal['transaction_group_id'],
-                $currencyCode,
-                $field,
-                $array[$key]['sum']
-            ));
+            Log::debug(sprintf('Field for transaction #%d is "%s" (%s). Sum: %s', $journal['transaction_group_id'], $currencyCode, $field, $array[$key]['sum']));
 
             // also do foreign amount, but only when convertToPrimary is false (otherwise we have it already)
             // or when convertToPrimary is true and the foreign currency is ALSO not the default currency.
             if ((!$convertToPrimary || $journal['foreign_currency_id'] !== $primary->id) && 0 !== (int) $journal['foreign_currency_id']) {
-                Log::debug(sprintf(
-                    'Use foreign amount from transaction #%d: %s %s. Sum: %s',
-                    $journal['transaction_group_id'],
-                    $currencyCode,
-                    $journal['foreign_amount'],
-                    $array[$key]['sum']
-                ));
+                Log::debug(sprintf('Use foreign amount from transaction #%d: %s %s. Sum: %s', $journal['transaction_group_id'], $currencyCode, $journal['foreign_amount'], $array[$key]['sum']));
                 $key                = sprintf('%s-%s', $journal[$idKey], $journal['foreign_currency_id']);
                 $array[$key] ??= [
                     'id'                      => $journal[$idKey],

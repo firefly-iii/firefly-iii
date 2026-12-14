@@ -42,15 +42,8 @@ final class TransactionRunningBalance extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct(
-        ?bool $balanceDirty,
-        array $source,
-        array $destination,
-        array $currency,
-        array $foreign,
-        string $type,
-        ?Account $account
-    ) {
+    public function __construct(?bool $balanceDirty, array $source, array $destination, array $currency, array $foreign, string $type, ?Account $account)
+    {
         $this->balanceDirty = $balanceDirty ?? false;
         $this->currency     = $currency;
         $this->foreign      = $foreign;

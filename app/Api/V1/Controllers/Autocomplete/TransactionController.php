@@ -69,7 +69,7 @@ final class TransactionController extends Controller
 
     public function transactions(AutocompleteTransactionApiRequest $request): JsonResponse
     {
-        $result   = $this->repository->searchJournalDescriptions($request->attributes->get('query'), $request->attributes->get('limit'));
+        $result   = $this->repository->groupSearchJournalDescriptions($request->attributes->get('query'), $request->attributes->get('limit'));
 
         // limit and unique
         $filtered = $result->unique('description');
@@ -103,7 +103,7 @@ final class TransactionController extends Controller
             }
         }
         if (!is_numeric($query)) {
-            $result = $this->repository->searchJournalDescriptions($query, $request->attributes->get('limit'));
+            $result = $this->repository->groupSearchJournalDescriptions($query, $request->attributes->get('limit'));
         }
 
         // limit and unique

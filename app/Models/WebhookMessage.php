@@ -30,14 +30,40 @@ use FireflyIII\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * @property array|string $message
+ * @property array|string                    $message
+ * @property int                             $id
+ * @property null|Carbon                     $created_at
+ * @property null|Carbon                     $updated_at
+ * @property null|string                     $deleted_at
+ * @property bool                            $sent
+ * @property bool                            $errored
+ * @property int                             $webhook_id
+ * @property string                          $uuid
+ * @property null|Webhook                    $webhook
+ * @property Collection<int, WebhookAttempt> $webhookAttempts
+ * @property null|int                        $webhook_attempts_count
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereErrored($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereMessage($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereSent($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereUuid($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WebhookMessage whereWebhookId($value)
  */
 #[ObservedBy([DeletedWebhookMessageObserver::class])]
 final class WebhookMessage extends Model

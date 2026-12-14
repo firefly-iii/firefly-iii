@@ -21,18 +21,11 @@
 import { api } from "../../boot/axios";
 
 export default class Post {
-    post(
-        name,
-        value,
-    ) {
-        let url =
-            "/api/v1/preferences";
-        return api.post(
-            url,
-            {
-                name: name,
-                data: value,
-            },
-        );
+    post(name, value) {
+        let url = "/api/v1/preferences";
+        return api.post(url, {
+            name: name,
+            data: value,
+        });
     }
 }

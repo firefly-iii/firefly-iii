@@ -177,14 +177,7 @@ final class BudgetController extends Controller
 
         while ($start <= $end) {
             $current          = clone $start;
-            $expenses         = $this->opsRepository->sumExpenses(
-                $current,
-                $current,
-                null,
-                $budgetCollection,
-                $budgetLimit->transactionCurrency,
-                $this->convertToPrimary
-            );
+            $expenses         = $this->opsRepository->sumExpenses($current, $current, null, $budgetCollection, $budgetLimit->transactionCurrency, $this->convertToPrimary);
             $spent            = $expenses[$currency->id]['sum'] ?? '0';
             $amount           = bcadd((string) $amount, $spent);
             $format           = $start->isoFormat((string) trans('config.month_and_day_js', [], $locale));
@@ -317,11 +310,7 @@ final class BudgetController extends Controller
             $name                   = $journal['currency_name'];
             $amount                 = $journal['amount'];
             // if convert to primary, use the primary things, unless it's the foreign amount which is in the primary currency.
-            if (
-                $this->convertToPrimary
-                && $journal['currency_id'] !== $this->primaryCurrency->id
-                && $journal['foreign_currency_id'] !== $this->primaryCurrency->id
-            ) {
+            if ($this->convertToPrimary && $journal['currency_id'] !== $this->primaryCurrency->id && $journal['foreign_currency_id'] !== $this->primaryCurrency->id) {
                 $key    = sprintf('%d-%d', $journal['category_id'], $this->primaryCurrency->id);
                 $symbol = $this->primaryCurrency->symbol;
                 $code   = $this->primaryCurrency->code;
@@ -329,11 +318,7 @@ final class BudgetController extends Controller
                 $amount = $journal['pc_amount'];
             }
 
-            if (
-                $this->convertToPrimary
-                && $journal['currency_id'] !== $this->primaryCurrency->id
-                && $journal['foreign_currency_id'] === $this->primaryCurrency->id
-            ) {
+            if ($this->convertToPrimary && $journal['currency_id'] !== $this->primaryCurrency->id && $journal['foreign_currency_id'] === $this->primaryCurrency->id) {
                 $key    = sprintf('%d-%d', $journal['category_id'], $this->primaryCurrency->id);
                 $symbol = $this->primaryCurrency->symbol;
                 $code   = $this->primaryCurrency->code;
@@ -403,11 +388,7 @@ final class BudgetController extends Controller
             $name                   = $journal['currency_name'];
 
             // if convert to primary, use the primary things, unless it's the foreign amount which is in the primary currency.
-            if (
-                $this->convertToPrimary
-                && $journal['currency_id'] !== $this->primaryCurrency->id
-                && $journal['foreign_currency_id'] !== $this->primaryCurrency->id
-            ) {
+            if ($this->convertToPrimary && $journal['currency_id'] !== $this->primaryCurrency->id && $journal['foreign_currency_id'] !== $this->primaryCurrency->id) {
                 $key    = sprintf('%d-%d', $journal['destination_account_id'], $this->primaryCurrency->id);
                 $symbol = $this->primaryCurrency->symbol;
                 $code   = $this->primaryCurrency->code;
@@ -415,11 +396,7 @@ final class BudgetController extends Controller
                 $amount = $journal['pc_amount'];
             }
 
-            if (
-                $this->convertToPrimary
-                && $journal['currency_id'] !== $this->primaryCurrency->id
-                && $journal['foreign_currency_id'] === $this->primaryCurrency->id
-            ) {
+            if ($this->convertToPrimary && $journal['currency_id'] !== $this->primaryCurrency->id && $journal['foreign_currency_id'] === $this->primaryCurrency->id) {
                 $key    = sprintf('%d-%d', $journal['destination_account_id'], $this->primaryCurrency->id);
                 $symbol = $this->primaryCurrency->symbol;
                 $code   = $this->primaryCurrency->code;

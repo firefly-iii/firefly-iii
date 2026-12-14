@@ -50,6 +50,7 @@ final class CorrectsPreferences extends Command
         foreach ($users as $user) {
             $count = 0;
             foreach ($items as $item) {
+                $item       = strtolower($item);
                 $preference = Preference::query()->where('name', $item)->where('user_id', $user->id)->first();
                 if (null === $preference) {
                     continue;

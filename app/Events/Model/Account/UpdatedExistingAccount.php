@@ -37,6 +37,6 @@ final class UpdatedExistingAccount extends Event
      */
     public function __construct(
         public Account $account,
-        public array $oldData
+        public array $oldData,
     ) {}
 }

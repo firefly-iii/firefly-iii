@@ -25,12 +25,41 @@ namespace FireflyIII\Models;
 
 use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @property int                                     $id
+ * @property null|Carbon                             $created_at
+ * @property null|Carbon                             $updated_at
+ * @property null|Carbon                             $deleted_at
+ * @property string                                  $name
+ * @property string                                  $outward
+ * @property string                                  $inward
+ * @property bool                                    $editable
+ * @property Collection<int, TransactionJournalLink> $transactionJournalLinks
+ * @property null|int                                $transaction_journal_links_count
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereEditable($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereInward($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereOutward($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LinkType withoutTrashed()
+ */
 final class LinkType extends Model
 {
     use ReturnsIntegerIdTrait;

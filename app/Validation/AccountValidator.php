@@ -211,8 +211,20 @@ final class AccountValidator
         return $result;
     }
 
+    private function canCreateType(string $accountType): bool
+    {
+        $canCreate = [
+            AccountTypeEnum::EXPENSE->value,
+            AccountTypeEnum::REVENUE->value,
+            AccountTypeEnum::INITIAL_BALANCE->value,
+            AccountTypeEnum::LIABILITY_CREDIT->value,
+        ];
+
+        return in_array($accountType, $canCreate, true);
+    }
+
     #[Override]
-    protected function canCreateTypes(array $accountTypes): bool
+    private function canCreateTypes(array $accountTypes): bool
     {
         Log::debug('Can we create any of these types?', $accountTypes);
 
@@ -237,7 +249,7 @@ final class AccountValidator
      * @SuppressWarnings("PHPMD.NPathComplexity")
      */
     #[Override]
-    protected function findExistingAccount(array $validTypes, array $data, bool $inverse = false): ?Account
+    private function findExistingAccount(array $validTypes, array $data, bool $inverse = false): ?Account
     {
         Log::debug('Now in findExistingAccount', [$validTypes, $data]);
         Log::debug('The search will be reversed!');
@@ -253,13 +265,7 @@ final class AccountValidator
             $check       = in_array($accountType, $validTypes, true);
             $check       = $inverse ? !$check : $check; // reverse the validation check if necessary.
             if ($first instanceof Account && $check) {
-                Log::debug(sprintf(
-                    'ID: Found %s account #%d ("%s", IBAN "%s")',
-                    $first->accountType->type,
-                    $first->id,
-                    $first->name,
-                    $first->iban ?? 'no iban'
-                ));
+                Log::debug(sprintf('ID: Found %s account #%d ("%s", IBAN "%s")', $first->accountType->type, $first->id, $first->name, $first->iban ?? 'no iban'));
 
                 return $first;
             }
@@ -272,13 +278,7 @@ final class AccountValidator
             $check       = in_array($accountType, $validTypes, true);
             $check       = $inverse ? !$check : $check; // reverse the validation check if necessary.
             if ($first instanceof Account && $check) {
-                Log::debug(sprintf(
-                    'Iban: Found %s account #%d ("%s", IBAN "%s")',
-                    $first->accountType->type,
-                    $first->id,
-                    $first->name,
-                    $first->iban ?? 'no iban'
-                ));
+                Log::debug(sprintf('Iban: Found %s account #%d ("%s", IBAN "%s")', $first->accountType->type, $first->id, $first->name, $first->iban ?? 'no iban'));
 
                 return $first;
             }
@@ -291,13 +291,7 @@ final class AccountValidator
             $check       = in_array($accountType, $validTypes, true);
             $check       = $inverse ? !$check : $check; // reverse the validation check if necessary.
             if ($first instanceof Account && $check) {
-                Log::debug(sprintf(
-                    'Number: Found %s account #%d ("%s", IBAN "%s")',
-                    $first->accountType->type,
-                    $first->id,
-                    $first->name,
-                    $first->iban ?? 'no iban'
-                ));
+                Log::debug(sprintf('Number: Found %s account #%d ("%s", IBAN "%s")', $first->accountType->type, $first->id, $first->name, $first->iban ?? 'no iban'));
 
                 return $first;
             }
@@ -307,13 +301,7 @@ final class AccountValidator
         if ('' !== (string) $accountName) {
             $first = $this->accountRepository->findByName($accountName, $validTypes);
             if ($first instanceof Account) {
-                Log::debug(sprintf(
-                    'Name: Found %s account #%d ("%s", IBAN "%s")',
-                    $first->accountType->type,
-                    $first->id,
-                    $first->name,
-                    $first->iban ?? 'no iban'
-                ));
+                Log::debug(sprintf('Name: Found %s account #%d ("%s", IBAN "%s")', $first->accountType->type, $first->id, $first->name, $first->iban ?? 'no iban'));
 
                 return $first;
             }
@@ -321,17 +309,5 @@ final class AccountValidator
         Log::debug('Found nothing in findExistingAccount()');
 
         return null;
-    }
-
-    private function canCreateType(string $accountType): bool
-    {
-        $canCreate = [
-            AccountTypeEnum::EXPENSE->value,
-            AccountTypeEnum::REVENUE->value,
-            AccountTypeEnum::INITIAL_BALANCE->value,
-            AccountTypeEnum::LIABILITY_CREDIT->value,
-        ];
-
-        return in_array($accountType, $canCreate, true);
     }
 }

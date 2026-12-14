@@ -45,6 +45,17 @@ final class IsValidOriginUrl implements ValidationRule
         if (str_contains($value, '%2F')) {
             $value = urldecode($value);
         }
+        if (str_contains($value, '@')) {
+            $fail('validation.bad_url_parts')->translate();
+
+            return;
+        }
+        if (str_contains($value, ':')) {
+            $fail('validation.bad_url_parts')->translate();
+
+            return;
+        }
+
         if ('' === $value) {
             // string can be empty.
             return;

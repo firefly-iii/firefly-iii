@@ -1568,6 +1568,7 @@ return [
     'mfa_backup_codes_post_title'                         => 'Multi-factor authentication backup codes',
 
     // profile:
+    'email_not_changed'                                   => 'You did not change your email address.',
     'manage_mfa_settings'                                 => 'Manage multi-factor authentication settings',
     'purge_data_title'                                    => 'Purge data from Firefly III',
     'purge_data_expl'                                     => '"Purging" means "deleting that which is already deleted". In normal circumstances, Firefly III deletes nothing permanently. It just hides it. The button below deletes all of these previously "deleted" records FOREVER.',
@@ -1647,6 +1648,7 @@ return [
     'regenerate_command_line_token'                       => 'Regenerate command line token',
     'token_regenerated'                                   => 'A new command line token was generated',
     'change_your_email'                                   => 'Change your email address',
+    'confirm_email_change_intro'                          => 'To confirm your newly changed email address, enter your password. Then, you can login using your new email address.',
     'email_verification'                                  => 'An email message will be sent to your old AND new email address. For security purposes, you will not be able to log in until you verify your new email address. If you are unsure if your installation is capable of sending email, please do not use this feature. If you are an administrator, you can test this in the <a href="settings">settings</a>.',
     'email_changed_logout'                                => 'Until you verify your email address, you cannot login.',
     'login_with_new_email'                                => 'You can now login with your new email address.',

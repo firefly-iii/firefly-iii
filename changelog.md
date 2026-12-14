@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.18 - 2026-12-14
+
+<!-- summary: This release fixes some minor bugs, and credits the right people for the security issues they found. -->
+
+### Fixed
+
+- [Issue 13419](https://github.com/firefly-iii/firefly-iii/issues/13419) ("Left to spend" widget stopped subtracting foreign currency expenses in 6.7.16+) reported by @absdjfh
+- [Issue 13420](https://github.com/firefly-iii/firefly-iii/issues/13420) (Preferences with mixed-case names (e.g. frontpageAccounts) never persist on PostgreSQL) reported by @absamue
+- [Discussion 13422](https://github.com/orgs/firefly-iii/discussions/13422) (DATE ERROR in date range selector) started by @cody42
+- [Issue 13424](https://github.com/firefly-iii/firefly-iii/issues/13424) (Mass delete from a transaction page redirects to a 404) reported by @tommygood
+- [Issue 13434](https://github.com/firefly-iii/firefly-iii/issues/13434) (Transaction edit redirects to duplicated base path when Firefly III is installed in a subdirectory) reported by @lverissimo
+- [Issue 13437](https://github.com/firefly-iii/firefly-iii/issues/13437) (Return after updating clears form when combined with store as new transaction) reported by @FuckThisAlias
+- Fix some minor issues in accounts overview.
+- Date display improved.
+
+### Security
+
+- Fixed an issue reported by [AssistSec](https://assistsec.ai/) where the rule engine could inadvertently lead to system access (yes really).
+- Fixed issues in user registration and validation, found by AWS Security.
+
+### API
+
+- Autocomplete endpoints now use user groups, ready for future migrations.
+
 ## v6.7.17 - 2026-12-11
 
 <!-- summary: This release some security issues, and will be one of the last to support PHP 8.5 -->
@@ -19,9 +43,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - [Issue 13329](https://github.com/firefly-iii/firefly-iii/issues/13329) (Left to spend calculation is wrong for annual budgets) reported by @DireMunchkin
 - [Issue 13361](https://github.com/firefly-iii/firefly-iii/issues/13361) (Route \[debug\] not defined, so login page does not load) reported by @davidpgomez
 - [Issue 13363](https://github.com/firefly-iii/firefly-iii/issues/13363) (Missing localizations in transaction link edit form) reported by @pvieira84
-- [Discussion 13998](https://github.com/orgs/firefly-iii/discussions/13998) () started by @
-- [Discussion 13999](https://github.com/orgs/firefly-iii/discussions/13999) () started by @
 - [Issue 13402](https://github.com/firefly-iii/firefly-iii/issues/13402) (Firefly III 6.7.17 - 500 Internal Server Error : Firefly III broke. The error is:  Registration is currently not available) reported by @pinalgirkar
+- [Issue 13398](https://github.com/firefly-iii/firefly-iii/issues/13398) (Non-active subscriptions are not displayed in the new view) reported by @absdjfh
+- [Issue 13399](https://github.com/firefly-iii/firefly-iii/issues/13399) (Remote User Guard Auth broken) reported by @edbingo
 - Warn about missing authentication in the logs.
 - Fixed missing cells in default financial report.
 - Edit button is only visible on hover in the account list.

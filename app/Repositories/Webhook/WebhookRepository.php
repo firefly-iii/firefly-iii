@@ -48,7 +48,7 @@ final class WebhookRepository implements WebhookRepositoryInterface, UserGroupIn
     public function all(): Collection
     {
         return $this->user->webhooks()
-            // only get upgraded webhooks
+          // only get upgraded webhooks
             ->where('delivery', 1)
             ->where('response', 1)
             ->where('trigger', 1)
