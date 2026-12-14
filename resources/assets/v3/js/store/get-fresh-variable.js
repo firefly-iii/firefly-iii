@@ -22,6 +22,7 @@ import Get from "../api/preferences/index.js";
 import Post from "../api/preferences/post.js";
 
 export function getFreshVariable(name, defaultValue = null) {
+    name = name.toLocaleLowerCase();
     let getter = new Get();
     return getter
         .getByName(name)

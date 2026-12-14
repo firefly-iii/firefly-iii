@@ -62,7 +62,7 @@ export default () => ({
 
     init() {
         this.i18next = i18next;
-        this.viewRange = window.store.get("viewRange");
+        this.viewRange = window.store.get("viewrange");
         if (false === window.enableDates) {
             // console.log("Date selection is disabled on this page.");
             document.getElementById("date-dropdown").style.display = "none";
