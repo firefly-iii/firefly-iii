@@ -66,7 +66,8 @@ final class AttachmentController extends Controller
     public function delete(Attachment $attachment): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle = (string) trans('firefly.delete_attachment', ['name' => $attachment->filename]);
-        $from = $this->requestFrom;
+        $from     = $this->requestFrom;
+
         return view('attachments.delete', ['attachment' => $attachment, 'subTitle' => $subTitle, 'from' => $from]);
     }
 
@@ -130,7 +131,7 @@ final class AttachmentController extends Controller
         $subTitleIcon = 'bi-pencil';
         $subTitle     = (string) trans('firefly.edit_attachment', ['name' => $attachment->filename]);
         $preFilled    = ['notes' => $this->repository->getNoteText($attachment)];
-        $from = $this->requestFrom;
+        $from         = $this->requestFrom;
         $request->session()->flash('preFilled', $preFilled);
 
         return view('attachments.edit', ['attachment' => $attachment, 'subTitleIcon' => $subTitleIcon, 'subTitle' => $subTitle, 'from' => $from]);
@@ -158,7 +159,7 @@ final class AttachmentController extends Controller
      */
     public function update(AttachmentFormRequest $request, Attachment $attachment): RedirectResponse
     {
-        $data     = $request->getAttachmentData();
+        $data = $request->getAttachmentData();
         $this->repository->update($attachment, $data);
 
         $request->session()->flash('success', (string) trans('firefly.attachment_updated', ['name' => $attachment->filename]));
@@ -167,6 +168,7 @@ final class AttachmentController extends Controller
         if (1 === (int) $request->input('return_to_edit')) {
             return redirect(route('attachments.edit', [$attachment->id]))->withInput(['return_to_edit' => 1]);
         }
+
         // multi-tab redirect
         return redirect(route('index').$this->postFrom);
     }

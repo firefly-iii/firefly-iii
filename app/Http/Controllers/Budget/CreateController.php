@@ -104,9 +104,9 @@ final class CreateController extends Controller
      */
     public function store(BudgetFormStoreRequest $request): RedirectResponse
     {
-        $data     = $request->getBudgetData();
+        $data   = $request->getBudgetData();
 
-        $budget   = $this->repository->store($data);
+        $budget = $this->repository->store($data);
         $this->repository->cleanupBudgets();
         $request->session()->flash('success', (string) trans('firefly.stored_new_budget', ['name' => $budget->name]));
         Preferences::mark();
@@ -115,7 +115,7 @@ final class CreateController extends Controller
 
         // store attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files  = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachments->saveAttachmentsForModel($budget, $files);
         }

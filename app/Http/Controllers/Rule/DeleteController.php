@@ -65,6 +65,7 @@ final class DeleteController extends Controller
     public function delete(Rule $rule): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle = (string) trans('firefly.delete_rule', ['title' => $rule->title]);
+
         return view('rules.rule.delete', ['rule' => $rule, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 

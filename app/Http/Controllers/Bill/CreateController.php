@@ -114,7 +114,7 @@ final class CreateController extends Controller
         }
 
         if (1 === (int) $request->input('create_another')) {
-        return redirect(route('bills.create'))->withInput();
+            return redirect(route('bills.create'))->withInput();
         }
 
         return redirect(route('index').$this->postFrom);

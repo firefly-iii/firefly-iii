@@ -65,6 +65,7 @@ final class DeleteController extends Controller
     public function delete(Category $category): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle = (string) trans('firefly.delete_category', ['name' => $category->name]);
+
         return view('categories.delete', ['category' => $category, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 

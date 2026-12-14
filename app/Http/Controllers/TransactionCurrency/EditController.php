@@ -122,7 +122,6 @@ final class EditController extends Controller
         Preferences::mark();
 
         if (1 === (int) $request->input('return_to_edit')) {
-
             return redirect(route('currencies.edit', [$currency->id]));
         }
 

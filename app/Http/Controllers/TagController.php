@@ -102,6 +102,7 @@ final class TagController extends Controller
     public function delete(Tag $tag): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle = (string) trans('breadcrumbs.delete_tag', ['tag' => $tag->tag]);
+
         return view('tags.delete', ['tag' => $tag, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
@@ -317,10 +318,10 @@ final class TagController extends Controller
      */
     public function store(TagFormRequest $request): RedirectResponse
     {
-        $data     = $request->collectTagData();
+        $data   = $request->collectTagData();
         Log::debug('Data from request', $data);
 
-        $result   = $this->repository->store($data);
+        $result = $this->repository->store($data);
         Log::debug('Data after storage', $result->toArray());
 
         session()->flash('success', (string) trans('firefly.created_tag', ['tag' => $data['tag']]));
@@ -328,7 +329,7 @@ final class TagController extends Controller
 
         // store attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files  = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachmentsHelper->saveAttachmentsForModel($result, $files);
         }
@@ -346,6 +347,7 @@ final class TagController extends Controller
         if (1 === (int) $request->input('create_another')) {
             return redirect(route('tags.create'))->withInput();
         }
+
         // multi-tab redirect
         return redirect(route('index').$this->postFrom);
     }
@@ -355,15 +357,15 @@ final class TagController extends Controller
      */
     public function update(TagFormRequest $request, Tag $tag): RedirectResponse
     {
-        $data     = $request->collectTagData();
-        $tag      = $this->repository->update($tag, $data);
+        $data  = $request->collectTagData();
+        $tag   = $this->repository->update($tag, $data);
 
         session()->flash('success', (string) trans('firefly.updated_tag', ['tag' => $data['tag']]));
         Preferences::mark();
 
         // store new attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachmentsHelper->saveAttachmentsForModel($tag, $files);
         }

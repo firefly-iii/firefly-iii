@@ -220,7 +220,7 @@ final class CreateController extends Controller
      */
     public function store(RecurrenceFormRequest $request)
     {
-        $data     = $request->getAll();
+        $data  = $request->getAll();
 
         try {
             $recurrence = $this->repository->store($data);
@@ -236,7 +236,7 @@ final class CreateController extends Controller
 
         // store attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachments->saveAttachmentsForModel($recurrence, $files);
         }
