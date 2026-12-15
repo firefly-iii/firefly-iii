@@ -152,6 +152,9 @@ final class HomeController extends Controller
         if (!is_array($frontpageArray)) {
             $frontpageArray = [];
         }
+        $dashboardDefaults = config('firefly.default_preferences.dashboard');
+        $dashboardPref     = Preferences::getFresh('dashboard', $dashboardDefaults)->data;
+        $dashboard         = is_array($dashboardPref) ? $dashboardPref : $dashboardDefaults;
 
         /** @var Carbon $start */
         $start          = session('start', today(config('app.timezone'))->startOfMonth());
@@ -185,6 +188,7 @@ final class HomeController extends Controller
             'subTitleIcon' => $subTitleIcon,
             'subTitle'     => $subTitle,
             'transactions' => $transactions,
+            'dashboard'    => $dashboard,
             'billCount'    => $billCount,
             'start'        => $start,
             'end'          => $end,

@@ -41,6 +41,63 @@ final class PreferencesControllerTest extends TestCase
         self::assertSame([$this->account->id], $this->preference('frontpageaccounts'));
     }
 
+    public function testDashboardShowsSectionsByDefault(): void
+    {
+        $this->withoutVite();
+
+        $this->get(route('index'))->assertOk()
+            ->assertSee('id="accounts-chart"', false)
+            ->assertSee('id="sankey-chart"', false)
+            ->assertSee('id="budgets-chart"', false)
+            ->assertSee('id="categories-chart"', false);
+    }
+
+    public function testDashboardShowsOnlyEnabledSections(): void
+    {
+        $this->withoutVite();
+        $data              = $this->formData();
+        $data['dashboard'] = ['your_accounts', 'categories'];
+        $this->post(route('preferences.update'), $data)->assertRedirect();
+
+        $this->get(route('index'))->assertOk()
+            ->assertSee('id="accounts-chart"', false)
+            ->assertDontSee('id="sankey-chart"', false)
+            ->assertDontSee('id="budgets-chart"', false)
+            ->assertSee('id="categories-chart"', false)
+            ->assertSee('id="expense-accounts-chart"', false)
+            ->assertSee('id="revenue-accounts-chart"', false);
+    }
+
+    public function testDashboardShowsOtherEnabledSections(): void
+    {
+        $this->withoutVite();
+        $data              = $this->formData();
+        $data['dashboard'] = ['in_out', 'budgets'];
+        $this->post(route('preferences.update'), $data)->assertRedirect();
+
+        $this->get(route('index'))->assertOk()
+            ->assertDontSee('id="accounts-chart"', false)
+            ->assertSee('id="sankey-chart"', false)
+            ->assertSee('id="budgets-chart"', false)
+            ->assertDontSee('id="categories-chart"', false);
+    }
+
+    public function testDashboardCanHideEveryConfigurableSection(): void
+    {
+        $this->withoutVite();
+        $data = $this->formData();
+        unset($data['dashboard']);
+        $this->post(route('preferences.update'), $data)->assertRedirect();
+
+        $this->get(route('index'))->assertOk()
+            ->assertDontSee('id="accounts-chart"', false)
+            ->assertDontSee('id="sankey-chart"', false)
+            ->assertDontSee('id="budgets-chart"', false)
+            ->assertDontSee('id="categories-chart"', false)
+            ->assertSee('id="all_transactions"', false)
+            ->assertSee('id="expense-accounts-chart"', false);
+    }
+
     public function testKeepsExistingAccountsWhenNoneAreSelected(): void
     {
         $this->post(route('preferences.update'), $this->formData())->assertRedirect();

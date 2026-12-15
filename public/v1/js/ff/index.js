@@ -34,7 +34,9 @@ function drawChart() {
     if (billCount > 0) {
         multiCurrencyPieChart('chart/bill/frontpage', 'bills-chart');
     }
-    columnChart('chart/category/frontpage', 'categories-chart');
+    if (document.getElementById('categories-chart')) {
+        columnChart('chart/category/frontpage', 'categories-chart');
+    }
     columnChart(accountExpenseUrl, 'expense-accounts-chart');
     columnChart(accountRevenueUrl, 'revenue-accounts-chart');
 }

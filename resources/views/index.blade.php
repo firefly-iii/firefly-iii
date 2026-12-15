@@ -6,6 +6,7 @@
 
     <div class="row" x-data="index">
         <div class="col-lg-8 col-md-12 col-sm-12">
+            @if(in_array('your_accounts', $dashboard, true))
             <!--ACCOUNTS -->
             <div class="card mb-2 card-outline">
                 <div class="card-header">
@@ -23,7 +24,9 @@
                             class="bi bi-cash"></span> {{ __('firefly.go_to_asset_accounts') }}</a>
                 </div>
             </div>
+            @endif
 
+            @if(in_array('in_out', $dashboard, true))
             <!--ACCOUNTS -->
             <div class="card mb-2 card-outline">
                 <div class="card-header">
@@ -36,7 +39,9 @@
                     </div>
                 </div>
             </div>
+            @endif
 
+            @if(in_array('budgets', $dashboard, true))
             <!--BUDGETS -->
             <div class="card mb-2 card-outline">
                 <div class="card-header ">
@@ -61,6 +66,8 @@
                     </a>
                 </div>
             </div>
+            @endif
+            @if(in_array('categories', $dashboard, true))
             <!--CATEGORIES -->
             <div class="card mb-2 card-outline">
                 <div class="card-header">
@@ -79,6 +86,7 @@
                     </a>
                 </div>
             </div>
+            @endif
         </div>
         <div class="col-lg-4 col-md-12 col-sm-12" id="all_transactions">
             <!--TRANSACTIONS -->
