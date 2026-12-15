@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.19 - 2026-12-15
+
+<!-- summary: This release fixes some minor bugs. -->
+
+### Fixed
+
+- Redirect after edit should work on more pages (all)
+- #13448
+- #13445
+- #13442
+
 ## v6.7.18 - 2026-12-14
 
 <!-- summary: This release fixes some minor bugs, and credits the right people for the security issues they found. -->
