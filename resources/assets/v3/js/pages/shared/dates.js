@@ -193,6 +193,7 @@ export default () => ({
     },
 
     getNextRange() {
+        console.log('getNextRang()');
         return addPeriod(this.range.start, this.viewRange);
     },
 

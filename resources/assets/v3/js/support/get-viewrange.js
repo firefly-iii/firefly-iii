@@ -156,6 +156,7 @@ function getViewRange(viewRange, today) {
 }
 
 function addPeriod(date, viewRange) {
+    console.log('addPeriod('+date+', '+viewRange+')');
     let nextPeriodStart;
     let nextPeriodEnd;
     switch (viewRange) {
