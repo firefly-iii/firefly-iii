@@ -296,11 +296,11 @@
                     <a href="{{ route('accounts.index', ['revenue']) }}" class="btn btn-primary btn-sm"><span
                             class="bi bi-box-arrow-down"></span> {{ __('firefly.go_to_revenue_accounts') }}</a>
                 </div>
-                @endif
             </div>
+            @endif
         </div>
-        @endif
     </div>
+    @endif
 
 @endsection
 @section('scripts')

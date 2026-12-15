@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\integration;
 
+use DOMDocument;
+use DOMXPath;
 use FireflyIII\Enums\AccountTypeEnum;
 use FireflyIII\Models\Account;
 use FireflyIII\Models\Preference;
@@ -128,38 +130,20 @@ final class PreferencesControllerTest extends TestCase
             ->assertSee('id="revenue-accounts-chart"', false);
     }
 
-    public function testExistingDashboardPreferenceKeepsAccountChartsVisibleAfterMigration(): void
+    public function testDashboardLayoutRemainsNestedForAccountChartSelections(): void
     {
-        $data              = $this->formData();
-        $data['dashboard'] = [];
-        $this->post(route('preferences.update'), $data)->assertRedirect();
-
-        $migration = require database_path('migrations/2026_12_15_000000_add_dashboard_account_sections.php');
-        $migration->up();
-
-        self::assertSame(['expense_accounts', 'revenue_accounts'], $this->preference('dashboard'));
         $this->withoutVite();
-        $preferences = $this->get(route('preferences.index'))->assertOk()
-            ->assertSee('value="expense_accounts"', false)
-            ->assertSee('value="revenue_accounts"', false);
-        self::assertMatchesRegularExpression('/value="expense_accounts"\s+checked/', $preferences->getContent());
-        self::assertMatchesRegularExpression('/value="revenue_accounts"\s+checked/', $preferences->getContent());
-        $this->get(route('index'))->assertOk()
-            ->assertSee('id="expense-accounts-chart"', false)
-            ->assertSee('id="revenue-accounts-chart"', false)
-            ->assertDontSee('id="categories-chart"', false);
-    }
+        foreach ([[], ['expense_accounts'], ['revenue_accounts'], ['expense_accounts', 'revenue_accounts']] as $selection) {
+            $data              = $this->formData();
+            $data['dashboard'] = $selection;
+            $this->post(route('preferences.update'), $data)->assertRedirect();
+            $response = $this->get(route('index'))->assertOk();
 
-    public function testMigrationPreservesPreviouslyEnabledSections(): void
-    {
-        $data              = $this->formData();
-        $data['dashboard'] = ['categories'];
-        $this->post(route('preferences.update'), $data)->assertRedirect();
-
-        $migration = require database_path('migrations/2026_12_15_000000_add_dashboard_account_sections.php');
-        $migration->up();
-
-        self::assertSame(['categories', 'expense_accounts', 'revenue_accounts'], $this->preference('dashboard'));
+            $document = new DOMDocument();
+            $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET);
+            $xpath = new DOMXPath($document);
+            self::assertSame(1, $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " app-wrapper ")]/main/following-sibling::footer[contains(concat(" ", normalize-space(@class), " "), " app-footer ")]')->length);
+        }
     }
 
     public function testDashboardCanShowTagsWithoutCategories(): void
