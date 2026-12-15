@@ -268,6 +268,7 @@ function addPeriod(date, viewRange) {
 }
 
 function subtractPeriod(date, viewRange) {
+    console.log('subtractPeriod('+date+','+viewRange+')');
     let prevPeriodStart;
     let prevPeriodEnd;
     switch (viewRange) {

@@ -198,6 +198,7 @@ export default () => ({
     },
 
     getPrevRange() {
+        console.log('getPrevRange()')
         return subtractPeriod(this.range.start, this.viewRange);
     },
 
