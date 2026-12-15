@@ -258,8 +258,10 @@
             </div>
         </div>
     </div>
+    @if(in_array('expense_accounts', $dashboard, true) || in_array('revenue_accounts', $dashboard, true))
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
+            @if(in_array('expense_accounts', $dashboard, true))
             <!--EXPENSE ACCOUNTS -->
             <div class="card mb-2">
                 <div class="card-header">
@@ -276,6 +278,8 @@
                             class="bi bi-cart"></span> {{ __('firefly.go_to_expense_accounts') }}</a>
                 </div>
             </div>
+            @endif
+            @if(in_array('revenue_accounts', $dashboard, true))
             <!--OPTIONAL REVENUE ACCOUNTS -->
             <div class="card mb-2">
                 <div class="card-header">
@@ -292,8 +296,10 @@
                     <a href="{{ route('accounts.index', ['revenue']) }}" class="btn btn-primary btn-sm"><span
                             class="bi bi-box-arrow-down"></span> {{ __('firefly.go_to_revenue_accounts') }}</a>
                 </div>
+                @endif
             </div>
         </div>
+        @endif
     </div>
 
 @endsection

@@ -73,3 +73,21 @@ test('small tag bars stay visible without changing values or drawing missing cur
     assert.equal(models[1][1].y, 296);
     assert.deepEqual(datasets, [{data: [1, null]}, {data: [1000000, 0]}]);
 });
+
+test('only present account charts are loaded', () => {
+    const script = fs.readFileSync(path.join(__dirname, '../../public/v1/js/ff/index.js'), 'utf8');
+    for (const available of [[], ['expense-accounts-chart'], ['revenue-accounts-chart'], ['expense-accounts-chart', 'revenue-accounts-chart']]) {
+        const loaded = [];
+        const context = {
+            $() {},
+            billCount: 0,
+            accountExpenseUrl: 'expense',
+            accountRevenueUrl: 'revenue',
+            document: {getElementById: id => available.includes(id) ? {} : null},
+            columnChart(url, id) { loaded.push(id); },
+        };
+        vm.runInNewContext(script, context);
+        context.drawChart();
+        assert.deepEqual(loaded, available);
+    }
+});

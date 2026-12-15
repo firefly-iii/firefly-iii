@@ -70,6 +70,10 @@ function drawChart() {
         ticks.max = maxValue > 0 ? maxValue : minimumStep;
         ticks.stepSize = Math.max(minimumStep, Math.ceil(maxValue / (6 * minimumStep)) * minimumStep);
     }
-    columnChart(accountExpenseUrl, 'expense-accounts-chart');
-    columnChart(accountRevenueUrl, 'revenue-accounts-chart');
+    if (document.getElementById('expense-accounts-chart')) {
+        columnChart(accountExpenseUrl, 'expense-accounts-chart');
+    }
+    if (document.getElementById('revenue-accounts-chart')) {
+        columnChart(accountRevenueUrl, 'revenue-accounts-chart');
+    }
 }
