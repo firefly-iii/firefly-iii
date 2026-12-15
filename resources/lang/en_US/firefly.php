@@ -1402,6 +1402,7 @@ return [
     'pref_dashboard_budgets'                              => 'Budgets and spending',
     'pref_dashboard_categories'                           => 'Categories',
     'pref_dashboard_tags'                                 => 'Tags',
+    'dashboard_tags_help'                                 => 'Spending by tag. Transactions with multiple tags are included under each tag. Small bars are enlarged for visibility; hover for the exact amount.',
     'pref_dashboard_expenses'                             => 'Expenses',
     'pref_view_range'                                     => 'View range',
     'pref_view_range_help'                                => 'Some charts are automatically grouped in periods. Your budgets will also be grouped in periods. What period would you prefer?',

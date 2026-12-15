@@ -67,7 +67,7 @@ function colorizeData(data) {
         newData.labels = data.labels;
         var dataset = data.datasets[loop];
         dataset.fill = false;
-        dataset.backgroundColor = dataset.borderColor = fillColors[loop];
+        dataset.backgroundColor = dataset.borderColor = fillColors[loop % fillColors.length];
         newData.datasets.push(dataset);
     }
     return newData;
@@ -257,14 +257,20 @@ function doubleYNonStackedChart(URL, container) {
  *
  * @param URL
  * @param container
+ * @param showLegend
+ * @param configureChart
+ * @param plugins
  */
-function columnChart(URL, container) {
+function columnChart(URL, container, showLegend, configureChart, plugins) {
     "use strict";
     var colorData = true;
     var options = $.extend(true, {}, defaultChartOptions);
+    if (showLegend) {
+        options.legend = {display: true};
+    }
     var chartType = 'bar';
 
-    drawAChart(URL, container, chartType, options, colorData);
+    drawAChart(URL, container, chartType, options, colorData, configureChart, plugins);
 }
 
 
@@ -342,9 +348,10 @@ function multiCurrencyPieChart(URL, container) {
  * @param chartType
  * @param options
  * @param colorData
- * @param today
+ * @param configureChart
+ * @param plugins
  */
-function drawAChart(URL, container, chartType, options, colorData) {
+function drawAChart(URL, container, chartType, options, colorData, configureChart, plugins) {
     console.log('drawAChart(' + URL + ', ' + container + ')');
     var containerObj = document.getElementById(container);
     if (null === containerObj) {
@@ -395,6 +402,10 @@ function drawAChart(URL, container, chartType, options, colorData) {
             return;
         }
 
+        if (configureChart) {
+            options = allCharts.hasOwnProperty(container) ? allCharts[container].options : options;
+            configureChart(options, data);
+        }
         if (colorData) {
             data = colorizeData(data);
         }
@@ -410,6 +421,7 @@ function drawAChart(URL, container, chartType, options, colorData) {
                 type: chartType,
                 data: data,
                 options: options,
+                plugins: plugins,
                 lineAtIndex: [],
                 annotation: {},
             };

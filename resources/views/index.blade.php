@@ -87,6 +87,24 @@
                 </div>
             </div>
             @endif
+            @if(in_array('tags', $dashboard, true))
+            <div class="card mb-2 card-outline">
+                <div class="card-header">
+                    <div class="card-title"><a href="{{ route('tags.index') }}">{{ __('firefly.tags') }}</a></div>
+                </div>
+                <div class="card-body">
+                    <p>{{ __('firefly.dashboard_tags_help') }}</p>
+                    <div class="wide-chart position-relative">
+                        <canvas id="tags-chart"></canvas>
+                    </div>
+                </div>
+                <div class="card-footer text-end d-print-none">
+                    <a href="{{ route('tags.index') }}" class="btn btn-primary btn-sm">
+                        <span class="bi bi-tags"></span> {{ __('firefly.tags') }}
+                    </a>
+                </div>
+            </div>
+            @endif
         </div>
         <div class="col-lg-4 col-md-12 col-sm-12" id="all_transactions">
             <!--TRANSACTIONS -->

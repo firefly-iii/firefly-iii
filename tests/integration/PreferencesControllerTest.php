@@ -49,7 +49,8 @@ final class PreferencesControllerTest extends TestCase
             ->assertSee('id="accounts-chart"', false)
             ->assertSee('id="sankey-chart"', false)
             ->assertSee('id="budgets-chart"', false)
-            ->assertSee('id="categories-chart"', false);
+            ->assertSee('id="categories-chart"', false)
+            ->assertSee('id="tags-chart"', false);
     }
 
     public function testDashboardShowsOnlyEnabledSections(): void
@@ -64,6 +65,7 @@ final class PreferencesControllerTest extends TestCase
             ->assertDontSee('id="sankey-chart"', false)
             ->assertDontSee('id="budgets-chart"', false)
             ->assertSee('id="categories-chart"', false)
+            ->assertDontSee('id="tags-chart"', false)
             ->assertSee('id="expense-accounts-chart"', false)
             ->assertSee('id="revenue-accounts-chart"', false);
     }
@@ -94,8 +96,21 @@ final class PreferencesControllerTest extends TestCase
             ->assertDontSee('id="sankey-chart"', false)
             ->assertDontSee('id="budgets-chart"', false)
             ->assertDontSee('id="categories-chart"', false)
+            ->assertDontSee('id="tags-chart"', false)
             ->assertSee('id="all_transactions"', false)
             ->assertSee('id="expense-accounts-chart"', false);
+    }
+
+    public function testDashboardCanShowTagsWithoutCategories(): void
+    {
+        $this->withoutVite();
+        $data              = $this->formData();
+        $data['dashboard'] = ['tags'];
+        $this->post(route('preferences.update'), $data)->assertRedirect();
+
+        $this->get(route('index'))->assertOk()
+            ->assertSee('id="tags-chart"', false)
+            ->assertDontSee('id="categories-chart"', false);
     }
 
     public function testKeepsExistingAccountsWhenNoneAreSelected(): void

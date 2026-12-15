@@ -24,10 +24,15 @@ declare(strict_types=1);
 namespace FireflyIII\Http\Controllers\Chart;
 
 use Carbon\Carbon;
+use FireflyIII\Enums\AccountTypeEnum;
+use FireflyIII\Enums\TransactionTypeEnum;
 use FireflyIII\Generator\Chart\Basic\GeneratorInterface;
+use FireflyIII\Helpers\Collector\GroupCollectorInterface;
 use FireflyIII\Http\Controllers\Controller;
 use FireflyIII\Models\Tag;
+use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use FireflyIII\Repositories\Tag\OperationsRepositoryInterface;
+use FireflyIII\Repositories\Tag\TagRepositoryInterface;
 use FireflyIII\Support\Facades\Navigation;
 use FireflyIII\Support\Http\Controllers\AugumentData;
 use FireflyIII\Support\Http\Controllers\ResolvesJournalAmountAndCurrency;
@@ -58,6 +63,79 @@ final class TagReportController extends Controller
 
             return $next($request);
         });
+    }
+
+    public function frontPage(AccountRepositoryInterface $accounts, TagRepositoryInterface $tags): JsonResponse
+    {
+        $start      = session('start', today(config('app.timezone'))->startOfMonth());
+        $end        = session('end', today(config('app.timezone'))->endOfMonth());
+        $accountSet = $accounts->getAccountsByType([
+            AccountTypeEnum::DEBT->value,
+            AccountTypeEnum::LOAN->value,
+            AccountTypeEnum::MORTGAGE->value,
+            AccountTypeEnum::ASSET->value,
+            AccountTypeEnum::DEFAULT->value,
+        ]);
+        $tagSet     = $tags->get();
+        if ($accountSet->isEmpty() || $tagSet->isEmpty()) {
+            return response()->json([]);
+        }
+        $tagIds     = array_fill_keys($tagSet->pluck('id')->all(), true);
+
+        /** @var GroupCollectorInterface $collector */
+        $collector  = app(GroupCollectorInterface::class);
+        $collector->setUser(auth()->user())
+            ->setRange($start, $end)
+            ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
+            ->setAccounts($accountSet)
+            ->setTags($tagSet)
+        ;
+
+        $totals      = [];
+        $currencies  = [];
+        $minimumStep = 0.5;
+        foreach ($collector->getExtractedJournals() as $journal) {
+            $amount     = $this->resolveJournalAmountAndCurrency($journal);
+            $currencyId = $amount['currency_id'];
+            foreach ($journal['tags'] as $tag) {
+                if (!isset($tagIds[$tag['id']])) {
+                    continue;
+                }
+                if (bccomp($amount['amount'], '1') >= 0) {
+                    $minimumStep = 1;
+                }
+                $currencies[$currencyId] = $amount['currency_code'];
+                $key                     = sprintf('%d-%d', $tag['id'], $currencyId);
+                $totals[$key]          ??= [
+                    'name'     => $tag['name'],
+                    'currency' => $amount,
+                    'amount'   => '0',
+                ];
+                $totals[$key]['amount'] = bcadd($totals[$key]['amount'], $amount['amount']);
+            }
+        }
+
+        asort($currencies);
+        $entries = array_fill_keys(array_values($currencies), null);
+        $data    = [];
+        foreach ($totals as $key => $total) {
+            $currency                            = $total['currency'];
+            $values                              = $entries;
+            $values[$currency['currency_code']] = round((float) $total['amount'], $currency['currency_decimal_places']);
+            $data[$key]                          = [
+                'label'           => sprintf('%s (%s)', $total['name'], $currency['currency_code']),
+                'type'            => 'bar',
+                'currency_symbol' => $currency['currency_symbol'],
+                'entries'         => $values,
+            ];
+        }
+
+        $chart = $this->generator->multiSet($data);
+        if ([] !== $chart) {
+            $chart['minimum_step'] = $minimumStep;
+        }
+
+        return response()->json($chart);
     }
 
     public function budgetExpense(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
