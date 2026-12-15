@@ -10,9 +10,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 
 - Redirect after edit should work on more pages (all)
-- #13448
-- #13445
 - #13442
+- #13443
+- #13445
+- #13448
 
 ## v6.7.18 - 2026-12-14
 
