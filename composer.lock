@@ -6448,16 +6448,16 @@
         },
         {
             "name": "spatie/period",
-            "version": "2.4.3",
+            "version": "2.4.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/period.git",
-                "reference": "8f6d97ccc3240a1386902aaea4665d04f9bc82ff"
+                "reference": "4042c2d7d794b837b6ec8d33a791c91a0327076e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/period/zipball/8f6d97ccc3240a1386902aaea4665d04f9bc82ff",
-                "reference": "8f6d97ccc3240a1386902aaea4665d04f9bc82ff",
+                "url": "https://api.github.com/repos/spatie/period/zipball/4042c2d7d794b837b6ec8d33a791c91a0327076e",
+                "reference": "4042c2d7d794b837b6ec8d33a791c91a0327076e",
                 "shasum": ""
             },
             "require": {
@@ -6495,10 +6495,10 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/period/issues",
-                "source": "https://github.com/spatie/period/tree/2.4.3"
+                "source": "https://github.com/spatie/period/tree/2.4.5"
             },
-            "time": "2026-11-23T13:57:28+00:00",
-            "published-time": "2026-11-23T13:58:26+00:00"
+            "time": "2026-12-15T11:29:29+00:00",
+            "published-time": "2026-12-15T11:32:22+00:00"
         },
         {
             "name": "symfony/cache",
