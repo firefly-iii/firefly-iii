@@ -65,11 +65,9 @@ final class DeleteController extends Controller
      */
     public function delete(Bill $bill): Factory|\Illuminate\Contracts\View\View
     {
-        // put previous url in session
-        $this->rememberPreviousUrl('bills.delete.url');
         $subTitle = (string) trans('firefly.delete_bill', ['name' => $bill->name]);
 
-        return view('bills.delete', ['bill' => $bill, 'subTitle' => $subTitle]);
+        return view('bills.delete', ['bill' => $bill, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -83,6 +81,6 @@ final class DeleteController extends Controller
         $request->session()->flash('success', (string) trans('firefly.deleted_bill', ['name' => $name]));
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('bills.delete.url'));
+        return redirect(route('index').$this->postFrom);
     }
 }

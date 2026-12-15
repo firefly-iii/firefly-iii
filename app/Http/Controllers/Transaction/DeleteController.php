@@ -26,6 +26,7 @@ namespace FireflyIII\Http\Controllers\Transaction;
 
 use FireflyIII\Http\Controllers\Controller;
 use FireflyIII\Models\TransactionGroup;
+use FireflyIII\Models\TransactionJournal;
 use FireflyIII\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
 use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\Support\Facades\Steam;
@@ -79,9 +80,6 @@ final class DeleteController extends Controller
         $objectType = strtolower($journal->transaction_type_type ?? $journal->transactionType->type);
         $subTitle   = (string) trans('firefly.delete_'.$objectType, ['description' => $group->title ?? $journal->description]);
         $previous   = Steam::getSafePreviousUrl();
-        // put previous url in session
-        Log::debug('Will try to remember previous URL');
-        $this->rememberPreviousUrl('transactions.delete.url');
 
         return view('transactions.delete', [
             'group'      => $group,
@@ -89,6 +87,7 @@ final class DeleteController extends Controller
             'subTitle'   => $subTitle,
             'objectType' => $objectType,
             'previous'   => $previous,
+            'from'       => $this->requestFrom,
         ]);
     }
 
@@ -102,6 +101,7 @@ final class DeleteController extends Controller
             return $this->redirectGroupToAccount($group);
         }
 
+        /** @var null|TransactionJournal $journal */
         $journal    = $group->transactionJournals->first();
         if (null === $journal) {
             throw new NotFoundHttpException();
@@ -111,6 +111,6 @@ final class DeleteController extends Controller
         $this->repository->destroy($group);
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('transactions.delete.url'));
+        return redirect(route('index').$this->postFrom);
     }
 }

@@ -81,7 +81,6 @@ final class EditController extends Controller
         if (!$this->isEditableAccount($account)) {
             return $this->redirectAccountToAccount($account);
         }
-        $from                 = $request->input('_from', '');
         $objectType           = config('firefly.shortNamesByFullName')[$account->accountType->type];
         $subTitle             = (string) trans(sprintf('firefly.edit_%s_account', $objectType), ['name' => $account->name]);
         $subTitleIcon         = config(sprintf('firefly.subIconsByIdentifier.%s', $objectType));
@@ -158,7 +157,7 @@ final class EditController extends Controller
         $request->session()->flash('preFilled', $preFilled);
 
         return view('accounts.edit', [
-            'from'                => $from,
+            'from'                => $this->requestFrom,
             'account'             => $account,
             'currency'            => $currency,
             'canEditCurrency'     => $canEditCurrency,
@@ -186,14 +185,14 @@ final class EditController extends Controller
             return $this->redirectAccountToAccount($account);
         }
 
-        $data     = $request->getAccountData();
+        $data  = $request->getAccountData();
         $this->repository->update($account, $data);
         Log::channel('audit')->info(sprintf('Updated account #%d.', $account->id), $data);
         $request->session()->flash('success', (string) trans('firefly.updated_account', ['name' => $account->name]));
 
         // store new attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachments->saveAttachmentsForModel($account, $files);
         }
@@ -205,16 +204,12 @@ final class EditController extends Controller
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {
             $request->session()->flash('info', $this->attachments->getMessages()->get('attachments'));
         }
-
-        // multi-tab redirect
-        $from     = $request->input('_from', '');
-        $redirect = redirect(route('index').$from);
-
-        if (1 === (int) $request->input('return_to_edit')) {
-            $redirect = redirect(route('accounts.edit', [$account->id]))->withInput(['return_to_edit' => 1]);
-        }
         Preferences::mark();
 
-        return $redirect;
+        if (1 === (int) $request->input('return_to_edit')) {
+            return redirect(route('accounts.edit', [$account->id]))->withInput(['return_to_edit' => 1]);
+        }
+
+        return redirect(route('index').$this->postFrom);
     }
 }

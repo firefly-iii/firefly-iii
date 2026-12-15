@@ -41,28 +41,28 @@ window.axios = axios;
 window.axios.defaults.headers.common["X-Requested-With"] = "XMLHttpRequest";
 
 // always grab the preference "marker" from Firefly III.
-const serverValue = await getFreshVariable("lastActivity");
+const serverValue = await getFreshVariable("lastactivity");
 if (null === serverValue) {
     // console.log("Server value is null in getFreshVariable.");
     throw new Error("401 in getFreshVariable.");
 }
-const localValue = store.get("lastActivity");
+const localValue = store.get("lastactivity");
 store.set("cacheValid", localValue === serverValue);
-store.set("lastActivity", serverValue);
+store.set("lastactivity", serverValue);
 
 // get a bunch of variables, and then use them to build the store
-const preferences = await getVariables(["viewRange", "anonymous", "darkMode", "locale", "language", "convert_to_primary"]);
+const preferences = await getVariables(["viewrange", "anonymous", "darkmode", "locale", "language", "convert_to_primary"]);
 
-const range = getViewRange(preferences.viewRange, new Date());
+const range = getViewRange(preferences.viewrange, new Date());
 if (!store.get("start") || !store.get("end")) {
     // calculate new start and end, and store them.
     store.set("start", range.start);
     store.set("end", range.end);
 }
 // always set defaultStart and defaultEnd
-store.set("viewRange", preferences.viewRange);
-store.set("defaultStart", range.start);
-store.set("defaultEnd", range.end);
+store.set("viewrange", preferences.viewrange);
+store.set("defaultstart", range.start);
+store.set("defaultend", range.end);
 store.set("anonymous", preferences.anonymous);
 //
 if ("equal" === preferences.locale) {

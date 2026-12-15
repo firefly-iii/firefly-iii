@@ -91,13 +91,7 @@ final class TagController extends Controller
             ],
         ];
 
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('tags.create.fromStore')) {
-            $this->rememberPreviousUrl('tags.create.url');
-        }
-        session()->forget('tags.create.fromStore');
-
-        return view('tags.create', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'locations' => $locations]);
+        return view('tags.create', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'locations' => $locations, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -109,10 +103,7 @@ final class TagController extends Controller
     {
         $subTitle = (string) trans('breadcrumbs.delete_tag', ['tag' => $tag->tag]);
 
-        // put previous url in session
-        $this->rememberPreviousUrl('tags.delete.url');
-
-        return view('tags.delete', ['tag' => $tag, 'subTitle' => $subTitle]);
+        return view('tags.delete', ['tag' => $tag, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -126,7 +117,8 @@ final class TagController extends Controller
         session()->flash('success', (string) trans('firefly.deleted_tag', ['tag' => $tagName]));
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('tags.delete.url'));
+        // multi-tab redirect
+        return redirect(route('index').$this->postFrom);
     }
 
     /**
@@ -153,13 +145,7 @@ final class TagController extends Controller
             ],
         ];
 
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('tags.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('tags.edit.url');
-        }
-        session()->forget('tags.edit.fromUpdate');
-
-        return view('tags.edit', ['tag' => $tag, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'locations' => $locations]);
+        return view('tags.edit', ['tag' => $tag, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'locations' => $locations, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -332,10 +318,10 @@ final class TagController extends Controller
      */
     public function store(TagFormRequest $request): RedirectResponse
     {
-        $data     = $request->collectTagData();
+        $data   = $request->collectTagData();
         Log::debug('Data from request', $data);
 
-        $result   = $this->repository->store($data);
+        $result = $this->repository->store($data);
         Log::debug('Data after storage', $result->toArray());
 
         session()->flash('success', (string) trans('firefly.created_tag', ['tag' => $data['tag']]));
@@ -343,7 +329,7 @@ final class TagController extends Controller
 
         // store attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files  = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachmentsHelper->saveAttachmentsForModel($result, $files);
         }
@@ -358,14 +344,12 @@ final class TagController extends Controller
         if (count($this->attachmentsHelper->getErrors()->get('attachments')) > 0) {
             $request->session()->flash('error', $this->attachmentsHelper->getErrors()->get('attachments'));
         }
-        $redirect = redirect($this->getPreviousUrl('tags.create.url'));
         if (1 === (int) $request->input('create_another')) {
-            session()->put('tags.create.fromStore', true);
-
-            $redirect = redirect(route('tags.create'))->withInput();
+            return redirect(route('tags.create'))->withInput();
         }
 
-        return $redirect;
+        // multi-tab redirect
+        return redirect(route('index').$this->postFrom);
     }
 
     /**
@@ -373,15 +357,15 @@ final class TagController extends Controller
      */
     public function update(TagFormRequest $request, Tag $tag): RedirectResponse
     {
-        $data     = $request->collectTagData();
-        $tag      = $this->repository->update($tag, $data);
+        $data  = $request->collectTagData();
+        $tag   = $this->repository->update($tag, $data);
 
         session()->flash('success', (string) trans('firefly.updated_tag', ['tag' => $data['tag']]));
         Preferences::mark();
 
         // store new attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachmentsHelper->saveAttachmentsForModel($tag, $files);
         }
@@ -396,14 +380,11 @@ final class TagController extends Controller
         if (count($this->attachmentsHelper->getErrors()->get('attachments')) > 0) {
             $request->session()->flash('error', $this->attachmentsHelper->getErrors()->get('attachments'));
         }
-        $redirect = redirect($this->getPreviousUrl('tags.edit.url'));
         if (1 === (int) $request->input('return_to_edit')) {
-            session()->put('tags.edit.fromUpdate', true);
-
-            $redirect = redirect(route('tags.edit', [$tag->id]))->withInput(['return_to_edit' => 1]);
+            return redirect(route('tags.edit', [$tag->id]))->withInput(['return_to_edit' => 1]);
         }
 
-        // redirect to previous URL.
-        return $redirect;
+        // multi-tab redirect
+        return redirect(route('index').$this->postFrom);
     }
 }

@@ -68,7 +68,7 @@ export function getVariables(preferences) {
         let getter = new Get();
         // console.log('Have something to collect');
         chain = chain.then(() => {
-            let names = collectable.join(",");
+            let names = collectable.map((v) => v.toLowerCase()).join(",");
             //console.log('Will collect', names);
             return getter
                 .getList(names)

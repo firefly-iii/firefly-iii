@@ -70,14 +70,9 @@ final class EditController extends Controller
 
         $hasOldInput = null !== $request->old('_token');
         $preFilled   = ['active' => $hasOldInput ? (bool) $request->old('active') : $ruleGroup->active];
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('rule-groups.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('rule-groups.edit.url');
-        }
-        session()->forget('rule-groups.edit.fromUpdate');
         session()->flash('preFilled', $preFilled);
 
-        return view('rules.rule-group.edit', ['ruleGroup' => $ruleGroup, 'subTitle' => $subTitle]);
+        return view('rules.rule-group.edit', ['ruleGroup' => $ruleGroup, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -116,7 +111,7 @@ final class EditController extends Controller
      */
     public function update(RuleGroupFormRequest $request, RuleGroup $ruleGroup)
     {
-        $data     = [
+        $data = [
             'title'       => $request->convertString('title'),
             'description' => $request->stringWithNewlines('description'),
             'active'      => 1 === (int) $request->input('active'),
@@ -126,14 +121,10 @@ final class EditController extends Controller
 
         session()->flash('success', (string) trans('firefly.updated_rule_group', ['title' => $ruleGroup->title]));
         Preferences::mark();
-        $redirect = redirect($this->getPreviousUrl('rule-groups.edit.url'));
         if (1 === (int) $request->input('return_to_edit')) {
-            session()->put('rule-groups.edit.fromUpdate', true);
-
-            $redirect = redirect(route('rule-groups.edit', [$ruleGroup->id]))->withInput(['return_to_edit' => 1]);
+            return redirect(route('rule-groups.edit', [$ruleGroup->id]))->withInput(['return_to_edit' => 1]);
         }
 
-        // redirect to previous URL.
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

@@ -76,7 +76,6 @@ final class CreateController extends Controller
         $subTitleIcon        = config(sprintf('firefly.subIconsByIdentifier.%s', $objectType));
         $subTitle            = (string) trans(sprintf('firefly.make_new_%s_account', $objectType));
         $roles               = $this->getRoles();
-        $from                = $request->input('_from', '');
         $liabilityTypes      = $this->getLiabilityTypes();
         $hasOldInput         = null !== $request->old('_token');
         $locations           = [
@@ -111,7 +110,7 @@ final class CreateController extends Controller
 
         return view('accounts.create', [
             'subTitleIcon'        => $subTitleIcon,
-            'from'                => $from,
+            'from'                => $this->requestFrom,
             'liabilityDirections' => $liabilityDirections,
             'showNetWorth'        => $showNetWorth,
             'locations'           => $locations,
@@ -157,14 +156,11 @@ final class CreateController extends Controller
             $request->session()->flash('info', $this->attachments->getMessages()->get('attachments'));
         }
 
-        // redirect to previous URL.
-        $from      = $request->input('_from', '');
-        $redirect  = redirect(route('index').$from);
-
         if (1 === (int) $request->input('create_another')) {
-            $redirect = redirect(route('accounts.create', [$request->input('objectType')]).'?_from='.$from)->withInput();
+            return redirect(route('accounts.create', [$request->input('objectType')]).'?_from='.$this->requestFrom)->withInput();
         }
 
-        return $redirect;
+        // multi-tab redirect
+        return redirect(route('index').$this->postFrom);
     }
 }

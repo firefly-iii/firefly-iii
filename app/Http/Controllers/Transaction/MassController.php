@@ -78,8 +78,6 @@ final class MassController extends Controller
         $subTitle = (string) trans('firefly.mass_delete_journals');
 
         // put previous url in session
-        $this->rememberPreviousUrl('transactions.mass-delete.url');
-
         return view('transactions.mass.delete', ['journals' => $journals, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
@@ -120,10 +118,7 @@ final class MassController extends Controller
         event(new DestroyedSingleTransactionGroup($flags, $objects));
         event(new WebhookMessagesRequestSending());
 
-        // multi-tab redirect
-        $from    = $request->input('_from', '');
-
-        return redirect(route('index').$from);
+        return redirect(route('index').$this->postFrom);
     }
 
     /**
@@ -153,8 +148,6 @@ final class MassController extends Controller
             $journals[$index]['amount']         = Steam::bcround(Steam::positive($journal['amount']), $journal['currency_decimal_places']);
             $journals[$index]['foreign_amount'] = null === $journal['foreign_amount'] ? null : Steam::positive($journal['foreign_amount']);
         }
-
-        $this->rememberPreviousUrl('transactions.mass-edit.url');
 
         return view('transactions.mass.edit', [
             'journals'            => $journals,
@@ -195,10 +188,7 @@ final class MassController extends Controller
         Preferences::mark();
         session()->flash('success', trans_choice('firefly.mass_edited_transactions_success', $count));
 
-        // multi-tab redirect
-        $from       = $request->input('_from', '');
-
-        return redirect(route('index').$from);
+        return redirect(route('index').$this->postFrom);
     }
 
     private function getDateFromRequest(MassEditJournalRequest $request, int $journalId, string $key): ?Carbon

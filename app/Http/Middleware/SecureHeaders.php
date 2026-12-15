@@ -53,7 +53,7 @@ final class SecureHeaders
         app('view')->share('JS_NONCE', $nonce);
 
         $response           = $next($request);
-        $trackingScriptSrc  = $this->getTrackingScriptSource();
+        $trackingScriptSrc  = sprintf('https://%s', $this->getTrackingScriptSource());
         $csp                = [
             "default-src 'none'",
             "object-src 'none'",

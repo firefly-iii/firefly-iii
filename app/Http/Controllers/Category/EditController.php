@@ -69,12 +69,6 @@ final class EditController extends Controller
     public function edit(Request $request, Category $category): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle  = (string) trans('firefly.edit_category', ['name' => $category->name]);
-        $from      = $request->input('_from', '');
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('categories.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('categories.edit.url');
-        }
-        $request->session()->forget('categories.edit.fromUpdate');
 
         $preFilled = [
             'notes'        => $request->old('notes') ?? $this->repository->getNoteText($category),
@@ -82,7 +76,7 @@ final class EditController extends Controller
         ];
         $request->session()->flash('preFilled', $preFilled);
 
-        return view('categories.edit', ['from' => $from, 'category' => $category, 'subTitle' => $subTitle, 'preFilled' => $preFilled]);
+        return view('categories.edit', ['from' => $this->requestFrom, 'category' => $category, 'subTitle' => $subTitle, 'preFilled' => $preFilled]);
     }
 
     /**
@@ -90,7 +84,7 @@ final class EditController extends Controller
      */
     public function update(CategoryFormRequest $request, Category $category): RedirectResponse
     {
-        $data     = $request->getCategoryData();
+        $data  = $request->getCategoryData();
         $this->repository->update($category, $data);
 
         $request->session()->flash('success', (string) trans('firefly.updated_category', ['name' => $category->name]));
@@ -98,7 +92,7 @@ final class EditController extends Controller
 
         // store new attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachments->saveAttachmentsForModel($category, $files);
         }
@@ -110,15 +104,12 @@ final class EditController extends Controller
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {
             $request->session()->flash('info', $this->attachments->getMessages()->get('attachments'));
         }
-        // multi-tab redirect
-        $from     = $request->input('_from', '');
-        $redirect = redirect(route('index').$from);
-
-        if (1 === (int) $request->input('return_to_edit')) {
-            $redirect = redirect(route('accounts.edit', [$category->id]))->withInput(['return_to_edit' => 1]);
-        }
         Preferences::mark();
 
-        return $redirect;
+        if (1 === (int) $request->input('return_to_edit')) {
+            return redirect(route('accounts.edit', [$category->id]))->withInput(['return_to_edit' => 1]);
+        }
+
+        return redirect(route('index').$this->postFrom);
     }
 }

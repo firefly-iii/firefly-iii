@@ -67,10 +67,7 @@ final class DeleteController extends Controller
     {
         $subTitle = (string) trans('firefly.delete_rule_group', ['title' => $ruleGroup->title]);
 
-        // put previous url in session
-        $this->rememberPreviousUrl('rule-groups.delete.url');
-
-        return view('rules.rule-group.delete', ['ruleGroup' => $ruleGroup, 'subTitle' => $subTitle]);
+        return view('rules.rule-group.delete', ['ruleGroup' => $ruleGroup, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -87,6 +84,6 @@ final class DeleteController extends Controller
         session()->flash('success', (string) trans('firefly.deleted_rule_group', ['title' => $title]));
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('rule-groups.delete.url'));
+        return redirect(route('index').$this->postFrom);
     }
 }

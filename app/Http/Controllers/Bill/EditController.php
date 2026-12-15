@@ -77,12 +77,6 @@ final class EditController extends Controller
         }
 
         $subTitle         = (string) trans('firefly.edit_bill', ['name' => $bill->name]);
-
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('bills.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('bills.edit.url');
-        }
-
         $bill->amount_min = Steam::bcround($bill->amount_min, $bill->transactionCurrency->decimal_places);
         $bill->amount_max = Steam::bcround($bill->amount_max, $bill->transactionCurrency->decimal_places);
         $rules            = $this->repository->getRulesForBill($bill);
@@ -100,9 +94,8 @@ final class EditController extends Controller
         ];
 
         $request->session()->flash('preFilled', $preFilled);
-        $request->session()->forget('bills.edit.fromUpdate');
 
-        return view('bills.edit', ['subTitle' => $subTitle, 'periods' => $periods, 'rules' => $rules, 'bill' => $bill, 'preFilled' => $preFilled]);
+        return view('bills.edit', ['subTitle' => $subTitle, 'periods' => $periods, 'rules' => $rules, 'bill' => $bill, 'preFilled' => $preFilled, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -132,14 +125,10 @@ final class EditController extends Controller
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {
             $request->session()->flash('info', $this->attachments->getMessages()->get('attachments'));
         }
-        $redirect = redirect($this->getPreviousUrl('bills.edit.url'));
-
         if (1 === (int) $request->input('return_to_edit')) {
-            $request->session()->put('bills.edit.fromUpdate', true);
-
-            $redirect = redirect(route('bills.edit', [$bill->id]))->withInput(['return_to_edit' => 1]);
+            return redirect(route('bills.edit', [$bill->id]))->withInput(['return_to_edit' => 1]);
         }
 
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

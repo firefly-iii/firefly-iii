@@ -66,10 +66,7 @@ final class DeleteController extends Controller
     {
         $subTitle = (string) trans('firefly.delete_category', ['name' => $category->name]);
 
-        // put previous url in session
-        $this->rememberPreviousUrl('categories.delete.url');
-
-        return view('categories.delete', ['category' => $category, 'subTitle' => $subTitle]);
+        return view('categories.delete', ['category' => $category, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -83,6 +80,6 @@ final class DeleteController extends Controller
         $request->session()->flash('success', (string) trans('firefly.deleted_category', ['name' => $name]));
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('categories.delete.url'));
+        return redirect(route('index').$this->postFrom);
     }
 }

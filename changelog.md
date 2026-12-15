@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.19 - 2026-12-15
+
+<!-- summary: This release fixes some minor bugs. -->
+
+### Fixed
+
+- Redirect after edit should work on more pages (all)
+- [Issue 13442](https://github.com/firefly-iii/firefly-iii/issues/13442) (Several graph boxes are empty or contain spinning arrows) reported by @PAS-BC
+- [Discussion 13443](https://github.com/orgs/firefly-iii/discussions/13443) (Several graph boxes are empty or contain spinning arrows) started by @PAS-BC
+- [Issue 13445](https://github.com/firefly-iii/firefly-iii/issues/13445) (getDate issue since FFIII v6.7.18, can’t display any page properly) reported by @hylobates-agilis
+- [Issue 13448](https://github.com/firefly-iii/firefly-iii/issues/13448) (Primary currency amount is cleared on every recalculation when a transaction's foreign currency is the primary currency) reported by @okuyanf61
+
 ## v6.7.18 - 2026-12-14
 
 <!-- summary: This release fixes some minor bugs, and credits the right people for the security issues they found. -->

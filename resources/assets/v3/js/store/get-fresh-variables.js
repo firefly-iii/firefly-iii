@@ -26,7 +26,7 @@ export function getFreshVariables(preferences) {
     if (preferences.length > 0) {
         let getter = new Get();
         chain = chain.then(() => {
-            let names = preferences.join(",");
+            let names = preferences.map((v) => v.toLowerCase()).join(",");
             return getter
                 .getList(names)
                 .then((response) => {

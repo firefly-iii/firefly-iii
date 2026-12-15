@@ -86,11 +86,6 @@ final class CreateController extends Controller
         $oldRepetitionType = $request->old('repetition_type');
         $tomorrow->addDay();
 
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('recurring.create.fromStore')) {
-            $this->rememberPreviousUrl('recurring.create.url');
-        }
-        $request->session()->forget('recurring.create.fromStore');
         $repetitionEnds    = [
             'forever'    => (string) trans('firefly.repeat_forever'),
             'until_date' => (string) trans('firefly.repeat_until_date'),
@@ -119,6 +114,7 @@ final class CreateController extends Controller
             'preFilled'         => $preFilled,
             'repetitionEnds'    => $repetitionEnds,
             'budgets'           => $budgets,
+            'from'              => $this->requestFrom,
         ]);
     }
 
@@ -211,6 +207,7 @@ final class CreateController extends Controller
             'preFilled'         => $preFilled,
             'repetitionEnds'    => $repetitionEnds,
             'budgets'           => $budgets,
+            'from'              => $this->requestFrom,
         ]);
     }
 
@@ -223,7 +220,7 @@ final class CreateController extends Controller
      */
     public function store(RecurrenceFormRequest $request)
     {
-        $data     = $request->getAll();
+        $data  = $request->getAll();
 
         try {
             $recurrence = $this->repository->store($data);
@@ -239,7 +236,7 @@ final class CreateController extends Controller
 
         // store attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachments->saveAttachmentsForModel($recurrence, $files);
         }
@@ -253,12 +250,10 @@ final class CreateController extends Controller
         }
 
         // redirect to previous URL.
-        $from     = $request->input('_from', '');
-        $redirect = redirect(route('index').$from);
         if (1 === (int) $request->input('create_another')) {
-            $redirect = redirect(route('recurring.create').'?_from='.$from)->withInput();
+            return redirect(route('recurring.create').'?_from='.$this->requestFrom)->withInput();
         }
 
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

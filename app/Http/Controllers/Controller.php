@@ -69,7 +69,8 @@ abstract class Controller extends BaseController
     protected string $monthFormat;
     protected string $redirectUrl    = '/';
     protected string $from           = '/';
-    protected string $requestFrom    = '/'; // takes whatever is in the query parameter as "from"
+    protected string $requestFrom    = '/'; // takes whatever is in the GET or POST parameter as "from"
+    protected string $postFrom       = '/'; // takes whatever is in the POST parameter as "from"
 
     /**
      * Controller constructor.
@@ -91,8 +92,9 @@ abstract class Controller extends BaseController
         View::share('DEMO_PASSWORD', config('firefly.demo_password'));
         View::share('FF_VERSION', config('firefly.version'));
         View::share('FF_BUILD_TIME', config('firefly.build_time'));
-        $this->from        = $this->getFromUrl();
-        $this->requestFrom = $this->getRequestFromUrl();
+        $this->from        = $this->generateReturnUrl();
+        $this->requestFrom = $this->generateReturnUrlFromRequest();
+        $this->postFrom    = $this->generateReturnUrlFromPost();
         View::share('FF3_FROM', $this->from);
         // this breaks when running < PHP 8.5 and is totally intentional.
         $input             = ' James is cool';
@@ -178,7 +180,7 @@ abstract class Controller extends BaseController
         });
     }
 
-    private function getFromUrl(): string
+    private function generateReturnUrl(): string
     {
         $current   = parse_url(URL::full());
         $from      = '/';
@@ -207,7 +209,22 @@ abstract class Controller extends BaseController
         return $from;
     }
 
-    private function getRequestFromUrl(): string
+    private function generateReturnUrlFromPost(): string
+    {
+        $from      = (string) request()->post('_from');
+        if ('' === $from) {
+            return '/';
+        }
+        // validate query, and give error if invalid.
+        $validator = validator(['_from' => $from], ['nullable', 'max:255', new IsValidOriginUrl()]);
+        if ($validator->fails()) {
+            throw new FireflyException(trans('validation.bad_url_parts'));
+        }
+
+        return $from;
+    }
+
+    private function generateReturnUrlFromRequest(): string
     {
         $from      = (string) request()->input('_from');
         if ('' === $from) {

@@ -22,16 +22,19 @@ import { api } from "../../boot/axios";
 
 export default class Preferences {
     getByName(name) {
+        name = name.toLocaleLowerCase();
         return api.get("/api/v1/preferences/" + name);
     }
     getList(names) {
         return api.get("/api/v1/preferences-list/" + names);
     }
     getByNameNow(name) {
+        name = name.toLocaleLowerCase();
         return api.get("/api/v1/preferences/" + name);
     }
 
     postByName(name, value) {
+        name = name.toLocaleLowerCase();
         return api.post("/api/v1/preferences", {
             name: name,
             data: value,

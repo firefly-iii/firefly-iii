@@ -74,9 +74,6 @@ final class BulkController extends Controller
     public function edit(array $journals): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle    = (string) trans('firefly.mass_bulk_journals');
-
-        $this->rememberPreviousUrl('transactions.bulk-edit.url');
-
         // make amounts positive.
 
         // get list of budgets:
@@ -136,9 +133,7 @@ final class BulkController extends Controller
         event(new UserRequestedBatchProcessing($flags, $objects));
 
         // multi-tab redirect
-        $from                   = $request->input('_from', '');
-
-        return redirect(route('index').$from);
+        return redirect(route('index').$this->postFrom);
     }
 
     private function updateJournalBudget(TransactionJournal $journal, bool $ignoreUpdate, int $budgetId): bool

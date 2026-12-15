@@ -126,12 +126,6 @@ final class CreateController extends Controller
         // flash old data
         $request->session()->flash('preFilled', $preFilled);
 
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('rules.create.fromStore')) {
-            $this->rememberPreviousUrl('rules.create.url');
-        }
-        session()->forget('rules.create.fromStore');
-
         return view('rules.rule.create', [
             'subTitleIcon' => $subTitleIcon,
             'oldTriggers'  => $oldTriggers,
@@ -141,6 +135,7 @@ final class CreateController extends Controller
             'actionCount'  => $actionCount,
             'ruleGroup'    => $ruleGroup,
             'subTitle'     => $subTitle,
+            'from'         => $this->requestFrom,
         ]);
     }
 
@@ -184,12 +179,6 @@ final class CreateController extends Controller
         // flash old data
         $request->session()->flash('preFilled', $preFilled);
 
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('rules.create.fromStore')) {
-            $this->rememberPreviousUrl('rules.create.url');
-        }
-        session()->forget('rules.create.fromStore');
-
         return view('rules.rule.create', [
             'subTitleIcon' => $subTitleIcon,
             'oldTriggers'  => $oldTriggers,
@@ -199,6 +188,7 @@ final class CreateController extends Controller
             'ruleGroup'    => null,
             'actionCount'  => $actionCount,
             'subTitle'     => $subTitle,
+            'from'         => $this->requestFrom,
         ]);
     }
 
@@ -237,12 +227,6 @@ final class CreateController extends Controller
         // flash old data
         $request->session()->flash('preFilled', $preFilled);
 
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('rules.create.fromStore')) {
-            $this->rememberPreviousUrl('rules.create.url');
-        }
-        session()->forget('rules.create.fromStore');
-
         return view('rules.rule.create', [
             'subTitleIcon' => $subTitleIcon,
             'oldTriggers'  => $oldTriggers,
@@ -252,6 +236,7 @@ final class CreateController extends Controller
             'ruleGroup'    => null,
             'actionCount'  => $actionCount,
             'subTitle'     => $subTitle,
+            'from'         => $this->requestFrom,
         ]);
     }
 
@@ -273,8 +258,8 @@ final class CreateController extends Controller
      */
     public function store(RuleFormRequest $request)
     {
-        $data     = $request->getRuleData();
-        $rule     = $this->ruleRepos->store($data);
+        $data = $request->getRuleData();
+        $rule = $this->ruleRepos->store($data);
         session()->flash('success_url', route('rules.select-transactions', [$rule->id]));
         session()->flash('success', (string) trans('firefly.stored_new_rule', ['title' => $rule->title]));
         Preferences::mark();
@@ -284,21 +269,14 @@ final class CreateController extends Controller
             return redirect(route('bills.show', [(int) $request->input('bill_id')]));
         }
 
-        // redirect to new bill creation.
-        if ((int) $request->input('bill_id') > 0) {
-            return redirect($this->getPreviousUrl('bills.create.url'));
-        }
         if (true === $data['run_after_form']) {
             return redirect(route('rules.select-transactions', [$rule->id]));
         }
 
-        $redirect = redirect($this->getPreviousUrl('rules.create.url'));
-
         if (1 === (int) $request->input('create_another')) {
-            session()->put('rules.create.fromStore', true);
-            $redirect = redirect(route('rules.create', [$data['rule_group_id']]))->withInput();
+            return redirect(route('rules.create', [$data['rule_group_id']]))->withInput();
         }
 
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

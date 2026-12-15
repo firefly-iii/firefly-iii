@@ -66,11 +66,9 @@ final class AttachmentController extends Controller
     public function delete(Attachment $attachment): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle = (string) trans('firefly.delete_attachment', ['name' => $attachment->filename]);
+        $from     = $this->requestFrom;
 
-        // put previous url in session
-        $this->rememberPreviousUrl('attachments.delete.url');
-
-        return view('attachments.delete', ['attachment' => $attachment, 'subTitle' => $subTitle]);
+        return view('attachments.delete', ['attachment' => $attachment, 'subTitle' => $subTitle, 'from' => $from]);
     }
 
     /**
@@ -85,7 +83,8 @@ final class AttachmentController extends Controller
         $request->session()->flash('success', (string) trans('firefly.attachment_deleted', ['name' => $name]));
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('attachments.delete.url'));
+        // multi-tab redirect
+        return redirect(route('index').$this->postFrom);
     }
 
     /**
@@ -131,16 +130,11 @@ final class AttachmentController extends Controller
     {
         $subTitleIcon = 'bi-pencil';
         $subTitle     = (string) trans('firefly.edit_attachment', ['name' => $attachment->filename]);
-
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('attachments.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('attachments.edit.url');
-        }
-        $request->session()->forget('attachments.edit.fromUpdate');
         $preFilled    = ['notes' => $this->repository->getNoteText($attachment)];
+        $from         = $this->requestFrom;
         $request->session()->flash('preFilled', $preFilled);
 
-        return view('attachments.edit', ['attachment' => $attachment, 'subTitleIcon' => $subTitleIcon, 'subTitle' => $subTitle]);
+        return view('attachments.edit', ['attachment' => $attachment, 'subTitleIcon' => $subTitleIcon, 'subTitle' => $subTitle, 'from' => $from]);
     }
 
     /**
@@ -165,21 +159,18 @@ final class AttachmentController extends Controller
      */
     public function update(AttachmentFormRequest $request, Attachment $attachment): RedirectResponse
     {
-        $data     = $request->getAttachmentData();
+        $data = $request->getAttachmentData();
         $this->repository->update($attachment, $data);
 
         $request->session()->flash('success', (string) trans('firefly.attachment_updated', ['name' => $attachment->filename]));
         Preferences::mark();
 
-        $redirect = redirect($this->getPreviousUrl('attachments.edit.url'));
         if (1 === (int) $request->input('return_to_edit')) {
-            $request->session()->put('attachments.edit.fromUpdate', true);
-
-            $redirect = redirect(route('attachments.edit', [$attachment->id]))->withInput(['return_to_edit' => 1]);
+            return redirect(route('attachments.edit', [$attachment->id]))->withInput(['return_to_edit' => 1]);
         }
 
-        // redirect to previous URL.
-        return $redirect;
+        // multi-tab redirect
+        return redirect(route('index').$this->postFrom);
     }
 
     /**

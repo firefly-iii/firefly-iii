@@ -75,13 +75,7 @@ final class CreateController extends Controller
         }
         $subTitle    = (string) trans('firefly.create_new_bill');
 
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('bills.create.fromStore')) {
-            $this->rememberPreviousUrl('bills.create.url');
-        }
-        $request->session()->forget('bills.create.fromStore');
-
-        return view('bills.create', ['periods' => $periods, 'subTitle' => $subTitle]);
+        return view('bills.create', ['periods' => $periods, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -90,7 +84,6 @@ final class CreateController extends Controller
     public function store(BillStoreRequest $request): RedirectResponse
     {
         $billData           = $request->getBillData();
-
         $billData['active'] = true;
 
         try {
@@ -120,15 +113,10 @@ final class CreateController extends Controller
             $request->session()->flash('info', $this->attachments->getMessages()->get('attachments'));
         }
 
-        // redirect to previous URL.
-        $redirect           = redirect($this->getPreviousUrl('bills.create.url'));
         if (1 === (int) $request->input('create_another')) {
-            // set value so create routine will not overwrite URL:
-            $request->session()->put('bills.create.fromStore', true);
-
-            $redirect = redirect(route('bills.create'))->withInput();
+            return redirect(route('bills.create'))->withInput();
         }
 
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

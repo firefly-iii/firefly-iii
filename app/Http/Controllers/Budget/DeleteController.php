@@ -66,10 +66,7 @@ final class DeleteController extends Controller
     {
         $subTitle = (string) trans('firefly.delete_budget', ['name' => $budget->name]);
 
-        // put previous url in session
-        $this->rememberPreviousUrl('budgets.delete.url');
-
-        return view('budgets.delete', ['budget' => $budget, 'subTitle' => $subTitle]);
+        return view('budgets.delete', ['budget' => $budget, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -82,6 +79,6 @@ final class DeleteController extends Controller
         $request->session()->flash('success', (string) trans('firefly.deleted_budget', ['name' => $name]));
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('budgets.delete.url'));
+        return redirect(route('index').$this->postFrom);
     }
 }

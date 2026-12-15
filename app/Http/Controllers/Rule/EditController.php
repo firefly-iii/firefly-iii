@@ -130,13 +130,6 @@ final class EditController extends Controller
         // get rule trigger for update / store-journal:
         $primaryTrigger = $this->ruleRepos->getPrimaryTrigger($rule);
         $subTitle       = (string) trans('firefly.edit_rule', ['nr' => $rule->order, 'title' => $rule->title]);
-
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('rules.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('rules.edit.url');
-        }
-        session()->forget('rules.edit.fromUpdate');
-
         $request->session()->flash('preFilled', $preFilled);
 
         return view('rules.rule.edit', [
@@ -147,6 +140,7 @@ final class EditController extends Controller
             'oldActions'     => $oldActions,
             'triggerCount'   => $triggerCount,
             'actionCount'    => $actionCount,
+            'from'           => $this->requestFrom,
         ]);
     }
 
@@ -157,25 +151,21 @@ final class EditController extends Controller
      */
     public function update(RuleFormRequest $request, Rule $rule)
     {
-        $data     = $request->getRuleData();
+        $data = $request->getRuleData();
 
         $this->ruleRepos->update($rule, $data);
 
         session()->flash('success', (string) trans('firefly.updated_rule', ['title' => $rule->title]));
         Preferences::mark();
-        $redirect = redirect($this->getPreviousUrl('rules.edit.url'));
-
         if (true === $data['run_after_form']) {
             return redirect(route('rules.select-transactions', [$rule->id]));
         }
 
         if (1 === (int) $request->input('return_to_edit')) {
-            session()->put('rules.edit.fromUpdate', true);
-
-            $redirect = redirect(route('rules.edit', [$rule->id]))->withInput(['return_to_edit' => 1]);
+            return redirect(route('rules.edit', [$rule->id]))->withInput(['return_to_edit' => 1]);
         }
 
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 
     /**

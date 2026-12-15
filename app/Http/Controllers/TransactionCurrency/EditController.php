@@ -92,13 +92,7 @@ final class EditController extends Controller
         $request->session()->flash('preFilled', $preFilled);
         Log::channel('audit')->info('Edit currency.', $currency->toArray());
 
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('currencies.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('currencies.edit.url');
-        }
-        $request->session()->forget('currencies.edit.fromUpdate');
-
-        return view('currencies.edit', ['currency' => $currency, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon]);
+        return view('currencies.edit', ['currency' => $currency, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -128,11 +122,9 @@ final class EditController extends Controller
         Preferences::mark();
 
         if (1 === (int) $request->input('return_to_edit')) {
-            $request->session()->put('currencies.edit.fromUpdate', true);
-
             return redirect(route('currencies.edit', [$currency->id]));
         }
 
-        return redirect($this->getPreviousUrl('currencies.edit.url'));
+        return redirect(route('index').$this->postFrom);
     }
 }

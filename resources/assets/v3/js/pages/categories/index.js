@@ -35,7 +35,7 @@ window.enableDates = false;
 let index = function () {
     return {
         // necessary for index
-        listPageSize: 50,
+        listpagesize: 50,
         objectType: "invalid",
         i18next: null,
         anonymous: false,
@@ -97,8 +97,8 @@ let index = function () {
             document.addEventListener("sortable-table-sort-change", this.respondToSortChange.bind(this));
 
             // respond to drag and drop.
-            getVariable("listPageSize").then((listPageSize) => {
-                this.listPageSize = listPageSize;
+            getVariable("listpagesize").then((listpagesize) => {
+                this.listpagesize = listpagesize;
                 this.downloadObjects(null);
             });
         },
@@ -193,7 +193,7 @@ let index = function () {
 
                             // we will stop adding categories to this group once the list page size is reached.
                             // unless we must do a resorting later on.
-                            if (downloadedObjectGroups[group].items.length >= this.listPageSize && false === downloadedObjectGroups[group].differentSortInstructions) {
+                            if (downloadedObjectGroups[group].items.length >= this.listpagesize && false === downloadedObjectGroups[group].differentSortInstructions) {
                                 continue;
                             }
 
@@ -235,7 +235,7 @@ let index = function () {
                         }
                     }
                     if (null === tableId) {
-                        downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listPageSize);
+                        downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listpagesize);
                         this.launchSortableTable(downloadedObjectGroups);
                     }
                 })

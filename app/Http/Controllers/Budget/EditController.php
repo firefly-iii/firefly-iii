@@ -73,7 +73,6 @@ final class EditController extends Controller
     {
         $subTitle          = (string) trans('firefly.edit_budget', ['name' => $budget->name]);
         $autoBudget        = $this->repository->getAutoBudget($budget);
-        $preFilled         = [];
 
         // auto budget types
         $autoBudgetTypes   = [
@@ -107,11 +106,6 @@ final class EditController extends Controller
             $preFilled['auto_budget_amount'] = Steam::bcround($amount, $autoBudget->transactionCurrency->decimal_places);
         }
 
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('budgets.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('budgets.edit.url');
-        }
-        $request->session()->forget('budgets.edit.fromUpdate');
         $request->session()->flash('preFilled', $preFilled);
 
         return view('budgets.edit', [
@@ -121,6 +115,7 @@ final class EditController extends Controller
             'autoBudgetTypes'   => $autoBudgetTypes,
             'autoBudgetPeriods' => $autoBudgetPeriods,
             'autoBudget'        => $autoBudget,
+            'from'              => $this->requestFrom,
         ]);
     }
 
@@ -129,7 +124,7 @@ final class EditController extends Controller
      */
     public function update(BudgetFormUpdateRequest $request, Budget $budget): RedirectResponse
     {
-        $data     = $request->getBudgetData();
+        $data  = $request->getBudgetData();
         $this->repository->update($budget, $data);
 
         $request->session()->flash('success', (string) trans('firefly.updated_budget', ['name' => $budget->name]));
@@ -138,11 +133,9 @@ final class EditController extends Controller
 
         Log::channel('audit')->info(sprintf('Updated budget #%d.', $budget->id), $data);
 
-        $redirect = redirect($this->getPreviousUrl('budgets.edit.url'));
-
         // store new attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachments->saveAttachmentsForModel($budget, $files);
         }
@@ -156,11 +149,9 @@ final class EditController extends Controller
         }
 
         if (1 === (int) $request->input('return_to_edit')) {
-            $request->session()->put('budgets.edit.fromUpdate', true);
-
-            $redirect = redirect(route('budgets.edit', [$budget->id]))->withInput(['return_to_edit' => 1]);
+            return redirect(route('budgets.edit', [$budget->id]))->withInput(['return_to_edit' => 1]);
         }
 
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

@@ -66,12 +66,9 @@ final class DeleteController extends Controller
     public function delete(Recurrence $recurrence): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle        = (string) trans('firefly.delete_recurring', ['title' => $recurrence->title]);
-        // put previous url in session
-        $this->rememberPreviousUrl('recurrences.delete.url');
-
         $journalsCreated = $this->repository->getTransactions($recurrence)->count();
 
-        return view('recurring.delete', ['recurrence' => $recurrence, 'subTitle' => $subTitle, 'journalsCreated' => $journalsCreated]);
+        return view('recurring.delete', ['recurrence' => $recurrence, 'subTitle' => $subTitle, 'journalsCreated' => $journalsCreated, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -83,6 +80,6 @@ final class DeleteController extends Controller
         $request->session()->flash('success', (string) trans('firefly.recurrence_deleted', ['title' => $recurrence->title]));
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('recurrences.delete.url'));
+        return redirect(route('index').$this->postFrom);
     }
 }

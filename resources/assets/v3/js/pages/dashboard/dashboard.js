@@ -121,7 +121,7 @@ let index = function () {
                     drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "budgets-chart", value, false, true);
                 })
                 .then(() => {
-                    getVariable("frontpageAccounts").then((value) => {
+                    getVariable("frontpageaccounts").then((value) => {
                         let start = new Date(window.store.get("start"));
                         let end = new Date(window.store.get("end"));
                         let sankey = new SankeyChart(start, end, this.anonymous, value, "sankey-chart");

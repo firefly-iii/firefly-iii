@@ -5,6 +5,7 @@
           accept-charset="UTF-8"
           enctype="multipart/form-data" x-data="edit">
         <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
+        <input type="hidden" name="_from" value="{{ $from }}" />
         <input type="hidden" name="transaction_type" value="{{ $preFilled['transaction_type'] }}"/>
         {{-- row with recurrence information --}}
         <div class="row">

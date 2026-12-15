@@ -72,12 +72,7 @@ final class LinkController extends Controller
         $subTitle     = (string) trans('firefly.create_new_link_type');
         $subTitleIcon = 'bi-link';
 
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('link-types.create.fromStore')) {
-            $this->rememberPreviousUrl('link-types.create.url');
-        }
-
-        return view('settings.link.create', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon]);
+        return view('settings.link.create', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -107,10 +102,7 @@ final class LinkController extends Controller
             }
         }
 
-        // put previous url in session
-        $this->rememberPreviousUrl('link-types.delete.url');
-
-        return view('settings.link.delete', ['linkType' => $linkType, 'subTitle' => $subTitle, 'moveTo' => $moveTo, 'count' => $count]);
+        return view('settings.link.delete', ['linkType' => $linkType, 'subTitle' => $subTitle, 'moveTo' => $moveTo, 'count' => $count, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -126,7 +118,7 @@ final class LinkController extends Controller
         $request->session()->flash('success', (string) trans('firefly.deleted_link_type', ['name' => $name]));
         Preferences::mark();
 
-        return redirect($this->getPreviousUrl('link-types.delete.url'));
+        return redirect(route('index').$this->postFrom);
     }
 
     /**
@@ -146,13 +138,7 @@ final class LinkController extends Controller
 
         Log::channel('audit')->info(sprintf('User wants to edit link type #%d', $linkType->id));
 
-        // put previous url in session if not redirect from store (not "return_to_edit").
-        if (true !== session('link-types.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('link-types.edit.url');
-        }
-        $request->session()->forget('link-types.edit.fromUpdate');
-
-        return view('settings.link.edit', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'linkType' => $linkType]);
+        return view('settings.link.edit', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'linkType' => $linkType, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -212,16 +198,11 @@ final class LinkController extends Controller
         Log::channel('audit')->info('User stored new link type.', $linkType->toArray());
 
         $request->session()->flash('success', (string) trans('firefly.stored_new_link_type', ['name' => $linkType->name]));
-        $redirect = redirect($this->getPreviousUrl('link-types.create.url'));
         if (1 === (int) $request->input('create_another')) {
-            // set value so create routine will not overwrite URL:
-            $request->session()->put('link-types.create.fromStore', true);
-
-            $redirect = redirect(route('settings.links.create'))->withInput();
+            return redirect(route('settings.links.create'))->withInput();
         }
 
-        // redirect to previous URL.
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 
     /**
@@ -237,22 +218,17 @@ final class LinkController extends Controller
             return redirect(route('settings.links.index'));
         }
 
-        $data     = ['name' => $request->convertString('name'), 'inward' => $request->convertString('inward'), 'outward' => $request->convertString('outward')];
+        $data = ['name' => $request->convertString('name'), 'inward' => $request->convertString('inward'), 'outward' => $request->convertString('outward')];
         $this->repository->update($linkType, $data);
 
         Log::channel('audit')->info(sprintf('User update link type #%d.', $linkType->id), $data);
 
         $request->session()->flash('success', (string) trans('firefly.updated_link_type', ['name' => $linkType->name]));
         Preferences::mark();
-        $redirect = redirect($this->getPreviousUrl('link-types.edit.url'));
         if (1 === (int) $request->input('return_to_edit')) {
-            // set value so edit routine will not overwrite URL:
-            $request->session()->put('link-types.edit.fromUpdate', true);
-
-            $redirect = redirect(route('settings.links.edit', [$linkType->id]))->withInput(['return_to_edit' => 1]);
+            return redirect(route('settings.links.edit', [$linkType->id]))->withInput(['return_to_edit' => 1]);
         }
 
-        // redirect to previous URL.
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

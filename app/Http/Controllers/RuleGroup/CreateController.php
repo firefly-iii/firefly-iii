@@ -67,13 +67,7 @@ final class CreateController extends Controller
         $subTitleIcon = 'bi-copy';
         $subTitle     = (string) trans('firefly.make_new_rule_group');
 
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('rule-groups.create.fromStore')) {
-            $this->rememberPreviousUrl('rule-groups.create.url');
-        }
-        session()->forget('rule-groups.create.fromStore');
-
-        return view('rules.rule-group.create', ['subTitleIcon' => $subTitleIcon, 'subTitle' => $subTitle]);
+        return view('rules.rule-group.create', ['subTitleIcon' => $subTitleIcon, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -89,13 +83,10 @@ final class CreateController extends Controller
         session()->flash('success', (string) trans('firefly.created_new_rule_group', ['title' => $ruleGroup->title]));
         Preferences::mark();
 
-        $redirect  = redirect($this->getPreviousUrl('rule-groups.create.url'));
         if (1 === (int) $request->input('create_another')) {
-            session()->put('rule-groups.create.fromStore', true);
-
-            $redirect = redirect(route('rule-groups.create'))->withInput();
+            return redirect(route('rule-groups.create'))->withInput();
         }
 
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

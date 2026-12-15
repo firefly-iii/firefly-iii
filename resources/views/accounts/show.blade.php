@@ -30,7 +30,7 @@
                         </div>
                         <div class="col text-end">
                             <div class="btn-group">
-                            <a href="{{ route('transactions.create', ['withdrawal']) }}?source={{ $account->id }}" class="btn btn-sm btn-outline-success">
+                            <a href="{{ route('transactions.create', ['withdrawal']) }}?source={{ $account->id }}&_from={{ urlencode($FF3_FROM) }}" class="btn btn-sm btn-outline-success">
                                 <span class="bi bi-plus-circle"></span> {{ __('firefly.create_new_transaction') }}
                             </a>
                             <div class="btn-group">

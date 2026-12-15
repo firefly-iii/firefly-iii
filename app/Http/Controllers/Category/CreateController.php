@@ -68,13 +68,9 @@ final class CreateController extends Controller
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
-        if (true !== session('categories.create.fromStore')) {
-            $this->rememberPreviousUrl('categories.create.url');
-        }
-        $request->session()->forget('categories.create.fromStore');
         $subTitle = (string) trans('firefly.create_new_category');
 
-        return view('categories.create', ['subTitle' => $subTitle]);
+        return view('categories.create', ['subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -107,13 +103,10 @@ final class CreateController extends Controller
             $request->session()->flash('info', $this->attachments->getMessages()->get('attachments'));
         }
 
-        $redirect = redirect(route('categories.index'));
         if (1 === (int) $request->input('create_another')) {
-            $request->session()->put('categories.create.fromStore', true);
-
-            $redirect = redirect(route('categories.create'))->withInput();
+            return redirect(route('categories.create'))->withInput();
         }
 
-        return $redirect;
+        return redirect(route('categories.index'));
     }
 }

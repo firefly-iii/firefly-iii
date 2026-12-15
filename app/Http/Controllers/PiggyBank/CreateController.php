@@ -77,13 +77,7 @@ final class CreateController extends Controller
             $preFilled['transaction_currency_id'] = $this->primaryCurrency->id;
         }
 
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('piggy-banks.create.fromStore')) {
-            $this->rememberPreviousUrl('piggy-banks.create.url');
-        }
-        session()->forget('piggy-banks.create.fromStore');
-
-        return view('piggy-banks.create', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'preFilled' => $preFilled]);
+        return view('piggy-banks.create', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'preFilled' => $preFilled, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -120,14 +114,11 @@ final class CreateController extends Controller
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {
             $request->session()->flash('info', $this->attachments->getMessages()->get('attachments'));
         }
-        $redirect  = redirect($this->getPreviousUrl('piggy-banks.create.url'));
 
         if (1 === (int) $request->input('create_another')) {
-            session()->put('piggy-banks.create.fromStore', true);
-
-            $redirect = redirect(route('piggy-banks.create'))->withInput();
+            return redirect(route('piggy-banks.create'))->withInput();
         }
 
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

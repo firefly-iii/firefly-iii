@@ -65,12 +65,7 @@ final class EditController extends Controller
         $subTitle     = (string) trans('firefly.edit_object_group', ['title' => $objectGroup->title]);
         $subTitleIcon = 'bi-pencil';
 
-        if (true !== session('object-groups.edit.fromUpdate')) {
-            $this->rememberPreviousUrl('object-groups.edit.url');
-        }
-        session()->forget('object-groups.edit.fromUpdate');
-
-        return view('object-groups.edit', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'objectGroup' => $objectGroup]);
+        return view('object-groups.edit', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'objectGroup' => $objectGroup, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -84,14 +79,10 @@ final class EditController extends Controller
         session()->flash('success', (string) trans('firefly.updated_object_group', ['title' => $objectGroup->title]));
         Preferences::mark();
 
-        $redirect  = redirect($this->getPreviousUrl('object-groups.edit.url'));
-
         if (1 === (int) $request->input('return_to_edit')) {
-            session()->put('object-groups.edit.fromUpdate', true);
-
-            $redirect = redirect(route('object-groups.edit', [$piggyBank->id]));
+            return redirect(route('object-groups.edit', [$piggyBank->id]));
         }
 
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

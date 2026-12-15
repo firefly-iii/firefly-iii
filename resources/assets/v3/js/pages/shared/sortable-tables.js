@@ -629,8 +629,8 @@ export function launchSortableTable(groupedObjects) {
         let table = tables[i];
         this.filter[table] = {};
 
-        // make sure grouped items is not longer than listPageSize.
-        this.sortableTable.totalPages[table] = Math.ceil(groupedObjects[table].total / this.listPageSize);
+        // make sure grouped items is not longer than listpagesize.
+        this.sortableTable.totalPages[table] = Math.ceil(groupedObjects[table].total / this.listpagesize);
     }
 
     // console.log("final sort columns", JSON.parse(JSON.stringify(this.defaultSortColumns)));

@@ -92,15 +92,9 @@ final class CreateController extends Controller
         ];
 
         $request->session()->flash('preFilled', $preFilled);
-
-        // put previous url in session if not redirect from store (not "create another").
-        if (true !== session('budgets.create.fromStore')) {
-            $this->rememberPreviousUrl('budgets.create.url');
-        }
-        $request->session()->forget('budgets.create.fromStore');
         $subTitle          = (string) trans('firefly.create_new_budget');
 
-        return view('budgets.create', ['subTitle' => $subTitle, 'autoBudgetTypes' => $autoBudgetTypes, 'autoBudgetPeriods' => $autoBudgetPeriods]);
+        return view('budgets.create', ['subTitle' => $subTitle, 'autoBudgetTypes' => $autoBudgetTypes, 'autoBudgetPeriods' => $autoBudgetPeriods, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -110,9 +104,9 @@ final class CreateController extends Controller
      */
     public function store(BudgetFormStoreRequest $request): RedirectResponse
     {
-        $data     = $request->getBudgetData();
+        $data   = $request->getBudgetData();
 
-        $budget   = $this->repository->store($data);
+        $budget = $this->repository->store($data);
         $this->repository->cleanupBudgets();
         $request->session()->flash('success', (string) trans('firefly.stored_new_budget', ['name' => $budget->name]));
         Preferences::mark();
@@ -121,7 +115,7 @@ final class CreateController extends Controller
 
         // store attachment(s):
         /** @var null|array $files */
-        $files    = $request->hasFile('attachments') ? $request->file('attachments') : null;
+        $files  = $request->hasFile('attachments') ? $request->file('attachments') : null;
         if (null !== $files && !auth()->user()->hasRole('demo')) {
             $this->attachments->saveAttachmentsForModel($budget, $files);
         }
@@ -134,14 +128,10 @@ final class CreateController extends Controller
             $request->session()->flash('info', $this->attachments->getMessages()->get('attachments'));
         }
 
-        $redirect = redirect($this->getPreviousUrl('budgets.create.url'));
-
         if (1 === (int) $request->input('create_another')) {
-            $request->session()->put('budgets.create.fromStore', true);
-
-            $redirect = redirect(route('budgets.create'))->withInput();
+            return redirect(route('budgets.create'))->withInput();
         }
 
-        return $redirect;
+        return redirect(route('index').$this->postFrom);
     }
 }

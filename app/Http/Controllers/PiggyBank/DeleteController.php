@@ -65,10 +65,7 @@ final class DeleteController extends Controller
     {
         $subTitle = (string) trans('firefly.delete_piggy_bank', ['name' => $piggyBank->name]);
 
-        // put previous url in session
-        $this->rememberPreviousUrl('piggy-banks.delete.url');
-
-        return view('piggy-banks.delete', ['piggyBank' => $piggyBank, 'subTitle' => $subTitle]);
+        return view('piggy-banks.delete', ['piggyBank' => $piggyBank, 'subTitle' => $subTitle, 'subTitleIcon' => 'bi-trash', 'from' => $this->requestFrom]);
     }
 
     /**
@@ -80,6 +77,6 @@ final class DeleteController extends Controller
         Preferences::mark();
         $this->piggyRepos->destroy($piggyBank);
 
-        return redirect($this->getPreviousUrl('piggy-banks.delete.url'));
+        return redirect(route('index').$this->postFrom);
     }
 }

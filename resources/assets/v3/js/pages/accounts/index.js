@@ -111,7 +111,7 @@ let index = function () {
             document.addEventListener("sortable-table-sort-change", this.respondToSortChange.bind(this));
 
             // respond to drag and drop.
-            getVariable("listPageSize").then((listPageSize) => {
+            getVariable("listpagesize").then((listPageSize) => {
                 this.listPageSize = listPageSize;
                 this.downloadObjects(null);
                 document.addEventListener("firefly-iii-drag-complete", (e) => {

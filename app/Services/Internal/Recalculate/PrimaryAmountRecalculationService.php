@@ -122,25 +122,32 @@ final class PrimaryAmountRecalculationService
     private function calculateTransactions(UserGroup $userGroup, TransactionCurrency $currency): void
     {
         // custom query because of the potential size of this update.
-        $set                              = DB::table('transactions')
+        $query                            = DB::table('transactions')
             ->join('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
             ->where('transaction_journals.user_group_id', $userGroup->id)
             ->where('transaction_journals.date', '>=', $this->date)
             ->where(static function (DatabaseBuilder $q1) use ($currency): void {
+                // #13448 this is the old where clause:
+                /*
+         * $q1->where(static function (DatabaseBuilder $q2) use ($currency): void {
+         * $q2
+         * ->whereNot('transactions.transaction_currency_id', $currency->id)
+         * ->whereNull('transactions.foreign_currency_id');
+         * })->orWhere(static function (DatabaseBuilder $q3) use ($currency): void {
+         * $q3
+         * ->whereNot('transactions.transaction_currency_id', $currency->id)
+         * ->whereNot('transactions.foreign_currency_id', $currency->id);
+         * });
+         * */
+                // #13448 this is the new one, one that does not add foreign currency constraints.
                 $q1->where(static function (DatabaseBuilder $q2) use ($currency): void {
-                    $q2->whereNot('transactions.transaction_currency_id', $currency->id)->whereNull('transactions.foreign_currency_id');
-                })->orWhere(static function (DatabaseBuilder $q3) use ($currency): void {
-                    $q3->whereNot('transactions.transaction_currency_id', $currency->id)->whereNot('transactions.foreign_currency_id', $currency->id);
+                    $q2->whereNot('transactions.transaction_currency_id', $currency->id);
                 });
             })
-          //            ->where(static function (DatabaseBuilder $q) use ($currency): void {
-          //                $q->whereNot('transactions.transaction_currency_id', $currency->id)
-          //                    ->whereNot('transactions.foreign_currency_id', $currency->id)
-          //                ;
-          //            })
-            ->get(['transactions.id'])
         ;
+        $set                              = $query->get(['transactions.id']);
         TransactionObserver::$recalculate = false;
+        Log::debug(sprintf('Query: %s', $query->toRawSql()));
         Log::debug(sprintf('Count of set is %d', $set->count()));
         foreach ($set as $item) {
             // Log::debug(sprintf('Touch transaction #%d', $item->id));

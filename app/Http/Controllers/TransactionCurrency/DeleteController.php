@@ -89,12 +89,10 @@ final class DeleteController extends Controller
             return redirect(route('currencies.index'));
         }
 
-        // put previous url in session
-        $this->rememberPreviousUrl('currencies.delete.url');
         $subTitle = (string) trans('form.delete_currency', ['name' => $currency->name]);
         Log::channel('audit')->info(sprintf('Visit page to delete currency %s.', $currency->code));
 
-        return view('currencies.delete', ['currency' => $currency, 'subTitle' => $subTitle]);
+        return view('currencies.delete', ['currency' => $currency, 'subTitle' => $subTitle, 'from' => $this->requestFrom]);
     }
 
     /**
@@ -132,6 +130,6 @@ final class DeleteController extends Controller
 
         $request->session()->flash('success', (string) trans('firefly.deleted_currency', ['name' => $currency->name]));
 
-        return redirect($this->getPreviousUrl('currencies.delete.url'));
+        return redirect(route('index').$this->postFrom);
     }
 }

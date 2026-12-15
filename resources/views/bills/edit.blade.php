@@ -4,6 +4,7 @@
     <form method="post" action="{{ route('subscriptions.update', $bill->id) }}" class="form-horizontal" accept-charset="UTF-8"
           enctype="multipart/form-data">
         <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
+        <input type="hidden" name="_from" value="{{ $from }}" />
         <input type="hidden" name="id" value="{{ $bill->id }}"/>
 
         <div class="row">
