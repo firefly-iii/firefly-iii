@@ -45,6 +45,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 use JsonException;
 use Safe\Exceptions\FilesystemException;
+use Throwable;
 
 use function Safe\file_get_contents;
 use function Safe\json_decode;
@@ -113,6 +114,9 @@ final class PreferencesController extends Controller
         if (!is_array($frontpageAccounts)) {
             $frontpageAccounts = $accountIds;
         }
+        $dashboardOptions      = config('firefly.default_preferences.dashboard');
+        $dashboardPref         = Preferences::get('dashboard', $dashboardOptions)->data;
+        $dashboard             = is_array($dashboardPref) ? $dashboardPref : $dashboardOptions;
         $language              = Steam::getLanguage();
         $languages             = config('firefly.languages');
         $locale                = Preferences::get('locale', config('firefly.default_locale', 'equal'))->data;
@@ -212,6 +216,8 @@ final class PreferencesController extends Controller
             'groupedAccounts'    => $groupedAccounts,
             'isDocker'           => $isDocker,
             'frontpageAccounts'  => $frontpageAccounts,
+            'dashboard'          => $dashboard,
+            'dashboardOptions'   => $dashboardOptions,
             'languages'          => $languages,
             'darkMode'           => $darkMode,
             'availableDarkModes' => $availableDarkModes,
@@ -241,12 +247,35 @@ final class PreferencesController extends Controller
         Log::debug('postIndex for preferences.');
         // front page accounts
         $frontpageAccounts = [];
-        if (is_array($request->input('frontpageAccounts')) && count($request->input('frontpageAccounts')) > 0) {
-            foreach ($request->input('frontpageAccounts') as $id) {
-                $frontpageAccounts[] = (int) $id;
+        $preferenceError   = null;
+        try {
+            if (is_array($request->input('frontpageAccounts')) && count($request->input('frontpageAccounts')) > 0) {
+                foreach ($request->input('frontpageAccounts') as $id) {
+                    $frontpageAccounts[] = (int) $id;
+                }
+            } else {
+                $currentAccounts   = Preferences::get('frontpageAccounts')?->data;
+                $frontpageAccounts = is_array($currentAccounts) ? $currentAccounts : [];
             }
             Log::debug('Update frontpageAccounts', $frontpageAccounts);
             Preferences::set('frontpageAccounts', $frontpageAccounts);
+        } catch (Throwable $exception) {
+            Log::error('Failed to save home screen accounts.', ['exception' => $exception]);
+            $preferenceError = $exception;
+        }
+
+        // dashboard widgets
+        $dashboardOptions = config('firefly.default_preferences.dashboard');
+        $dashboard        = $request->input('dashboard');
+        $dashboard        = is_array($dashboard) ? array_values(array_intersect($dashboardOptions, $dashboard)) : [];
+        try {
+            Preferences::set('dashboard', $dashboard);
+        } catch (Throwable $exception) {
+            Log::error('Failed to save dashboard preferences.', ['exception' => $exception]);
+            $preferenceError ??= $exception;
+        }
+        if (null !== $preferenceError) {
+            throw $preferenceError;
         }
 
         // extract notifications:

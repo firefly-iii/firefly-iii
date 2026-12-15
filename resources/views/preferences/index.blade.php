@@ -233,8 +233,31 @@
                                     </div>
                                 </div>
                             </div>
-                            {{-- frontpage settings column b (empty) --}}
+                            {{-- frontpage settings column b --}}
                             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                <div class="card mb-2 mt-1">
+                                    <div class="card-header">
+                                        <h3 class="card-title">{{ __('firefly.pref_dashboard') }}</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>{{ __('firefly.pref_dashboard_help') }}</p>
+                                        @foreach($dashboardOptions as $option)
+                                            <div class="form-group">
+                                                <div class="col-sm-10">
+                                                    <div class="checkbox">
+                                                        <label>
+                                                            <input type="checkbox"
+                                                                   name="dashboard[]"
+                                                                   value="{{ $option }}"
+                                                                   @if(in_array($option, $dashboard, true)) checked @endif>
+                                                            {{ __('firefly.pref_dashboard_' . $option) }}
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
