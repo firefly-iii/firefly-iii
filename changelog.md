@@ -5,11 +5,12 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## v6.7.20 - 2026-12-16
 
-<!-- summary: This release fixes some minor bugs. -->
+<!-- summary: This release fixes some minor bugs in date selection. -->
 
 ### Fixed
 
 - Fix duplicate action when using clone and edit buttons.
+- #13411
 - #13455
 
 ## v6.7.19 - 2026-12-15
