@@ -9,8 +9,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+- #13465
 - #13467
 - #13469
+
 
 ## v6.7.20 - 2026-12-16
 
