@@ -217,6 +217,7 @@ return [
     'default_preferences'                      => [
         'anonymous'          => false,
         'frontpageAccounts'  => [],
+        'dashboard'          => ['your_accounts', 'in_out', 'budgets', 'categories', 'tags', 'expense_accounts', 'revenue_accounts'],
         'listPageSize'       => 50,
         'currencyPreference' => 'EUR',
         'language'           => 'en_US',

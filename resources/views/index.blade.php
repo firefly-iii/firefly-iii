@@ -6,6 +6,7 @@
 
     <div class="row" x-data="index">
         <div class="col-lg-8 col-md-12 col-sm-12">
+            @if(in_array('your_accounts', $dashboard, true))
             <!--ACCOUNTS -->
             <div class="card mb-2 card-outline">
                 <div class="card-header">
@@ -23,7 +24,9 @@
                             class="bi bi-cash"></span> {{ __('firefly.go_to_asset_accounts') }}</a>
                 </div>
             </div>
+            @endif
 
+            @if(in_array('in_out', $dashboard, true))
             <!--ACCOUNTS -->
             <div class="card mb-2 card-outline">
                 <div class="card-header">
@@ -36,7 +39,9 @@
                     </div>
                 </div>
             </div>
+            @endif
 
+            @if(in_array('budgets', $dashboard, true))
             <!--BUDGETS -->
             <div class="card mb-2 card-outline">
                 <div class="card-header ">
@@ -61,6 +66,8 @@
                     </a>
                 </div>
             </div>
+            @endif
+            @if(in_array('categories', $dashboard, true))
             <!--CATEGORIES -->
             <div class="card mb-2 card-outline">
                 <div class="card-header">
@@ -79,6 +86,25 @@
                     </a>
                 </div>
             </div>
+            @endif
+            @if(in_array('tags', $dashboard, true))
+            <div class="card mb-2 card-outline">
+                <div class="card-header">
+                    <div class="card-title"><a href="{{ route('tags.index') }}">{{ __('firefly.tags') }}</a></div>
+                </div>
+                <div class="card-body">
+                    <p>{{ __('firefly.dashboard_tags_help') }}</p>
+                    <div class="wide-chart position-relative">
+                        <canvas id="tags-chart"></canvas>
+                    </div>
+                </div>
+                <div class="card-footer text-end d-print-none">
+                    <a href="{{ route('tags.index') }}" class="btn btn-primary btn-sm">
+                        <span class="bi bi-tags"></span> {{ __('firefly.tags') }}
+                    </a>
+                </div>
+            </div>
+            @endif
         </div>
         <div class="col-lg-4 col-md-12 col-sm-12" id="all_transactions">
             <!--TRANSACTIONS -->
@@ -232,8 +258,10 @@
             </div>
         </div>
     </div>
+    @if(in_array('expense_accounts', $dashboard, true) || in_array('revenue_accounts', $dashboard, true))
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
+            @if(in_array('expense_accounts', $dashboard, true))
             <!--EXPENSE ACCOUNTS -->
             <div class="card mb-2">
                 <div class="card-header">
@@ -250,6 +278,8 @@
                             class="bi bi-cart"></span> {{ __('firefly.go_to_expense_accounts') }}</a>
                 </div>
             </div>
+            @endif
+            @if(in_array('revenue_accounts', $dashboard, true))
             <!--OPTIONAL REVENUE ACCOUNTS -->
             <div class="card mb-2">
                 <div class="card-header">
@@ -267,8 +297,10 @@
                             class="bi bi-box-arrow-down"></span> {{ __('firefly.go_to_revenue_accounts') }}</a>
                 </div>
             </div>
+            @endif
         </div>
     </div>
+    @endif
 
 @endsection
 @section('scripts')

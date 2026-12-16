@@ -34,7 +34,46 @@ function drawChart() {
     if (billCount > 0) {
         multiCurrencyPieChart('chart/bill/frontpage', 'bills-chart');
     }
-    columnChart('chart/category/frontpage', 'categories-chart');
-    columnChart(accountExpenseUrl, 'expense-accounts-chart');
-    columnChart(accountRevenueUrl, 'revenue-accounts-chart');
+    if (document.getElementById('categories-chart')) {
+        columnChart('chart/category/frontpage', 'categories-chart');
+    }
+    if (document.getElementById('tags-chart')) {
+        columnChart('chart/tag/frontpage', 'tags-chart', true, configureTagsChart, [{
+            afterDatasetsUpdate: function (chart) {
+                var minimumBarHeight = 4;
+                chart.data.datasets.forEach(function (dataset, datasetIndex) {
+                    chart.getDatasetMeta(datasetIndex).data.forEach(function (bar, index) {
+                        var value = dataset.data[index];
+                        var model = bar._model;
+                        if (value !== null && Math.abs(model.base - model.y) < minimumBarHeight) {
+                            model.y = model.base + (value < 0 ? minimumBarHeight : -minimumBarHeight);
+                        }
+                    });
+                });
+            }
+        }]);
+    }
+
+    function configureTagsChart(options, data) {
+        "use strict";
+        var maxValue = 0;
+        data.datasets.forEach(function (dataset) {
+            dataset.data.forEach(function (value) {
+                if (value !== null) {
+                    maxValue = Math.max(maxValue, value);
+                }
+            });
+        });
+        var minimumStep = data.minimum_step;
+        var ticks = options.scales.yAxes[0].ticks;
+        ticks.min = 0;
+        ticks.max = maxValue > 0 ? maxValue : minimumStep;
+        ticks.stepSize = Math.max(minimumStep, Math.ceil(maxValue / (6 * minimumStep)) * minimumStep);
+    }
+    if (document.getElementById('expense-accounts-chart')) {
+        columnChart(accountExpenseUrl, 'expense-accounts-chart');
+    }
+    if (document.getElementById('revenue-accounts-chart')) {
+        columnChart(accountRevenueUrl, 'revenue-accounts-chart');
+    }
 }
