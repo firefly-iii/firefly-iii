@@ -108,11 +108,11 @@
                         @endif
                     </a>
                 </li>
-                    <li class="nav-item d-none" id="wizard_button">
-                        <a href="#" class="nav-link" id="wizard" data-bs-toggle="modal" data-bs-target="#wizard_modal">
-                            <em class="bi bi-joystick"></em>
-                        </a>
-                    </li>
+                <li class="nav-item d-none" id="wizard_button">
+                    <a href="#" class="nav-link" id="wizard" data-bs-toggle="modal" data-bs-target="#wizard_modal">
+                        <em class="bi bi-joystick"></em>
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link" id="help" data-extra="{{ $objectType ?? '' }}"
                        data-route="{{ $original_route_name }}" data-bs-toggle="modal" data-bs-target="#help_modal">
