@@ -130,7 +130,7 @@ return [
     'user_id_is'                                          => 'Your user id is <strong>:user</strong>',
     'field_supports_markdown'                             => 'This field supports <a href="https://en.support.wordpress.com/markdown-quick-reference/">Markdown</a>.',
     'need_more_help'                                      => 'If you need more help using Firefly III, please <a href="https://github.com/firefly-iii/firefly-iii/issues">open a ticket on Github</a>.',
-    'reenable_intro_text'                                 => 'You can also re-enable <a href="#" id="reenableGuidance">the introduction guidance</a>.',
+    'reenable_intro_text'                                 => 'You can also re-enable <a href="#" id="enable_guidance">the introduction guidance</a>.',
     'intro_boxes_after_refresh'                           => 'The introduction boxes will reappear when you refresh the page.',
     'show_all_no_filter'                                  => 'Show all transactions without grouping them by date.',
     'expenses_by_category'                                => 'Expenses by category',
