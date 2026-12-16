@@ -25,7 +25,6 @@ import boxes from "./boxes.js";
 import Alpine from "@alpinejs/csp";
 import Get from "../../api/model/piggy-bank/get.js";
 import formatMoney from "../../util/format-money.js";
-import { getVariable } from "../../store/get-variable.js";
 import { setVariable } from "../../store/set-variable.js";
 import { getVariables } from "../../store/get-variables.js";
 import { drawMultiCurrencyChart } from "../../shared/draw-chart.js";
