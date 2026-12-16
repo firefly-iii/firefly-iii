@@ -10,8 +10,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 
 - Fix duplicate action when using clone and edit buttons.
-- #13411
-- #13455
+- [Issue 13411](https://github.com/firefly-iii/firefly-iii/issues/13411) (Suggestions for input fields floating elsewhere on iPhone/iOS (new theme)) reported by @Azlond
+- [Issue 13455](https://github.com/firefly-iii/firefly-iii/issues/13455) (Date selection is broken due to preference case) reported by @edbingo
 
 ## v6.7.19 - 2026-12-15
 
