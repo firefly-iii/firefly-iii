@@ -193,10 +193,12 @@ export default () => ({
     },
 
     getNextRange() {
+        console.log("getNextRang()");
         return addPeriod(this.range.start, this.viewRange);
     },
 
     getPrevRange() {
+        console.log("getPrevRange()");
         return subtractPeriod(this.range.start, this.viewRange);
     },
 
