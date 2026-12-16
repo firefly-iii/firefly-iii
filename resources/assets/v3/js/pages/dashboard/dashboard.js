@@ -55,18 +55,18 @@ let index = function () {
 
             // watch page config:
             this.$watch("dashboard_piggy_banks", (newValue, oldValue) => {
-                if(newValue !== oldValue) {
+                if (newValue !== oldValue) {
                     setVariable("dashboard_piggy_banks", newValue);
-                    if(true === newValue) {
+                    if (true === newValue) {
                         this.loadPiggyBanks();
                     }
                 }
             });
 
             this.$watch("dashboard_account_chart", (newValue, oldValue) => {
-                if(newValue !== oldValue) {
+                if (newValue !== oldValue) {
                     setVariable("dashboard_account_chart", newValue);
-                    if(true === newValue) {
+                    if (true === newValue) {
                         let start = new Date(window.store.get("start"));
                         let end = new Date(window.store.get("end"));
                         drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "accounts-chart", this.anonymous, true, true);
@@ -75,9 +75,9 @@ let index = function () {
             });
 
             this.$watch("dashboard_budget_chart", (newValue, oldValue) => {
-                if(newValue !== oldValue) {
+                if (newValue !== oldValue) {
                     setVariable("dashboard_budget_chart", newValue);
-                    if(true === newValue) {
+                    if (true === newValue) {
                         let start = new Date(window.store.get("start"));
                         let end = new Date(window.store.get("end"));
                         drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "budgets-chart", this.anonymous, false, true);
@@ -86,9 +86,9 @@ let index = function () {
             });
 
             this.$watch("dashboard_sankey_chart", (newValue, oldValue) => {
-                if(newValue !== oldValue) {
+                if (newValue !== oldValue) {
                     setVariable("dashboard_sankey_chart", newValue);
-                    if(true === newValue) {
+                    if (true === newValue) {
                         let start = new Date(window.store.get("start"));
                         let end = new Date(window.store.get("end"));
                         let sankey = new SankeyChart(start, end, this.anonymous, this.frontpage_accounts, "sankey-chart");
@@ -97,10 +97,7 @@ let index = function () {
                 }
             });
 
-
-
-
-            getVariables(['anonymous','dashboard_piggy_banks','dashboard_account_chart','dashboard_budget_chart', 'dashboard_sankey_chart','frontpageaccounts']).then((values) => {
+            getVariables(["anonymous", "dashboard_piggy_banks", "dashboard_account_chart", "dashboard_budget_chart", "dashboard_sankey_chart", "frontpageaccounts"]).then((values) => {
                 // let start = new Date(window.store.get("start"));
                 // let end = new Date(window.store.get("end"));
                 this.anonymous = values.anonymous;

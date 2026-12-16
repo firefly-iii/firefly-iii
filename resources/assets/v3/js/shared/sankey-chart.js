@@ -127,10 +127,10 @@ export default class {
                             label: function (tooltipItem) {
                                 "use strict";
                                 // let flow = context.dataset.data[context.dataIndex];
-                                if(tooltipItem.raw) {
+                                if (tooltipItem.raw) {
                                     return tooltipItem.raw.from + " → " + tooltipItem.raw.to + ": " + formatMoney(tooltipItem.raw.flow, tooltipItem.raw.currency_code);
                                 }
-                                return '(no clue)';
+                                return "(no clue)";
                             },
                         },
                     },

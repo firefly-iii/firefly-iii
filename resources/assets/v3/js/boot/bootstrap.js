@@ -84,10 +84,9 @@ document.dispatchEvent(event);
 window.bootstrapped = true;
 
 // show the wizard button if the modal is present.
-if(document.getElementById("wizard_modal")) {
+if (document.getElementById("wizard_modal")) {
     document.getElementById("wizard_button").classList.remove("d-none");
 }
-
 
 // page may have an introduction necessary to be played.
 if (window.showTour) {
