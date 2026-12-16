@@ -108,7 +108,7 @@
                         @endif
                     </a>
                 </li>
-                    <li class="nav-item">
+                    <li class="nav-item d-none" id="wizard_button">
                         <a href="#" class="nav-link" id="wizard" data-bs-toggle="modal" data-bs-target="#wizard_modal">
                             <em class="bi bi-joystick"></em>
                         </a>
