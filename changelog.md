@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.21 - 2026-12-17
+
+<!-- summary: This release fixes some minor bugs in the search and transaction creation. -->
+
+### Fixed
+
+- #13469
+
 ## v6.7.20 - 2026-12-16
 
 <!-- summary: This release fixes some minor bugs in date selection. -->
