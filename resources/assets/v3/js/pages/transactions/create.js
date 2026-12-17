@@ -362,7 +362,6 @@ let create = function () {
                 apply_rules: this.formStates.rulesButton,
                 transactions: transactions,
             };
-
             // catch for group title:
             if (transactions.length > 1 && ("" === submission.group_title || null === submission.group_title)) {
                 submission.group_title = transactions[0].description;
@@ -377,7 +376,10 @@ let create = function () {
                     const group = response.data.data;
                     // submission was a success!
                     this.groupProperties.id = parseInt(group.id);
-                    this.groupProperties.title = group.attributes.group_title ?? group.attributes.transactions[0].description;
+                    this.groupProperties.title = null;
+                    if (group.attributes.transactions.length > 1) {
+                        this.groupProperties.title = group.attributes.group_title ?? group.attributes.transactions[0].description;
+                    }
 
                     // submit all transaction links, based on the order of the transaction IDs
                     let transactions = [];

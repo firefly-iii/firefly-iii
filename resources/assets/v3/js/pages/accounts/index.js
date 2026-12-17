@@ -404,7 +404,6 @@ let index = function () {
                 })
                 .then(() => {
                     const tBodies = document.querySelectorAll(".sortable tbody");
-                    console.log(tBodies);
                     tBodies.forEach((tbody) => {
                         addDrag(tbody);
                     });

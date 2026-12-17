@@ -33,6 +33,8 @@ use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+use function Safe\preg_replace;
+
 /**
  * @property mixed       $data
  * @property int         $id
@@ -62,6 +64,14 @@ final class Preference extends Model
     #[Override]
     protected $fillable = ['user_id', 'data', 'name', 'user_group_id'];
 
+    public static function normalizeName(string $name): string
+    {
+        // remove non-asci characters, lowercase, trim.
+        $name = preg_replace('/[^A-Za-z0-9_\-\.]/', '', $name);
+
+        return strtolower(trim($name));
+    }
+
     /**
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
@@ -84,14 +94,14 @@ final class Preference extends Model
             /** @var null|Preference $preference */
             $preference  = null;
             $items       = config('firefly.admin_specific_prefs');
+            $value       = self::normalizeName($value);
+
             if (null !== $userGroupId && in_array($value, $items, true)) {
                 // find a preference with a specific user_group_id
-                $value      = strtolower($value);
                 $preference = $user->preferences()->where('user_group_id', $userGroupId)->where('name', $value)->first();
             }
             if (!in_array($value, $items, true)) {
                 // find any one.
-                $value      = strtolower($value);
                 $preference = $user->preferences()->where('name', $value)->first();
             }
 
@@ -110,7 +120,7 @@ final class Preference extends Model
             $default     = config('firefly.default_preferences');
             if (array_key_exists($value, $default)) {
                 $preference                = new self();
-                $preference->name          = strtolower($value);
+                $preference->name          = $value;
                 $preference->data          = $default[$value];
                 $preference->user_id       = (int) $user->id;
                 $preference->user_group_id = in_array($value, $items, true) ? $userGroupId : null;

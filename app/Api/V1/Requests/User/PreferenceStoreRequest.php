@@ -24,6 +24,7 @@ declare(strict_types=1);
 
 namespace FireflyIII\Api\V1\Requests\User;
 
+use FireflyIII\Models\Preference;
 use FireflyIII\Support\Request\ChecksLogin;
 use FireflyIII\Support\Request\ConvertsDataTypes;
 use Illuminate\Contracts\Validation\Validator;
@@ -42,7 +43,10 @@ final class PreferenceStoreRequest extends FormRequest
 
     public function getAll(): array
     {
-        $array = ['name' => $this->convertString('name'), 'data' => $this->get('data')];
+        $array = [
+            'name' => Preference::normalizeName($this->convertString('name')),
+            'data' => $this->get('data'),
+        ];
         if ('true' === $array['data']) {
             $array['data'] = true;
         }

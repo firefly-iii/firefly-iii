@@ -54,22 +54,17 @@ function changeAnonymity(e) {
 
 function showHelp(e) {
     "use strict";
-    console.log('showHelp');
     var target = $(e.currentTarget);
     var route = target.data('route');
     var specialPage = target.data('extra');
-    console.log('route', route);
-
     if (typeof specialPage === 'undefined') {
         specialPage = '';
     }
-    console.log('route', route);
-    console.log('special page', specialPage);
-    $('#helpBody').html('<span class="bi bi-hourglass"></span>');
-    $('#helpModal').modal('show');
-    $('#helpTitle').html(helpPageTitle);
-    $('#helpBody').html(helpPageBody);
-    $('#reenableGuidance').unbind('click').click(function () {
+    $('#help_body').html('<span class="bi bi-hourglass"></span>');
+    $('#help_modal').modal('show');
+    $('#help_title').html(helpPageTitle);
+    $('#help_body').html(helpPageBody);
+    $('#enable_guidance').unbind('click').click(function () {
         enableGuidance(route, specialPage);
         return false;
     });

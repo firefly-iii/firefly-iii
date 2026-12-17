@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.21 - 2026-12-17
+
+<!-- summary: This release fixes some minor bugs, and a security issue. -->
+
+### Fixed
+
+- [Issue 13465](https://github.com/firefly-iii/firefly-iii/issues/13465) (Reset form checkbox is not resetting form after withdrawal submission) reported by @forrest-wilson
+- [Issue 13467](https://github.com/firefly-iii/firefly-iii/issues/13467) (Submitting with "after storing, return here to create another one" and submitting another one creates it as a "fake" split) reported by @ThibaultNocchi
+- [Issue 13469](https://github.com/firefly-iii/firefly-iii/issues/13469) (Cloning from search results) reported by @PhilM44
+- [Issue 13470](https://github.com/firefly-iii/firefly-iii/issues/13470) (Subscriptions sum for (active subscription only) includes full value of yearly repeats) reported by @Petersoj
+
+### Added
+
+- You can hide charts on the dashboard.
+
+### Security
+
+- Accented security preference names were not filtered out, found by ZimamL
+
+
+## v6.7.20 - 2026-12-16
+
+<!-- summary: This release fixes some minor bugs in date selection. -->
+
+### Fixed
+
+- Fix duplicate action when using clone and edit buttons.
+- [Issue 13411](https://github.com/firefly-iii/firefly-iii/issues/13411) (Suggestions for input fields floating elsewhere on iPhone/iOS (new theme)) reported by @Azlond
+- [Issue 13455](https://github.com/firefly-iii/firefly-iii/issues/13455) (Date selection is broken due to preference case) reported by @edbingo
+
 ## v6.7.19 - 2026-12-15
 
 <!-- summary: This release fixes some minor bugs. -->
@@ -11,7 +41,6 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 - Redirect after edit should work on more pages (all)
 - [Issue 13442](https://github.com/firefly-iii/firefly-iii/issues/13442) (Several graph boxes are empty or contain spinning arrows) reported by @PAS-BC
-- [Discussion 13443](https://github.com/orgs/firefly-iii/discussions/13443) (Several graph boxes are empty or contain spinning arrows) started by @PAS-BC
 - [Issue 13445](https://github.com/firefly-iii/firefly-iii/issues/13445) (getDate issue since FFIII v6.7.18, can’t display any page properly) reported by @hylobates-agilis
 - [Issue 13448](https://github.com/firefly-iii/firefly-iii/issues/13448) (Primary currency amount is cleared on every recalculation when a transaction's foreign currency is the primary currency) reported by @okuyanf61
 

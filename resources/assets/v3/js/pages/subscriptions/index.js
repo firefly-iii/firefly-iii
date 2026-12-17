@@ -330,14 +330,14 @@ let index = function () {
                             // console.log('PC Amount:', subscription.pc_amount);
 
                             if (!this.convertToPrimary && subscription.active) {
-                                this.totalSubscriptions[group][cc] += subscription.amount;
-                                this.totalExpectedSubscriptions;
+                                this.totalSubscriptions[group][cc] += this.amountPerPeriod(subscription.amount, current.attributes.repeat_freq, current.attributes.skip);
+                                // this.totalExpectedSubscriptions;
                                 //this.sums[group][cc] += current.attributes.current_balance_float;
                                 //this.debts[group][cc] += current.attributes.debt_amount_float;
                                 //this.differences[group][cc] += current.attributes.balance_difference_float;
                             }
                             if (this.convertToPrimary && subscription.active) {
-                                this.totalSubscriptions[group][pcc] += subscription.pc_amount;
+                                this.totalSubscriptions[group][pcc] += this.amountPerPeriod(subscription.pc_amount, current.attributes.repeat_freq, current.attributes.skip);
                                 //this.sums[group][pcc] += current.attributes.pc_current_balance_float;
                                 //this.debts[group][pcc] += current.attributes.pc_debt_amount_float;
                                 //this.differences[group][pcc] += current.attributes.pc_balance_difference_float;
@@ -456,6 +456,39 @@ let index = function () {
                     }
                 }
             }
+        },
+        amountPerPeriod(amount, repeatFreq, skip) {
+            skip = parseInt(skip);
+            skip = skip + 1;
+            const viewRange = window.store.get("viewrange");
+
+            // merge some common cases:
+            if ("monthly" === repeatFreq && "1M" === viewRange) {
+                return amount;
+            }
+            if ("yearly" === repeatFreq && "1Y" === viewRange) {
+                return amount;
+            }
+
+            const multipliers = { yearly: 1, "half-year": 2, quarterly: 4, monthly: 12, weekly: 52.17, daily: 365.24 };
+            let totalAmount = amount * ((multipliers[repeatFreq] || 1) / skip);
+
+            const division = {
+                "1Y": 1,
+                "6M": 2,
+                "3M": 4,
+                "1M": 12,
+                "1W": 52.16,
+                "1D": 365.24,
+                YTD: 1,
+                QTD: 4,
+                MTD: 12,
+                last7: 52.16,
+                last30: 12,
+                last90: 4,
+                last365: 1,
+            };
+            return totalAmount / (division[viewRange] || 1);
         },
         countAttachments(subscriptionId) {
             if (false === this.loadedAttachments[subscriptionId]) {
