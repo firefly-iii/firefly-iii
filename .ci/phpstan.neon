@@ -24,6 +24,8 @@ parameters:
       enabled: false
     noParameterWithContainerTypeDeclaration:
       enabled: true
+    noTernary:
+      enabled: false
   paths:
     - ../app
     - ../database
