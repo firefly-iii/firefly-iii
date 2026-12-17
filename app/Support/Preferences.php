@@ -49,32 +49,34 @@ final class Preferences
         }
 
         return Preference::query()
-                         ->where('user_id', $user->id)
-                         ->where('name', '!=', 'currencyPreference')
-                         ->where(static function (Builder $q) use ($user): void {
-                             $q->whereNull('user_group_id');
-                             $q->orWhere('user_group_id', $user->user_group_id);
-                         })
-                         ->get();
+            ->where('user_id', $user->id)
+            ->where('name', '!=', 'currencyPreference')
+            ->where(static function (Builder $q) use ($user): void {
+                $q->whereNull('user_group_id');
+                $q->orWhere('user_group_id', $user->user_group_id);
+            })
+            ->get()
+        ;
     }
 
     public function allApiFiltered(): Collection
     {
-        $user = auth()->user();
+        $user              = auth()->user();
         if (null === $user) {
             return new Collection();
         }
         $systemPreferences = config('firefly.api_hidden_preference_keys');
 
-        $set = Preference::query()
-                         ->where('user_id', $user->id)
-                         ->where('name', '!=', 'currencyPreference')
-                         ->where(static function (Builder $q) use ($user): void {
-                             $q->whereNull('user_group_id');
-                             $q->orWhere('user_group_id', $user->user_group_id);
-                         })
-                         ->whereNotIn('name', $systemPreferences)
-                         ->get();
+        $set               = Preference::query()
+            ->where('user_id', $user->id)
+            ->where('name', '!=', 'currencyPreference')
+            ->where(static function (Builder $q) use ($user): void {
+                $q->whereNull('user_group_id');
+                $q->orWhere('user_group_id', $user->user_group_id);
+            })
+            ->whereNotIn('name', $systemPreferences)
+            ->get()
+        ;
 
         // still needs some filtering:
         return $set->filter(static function (Preference $preference) use ($systemPreferences): bool {
@@ -101,10 +103,10 @@ final class Preferences
     {
         $name              = Preference::normalizeName($name);
         $systemPreferences = config('firefly.system_preference_keys');
-        if (false === $overrule && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn(string $arrayValue) => str_starts_with($name, $arrayValue)))) {
+        if (false === $overrule && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))) {
             throw new FireflyException(sprintf('Function delete() cannot be used to delete preference "%s"', $name));
         }
-        $fullName = sprintf('preference%s%s', auth()->user()->id, $name);
+        $fullName          = sprintf('preference%s%s', auth()->user()->id, $name);
         if (Cache::has($fullName)) {
             Cache::forget($fullName);
         }
@@ -117,10 +119,10 @@ final class Preferences
     {
         $name              = Preference::normalizeName($name);
         $systemPreferences = config('firefly.system_preference_keys');
-        if (false === $overrule && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn(string $arrayValue) => str_starts_with($name, $arrayValue)))) {
+        if (false === $overrule && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))) {
             throw new FireflyException(sprintf('Function deleteForUser() cannot be used to delete preference "%s"', $name));
         }
-        $fullName = sprintf('preference%s%s', $user->id, $name);
+        $fullName          = sprintf('preference%s%s', $user->id, $name);
         if (Cache::has($fullName)) {
             Cache::forget($fullName);
         }
@@ -147,7 +149,7 @@ final class Preferences
         Cache::put($key, '', 5);
     }
 
-    public function get(string $name, array | bool | int | string | null $default = null, bool $overrule = false): ?Preference
+    public function get(string $name, array|bool|int|string|null $default = null, bool $overrule = false): ?Preference
     {
         $name = Preference::normalizeName($name);
 
@@ -166,17 +168,18 @@ final class Preferences
 
     public function getArrayForUser(User $user, array $list): array
     {
-        $list        = array_map(fn(string $value): string => Preference::normalizeName($value), $list);
+        $list        = array_map(fn (string $value): string => Preference::normalizeName($value), $list);
         $list        = array_unique($list);
         $result      = [];
         $preferences = Preference::query()
-                                 ->where('user_id', $user->id)
-                                 ->where(static function (Builder $q) use ($user): void {
-                                     $q->whereNull('user_group_id');
-                                     $q->orWhere('user_group_id', $user->user_group_id);
-                                 })
-                                 ->whereIn('name', $list)
-                                 ->get(['id', 'name', 'data']);
+            ->where('user_id', $user->id)
+            ->where(static function (Builder $q) use ($user): void {
+                $q->whereNull('user_group_id');
+                $q->orWhere('user_group_id', $user->user_group_id);
+            })
+            ->whereIn('name', $list)
+            ->get(['id', 'name', 'data'])
+        ;
 
         /** @var Preference $preference */
         foreach ($preferences as $preference) {
@@ -193,7 +196,7 @@ final class Preferences
 
     public function getEncrypted(string $name, mixed $default = null): ?Preference
     {
-        $name = Preference::normalizeName($name);
+        $name   = Preference::normalizeName($name);
         $result = $this->get($name, $default);
         if (!$result instanceof Preference) {
             return null;
@@ -219,9 +222,9 @@ final class Preferences
         return $result;
     }
 
-    public function getEncryptedForUser(User $user, string $name, array | bool | int | string | null $default = null): ?Preference
+    public function getEncryptedForUser(User $user, string $name, array|bool|int|string|null $default = null): ?Preference
     {
-        $name = Preference::normalizeName($name);
+        $name   = Preference::normalizeName($name);
         $result = $this->getForUser($user, $name, $default);
         if ('' === $result->data) {
             // Log::warning(sprintf('Empty encrypted preference found: "%s"', $name));
@@ -244,9 +247,9 @@ final class Preferences
         return $result;
     }
 
-    public function getForUser(User $user, string $name, array | bool | int | string | null $default = null, bool $overrule = false): ?Preference
+    public function getForUser(User $user, string $name, array|bool|int|string|null $default = null, bool $overrule = false): ?Preference
     {
-        $name = Preference::normalizeName($name);
+        $name        = Preference::normalizeName($name);
         // Log::debug(sprintf('getForUser(#%d, "%s")', $user->id, $name));
         // don't care about user group ID, except for some specific preferences.
         $userGroupId = $this->getUserGroupId($user, $name);
@@ -256,7 +259,7 @@ final class Preferences
             $query->where('user_group_id', $userGroupId);
         }
 
-        $preference = $query->first(['id', 'user_id', 'user_group_id', 'name', 'data', 'updated_at', 'created_at']);
+        $preference  = $query->first(['id', 'user_id', 'user_group_id', 'name', 'data', 'updated_at', 'created_at']);
 
         if (null !== $preference && null === $preference->data) {
             $preference->delete();
@@ -280,7 +283,7 @@ final class Preferences
         return $this->setForUser($user, $name, $default, $overrule);
     }
 
-    public function getFresh(string $name, array | bool | int | string | null $default = null): ?Preference
+    public function getFresh(string $name, array|bool|int|string|null $default = null): ?Preference
     {
         $name = Preference::normalizeName($name);
 
@@ -298,8 +301,8 @@ final class Preferences
 
     public function lastActivity(): string
     {
-        $instance = PreferencesSingleton::getInstance();
-        $pref     = $instance->getPreference('last_activity');
+        $instance     = PreferencesSingleton::getInstance();
+        $pref         = $instance->getPreference('last_activity');
         if (null !== $pref) {
             // Log::debug(sprintf('Found last activity in singleton: %s', $pref));
             return $pref;
@@ -313,7 +316,7 @@ final class Preferences
         if (is_array($lastActivity)) {
             $lastActivity = implode(',', $lastActivity);
         }
-        $setting = hash('sha256', (string)$lastActivity);
+        $setting      = hash('sha256', (string) $lastActivity);
         $instance->setPreference('last_activity', $setting);
 
         return $setting;
@@ -327,16 +330,16 @@ final class Preferences
         Session::forget('first');
     }
 
-    public function set(string $name, array | bool | int | string | null $value, bool $overrule = false): Preference
+    public function set(string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
-        $name = Preference::normalizeName($name);
+        $name              = Preference::normalizeName($name);
         $systemPreferences = config('firefly.system_preference_keys');
-        if (false === $overrule && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn(string $arrayValue) => str_starts_with($name, $arrayValue)))) {
+        if (false === $overrule && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))) {
             throw new FireflyException(sprintf('Function set() cannot be used to set preference "%s"', $name));
         }
 
         /** @var null|User $user */
-        $user = auth()->user();
+        $user              = auth()->user();
         if (null === $user) {
             // make new preference, return it:
             $pref       = new Preference();
@@ -351,9 +354,9 @@ final class Preferences
 
     public function setEncrypted(string $name, mixed $value, bool $overrule = false): Preference
     {
-        $name = Preference::normalizeName($name);
+        $name              = Preference::normalizeName($name);
         $systemPreferences = config('firefly.system_preference_keys');
-        if (false === $overrule && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn(string $arrayValue) => str_starts_with($name, $arrayValue)))) {
+        if (false === $overrule && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))) {
             throw new FireflyException(sprintf('Function setEncrypted() cannot be used to set preference "%s"', $name));
         }
 
@@ -368,26 +371,26 @@ final class Preferences
         return $this->set($name, $encrypted, $overrule);
     }
 
-    public function setForUser(User $user, string $name, array | bool | int | string | null $value, bool $overrule = false): Preference
+    public function setForUser(User $user, string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
-        $name = Preference::normalizeName($name);
+        $name              = Preference::normalizeName($name);
         $systemPreferences = config('firefly.system_preference_keys');
-        if (false === $overrule && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn(string $arrayValue) => str_starts_with($name, $arrayValue)))) {
+        if (false === $overrule && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))) {
             throw new FireflyException(sprintf('Function setForUser() cannot be used to set preference "%s"', $name));
         }
-        $fullName    = sprintf('preference%s%s', $user->id, $name);
-        $userGroupId = $this->getUserGroupId($user, $name);
-        $userGroupId = 0 === (int)$userGroupId ? null : (int)$userGroupId;
+        $fullName          = sprintf('preference%s%s', $user->id, $name);
+        $userGroupId       = $this->getUserGroupId($user, $name);
+        $userGroupId       = 0 === (int) $userGroupId ? null : (int) $userGroupId;
 
         Cache::forget($fullName);
 
-        $query = Preference::query()->where('user_id', $user->id)->where('name', $name);
+        $query             = Preference::query()->where('user_id', $user->id)->where('name', $name);
         if (null !== $userGroupId) {
             Log::debug('Include user group ID in query');
             $query->where('user_group_id', $userGroupId);
         }
 
-        $preference = $query->first(['id', 'user_id', 'user_group_id', 'name', 'data', 'updated_at', 'created_at']);
+        $preference        = $query->first(['id', 'user_id', 'user_group_id', 'name', 'data', 'updated_at', 'created_at']);
 
         if (null !== $preference && null === $value) {
             $preference->delete();
@@ -410,11 +413,11 @@ final class Preferences
         }
         if (null === $preference) {
             $preference                = new Preference();
-            $preference->user_id       = (int)$user->id;
+            $preference->user_id       = (int) $user->id;
             $preference->user_group_id = $userGroupId;
             $preference->name          = $name;
         }
-        $preference->data = $value;
+        $preference->data  = $value;
         $preference->save();
         Cache::forever($fullName, $preference);
 
@@ -426,7 +429,7 @@ final class Preferences
         $groupId = null;
         $items   = config('firefly.admin_specific_prefs') ?? [];
         if (in_array($preferenceName, $items, true)) {
-            return (int)$user->user_group_id;
+            return (int) $user->user_group_id;
         }
 
         return $groupId;

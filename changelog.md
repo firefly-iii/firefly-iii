@@ -9,10 +9,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- #13465
-- #13467
-- #13469
-- #13470
+- [Issue 13465](https://github.com/firefly-iii/firefly-iii/issues/13465) (Reset form checkbox is not resetting form after withdrawal submission) reported by @forrest-wilson
+- [Issue 13467](https://github.com/firefly-iii/firefly-iii/issues/13467) (Submitting with "after storing, return here to create another one" and submitting another one creates it as a "fake" split) reported by @ThibaultNocchi
+- [Issue 13469](https://github.com/firefly-iii/firefly-iii/issues/13469) (Cloning from search results) reported by @PhilM44
+- [Issue 13470](https://github.com/firefly-iii/firefly-iii/issues/13470) (Subscriptions sum for (active subscription only) includes full value of yearly repeats) reported by @Petersoj
 
 ### Added
 

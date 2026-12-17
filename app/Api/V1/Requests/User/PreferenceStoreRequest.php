@@ -45,7 +45,7 @@ final class PreferenceStoreRequest extends FormRequest
     {
         $array = [
             'name' => Preference::normalizeName($this->convertString('name')),
-            'data' => $this->get('data')
+            'data' => $this->get('data'),
         ];
         if ('true' === $array['data']) {
             $array['data'] = true;

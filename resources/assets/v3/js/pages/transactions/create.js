@@ -376,11 +376,10 @@ let create = function () {
                     const group = response.data.data;
                     // submission was a success!
                     this.groupProperties.id = parseInt(group.id);
-                    this.groupProperties.title =null;
-                    if(group.attributes.transactions.length > 1) {
+                    this.groupProperties.title = null;
+                    if (group.attributes.transactions.length > 1) {
                         this.groupProperties.title = group.attributes.group_title ?? group.attributes.transactions[0].description;
                     }
-
 
                     // submit all transaction links, based on the order of the transaction IDs
                     let transactions = [];

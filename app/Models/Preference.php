@@ -32,6 +32,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Override;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+
 use function Safe\preg_replace;
 
 /**
@@ -63,6 +64,14 @@ final class Preference extends Model
     #[Override]
     protected $fillable = ['user_id', 'data', 'name', 'user_group_id'];
 
+    public static function normalizeName(string $name): string
+    {
+        // remove non-asci characters, lowercase, trim.
+        $name = preg_replace('/[^A-Za-z0-9_\-\.]/', '', $name);
+
+        return strtolower(trim($name));
+    }
+
     /**
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
@@ -85,7 +94,7 @@ final class Preference extends Model
             /** @var null|Preference $preference */
             $preference  = null;
             $items       = config('firefly.admin_specific_prefs');
-            $value      = self::normalizeName($value);
+            $value       = self::normalizeName($value);
 
             if (null !== $userGroupId && in_array($value, $items, true)) {
                 // find a preference with a specific user_group_id
@@ -98,7 +107,11 @@ final class Preference extends Model
 
             // try again with ID, but this time don't care about the preferred user_group_id
             if (null === $preference) {
-                $preference = $user->preferences()->where('id', clamp((int) $value, 0, 2_147_483_646))->first();
+                $preference = $user
+                    ->preferences()
+                    ->where('id', clamp((int) $value, 0, 2_147_483_646))
+                    ->first()
+                ;
             }
             if (null !== $preference) {
                 /** @var Preference $preference */
@@ -115,6 +128,7 @@ final class Preference extends Model
 
                 return $preference;
             }
+
             throw new NotFoundHttpException();
         }
 
@@ -136,12 +150,5 @@ final class Preference extends Model
             'user_id'       => 'integer',
             'user_group_id' => 'integer',
         ];
-    }
-
-    public static function normalizeName(string $name): string {
-        // remove non-asci characters, lowercase, trim.
-        $name = preg_replace('/[^A-Za-z0-9_\-\.]/', '', $name);
-
-        return strtolower(trim($name));
     }
 }
