@@ -7,6 +7,8 @@
     <div class="row" x-data="index">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <!--ACCOUNTS -->
+            <template x-if="false !== dashboard_account_chart">
+
             <div class="card mb-2 card-outline">
                 <div class="card-header">
                     <div class="card-title"><a href="{{ route('accounts.index',['asset']) }}"
@@ -23,8 +25,10 @@
                             class="bi bi-cash"></span> {{ __('firefly.go_to_asset_accounts') }}</a>
                 </div>
             </div>
+            </template>
 
-            <!--ACCOUNTS -->
+            <!-- SANKEY -->
+            <template  x-if="false !== dashboard_sankey_chart">
             <div class="card mb-2 card-outline">
                 <div class="card-header">
                     <div class="card-title">{{ __('firefly.in_out_period') }} <small>({{ __('firefly.experimental') }})</small>
@@ -36,8 +40,10 @@
                     </div>
                 </div>
             </div>
+            </template>
 
             <!--BUDGETS -->
+            <template  x-if="false !== dashboard_budget_chart">
             <div class="card mb-2 card-outline">
                 <div class="card-header ">
                     <div class="card-title"><a href="{{ route('budgets.index') }}"
@@ -61,6 +67,7 @@
                     </a>
                 </div>
             </div>
+            </template>
             <!--CATEGORIES -->
             <div class="card mb-2 card-outline">
                 <div class="card-header">
@@ -175,6 +182,7 @@
             @endif
 
             <!--box for piggy bank data (JSON) -->
+            <template  x-if="false !== dashboard_piggy_banks">
             <div id="piggy_bank_overview">
                 <div class="card mb-4">
                     <div class="card-header">
@@ -230,7 +238,67 @@
                     </div>
                 </div>
             </div>
+            </template>
         </div>
+
+        <div class="modal fade" tabindex="-1" role="dialog" id="wizard_modal">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">{{ __('firefly.advanced_options') }}</h4>
+                    </div>
+                    <div class="modal-body">
+
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" x-model="dashboard_account_chart" :checked="dashboard_account_chart" id="dashboard_account_chart">
+                            <label class="form-check-label" for="dashboard_account_chart">
+                                {{ __('firefly.dashboard_account_chart') }}
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" x-model="dashboard_budget_chart" :checked="dashboard_budget_chart" id="dashboard_budget_chart">
+                            <label class="form-check-label" for="dashboard_budget_chart">
+                                {{ __('firefly.dashboard_budget_chart') }}
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" x-model="dashboard_sankey_chart" :checked="dashboard_sankey_chart" id="dashboard_sankey_chart">
+                            <label class="form-check-label" for="dashboard_sankey_chart">
+                                {{ __('firefly.dashboard_sankey_chart') }}
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" x-model="dashboard_piggy_banks" :checked="dashboard_piggy_banks" id="dashboard_piggy_banks">
+                            <label class="form-check-label" for="dashboard_piggy_banks">
+                                {{ __('firefly.dashboard_piggy_banks') }}
+                            </label>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{ trans('firefly.close') }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--
+        <div class="modal fade" tabindex="-1" role="dialog" id="wizard_modal">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">{{ __('firefly.advanced_options') }}</h4>
+                    </div>
+                    <div class="modal-body"><em>{{__('firefly.here_be_dragons')}}</em></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{ trans('firefly.close') }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        -->
     </div>
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">

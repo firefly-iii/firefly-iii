@@ -25,7 +25,7 @@ import boxes from "./boxes.js";
 import Alpine from "@alpinejs/csp";
 import Get from "../../api/model/piggy-bank/get.js";
 import formatMoney from "../../util/format-money.js";
-import { getVariable } from "../../store/get-variable.js";
+import { setVariable } from "../../store/set-variable.js";
 import { getVariables } from "../../store/get-variables.js";
 import { drawMultiCurrencyChart } from "../../shared/draw-chart.js";
 import SankeyChart from "../../shared/sankey-chart.js";
@@ -40,94 +40,154 @@ let index = function () {
         piggyBanks: {},
         anonymous: false,
         loadingPiggyBanks: true,
+
+        dashboard_piggy_banks: null,
+        dashboard_account_chart: null,
+        dashboard_budget_chart: null,
+        dashboard_sankey_chart: null,
+        frontpage_accounts: [],
+
         init() {
             // only if no tour!
             if (!window.showTour) {
-                // get config, then get preference.
-                const version = document.head.querySelector('meta[name="x-firefly-iii-version"]').content;
-                const whatsNewDialog = "wn_" + version;
-                const lastTimeDialog = "lt_" + version;
-                getVariables([whatsNewDialog, lastTimeDialog]).then((values) => {
-                    const shownWhatsNewDialog = true === values[whatsNewDialog];
-                    const lastShowTime = null === values[lastTimeDialog] ? 0 : parseInt(values[lastTimeDialog]) * 1000;
-                    let showNewFeatures = false;
-                    // const lastShowTime = (1791297200 - (48*60*60)) * 1000;
-                    if (0 === lastShowTime && !shownWhatsNewDialog) {
-                        // console.log("User needs new feature dialogue.");
-                        // alert('Show dialog because never seen before.');
-                        showNewFeatures = true;
-                    }
-                    if (!shownWhatsNewDialog && lastShowTime > 0) {
-                        const now = new Date().getTime();
-                        const diff = now - lastShowTime;
-                        const diffInDays = diff / (1000 * 60 * 60 * 24);
-                        if (diffInDays > 2) {
-                            // console.log("User needs new feature dialogue.");
-                            showNewFeatures = true;
-                        }
-                    }
-                    if (showNewFeatures) {
-                        // get from API.
-                        new ReleaseNotes().get().then((notes) => {
-                            let releaseNotes = notes.data.release_notes;
-                            let version = notes.data.version;
-                            if (!version.startsWith("develop")) {
-                                version = "v" + version;
-                            }
-                            if (null === releaseNotes) {
-                                // console.log("Release notes are NULL");
-                                // mark as seen by submitting a preference.
-                                // TODO make a function.
-                                const now = parseInt(new Date().getTime() / 1000);
-                                new Post().post(whatsNewDialog, true);
-                                new Post().post(lastTimeDialog, now);
-                                window[whatsNewDialog] = true;
-                                window[lastTimeDialog] = now;
-                                window.store.set(whatsNewDialog, true);
-                                window.store.set(lastTimeDialog, now);
-                            }
-                            if (null !== releaseNotes) {
-                                let element = document.getElementById("releaseNotesModal");
-                                let modal = new Modal(element, {});
-                                element.querySelector(".modal-title").innerHTML = i18next.t("firefly.release_notes_title", {
-                                    version: version,
-                                });
-                                element.querySelector(".modal-body").innerHTML = releaseNotes;
-                                modal.show();
-                                element.addEventListener("hidden.bs.modal", function () {
-                                    let checkBox = document.getElementById("revisitCheckbox");
-                                    const revisit = !checkBox.checked;
-                                    const now = parseInt(new Date().getTime() / 1000);
-                                    new Post().post(whatsNewDialog, revisit);
-                                    new Post().post(lastTimeDialog, now);
-                                    window[whatsNewDialog] = revisit;
-                                    window[lastTimeDialog] = now;
-                                    window.store.set(whatsNewDialog, revisit);
-                                    window.store.set(lastTimeDialog, now);
-                                });
-                            }
-                        });
-                    }
-                });
+                this.verifyWhatsNewDialog();
             }
-            getVariable("anonymous")
-                .then((value) => {
-                    let start = new Date(window.store.get("start"));
-                    let end = new Date(window.store.get("end"));
-                    this.anonymous = value;
-                    this.loadPiggyBanks();
-                    drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "accounts-chart", value, true, true);
 
-                    drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "budgets-chart", value, false, true);
-                })
-                .then(() => {
-                    getVariable("frontpageaccounts").then((value) => {
+            // watch page config:
+            this.$watch("dashboard_piggy_banks", (newValue, oldValue) => {
+                if (newValue !== oldValue) {
+                    setVariable("dashboard_piggy_banks", newValue);
+                    if (true === newValue) {
+                        this.loadPiggyBanks();
+                    }
+                }
+            });
+
+            this.$watch("dashboard_account_chart", (newValue, oldValue) => {
+                if (newValue !== oldValue) {
+                    setVariable("dashboard_account_chart", newValue);
+                    if (true === newValue) {
                         let start = new Date(window.store.get("start"));
                         let end = new Date(window.store.get("end"));
-                        let sankey = new SankeyChart(start, end, this.anonymous, value, "sankey-chart");
+                        drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "accounts-chart", this.anonymous, true, true);
+                    }
+                }
+            });
+
+            this.$watch("dashboard_budget_chart", (newValue, oldValue) => {
+                if (newValue !== oldValue) {
+                    setVariable("dashboard_budget_chart", newValue);
+                    if (true === newValue) {
+                        let start = new Date(window.store.get("start"));
+                        let end = new Date(window.store.get("end"));
+                        drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "budgets-chart", this.anonymous, false, true);
+                    }
+                }
+            });
+
+            this.$watch("dashboard_sankey_chart", (newValue, oldValue) => {
+                if (newValue !== oldValue) {
+                    setVariable("dashboard_sankey_chart", newValue);
+                    if (true === newValue) {
+                        let start = new Date(window.store.get("start"));
+                        let end = new Date(window.store.get("end"));
+                        let sankey = new SankeyChart(start, end, this.anonymous, this.frontpage_accounts, "sankey-chart");
                         sankey.loadChart();
+                    }
+                }
+            });
+
+            getVariables(["anonymous", "dashboard_piggy_banks", "dashboard_account_chart", "dashboard_budget_chart", "dashboard_sankey_chart", "frontpageaccounts"]).then((values) => {
+                // let start = new Date(window.store.get("start"));
+                // let end = new Date(window.store.get("end"));
+                this.anonymous = values.anonymous;
+                this.frontpage_accounts = values.frontpageaccounts;
+                // store values, default to true:
+                this.dashboard_piggy_banks = null === values.dashboard_piggy_banks ? true : values.dashboard_piggy_banks;
+                this.dashboard_account_chart = null === values.dashboard_account_chart ? true : values.dashboard_account_chart;
+                this.dashboard_budget_chart = null === values.dashboard_budget_chart ? true : values.dashboard_budget_chart;
+                this.dashboard_sankey_chart = null === values.dashboard_sankey_chart ? true : values.dashboard_sankey_chart;
+
+                // if(false !== this.dashboard_piggy_banks) {
+                //     this.loadPiggyBanks();
+                // }
+                // if(false !== this.dashboard_account_chart) {
+                //     drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "accounts-chart", this.anonymous, true, true);
+                // }
+                // if(false !== this.dashboard_budget_chart) {
+                //     drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "budgets-chart", this.anonymous, false, true);
+                // }
+                // if(false !== this.dashboard_sankey_chart) {
+                //     let sankey = new SankeyChart(start, end, this.anonymous, values.frontpageaccounts, "sankey-chart");
+                //     sankey.loadChart();
+                // }
+            });
+        },
+        verifyWhatsNewDialog() {
+            // get config, then get preference.
+            const version = document.head.querySelector('meta[name="x-firefly-iii-version"]').content;
+            const whatsNewDialog = "wn_" + version;
+            const lastTimeDialog = "lt_" + version;
+            getVariables([whatsNewDialog, lastTimeDialog]).then((values) => {
+                const shownWhatsNewDialog = true === values[whatsNewDialog];
+                const lastShowTime = null === values[lastTimeDialog] ? 0 : parseInt(values[lastTimeDialog]) * 1000;
+                let showNewFeatures = false;
+                if (0 === lastShowTime && !shownWhatsNewDialog) {
+                    showNewFeatures = true;
+                }
+                if (!shownWhatsNewDialog && lastShowTime > 0) {
+                    const now = new Date().getTime();
+                    const diff = now - lastShowTime;
+                    const diffInDays = diff / (1000 * 60 * 60 * 24);
+                    if (diffInDays > 2) {
+                        showNewFeatures = true;
+                    }
+                }
+                if (showNewFeatures) {
+                    this.showWhatsNewDialog(whatsNewDialog, lastTimeDialog);
+                }
+            });
+        },
+        showWhatsNewDialog(whatsNewDialog, lastTimeDialog) {
+            new ReleaseNotes().get().then((notes) => {
+                let releaseNotes = notes.data.release_notes;
+                let version = notes.data.version;
+                if (!version.startsWith("develop")) {
+                    version = "v" + version;
+                }
+                if (null === releaseNotes) {
+                    // console.log("Release notes are NULL");
+                    // mark as seen by submitting a preference.
+                    // TODO make a function.
+                    const now = parseInt(new Date().getTime() / 1000);
+                    new Post().post(whatsNewDialog, true);
+                    new Post().post(lastTimeDialog, now);
+                    window[whatsNewDialog] = true;
+                    window[lastTimeDialog] = now;
+                    window.store.set(whatsNewDialog, true);
+                    window.store.set(lastTimeDialog, now);
+                }
+                if (null !== releaseNotes) {
+                    let element = document.getElementById("releaseNotesModal");
+                    let modal = new Modal(element, {});
+                    element.querySelector(".modal-title").innerHTML = i18next.t("firefly.release_notes_title", {
+                        version: version,
                     });
-                });
+                    element.querySelector(".modal-body").innerHTML = releaseNotes;
+                    modal.show();
+                    element.addEventListener("hidden.bs.modal", function () {
+                        let checkBox = document.getElementById("revisitCheckbox");
+                        const revisit = !checkBox.checked;
+                        const now = parseInt(new Date().getTime() / 1000);
+                        new Post().post(whatsNewDialog, revisit);
+                        new Post().post(lastTimeDialog, now);
+                        window[whatsNewDialog] = revisit;
+                        window[lastTimeDialog] = now;
+                        window.store.set(whatsNewDialog, revisit);
+                        window.store.set(lastTimeDialog, now);
+                    });
+                }
+            });
         },
         loadPiggyBanks() {
             this.piggyBanks = {};

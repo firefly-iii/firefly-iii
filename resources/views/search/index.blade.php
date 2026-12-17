@@ -132,7 +132,8 @@
 @endsection
 @section('scripts')
     @vite(['js/pages/generic.js'])
-     <script nonce="{{ $JS_NONCE }}">
+
+    <script nonce="{{ $JS_NONCE }}">
 
         var searchQuery = "{!! escape_for_js($fullQuery) !!}";
         var searchUrl = "{{ route('search.search') }}?page={{ $page }}";
@@ -142,5 +143,7 @@
         var cloneAndEditUrl = '{{ route('transactions.clone') }}?redirect=edit';
     </script>
      <script src="v1/js/ff/search/index.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    {{-- required for groups.twig --}}
+    <script src="v1/js/ff/list/groups.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 
 @endsection

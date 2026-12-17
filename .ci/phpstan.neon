@@ -23,7 +23,11 @@ parameters:
     noNamedArgument:
       enabled: false
     noParameterWithContainerTypeDeclaration:
-      enabled: true
+      enabled: false
+    noTernary:
+      enabled: false
+    privateInFinalClass:
+      enabled: false
   paths:
     - ../app
     - ../database

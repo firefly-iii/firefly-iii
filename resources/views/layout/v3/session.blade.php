@@ -12,6 +12,7 @@
     (SESSION)
     If the base href URL begins with "http://" but you are sure it should start with "https://",
     please visit the following page: https://bit.ly/FF3-broken-base-href
+    Route: {{ route('index', null, true) }}
     -->
     <base href="{{ route('index', null, true) }}/">
     <title>
@@ -26,13 +27,11 @@
         @endif
         Firefly III
     </title>
-    <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script nonce="{{ $JS_NONCE }}">
         (() => {
             'use strict';
             let stored = '{{ $darkMode }}';
             const prefersDark = globalThis.matchMedia('(prefers-color-scheme: dark)').matches;
-            // Mirror the resolution in _scripts.astro: explicit "dark"/"light" win,
             // otherwise ("auto" or unset) fall back to the OS preference.
             let resolved = 'light';
             if (stored === 'dark' || stored === 'light') {
@@ -49,16 +48,9 @@
             localStorage.setItem('end', '{{ session()->get('end')->format('c') }}');
         })();
     </script>
-    <!--end::Theme Init-->
-
-    <!--begin::Accessibility Meta Tags-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
-    <!--end::Accessibility Meta Tags-->
-
-    <!--begin::Accessibility Features-->
-    <!-- Skip links will be dynamically added by accessibility.js -->
     @if('browser' === $darkMode)
         <meta name="color-scheme" content="light dark">
     @endif
@@ -72,12 +64,7 @@
     @vite(['sass/app.scss'])
 
     <x-layout.fav-icons/>
-    <!--end::Accessibility Features-->
-
-
 </head>
-<!--end::Head-->
-<!--begin::Body-->
 <body class="fixed-header layout-fixed sidebar-mini sidebar-expand-lg sidebar-without-hover bg-body-tertiary">
 {{-- this entry is in the header so it's loaded early --}}
 <script type="text/javascript" nonce="{{ $JS_NONCE }}">
@@ -86,15 +73,9 @@
         document.body.classList.add('sidebar-collapse');
     }
 </script>
-<!-- tussen -->
-
-<!--begin::App Wrapper-->
 <div class="app-wrapper compact-mode">
-    <!--begin::Header-->
     <nav class="app-header navbar navbar-expand bg-body">
-        <!--begin::Container-->
         <div class="container-fluid">
-            <!--begin::Start Navbar Links-->
             <ul class="navbar-nav">
                 <li class="nav-item">
                     <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
@@ -102,7 +83,6 @@
                     </a>
                 </li>
             </ul>
-            <!--begin::End Navbar Links-->
             <ul class="navbar-nav ms-auto">
                 @if($FF_IS_DEVELOP)
                 <li class="nav-item">
@@ -117,14 +97,7 @@
                     </span>
                 </li>
                 @endif
-
-                <!-- start: date range selector -->
                 <x-layout.range/>
-                <!-- end: date range selector -->
-
-
-                <!-- anonymous -->
-
                 <li class="nav-item">
                     <a class="nav-link" href="#" id="anonymous">
                         @if($anonymous)
@@ -135,20 +108,20 @@
                         @endif
                     </a>
                 </li>
-                <!-- end anonymous -->
-                <!-- help button -->
+                <li class="nav-item d-none" id="wizard_button">
+                    <a href="#" class="nav-link" id="wizard" data-bs-toggle="modal" data-bs-target="#wizard_modal">
+                        <em class="bi bi-joystick"></em>
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link" id="help" data-extra="{{ $objectType ?? '' }}"
-                       data-route="{{ $original_route_name }}" data-bs-toggle="modal" data-bs-target="#helpModal">
+                       data-route="{{ $original_route_name }}" data-bs-toggle="modal" data-bs-target="#help_modal">
                         <em class="bi bi-question-circle"></em>
                     </a>
                 </li>
                 <!-- end help button -->
 
                 <!-- hierboven -->
-
-
-                <!--begin::Color Mode Toggle (#6010)-->
                 <li class="nav-item dropdown">
                     <a
                         class="nav-link"
@@ -205,7 +178,6 @@
                         </li>
                     </ul>
                 </li>
-                <!--end::Color Mode Toggle-->
                 <x-layout.create-menu/>
                 <x-layout.user-menu/>
 
@@ -569,13 +541,13 @@
     </div>
 </div>
 
-<div class="modal fade" tabindex="-1" role="dialog" id="helpModal">
+<div class="modal fade" tabindex="-1" role="dialog" id="help_modal">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="helpTitle">&nbsp;</h4>
+                <h4 class="modal-title" id="help_title">&nbsp;</h4>
             </div>
-            <div class="modal-body" id="helpBody">&nbsp;</div>
+            <div class="modal-body" id="help_body">&nbsp;</div>
             <div class="modal-footer">
                 <small class="pull-left">
                     {!! __('firefly.need_more_help') !!}
@@ -589,6 +561,7 @@
         </div>
     </div>
 </div>
+
 <x-layout.tracking />
 
 @if('' !== config('firefly.tracker_site_id') && '' !== config('firefly.tracker_url'))

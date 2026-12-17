@@ -21,7 +21,6 @@
 
 $(function () {
     "use strict";
-    // do chart JS stuff.
     drawChart();
 
 });
@@ -29,8 +28,6 @@ $(function () {
 
 function drawChart() {
     "use strict";
-    // lineChart(accountFrontpageUrl, 'accounts-chart');
-
     if (billCount > 0) {
         multiCurrencyPieChart('chart/bill/frontpage', 'bills-chart');
     }

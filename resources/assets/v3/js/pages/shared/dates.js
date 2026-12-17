@@ -130,34 +130,25 @@ export default () => ({
         let mtd = this.mtd();
         let ytd = this.ytd();
 
-        console.log("this.range", this.range);
-        console.log("this.defaultRange", this.defaultRange);
-        console.log("nextRange", nextRange);
-        console.log("prevRange", prevRange);
-
         // set the title:
         let element = document.getElementsByClassName("daterange-holder")[0];
-        console.log("getTitle(main)");
         element.textContent = this.getTitle(this.range.start, this.range.end);
         element.setAttribute("data-start", formatDate(this.range.start, this.preferredFormat, "en-US"));
         element.setAttribute("data-end", formatDate(this.range.end, this.preferredFormat, "en-US"));
 
         // set the current one
-        console.log("getTitle(current)");
         element = document.getElementsByClassName("daterange-current")[0];
         element.textContent = this.getTitle(this.defaultRange.start, this.defaultRange.end);
         element.setAttribute("data-start", formatDate(this.defaultRange.start, this.preferredFormat, "en-US"));
         element.setAttribute("data-end", formatDate(this.defaultRange.end, this.preferredFormat, "en-US"));
 
         // generate next range
-        console.log("getTitle(next)");
         element = document.getElementsByClassName("daterange-next")[0];
         element.textContent = this.getTitle(nextRange.start, nextRange.end);
         element.setAttribute("data-start", formatDate(nextRange.start, this.preferredFormat, "en-US"));
         element.setAttribute("data-end", formatDate(nextRange.end, this.preferredFormat, "en-US"));
 
         // previous range.
-        console.log("getTitle(prev)");
         element = document.getElementsByClassName("daterange-prev")[0];
         element.textContent = this.getTitle(prevRange.start, prevRange.end);
         element.setAttribute("data-start", formatDate(prevRange.start, this.preferredFormat, "en-US"));
@@ -193,12 +184,10 @@ export default () => ({
     },
 
     getNextRange() {
-        console.log("getNextRang()");
         return addPeriod(this.range.start, this.viewRange);
     },
 
     getPrevRange() {
-        console.log("getPrevRange()");
         return subtractPeriod(this.range.start, this.viewRange);
     },
 

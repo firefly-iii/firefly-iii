@@ -44,29 +44,31 @@ export function showMessageOrRedirectUser() {
         this.notifications.success.show = true;
         this.notifications.success.url = "transactions/show/" + parseInt(this.groupProperties.id);
 
+        let title = this.groupProperties.title;
+        if ("" === title || null === title) {
+            title = this.entries[0].description;
+        }
+
         // title depends on form role.
         if ("create" === this.formBehaviour.formType) {
-            this.notifications.success.text = i18next.t("firefly.stored_journal_js", { description: this.groupProperties.title, interpolation: { escapeValue: false } });
+            this.notifications.success.text = i18next.t("firefly.stored_journal_js", { description: title, interpolation: { escapeValue: false } });
         }
         if ("edit" === this.formBehaviour.formType) {
-            let title = this.groupProperties.title;
-            if ("" === title || null === title) {
-                title = this.entries[0].description;
-            }
-            this.notifications.success.text = i18next.t("firefly.updated_journal_js", { description: title });
+            this.notifications.success.text = i18next.t("firefly.updated_journal_js", { description: title, interpolation: { escapeValue: false } });
         }
-        if (true === this.formStates.saveAsNewButton) {
+        if ("edit" === this.formBehaviour.formType && true === this.formStates.saveAsNewButton) {
             this.groupProperties.title = null;
-            // reset the form.
-            if (true === this.formStates.resetButton) {
-                this.entries = [];
-                // make sure tags is empty.
-                document.querySelectorAll(".ac-tags").forEach(function (el) {
-                    Tags.getInstance(el).clear();
-                });
-                this.addSplit();
-                this.groupProperties.totalAmount = 0;
-            }
+        }
+        // reset the form.
+        if (true === this.formStates.resetButton) {
+            this.entries = [];
+            // make sure tags is empty.
+            document.querySelectorAll(".ac-tags").forEach(function (el) {
+                Tags.getInstance(el).clear();
+            });
+            this.groupProperties.totalAmount = 0;
+            this.addSplit();
+            this.detectTransactionType();
         }
 
         return;

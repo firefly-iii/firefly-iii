@@ -86,7 +86,7 @@ final class PreferencesController extends Controller
     public function show(Preference $preference): JsonResponse
     {
         $manager           = $this->getManager();
-        $preference->name  = strtolower($preference->name);
+        $preference->name  = Preference::normalizeName($preference->name);
         $preference->save();
         if ('currencypreference' === $preference->name) {
             throw new FireflyException('Please use api/v1/currencies/primary instead.');
