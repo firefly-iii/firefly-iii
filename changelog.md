@@ -12,6 +12,15 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - #13465
 - #13467
 - #13469
+- #13470
+
+### Added
+
+- You can hide charts on the dashboard.
+
+### Security
+
+- Accented security preference names were not filtered out, found by ZimamL
 
 
 ## v6.7.20 - 2026-12-16
