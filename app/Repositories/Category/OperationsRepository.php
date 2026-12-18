@@ -212,7 +212,7 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 
             // catch "no category" entries.
             if (0 === $categoryId) {
-                $categoryName = (string) trans('firefly.no_category');
+                continue;
             }
 
             // info about the currency:
