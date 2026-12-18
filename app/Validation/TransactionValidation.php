@@ -429,7 +429,7 @@ trait TransactionValidation
         }
 
         // destination names are equal, return void.
-        return (bool) $this->arrayEqual($comparison['destination_name']);
+        return $this->arrayEqual($comparison['destination_name']);
     }
 
     private function compareAccountDataTransfer(array $comparison): bool
@@ -448,7 +448,7 @@ trait TransactionValidation
         }
 
         // destination names are equal, return void.
-        return (bool) $this->arrayEqual($comparison['destination_name']);
+        return $this->arrayEqual($comparison['destination_name']);
     }
 
     private function compareAccountDataWithdrawal(array $comparison): bool
@@ -459,7 +459,7 @@ trait TransactionValidation
         }
 
         // source names are equal, return void.
-        return (bool) $this->arrayEqual($comparison['source_name']);
+        return $this->arrayEqual($comparison['source_name']);
     }
 
     private function getOriginalData(int $journalId): array
