@@ -42,7 +42,9 @@ final class SetAmount implements ActionInterface
     /**
      * TriggerInterface constructor.
      */
-    public function __construct(private RuleAction $action,) {}
+    public function __construct(
+        private RuleAction $action,
+    ) {}
 
     #[Override]
     public function actOnArray(array $journal): bool
@@ -115,9 +117,10 @@ final class SetAmount implements ActionInterface
         if (null === $transaction) {
             return;
         }
-        if($transaction->reconciled) {
+        if ($transaction->reconciled) {
             Log::error(sprintf('Transaction journal #%d is reconciled, it cannot be changed.', $object->id));
             event(new RuleActionFailedOnObject($this->action, $object, trans('rules.is_reconciled')));
+
             return;
         }
         $this->updateAmount($transaction, $amount);
@@ -130,9 +133,10 @@ final class SetAmount implements ActionInterface
         if (null === $transaction) {
             return;
         }
-        if($transaction->reconciled) {
+        if ($transaction->reconciled) {
             Log::error(sprintf('Transaction journal #%d is reconciled, it cannot be changed.', $object->id));
             event(new RuleActionFailedOnObject($this->action, $object, trans('rules.is_reconciled')));
+
             return;
         }
         $this->updateAmount($transaction, $amount);
