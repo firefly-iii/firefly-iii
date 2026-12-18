@@ -209,7 +209,7 @@ let index = function () {
                     filter.object_group_id = parseInt(tableId.split("_")[1]);
                     this.totalExpectedSubscriptions["group_" + filter.object_group_id] = {};
                 }
-                if("ungrouped" === tableId) {
+                if ("ungrouped" === tableId) {
                     this.totalExpectedSubscriptions.ungrouped = {};
                 }
                 downloadParams = {
