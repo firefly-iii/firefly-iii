@@ -80,7 +80,7 @@ final class RuleAction extends Model
         $expr = new ActionExpression($this->action_value);
 
         try {
-            $this->sanitizeJournal($journal);
+            $journal = $this->sanitizeJournal($journal);
             $result = $expr->evaluate($journal);
         } catch (SyntaxError $e) {
             Log::error(sprintf('Expression engine failed to evaluate expression "%s" with error "%s".', $this->action_value, $e->getMessage()));

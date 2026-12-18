@@ -9,7 +9,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Security
 
 - Fixed an issue where search terms were rendered unescaped in the search results, found by @momenbasel.
-- 
+- Fixed an issue where audit logs would render piggy bank names unescaped, found by @momenbasel.
+- Fixed the incorrect application of 
 
 ## v6.7.21 - 2026-12-17
 
