@@ -17,6 +17,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Fixed an issue where audit logs would render piggy bank names unescaped, found by @momenbasel.
 - Fixed the incorrect application of a sanitization function in the rule engine, found by @momenbasel.
 - Fixed invalid preference name filter application, found by Prince Ashvin Shah (@princeshahgithub)
+- The remote_user_guard doesn't correct for àccénts, found by ebadfd
 
 ## v6.7.21 - 2026-12-17
 
