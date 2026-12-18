@@ -52,7 +52,7 @@
                         <li>
                             {!! trans('firefly.search_for_excluded_words',
                                     [
-                                'excluded_words' => join(' ',array_map(function(string $value): string {return sprintf('<span class="search-word">%s</span>', $value);}, $excludedWords))])
+                                'excluded_words' => join(' ',array_map(function(string $value): string {return sprintf('<span class="search-word">%s</span>', e($value));}, $excludedWords))])
                             !!}
                         </li>
                     @endif

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.22 - 2026-12-19
+
+
+### Security
+
+- Fixed an issue where search terms were rendered unescaped in the search results, found by @momenbasel.
+- 
+
 ## v6.7.21 - 2026-12-17
 
 <!-- summary: This release fixes some minor bugs, and a security issue. -->
