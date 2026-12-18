@@ -62,6 +62,9 @@ export function showMessageOrRedirectUser() {
         // reset the form.
         if (true === this.formStates.resetButton) {
             this.entries = [];
+            this.links = [];
+            this.preparedLinks = [];
+
             // make sure tags is empty.
             document.querySelectorAll(".ac-tags").forEach(function (el) {
                 Tags.getInstance(el).clear();

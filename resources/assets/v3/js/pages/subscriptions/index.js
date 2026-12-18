@@ -195,6 +195,8 @@ let index = function () {
                     page: page,
                     filter: JSON.parse(JSON.stringify(this.filter))["main"],
                 };
+                // empty the sum:
+                this.totalExpectedSubscriptions.ungrouped = {};
             }
 
             if (null !== tableId) {
@@ -205,6 +207,10 @@ let index = function () {
                 filter.object_group_id = 0;
                 if ("ungrouped" !== tableId) {
                     filter.object_group_id = parseInt(tableId.split("_")[1]);
+                    this.totalExpectedSubscriptions["group_" + filter.object_group_id] = {};
+                }
+                if("ungrouped" === tableId) {
+                    this.totalExpectedSubscriptions.ungrouped = {};
                 }
                 downloadParams = {
                     sort: sort,
@@ -370,7 +376,8 @@ let index = function () {
 
                                         // add to list of expected amounts for this period, if it is IN this period.
                                         if (!this.convertToPrimary) {
-                                            this.totalExpectedSubscriptions[group][cc] += subscription.amount;
+                                            //this.totalExpectedSubscriptions[group][cc] += subscription.amount;
+                                            this.totalExpectedSubscriptions[group][cc] += 1;
                                         }
                                         if (this.convertToPrimary) {
                                             this.totalExpectedSubscriptions[group][pcc] += subscription.pc_amount;

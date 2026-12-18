@@ -7,6 +7,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+- #13481
+- #13482
 - #13483
 
 ### Security
@@ -14,6 +16,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Fixed an issue where search terms were rendered unescaped in the search results, found by @momenbasel.
 - Fixed an issue where audit logs would render piggy bank names unescaped, found by @momenbasel.
 - Fixed the incorrect application of a sanitization function in the rule engine, found by @momenbasel.
+- Fixed invalid preference name filter application, found by Prince Ashvin Shah (@princeshahgithub)
 
 ## v6.7.21 - 2026-12-17
 
