@@ -3,7 +3,7 @@
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mb-2">
-                <x-elements.card-header-with-menu :cardTitle="$objectGroup['object_group_title']" :route="route('piggy-banks.create')" :linkTitle="__('firefly.create_new_piggy_bank')" />
+                <x-elements.card-header-with-menu :cardTitle="$objectGroup['object_group_title']" :route="route('piggy-banks.create') . '?_from=' . urlencode($FF3_FROM) . '&object_group_id=' . $objectGroup['object_group_id']" :linkTitle="__('firefly.create_new_piggy_bank')" />
                 <div class="card-body p-0">
 
 <table class="table table-valign-middle table-hover table-sm piggy-sortable">
@@ -156,7 +156,7 @@
     @endif
 </table>
                 </div>
-                <x-elements.card-footer-with-menu :route="route('piggy-banks.create')" :linkTitle="__('firefly.create_new_piggy_bank')" />
+                <x-elements.card-footer-with-menu :route="route('piggy-banks.create') . '?_from=' . urlencode($FF3_FROM) . '&object_group_id=' . $objectGroup['object_group_id']" :linkTitle="__('firefly.create_new_piggy_bank')" />
             </div>
         </div>
     </div>

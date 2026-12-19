@@ -244,7 +244,7 @@ let index = function () {
                             let current = response.data.data[i];
                             //console.log(current);
                             let objectGroupTitle = current.attributes.object_group_title;
-                            let objectGroupId = parseInt(current.attributes.object_group_id);
+                            let objectGroupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
                             let group = "ungrouped";
 
                             if (0 !== objectGroupId && null !== objectGroupTitle) {
@@ -255,6 +255,7 @@ let index = function () {
                                 let specificSort = this.getSortInstructions(group);
                                 downloadedObjectGroups[group] = {
                                     group: group,
+                                    object_group_id: objectGroupId,
                                     sortInstructions: sort,
                                     specificSortInstructions: specificSort,
                                     differentSortInstructions: specificSort !== sort,
@@ -415,7 +416,7 @@ let index = function () {
                     // console.log("Total", this.totalSubscriptions);
                 })
                 .then(() => {
-                    // check for collapsed boxes.
+                    // check for collapsed cards.
                     document.querySelectorAll(".subscriptions-card").forEach(function (v) {
                         let configName = "subscription-card-collapse-" + v.dataset.group;
 

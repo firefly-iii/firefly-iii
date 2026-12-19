@@ -12,6 +12,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - [Issue 13483](https://github.com/firefly-iii/firefly-iii/issues/13483) (Uncategorized income is counted twice in the default financial report when no categories exist) reported by @Xorbio
 - [Issue 13485](https://github.com/firefly-iii/firefly-iii/issues/13485) (Automation rules can modify the amount of reconciled transactions without clearing their reconciled status) reported by @Xorbio
 - #13489
+- #13487
+
 
 ### Security
 
