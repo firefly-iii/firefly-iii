@@ -136,6 +136,7 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     public function find(int $billId): ?Bill
     {
         $billId = clamp($billId, 0, 2_147_483_647);
+
         /** @var null|Bill */
         return $this->user->bills()->find($billId);
     }
