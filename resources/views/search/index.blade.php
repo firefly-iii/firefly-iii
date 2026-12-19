@@ -63,6 +63,9 @@
                         @if(array_key_exists('prohibited', $operator) && !$operator['prohibited'])
                             <li>{{ trans('firefly.search_modifier_' . $operator['type'], ['value' => $operator['value']]) }}</li>
                         @endif
+                        @if(!array_key_exists('prohibited', $operator))
+                                <li>{{ trans('firefly.search_modifier_' . $operator['type'], ['value' => $operator['value']]) }}</li>
+                        @endif
                     @endforeach
                     </ul>
 
