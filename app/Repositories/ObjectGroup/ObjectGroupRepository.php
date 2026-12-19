@@ -228,6 +228,7 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
     public function find(int $id): ?ObjectGroup
     {
         $id = clamp($id, 0, 2_147_483_647);
+        /** @var null|ObjectGroup */
         return $this->userGroup->objectGroups()->find($id);
     }
 }
