@@ -187,6 +187,7 @@ return [
     'journals_in_period_for_account_js'                   => 'All transactions for account {title} between {start} and {end}',
     'transferred'                                         => 'Transferred',
     'all_withdrawal'                                      => 'All expenses',
+    'all_all' => 'All transactions',
     'all_transactions'                                    => 'All transactions',
     'title_withdrawal_between'                            => 'All expenses between :start and :end',
     'title_all_between'                                   => 'All transactions between :start and :end',
