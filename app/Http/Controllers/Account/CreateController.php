@@ -29,6 +29,7 @@ use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
 use FireflyIII\Http\Controllers\Controller;
 use FireflyIII\Http\Requests\AccountFormRequest;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
+use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
 use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\Support\Http\Controllers\ModelInformation;
 use Illuminate\Contracts\View\Factory;
@@ -46,6 +47,7 @@ final class CreateController extends Controller
 
     private AttachmentHelperInterface $attachments;
     private AccountRepositoryInterface $repository;
+    private ObjectGroupRepositoryInterface $objectGroupRepository;
 
     /**
      * CreateController constructor.
@@ -61,6 +63,7 @@ final class CreateController extends Controller
 
             $this->repository  = app(AccountRepositoryInterface::class);
             $this->attachments = app(AttachmentHelperInterface::class);
+            $this->objectGroupRepository = app(ObjectGroupRepositoryInterface::class);
 
             return $next($request);
         });
@@ -94,12 +97,26 @@ final class CreateController extends Controller
             $interestPeriods[$period] = trans(sprintf('firefly.interest_calc_%s', $period));
         }
 
-        // prefill some data
-        $request->session()->flash('preFilled', [
+        $preFilled = [
             'currency_id'          => $this->primaryCurrency->id,
             'include_net_worth'    => !$hasOldInput || (bool) $request->old('include_net_worth'),
             'is_payment_processor' => (bool) $request->old('is_payment_processor'),
-        ]);
+        ];
+
+        // find object group
+        $objectGroupId = (int) $request->query('object_group_id', 0);
+        $objectGroupName = '';
+        if (0 !== $objectGroupId) {
+            $objectGroup = $this->objectGroupRepository->find($objectGroupId);
+            if (null !== $objectGroup) {
+                $objectGroupName = $objectGroup->title;
+            }
+        }
+        $preFilled['object_group'] = $objectGroupName;
+
+
+        // prefill some data
+        $request->session()->flash('preFilled', $preFilled);
         // issue #8321
         $showNetWorth        = true;
         if ('liabilities' !== $objectType && 'asset' !== $objectType) {

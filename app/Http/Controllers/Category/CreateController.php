@@ -29,6 +29,7 @@ use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
 use FireflyIII\Http\Controllers\Controller;
 use FireflyIII\Http\Requests\CategoryFormRequest;
 use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
+use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
 use FireflyIII\Support\Facades\Preferences;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
@@ -43,6 +44,7 @@ final class CreateController extends Controller
 {
     private AttachmentHelperInterface $attachments;
     private CategoryRepositoryInterface $repository;
+    private ObjectGroupRepositoryInterface $objectGroupRepository;
 
     /**
      * CategoryController constructor.
@@ -56,6 +58,7 @@ final class CreateController extends Controller
             app('view')->share('mainTitleIcon', 'bi-bookmark');
             $this->repository  = app(CategoryRepositoryInterface::class);
             $this->attachments = app(AttachmentHelperInterface::class);
+            $this->objectGroupRepository = app(ObjectGroupRepositoryInterface::class);
 
             return $next($request);
         });
@@ -69,8 +72,21 @@ final class CreateController extends Controller
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
         $subTitle = (string) trans('firefly.create_new_category');
+        $preFilled = $request->old() ?? [];
 
-        return view('categories.create', ['subTitle' => $subTitle, 'from' => $this->requestFrom]);
+        // find object group
+        $objectGroupId = (int) $request->query('object_group_id', 0);
+        $objectGroupName = '';
+        if (0 !== $objectGroupId) {
+            $objectGroup = $this->objectGroupRepository->find($objectGroupId);
+            if (null !== $objectGroup) {
+                $objectGroupName = $objectGroup->title;
+            }
+        }
+        $preFilled['object_group'] = $objectGroupName;
+        session()->flash('preFilled', $preFilled);
+
+        return view('categories.create', ['subTitle' => $subTitle, 'from' => $this->requestFrom, 'preFilled' => $preFilled]);
     }
 
     /**
