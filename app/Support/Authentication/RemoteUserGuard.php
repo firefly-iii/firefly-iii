@@ -76,7 +76,7 @@ final class RemoteUserGuard implements Guard
         }
 
         // test value for development
-        // $userID = 'james@firefly-iii.org';
+        // $userID = 'jàmes@firefly-iii.org';
 
         if (null === $userID || '' === $userID) {
             Log::error(sprintf('No user in header "%s".', $header));

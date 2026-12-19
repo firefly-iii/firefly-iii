@@ -29,6 +29,7 @@ use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
 use FireflyIII\Http\Controllers\Controller;
 use FireflyIII\Http\Requests\AccountFormRequest;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
+use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
 use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\Support\Http\Controllers\ModelInformation;
 use Illuminate\Contracts\View\Factory;
@@ -46,6 +47,7 @@ final class CreateController extends Controller
 
     private AttachmentHelperInterface $attachments;
     private AccountRepositoryInterface $repository;
+    private ObjectGroupRepositoryInterface $objectGroupRepository;
 
     /**
      * CreateController constructor.
@@ -59,8 +61,9 @@ final class CreateController extends Controller
             app('view')->share('mainTitleIcon', 'bi-credit-card');
             app('view')->share('title', (string) trans('firefly.accounts'));
 
-            $this->repository  = app(AccountRepositoryInterface::class);
-            $this->attachments = app(AttachmentHelperInterface::class);
+            $this->repository            = app(AccountRepositoryInterface::class);
+            $this->attachments           = app(AttachmentHelperInterface::class);
+            $this->objectGroupRepository = app(ObjectGroupRepositoryInterface::class);
 
             return $next($request);
         });
@@ -73,12 +76,12 @@ final class CreateController extends Controller
      */
     public function create(Request $request, string $objectType): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitleIcon        = config(sprintf('firefly.subIconsByIdentifier.%s', $objectType));
-        $subTitle            = (string) trans(sprintf('firefly.make_new_%s_account', $objectType));
-        $roles               = $this->getRoles();
-        $liabilityTypes      = $this->getLiabilityTypes();
-        $hasOldInput         = null !== $request->old('_token');
-        $locations           = [
+        $subTitleIcon              = config(sprintf('firefly.subIconsByIdentifier.%s', $objectType));
+        $subTitle                  = (string) trans(sprintf('firefly.make_new_%s_account', $objectType));
+        $roles                     = $this->getRoles();
+        $liabilityTypes            = $this->getLiabilityTypes();
+        $hasOldInput               = null !== $request->old('_token');
+        $locations                 = [
             'location' => [
                 'latitude'     => $hasOldInput ? old('location_latitude') : config('firefly.default_location.latitude'),
                 'longitude'    => $hasOldInput ? old('location_longitude') : config('firefly.default_location.longitude'),
@@ -86,22 +89,35 @@ final class CreateController extends Controller
                 'has_location' => $hasOldInput && 'true' === old('location_has_location'),
             ],
         ];
-        $liabilityDirections = ['debit' => trans('firefly.liability_direction_debit'), 'credit' => trans('firefly.liability_direction_credit')];
+        $liabilityDirections       = ['debit' => trans('firefly.liability_direction_debit'), 'credit' => trans('firefly.liability_direction_credit')];
 
         // interest calculation periods:
-        $interestPeriods     = [];
+        $interestPeriods           = [];
         foreach (config('firefly.interest_periods') as $period) {
             $interestPeriods[$period] = trans(sprintf('firefly.interest_calc_%s', $period));
         }
 
-        // prefill some data
-        $request->session()->flash('preFilled', [
+        $preFilled                 = [
             'currency_id'          => $this->primaryCurrency->id,
             'include_net_worth'    => !$hasOldInput || (bool) $request->old('include_net_worth'),
             'is_payment_processor' => (bool) $request->old('is_payment_processor'),
-        ]);
+        ];
+
+        // find object group
+        $objectGroupId             = (int) $request->query('object_group_id', 0);
+        $objectGroupName           = '';
+        if (0 !== $objectGroupId) {
+            $objectGroup = $this->objectGroupRepository->find($objectGroupId);
+            if (null !== $objectGroup) {
+                $objectGroupName = $objectGroup->title;
+            }
+        }
+        $preFilled['object_group'] = $objectGroupName;
+
+        // prefill some data
+        $request->session()->flash('preFilled', $preFilled);
         // issue #8321
-        $showNetWorth        = true;
+        $showNetWorth              = true;
         if ('liabilities' !== $objectType && 'asset' !== $objectType) {
             $showNetWorth = false;
         }

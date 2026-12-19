@@ -66,8 +66,8 @@
     </div>
 @endsection
 @section('scripts')
-     <script nonce="{{ $JS_NONCE }}">
-        var previousUrl = '{{ $previousUrl }}';
+    <script nonce="{{ $JS_NONCE }}">
+        var previousUrl = '{{ route('webhooks.index') }}';
     </script>
     @vite(['js/pages/webhooks/create.js'])
 @endsection

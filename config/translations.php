@@ -68,6 +68,7 @@ return [
                 'no_subscriptions_intro_default',
                 'no_subscriptions_imperative_default',
                 'no_subscriptions_create_default',
+                'default_group_title_name',
 
 
 

@@ -3,6 +3,31 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.22 - 2026-12-19
+
+<!-- summary: This release fixes some minor bugs and security issues. -->
+
+### Fixed
+
+- [Issue 13481](https://github.com/firefly-iii/firefly-iii/issues/13481) (Expected subscription total incorrectly increases every time a column is sorted) reported by @Xorbio
+- [Issue 13482](https://github.com/firefly-iii/firefly-iii/issues/13482) (Transaction links are retained when creating a new transaction, even when "Reset form after submission" is enabled) reported by @Xorbio
+- [Issue 13483](https://github.com/firefly-iii/firefly-iii/issues/13483) (Uncategorized income is counted twice in the default financial report when no categories exist) reported by @Xorbio
+- [Issue 13485](https://github.com/firefly-iii/firefly-iii/issues/13485) (Automation rules can modify the amount of reconciled transactions without clearing their reconciled status) reported by @Xorbio
+- [Issue 13489](https://github.com/firefly-iii/firefly-iii/issues/13489) (Date filters are applied correctly but missing from the search conditions summary) reported by @Xorbio
+
+### Added
+
+- [Issue 13487](https://github.com/firefly-iii/firefly-iii/issues/13487) (Auto-fill the object group name from the "create new thing" button) reported by @NIvo172
+
+
+### Security
+
+- Fixed an issue where search terms were rendered unescaped in the search results, found by @momenbasel.
+- Fixed an issue where audit logs would render piggy bank names unescaped, found by @momenbasel.
+- Fixed the incorrect application of a sanitization function in the rule engine, found by @momenbasel.
+- Fixed invalid preference name filter application, found by Prince Ashvin Shah (@princeshahgithub)
+- The remote_user_guard doesn't correct for àccénts, found by ebadfd
+
 ## v6.7.21 - 2026-12-17
 
 <!-- summary: This release fixes some minor bugs, and a security issue. -->

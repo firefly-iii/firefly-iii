@@ -28,6 +28,7 @@ use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
 use FireflyIII\Http\Controllers\Controller;
 use FireflyIII\Http\Requests\PiggyBankStoreRequest;
+use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
 use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
 use FireflyIII\Support\Facades\Preferences;
 use Illuminate\Contracts\View\Factory;
@@ -43,6 +44,7 @@ final class CreateController extends Controller
 {
     private AttachmentHelperInterface $attachments;
     private PiggyBankRepositoryInterface $piggyRepos;
+    private ObjectGroupRepositoryInterface $objectGroupRepository;
 
     /**
      * PiggyBankController constructor.
@@ -55,8 +57,9 @@ final class CreateController extends Controller
             app('view')->share('title', (string) trans('firefly.piggyBanks'));
             app('view')->share('mainTitleIcon', 'bi-piggy-bank');
 
-            $this->attachments = app(AttachmentHelperInterface::class);
-            $this->piggyRepos  = app(PiggyBankRepositoryInterface::class);
+            $this->attachments           = app(AttachmentHelperInterface::class);
+            $this->piggyRepos            = app(PiggyBankRepositoryInterface::class);
+            $this->objectGroupRepository = app(ObjectGroupRepositoryInterface::class);
 
             return $next($request);
         });
@@ -69,13 +72,25 @@ final class CreateController extends Controller
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle     = (string) trans('firefly.new_piggy_bank');
-        $subTitleIcon = 'bi-plus';
+        $subTitle                  = (string) trans('firefly.new_piggy_bank');
+        $subTitleIcon              = 'bi-plus';
         $request->old('_token');
-        $preFilled    = $request->old();
+        $preFilled                 = $request->old() ?? [];
         if (!array_key_exists('transaction_currency_id', $preFilled)) {
             $preFilled['transaction_currency_id'] = $this->primaryCurrency->id;
         }
+
+        // find object group
+        $objectGroupId             = (int) $request->query('object_group_id', 0);
+        $objectGroupName           = '';
+        if (0 !== $objectGroupId) {
+            $objectGroup = $this->objectGroupRepository->find($objectGroupId);
+            if (null !== $objectGroup) {
+                $objectGroupName = $objectGroup->title;
+            }
+        }
+        $preFilled['object_group'] = $objectGroupName;
+        session()->flash('preFilled', $preFilled);
 
         return view('piggy-banks.create', ['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'preFilled' => $preFilled, 'from' => $this->requestFrom]);
     }

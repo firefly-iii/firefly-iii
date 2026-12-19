@@ -259,7 +259,7 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
     {
         Log::debug(sprintf('Now in findCurrencyNull(%s, "%s")', var_export($currencyId, true), $currencyCode));
         if (null !== $currencyId && 0 !== $currencyId) {
-            $result = $this->find((int) $currencyId);
+            $result = $this->find($currencyId);
             if ($result instanceof TransactionCurrency) {
                 Log::debug(sprintf('Found currency by ID: %s', $result->code));
 

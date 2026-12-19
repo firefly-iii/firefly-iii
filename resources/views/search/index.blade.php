@@ -52,7 +52,7 @@
                         <li>
                             {!! trans('firefly.search_for_excluded_words',
                                     [
-                                'excluded_words' => join(' ',array_map(function(string $value): string {return sprintf('<span class="search-word">%s</span>', $value);}, $excludedWords))])
+                                'excluded_words' => join(' ',array_map(function(string $value): string {return sprintf('<span class="search-word">%s</span>', e($value));}, $excludedWords))])
                             !!}
                         </li>
                     @endif
@@ -62,6 +62,9 @@
                         @endif
                         @if(array_key_exists('prohibited', $operator) && !$operator['prohibited'])
                             <li>{{ trans('firefly.search_modifier_' . $operator['type'], ['value' => $operator['value']]) }}</li>
+                        @endif
+                        @if(!array_key_exists('prohibited', $operator))
+                                <li>{{ trans('firefly.search_modifier_' . $operator['type'], ['value' => $operator['value']]) }}</li>
                         @endif
                     @endforeach
                     </ul>

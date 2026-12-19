@@ -195,6 +195,8 @@ let index = function () {
                     page: page,
                     filter: JSON.parse(JSON.stringify(this.filter))["main"],
                 };
+                // empty the sum:
+                this.totalExpectedSubscriptions.ungrouped = {};
             }
 
             if (null !== tableId) {
@@ -205,6 +207,10 @@ let index = function () {
                 filter.object_group_id = 0;
                 if ("ungrouped" !== tableId) {
                     filter.object_group_id = parseInt(tableId.split("_")[1]);
+                    this.totalExpectedSubscriptions["group_" + filter.object_group_id] = {};
+                }
+                if ("ungrouped" === tableId) {
+                    this.totalExpectedSubscriptions.ungrouped = {};
                 }
                 downloadParams = {
                     sort: sort,
@@ -238,7 +244,7 @@ let index = function () {
                             let current = response.data.data[i];
                             //console.log(current);
                             let objectGroupTitle = current.attributes.object_group_title;
-                            let objectGroupId = parseInt(current.attributes.object_group_id);
+                            let objectGroupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
                             let group = "ungrouped";
 
                             if (0 !== objectGroupId && null !== objectGroupTitle) {
@@ -249,6 +255,7 @@ let index = function () {
                                 let specificSort = this.getSortInstructions(group);
                                 downloadedObjectGroups[group] = {
                                     group: group,
+                                    object_group_id: objectGroupId,
                                     sortInstructions: sort,
                                     specificSortInstructions: specificSort,
                                     differentSortInstructions: specificSort !== sort,
@@ -370,7 +377,8 @@ let index = function () {
 
                                         // add to list of expected amounts for this period, if it is IN this period.
                                         if (!this.convertToPrimary) {
-                                            this.totalExpectedSubscriptions[group][cc] += subscription.amount;
+                                            //this.totalExpectedSubscriptions[group][cc] += subscription.amount;
+                                            this.totalExpectedSubscriptions[group][cc] += 1;
                                         }
                                         if (this.convertToPrimary) {
                                             this.totalExpectedSubscriptions[group][pcc] += subscription.pc_amount;
@@ -408,7 +416,7 @@ let index = function () {
                     // console.log("Total", this.totalSubscriptions);
                 })
                 .then(() => {
-                    // check for collapsed boxes.
+                    // check for collapsed cards.
                     document.querySelectorAll(".subscriptions-card").forEach(function (v) {
                         let configName = "subscription-card-collapse-" + v.dataset.group;
 

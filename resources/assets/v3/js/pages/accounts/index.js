@@ -278,7 +278,7 @@ let index = function () {
                         if (Object.hasOwn(response.data.data, i)) {
                             let current = this.filterAmounts(response.data.data[i]);
                             let objectGroupTitle = current.attributes.object_group_title;
-                            let objectGroupId = parseInt(current.attributes.object_group_id);
+                            let objectGroupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
                             let group = "ungrouped";
 
                             if (0 !== objectGroupId && null !== objectGroupTitle) {
@@ -290,6 +290,7 @@ let index = function () {
                                 downloadedObjectGroups[group] = {
                                     group: group,
                                     sortInstructions: sort,
+                                    object_group_id: objectGroupId,
                                     specificSortInstructions: specificSort,
                                     differentSortInstructions: specificSort !== sort,
                                     id: null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id),
@@ -407,6 +408,31 @@ let index = function () {
                     tBodies.forEach((tbody) => {
                         addDrag(tbody);
                     });
+
+                    // check for collapsed cards:
+                    document.querySelectorAll(".accounts-card").forEach(function (v) {
+                        let key = v.dataset.group + v.dataset.type;
+                        let configName = "account-card-collapse-" + key;
+
+                        // also listen for close and open.
+                        v.addEventListener("collapsed.lte.card-widget", function (e) {
+                            var box = e.currentTarget;
+                            let key = box.dataset.group + box.dataset.type;
+                            let configName = "account-card-collapse-" + key;
+                            window.store.set(configName, "collapsed");
+                        });
+                        v.addEventListener("expanded.lte.card-widget", function (e) {
+                            var box = e.currentTarget;
+                            let key = box.dataset.group + box.dataset.type;
+                            let configName = "account-card-collapse-" + key;
+                            window.store.set(configName, "expanded");
+                        });
+
+                        if ("collapsed" === window.store.get(configName)) {
+                            v.classList.add("collapsed-card");
+                        }
+                    });
+
                     this.loadingPage = false;
                 });
         },

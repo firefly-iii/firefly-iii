@@ -166,7 +166,7 @@ let index = function () {
                         if (Object.hasOwn(response.data.data, i)) {
                             let current = response.data.data[i];
                             let objectGroupTitle = current.attributes.object_group_title;
-                            let objectGroupId = parseInt(current.attributes.object_group_id);
+                            let objectGroupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
                             let group = "ungrouped";
 
                             if (0 !== objectGroupId && null !== objectGroupTitle) {
@@ -177,6 +177,7 @@ let index = function () {
                                 let specificSort = this.getSortInstructions(group);
                                 downloadedObjectGroups[group] = {
                                     group: group,
+                                    object_group_id: objectGroupId,
                                     sortInstructions: sort,
                                     specificSortInstructions: specificSort,
                                     differentSortInstructions: specificSort !== sort,

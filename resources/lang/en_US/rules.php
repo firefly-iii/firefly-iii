@@ -25,6 +25,7 @@ declare(strict_types=1);
 return [
     'main_message'                                => 'Action ":action", present in rule ":rule", could not be applied to transaction #:group: :error',
     'find_or_create_tag_failed'                   => 'Could not find or create tag ":tag"',
+    'is_reconciled'                               => 'This transaction is reconciled, so it cannot be changed',
     'tag_already_added'                           => 'Tag ":tag" is already linked to this transaction',
     'inspect_transaction'                         => 'Inspect transaction ":title" @ Firefly III',
     'inspect_rule'                                => 'Inspect rule ":title" @ Firefly III',

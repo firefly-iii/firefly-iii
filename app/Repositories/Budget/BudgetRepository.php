@@ -278,6 +278,11 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
     #[Override]
     public function find(?int $budgetId = null): ?Budget
     {
+        if (null === $budgetId) {
+            return null;
+        }
+        $budgetId = clamp($budgetId, 0, 2_147_483_647);
+
         /** @var null|Budget */
         return $this->user->budgets()->find($budgetId);
     }

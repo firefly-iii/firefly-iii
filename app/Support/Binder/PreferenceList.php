@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace FireflyIII\Support\Binder;
 
+use FireflyIII\Models\Preference;
 use FireflyIII\Support\Facades\Preferences;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Collection;
@@ -50,7 +51,7 @@ final class PreferenceList implements BinderInterface
 
             $list              = array_unique(explode(',', $value));
             $list              = array_map(function (mixed $val) {
-                return strtolower((string) $val);
+                return Preference::normalizeName((string) $val);
             }, $list);
             Log::debug('List of preferences is', $list);
             $result            = new Collection();

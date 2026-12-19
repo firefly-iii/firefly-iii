@@ -55,6 +55,8 @@ interface ObjectGroupRepositoryInterface
 
     public function destroy(ObjectGroup $objectGroup): void;
 
+    public function find(int $id): ?ObjectGroup;
+
     public function get(): Collection;
 
     public function getBills(ObjectGroup $objectGroup): Collection;

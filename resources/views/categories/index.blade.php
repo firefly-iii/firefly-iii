@@ -30,7 +30,7 @@
                             </div>
                             <div class="col text-end" role="group">
                                 <div class="btn-group" role="group">
-                                <a href="{{ route('categories.create') . '?_from=' . urlencode($FF3_FROM) }}" class="btn btn-sm btn-outline-success">
+                                <a :href="'{{ route('categories.create') . '?_from=' . urlencode($FF3_FROM) }}&amp;object_group_id=' + data.object_group_id" class="btn btn-sm btn-outline-success">
                                     <span class="bi bi-plus-circle"></span> {{ __('firefly.create_new_category') }}
                                 </a>
                                 <div class="btn-group" role="group">
@@ -123,11 +123,16 @@
                     <x-elements.alpine.page-navigation sort-identifier="main"/>
                 </template>
 
-                <x-elements.card-footer-with-menu
-                    :route="route('categories.create') . '?_from=' . urlencode($FF3_FROM)"
-                    :linkTitle="__('firefly.create_new_category')"/>
+                    <div class="card-footer">
+                        <div class="col text-end">
+                            <a :href="'{{ route('categories.create') . '?_from=' . urlencode($FF3_FROM) }}&amp;object_group_id=' + data.object_group_id" class="btn btn-sm btn-outline-success">
+                                <span class="bi bi-plus-circle"></span> {{ __('firefly.create_new_category') }}
+                            </a>
+                        </div>
+                    </div>
 
-            </div>
+
+                </div>
         </div>
 
                 {{--
