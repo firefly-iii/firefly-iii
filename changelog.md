@@ -5,6 +5,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## v6.7.22 - 2026-12-19
 
+<!-- summary: This release fixes some minor bugs and security issues. -->
+
 ### Fixed
 
 - [Issue 13481](https://github.com/firefly-iii/firefly-iii/issues/13481) (Expected subscription total incorrectly increases every time a column is sorted) reported by @Xorbio
@@ -12,6 +14,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - [Issue 13483](https://github.com/firefly-iii/firefly-iii/issues/13483) (Uncategorized income is counted twice in the default financial report when no categories exist) reported by @Xorbio
 - [Issue 13485](https://github.com/firefly-iii/firefly-iii/issues/13485) (Automation rules can modify the amount of reconciled transactions without clearing their reconciled status) reported by @Xorbio
 - [Issue 13489](https://github.com/firefly-iii/firefly-iii/issues/13489) (Date filters are applied correctly but missing from the search conditions summary) reported by @Xorbio
+
+### Added
+
 - [Issue 13487](https://github.com/firefly-iii/firefly-iii/issues/13487) (Auto-fill the object group name from the "create new thing" button) reported by @NIvo172
 
 
