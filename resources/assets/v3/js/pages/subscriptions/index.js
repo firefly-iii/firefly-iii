@@ -377,8 +377,7 @@ let index = function () {
 
                                         // add to list of expected amounts for this period, if it is IN this period.
                                         if (!this.convertToPrimary) {
-                                            //this.totalExpectedSubscriptions[group][cc] += subscription.amount;
-                                            this.totalExpectedSubscriptions[group][cc] += 1;
+                                            this.totalExpectedSubscriptions[group][cc] += subscription.amount;
                                         }
                                         if (this.convertToPrimary) {
                                             this.totalExpectedSubscriptions[group][pcc] += subscription.pc_amount;
