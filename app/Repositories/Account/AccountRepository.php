@@ -118,6 +118,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     public function find(int $accountId): ?Account
     {
         $accountId = clamp($accountId, 0, 2_147_483_647);
+
         /** @var null|Account */
         return $this->user->accounts()->find($accountId);
     }

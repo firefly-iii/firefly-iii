@@ -56,8 +56,8 @@ final class CreateController extends Controller
         $this->middleware(function ($request, $next) {
             app('view')->share('title', (string) trans('firefly.categories'));
             app('view')->share('mainTitleIcon', 'bi-bookmark');
-            $this->repository  = app(CategoryRepositoryInterface::class);
-            $this->attachments = app(AttachmentHelperInterface::class);
+            $this->repository            = app(CategoryRepositoryInterface::class);
+            $this->attachments           = app(AttachmentHelperInterface::class);
             $this->objectGroupRepository = app(ObjectGroupRepositoryInterface::class);
 
             return $next($request);
@@ -71,12 +71,12 @@ final class CreateController extends Controller
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle = (string) trans('firefly.create_new_category');
-        $preFilled = $request->old() ?? [];
+        $subTitle                  = (string) trans('firefly.create_new_category');
+        $preFilled                 = $request->old() ?? [];
 
         // find object group
-        $objectGroupId = (int) $request->query('object_group_id', 0);
-        $objectGroupName = '';
+        $objectGroupId             = (int) $request->query('object_group_id', 0);
+        $objectGroupName           = '';
         if (0 !== $objectGroupId) {
             $objectGroup = $this->objectGroupRepository->find($objectGroupId);
             if (null !== $objectGroup) {

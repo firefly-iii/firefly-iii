@@ -56,10 +56,9 @@ final class CreateController extends Controller
         $this->middleware(function ($request, $next) {
             app('view')->share('title', (string) trans('firefly.bills'));
             app('view')->share('mainTitleIcon', 'bi-calendar');
-            $this->attachments = app(AttachmentHelperInterface::class);
-            $this->repository  = app(BillRepositoryInterface::class);
+            $this->attachments           = app(AttachmentHelperInterface::class);
+            $this->repository            = app(BillRepositoryInterface::class);
             $this->objectGroupRepository = app(ObjectGroupRepositoryInterface::class);
-
 
             return $next($request);
         });
@@ -70,7 +69,7 @@ final class CreateController extends Controller
      */
     public function create(Request $request): Factory|View
     {
-        $objectGroupId = (int) $request->query('object_group_id', 0);
+        $objectGroupId   = (int) $request->query('object_group_id', 0);
         $objectGroupName = '';
         if (0 !== $objectGroupId) {
             $objectGroup = $this->objectGroupRepository->find($objectGroupId);
@@ -78,18 +77,19 @@ final class CreateController extends Controller
                 $objectGroupName = $objectGroup->title;
             }
         }
-        $preFilled = [
+        $preFilled       = [
             'object_group' => $objectGroupName,
         ];
-        $periods     = [];
+        $periods         = [];
 
         /** @var array $billPeriods */
-        $billPeriods = config('firefly.bill_periods');
+        $billPeriods     = config('firefly.bill_periods');
         foreach ($billPeriods as $current) {
             $periods[$current] = (string) trans('firefly.repeat_freq_'.$current);
         }
-        $subTitle    = (string) trans('firefly.create_new_bill');
+        $subTitle        = (string) trans('firefly.create_new_bill');
         $request->session()->flash('preFilled', $preFilled);
+
         return view('bills.create', ['periods' => $periods, 'subTitle' => $subTitle, 'from' => $this->requestFrom, 'preFilled' => $preFilled]);
     }
 

@@ -166,7 +166,7 @@ let index = function () {
                         if (Object.hasOwn(response.data.data, i)) {
                             let current = response.data.data[i];
                             let objectGroupTitle = current.attributes.object_group_title;
-                            let objectGroupId = null === current.attributes.object_group_id ? 0: parseInt(current.attributes.object_group_id);
+                            let objectGroupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
                             let group = "ungrouped";
 
                             if (0 !== objectGroupId && null !== objectGroupTitle) {
