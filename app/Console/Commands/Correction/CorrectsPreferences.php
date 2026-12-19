@@ -43,14 +43,14 @@ final class CorrectsPreferences extends Command
      */
     public function handle(): int
     {
-        $items = config('firefly.admin_specific_prefs');
+        $items = config('firefly.admin_specific_prefs'); // this array is currently empty.
         $users = User::get();
 
         /** @var User $user */
         foreach ($users as $user) {
             $count = 0;
             foreach ($items as $item) {
-                $item       = strtolower($item);
+                $item       = Preference::normalizeName($item);
                 $preference = Preference::query()->where('name', $item)->where('user_id', $user->id)->first();
                 if (null === $preference) {
                     continue;
