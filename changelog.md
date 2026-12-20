@@ -16,6 +16,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - [Issue 13502](https://github.com/firefly-iii/firefly-iii/issues/13502) (Clone and Edit button returns to home page rather than original transaction) reported by @hamiltlr
 - [Issue 13503](https://github.com/firefly-iii/firefly-iii/issues/13503) (Rules set to "When a transaction is created" are falsely triggered during editing as a block) reported by @AndreasHensel
 
+### Security
+
+- Disabled device grants, as reported by @z3r4kdev
+
 ## v6.7.22 - 2026-12-19
 
 <!-- summary: This release fixes some minor bugs and security issues. -->
