@@ -11,10 +11,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 - [Discussion 13491](https://github.com/orgs/firefly-iii/discussions/13491) (Missing translation keys displayed in the user interface for transactions and subscriptions) started by @Xorbio
 - [Issue 13496](https://github.com/firefly-iii/firefly-iii/issues/13496) (Sum of active and expected subscriptions reporting the count of subscriptions yet to be paid) reported by @alexfulton
-- #13499
-- #13500
-- #13502
-- #13503
+- [Issue 13499](https://github.com/firefly-iii/firefly-iii/issues/13499) (Bulk delete button is displayed and triggers a confirmation dialog even when no tags exist) reported by @Xorbio
+- [Issue 13500](https://github.com/firefly-iii/firefly-iii/issues/13500) (Filters and sorting are visually preserved but incorrectly applied after refreshing the page (F5) across multiple sections) reported by @Xorbio
+- [Issue 13502](https://github.com/firefly-iii/firefly-iii/issues/13502) (Clone and Edit button returns to home page rather than original transaction) reported by @hamiltlr
+- [Issue 13503](https://github.com/firefly-iii/firefly-iii/issues/13503) (Rules set to "When a transaction is created" are falsely triggered during editing as a block) reported by @AndreasHensel
 
 ## v6.7.22 - 2026-12-19
 

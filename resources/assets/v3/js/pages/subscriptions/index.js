@@ -192,7 +192,7 @@ let index = function () {
                 const defaultFilters = Alpine.raw(this.defaultFilters);
                 let filter = JSON.parse(JSON.stringify(this.filter))["main"] ?? {};
 
-                if(Object.hasOwn(defaultFilters, 'ungrouped')) {
+                if (Object.hasOwn(defaultFilters, "ungrouped")) {
                     filter = defaultFilters.ungrouped ?? {};
                 }
 
@@ -262,9 +262,8 @@ let index = function () {
                             order: 0,
                             items: [],
                             total: 0,
-                        }
+                        };
                     }
-
 
                     for (let i = 0; i < response.data.data.length; i++) {
                         if (Object.hasOwn(response.data.data, i)) {
