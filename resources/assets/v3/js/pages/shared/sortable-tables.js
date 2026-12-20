@@ -93,14 +93,14 @@ export class sortableTable {
 
                 // we do this in the parent because Alpine has the watch function that is needed.
                 this.parent.$watch("filter." + tableId + "." + column, (newValue) => {
-                    console.log('Fire on filter with new value', newValue);
+                    console.log("Fire on filter with new value", newValue);
                     this.fireSortOrDataChangeEvent(tableId);
                     if ("" !== newValue) {
                         showSearchBox(th);
                     }
                 });
 
-                console.log('Value to use is ', valueToUse);
+                console.log("Value to use is ", valueToUse);
                 if (null !== valueToUse && "" !== valueToUse) {
                     //this.disableRefresh = true;
                     this.parent.isFiltering = true;
@@ -197,7 +197,7 @@ export class sortableTable {
             detail: obj,
         });
         if (this.disableRefresh) {
-            console.log('refresh is disabled, will not fire event.', tableId);
+            console.log("refresh is disabled, will not fire event.", tableId);
         }
         if (!this.disableRefresh) {
             // console.log("Fire event!");
@@ -255,7 +255,7 @@ export class sortableTable {
             // add event to close form button.
             document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] .close-edit-button').forEach((el) => {
                 el.addEventListener("click", () => {
-                    console.log('Detected close-edit-button click');
+                    console.log("Detected close-edit-button click");
                     // const th = el.parentNode.parentNode;
                     this.hideEditOptions(el);
                 });
@@ -299,7 +299,7 @@ export class sortableTable {
         //
     }
     hideEditOptions(el) {
-        console.log('Hideeditoptions', el);
+        console.log("Hideeditoptions", el);
         if ("name" !== el.dataset.column) {
             el.classList.add("invisible");
             return;
@@ -312,7 +312,7 @@ export class sortableTable {
         input.value = input.dataset.originalValue;
 
         // clear the filter for this group.
-        console.log('Where are we? ', el.dataset);
+        console.log("Where are we? ", el.dataset);
 
         cell.childNodes.forEach((elx) => {
             if (elx.classList) {
@@ -419,7 +419,7 @@ export class sortableTable {
 }
 
 function showSearchBox(th) {
-    console.log('showSearchBox', th);
+    console.log("showSearchBox", th);
     // let column = th.dataset.filterColumn;
 
     // hide search buttons etc.
@@ -639,7 +639,7 @@ export function launchSortableTable(groupedObjects) {
 
     for (let i = 0; i < tables.length; i++) {
         let table = tables[i];
-        console.log('Now initializing table, and reset filter for table', table);
+        console.log("Now initializing table, and reset filter for table", table);
         console.log("Filter before reset", this.filter[table] ?? {});
         console.log("Filter before reset", this.defaultFilters[table] ?? {});
         this.filter[table] = this.defaultFilters[table] ?? {};
@@ -648,7 +648,6 @@ export function launchSortableTable(groupedObjects) {
 
         // make sure grouped items is not longer than listpagesize.
         this.sortableTable.totalPages[table] = Math.ceil(groupedObjects[table].total / this.listpagesize);
-
     }
 
     // configure sortable table with final result (not filter).

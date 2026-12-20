@@ -221,7 +221,7 @@ let index = function () {
                 const defaultFilters = Alpine.raw(this.defaultFilters);
                 let filter = JSON.parse(JSON.stringify(this.filter))["main"] ?? {};
 
-                if(Object.hasOwn(defaultFilters, 'ungrouped')) {
+                if (Object.hasOwn(defaultFilters, "ungrouped")) {
                     filter = defaultFilters.ungrouped ?? {};
                 }
 
@@ -294,7 +294,7 @@ let index = function () {
                             order: 0,
                             items: [],
                             total: 0,
-                        }
+                        };
                     }
 
                     // process all accounts in this search result.
