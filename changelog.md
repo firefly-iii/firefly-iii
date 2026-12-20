@@ -11,6 +11,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 - [Discussion 13491](https://github.com/orgs/firefly-iii/discussions/13491) (Missing translation keys displayed in the user interface for transactions and subscriptions) started by @Xorbio
 - [Issue 13496](https://github.com/firefly-iii/firefly-iii/issues/13496) (Sum of active and expected subscriptions reporting the count of subscriptions yet to be paid) reported by @alexfulton
+- #13499
+- #13500
+- #13502
+- #13503
 
 ## v6.7.22 - 2026-12-19
 
