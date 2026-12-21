@@ -475,7 +475,10 @@ trait AttachmentCollection
             ->where('attachments.attachable_type', TransactionJournal::class)
             ->whereNull('attachments.deleted_at')
             ->where('transaction_journals.user_id', $this->user->id)
-            ->get(['attachments.attachable_id'])->pluck('attachable_id')->toArray();
+            ->get(['attachments.attachable_id'])
+            ->pluck('attachable_id')
+            ->toArray()
+        ;
 
         $this->query->whereNotIn('transaction_journals.id', $list);
 

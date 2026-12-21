@@ -13,11 +13,11 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - [Issue 13496](https://github.com/firefly-iii/firefly-iii/issues/13496) (Sum of active and expected subscriptions reporting the count of subscriptions yet to be paid) reported by @alexfulton
 - [Issue 13499](https://github.com/firefly-iii/firefly-iii/issues/13499) (Bulk delete button is displayed and triggers a confirmation dialog even when no tags exist) reported by @Xorbio
 - [Issue 13500](https://github.com/firefly-iii/firefly-iii/issues/13500) (Filters and sorting are visually preserved but incorrectly applied after refreshing the page (F5) across multiple sections) reported by @Xorbio
-- #13501
+- [Issue 13501](https://github.com/firefly-iii/firefly-iii/issues/13501) (filtering for NO attachments does not work (positive case works fine)) reported by @tm-frs
 - [Issue 13502](https://github.com/firefly-iii/firefly-iii/issues/13502) (Clone and Edit button returns to home page rather than original transaction) reported by @hamiltlr
 - [Issue 13503](https://github.com/firefly-iii/firefly-iii/issues/13503) (Rules set to "When a transaction is created" are falsely triggered during editing as a block) reported by @AndreasHensel
-- #13507
-- #13508
+- [Issue 13507](https://github.com/firefly-iii/firefly-iii/issues/13507) (Untranslated localization key firefly.new_email_address in the email change form) reported by @Xorbio
+- [Issue 13508](https://github.com/firefly-iii/firefly-iii/issues/13508) (Monthly transaction summaries are not updated when moving a transaction to another month until the cache is manually cleared) reported by @Xorbio
 
 ### Security
 
