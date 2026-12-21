@@ -25,13 +25,13 @@ import LocalStorageBackend from "i18next-localstorage-backend";
 
 let loaded = false;
 
-function loadTranslations(language, locale) {
+function loadTranslations(language) {
     if (false === loaded) {
         // console.log('Will load languages', language, locale);
         let devMode = false;
         loaded = true;
         const expireTime = devMode ? 1 : 24 * 60 * 60 * 1000;
-        let unique = [...new Set([language, locale, "en-US"])];
+        let unique = [...new Set([language, "en-US"])];
         // console.log('Set of languages', unique);
         let options = {
             supportedLngs: unique,

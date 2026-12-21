@@ -71,6 +71,8 @@ if ("equal" === preferences.locale) {
 const replacedLocale = preferences.locale.replace("_", "-");
 const replacedLanguage = preferences.language.replace("_", "-");
 
+//console.log('replacedLanguage', replacedLanguage);
+
 // save local in window.__ something
 window.__localeId__ = replacedLocale;
 store.set("language", replacedLanguage);
@@ -78,7 +80,7 @@ store.set("locale", replacedLocale);
 console.log("Ready with bootstrap for this page.");
 
 // need the language to be loaded first, so continue only once we have it.
-await loadTranslations(replacedLanguage, replacedLocale);
+await loadTranslations(replacedLanguage);
 const event = new Event("firefly-iii-bootstrapped");
 document.dispatchEvent(event);
 window.bootstrapped = true;
