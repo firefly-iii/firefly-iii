@@ -16,6 +16,7 @@
                 <x-empty-page :route="route('subscriptions.create')" type="subscriptions" object-type="default" />
             </div>
         </template>
+        <template x-if="false === loadingPage && 0 !== count">
         <template x-for="(data, tableId) in groupedObjects" :key="tableId">
             <div class="col-lg-12 col-md-12 col-sm-12 data-holder mb-2">
                 <div class="card subscriptions-card" :id="'subscription-index-' + tableId" :data-group="tableId">
@@ -238,6 +239,7 @@
                     </div>
                 </div>
             </div>
+        </template>
         </template>
 
     </div>
