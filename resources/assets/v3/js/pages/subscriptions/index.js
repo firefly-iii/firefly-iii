@@ -77,6 +77,7 @@ let index = function () {
         defaultPages: {
             main: 1,
         },
+        defaultFilters: {},
         pageNavUrl: "./subscriptions/",
         filter: {},
 
@@ -185,15 +186,23 @@ let index = function () {
 
                 page = 1;
                 if (null !== this.sortableTable) {
-                    page = this.sortableTable.pages["main"];
+                    page = this.sortableTable.pages["ungrouped"];
                 }
+
+                const defaultFilters = Alpine.raw(this.defaultFilters);
+                let filter = JSON.parse(JSON.stringify(this.filter))["main"] ?? {};
+
+                if (Object.hasOwn(defaultFilters, "ungrouped")) {
+                    filter = defaultFilters.ungrouped ?? {};
+                }
+
                 downloadParams = {
                     sort: sort,
                     start: start,
                     end: end,
                     limit: 1337,
                     page: page,
-                    filter: JSON.parse(JSON.stringify(this.filter))["main"],
+                    filter: filter,
                 };
                 // empty the sum:
                 this.totalExpectedSubscriptions.ungrouped = {};
@@ -237,7 +246,24 @@ let index = function () {
                             this.downloadObjects(tableId);
                         }
                     }
-                    //console.log('Returned with ' + response.data.data.length + ' items.');
+
+                    // for "ungrouped", we know the object group id, we can at least prepare that array.
+                    if (!Object.hasOwn(downloadedObjectGroups, "ungrouped")) {
+                        let specificSort = this.getSortInstructions("ungrouped");
+                        downloadedObjectGroups["ungrouped"] = {
+                            group: "ungrouped",
+                            object_group_id: 0,
+                            sortInstructions: sort,
+                            specificSortInstructions: specificSort,
+                            differentSortInstructions: specificSort !== sort,
+                            page: page,
+                            id: 0,
+                            title: "ungrouped",
+                            order: 0,
+                            items: [],
+                            total: 0,
+                        };
+                    }
 
                     for (let i = 0; i < response.data.data.length; i++) {
                         if (Object.hasOwn(response.data.data, i)) {
@@ -377,8 +403,7 @@ let index = function () {
 
                                         // add to list of expected amounts for this period, if it is IN this period.
                                         if (!this.convertToPrimary) {
-                                            //this.totalExpectedSubscriptions[group][cc] += subscription.amount;
-                                            this.totalExpectedSubscriptions[group][cc] += 1;
+                                            this.totalExpectedSubscriptions[group][cc] += subscription.amount;
                                         }
                                         if (this.convertToPrimary) {
                                             this.totalExpectedSubscriptions[group][pcc] += subscription.pc_amount;

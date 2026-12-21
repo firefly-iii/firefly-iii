@@ -130,6 +130,7 @@ final class BulkController extends Controller
 
         $flags                  = new TransactionGroupEventFlags();
         $flags->skipUnify       = true;
+        $flags->applyRules      = false;
         event(new UserRequestedBatchProcessing($flags, $objects));
 
         // multi-tab redirect

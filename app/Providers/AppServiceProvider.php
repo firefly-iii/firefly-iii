@@ -56,6 +56,7 @@ final class AppServiceProvider extends ServiceProvider
         $this->refusePublicAppKey();
         // do not check permissions for key files.
         Passport::$validateKeyPermissions = false;
+        Passport::$deviceCodeGrantEnabled = false;
 
         Schema::defaultStringLength(191);
 

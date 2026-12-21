@@ -42,6 +42,8 @@ interface PeriodStatisticRepositoryInterface
 
     public function deleteStatisticsForModel(Model $model, Carbon $date): void;
 
+    public function deleteStatisticsForMoment(Carbon $date): void;
+
     public function deleteStatisticsForPrefix(string $prefix, Collection $dates): void;
 
     public function deleteStatisticsForType(string $class, Collection $objects, Collection $dates): void;

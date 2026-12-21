@@ -62,6 +62,7 @@ let index = function () {
         defaultPages: {
             main: 1,
         },
+        defaultFilters: {},
         pageNavUrl: "./accounts/",
         filter: {},
 
@@ -217,12 +218,19 @@ let index = function () {
                 this.debts = {};
                 this.differences = {};
 
+                const defaultFilters = Alpine.raw(this.defaultFilters);
+                let filter = JSON.parse(JSON.stringify(this.filter))["main"] ?? {};
+
+                if (Object.hasOwn(defaultFilters, "ungrouped")) {
+                    filter = defaultFilters.ungrouped ?? {};
+                }
+
                 // the sort instructions must be part of the group somehow?
                 // "main" is not the same as "ungrouped", main is the starting point.
 
                 page = 1;
                 if (null !== this.sortableTable) {
-                    page = this.sortableTable.pages["main"];
+                    page = this.sortableTable.pages["ungrouped"];
                 }
                 downloadParams = {
                     active: this.active,
@@ -231,7 +239,7 @@ let index = function () {
                     page: page, // because we download ALL.
                     type: this.objectType,
                     start: start,
-                    filter: JSON.parse(JSON.stringify(this.filter))["main"], // same.
+                    filter: filter,
                     end: end,
                 };
             }
@@ -270,6 +278,25 @@ let index = function () {
                             this.downloadObjects(tableId);
                         }
                     }
+
+                    // for "ungrouped", we know the object group id, we can at least prepare that array.
+                    if (!Object.hasOwn(downloadedObjectGroups, "ungrouped")) {
+                        let specificSort = this.getSortInstructions("ungrouped");
+                        downloadedObjectGroups["ungrouped"] = {
+                            group: "ungrouped",
+                            object_group_id: 0,
+                            sortInstructions: sort,
+                            specificSortInstructions: specificSort,
+                            differentSortInstructions: specificSort !== sort,
+                            page: page,
+                            id: 0,
+                            title: "ungrouped",
+                            order: 0,
+                            items: [],
+                            total: 0,
+                        };
+                    }
+
                     // process all accounts in this search result.
                     // console.log(
                     //     "Have " + response.data.data.length + " accounts in this search result for tableId " + tableId,

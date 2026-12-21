@@ -35,7 +35,7 @@ window.enableDates = false;
 let index = function () {
     return {
         // necessary for index
-        listpagesize: 50,
+        listPageSize: 50,
         objectType: "invalid",
         i18next: null,
         anonymous: false,
@@ -58,6 +58,7 @@ let index = function () {
         defaultSortDirections: {
             main: "asc",
         },
+        defaultFilters: {},
         defaultPages: {
             main: 1,
         },
@@ -97,8 +98,8 @@ let index = function () {
             document.addEventListener("sortable-table-sort-change", this.respondToSortChange.bind(this));
 
             // respond to drag and drop.
-            getVariable("listpagesize").then((listpagesize) => {
-                this.listpagesize = listpagesize;
+            getVariable("listpagesize").then((listPageSize) => {
+                this.listPageSize = listPageSize;
                 this.downloadObjects(null);
             });
         },
@@ -116,13 +117,20 @@ let index = function () {
                 this.groupedObjects = {};
                 page = 1;
                 if (null !== this.sortableTable) {
-                    page = this.sortableTable.pages["main"];
+                    page = this.sortableTable.pages["ungrouped"];
                 }
+                const defaultFilters = Alpine.raw(this.defaultFilters);
+                let filter = JSON.parse(JSON.stringify(this.filter))["main"] ?? {};
+
+                if (Object.hasOwn(defaultFilters, "ungrouped")) {
+                    filter = defaultFilters.ungrouped ?? {};
+                }
+
                 downloadParams = {
                     sort: sort,
                     limit: 1337,
                     page: page,
-                    filter: JSON.parse(JSON.stringify(this.filter))["main"],
+                    filter: filter,
                 };
             }
 
@@ -147,6 +155,8 @@ let index = function () {
             new Get()
                 .list(downloadParams)
                 .then((response) => {
+                    console.log("DownloadObject(" + tableId + ")", downloadParams);
+                    console.log("Generic filter", this.filter);
                     // safety catch for search.
                     if (null !== this.sortableTable) {
                         this.sortableTable.totalPages[fallBackId] = parseInt(response.data.meta.pagination.total_pages);
@@ -156,6 +166,24 @@ let index = function () {
                             //console.log("Call downloadObjects again because page is too high for tableId " + tableId);
                             this.downloadObjects(tableId);
                         }
+                    }
+
+                    // for "ungrouped", we know the object group id, we can at least prepare that array.
+                    if (!Object.hasOwn(downloadedObjectGroups, "ungrouped")) {
+                        let specificSort = this.getSortInstructions("ungrouped");
+                        downloadedObjectGroups["ungrouped"] = {
+                            group: "ungrouped",
+                            object_group_id: 0,
+                            sortInstructions: sort,
+                            specificSortInstructions: specificSort,
+                            differentSortInstructions: specificSort !== sort,
+                            page: page,
+                            id: 0,
+                            title: "ungrouped",
+                            order: 0,
+                            items: [],
+                            total: 0,
+                        };
                     }
 
                     // process all categories in this search result.
@@ -174,6 +202,7 @@ let index = function () {
                             }
 
                             if (!Object.hasOwn(downloadedObjectGroups, group)) {
+                                console.log("create group", group);
                                 let specificSort = this.getSortInstructions(group);
                                 downloadedObjectGroups[group] = {
                                     group: group,
@@ -194,7 +223,7 @@ let index = function () {
 
                             // we will stop adding categories to this group once the list page size is reached.
                             // unless we must do a resorting later on.
-                            if (downloadedObjectGroups[group].items.length >= this.listpagesize && false === downloadedObjectGroups[group].differentSortInstructions) {
+                            if (downloadedObjectGroups[group].items.length >= this.listPageSize && false === downloadedObjectGroups[group].differentSortInstructions) {
                                 continue;
                             }
 
@@ -224,6 +253,7 @@ let index = function () {
                             downloadedObjectGroups[group].items.push(category);
                         }
                     }
+                    console.log("Done processing download.", tableId);
                     // done with download
                     if (null !== tableId) {
                         this.sortableTable.loadingNewSorts[tableId] = false;
@@ -236,7 +266,8 @@ let index = function () {
                         }
                     }
                     if (null === tableId) {
-                        downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listpagesize);
+                        console.log("Downloaded and table ID is null");
+                        downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listPageSize);
                         this.launchSortableTable(downloadedObjectGroups);
                     }
                 })

@@ -469,16 +469,18 @@ trait AttachmentCollection
     public function hasNoAttachments(): GroupCollectorInterface
     {
         Log::debug('Add filter on no attachments.');
-        $this->joinAttachmentTables();
 
-        $this->query->where(static function (EloquentBuilder $q1): void {
-            $q1->whereNull('attachments.attachable_id')->orWhere(static function (EloquentBuilder $q2): void {
-                $q2->whereNotNull('attachments.attachable_id')->whereNotNull('attachments.deleted_at');
+        $list = Attachment::query()
+            ->leftJoin('transaction_journals', 'attachments.attachable_id', '=', 'transaction_journals.id')
+            ->where('attachments.attachable_type', TransactionJournal::class)
+            ->whereNull('attachments.deleted_at')
+            ->where('transaction_journals.user_id', $this->user->id)
+            ->get(['attachments.attachable_id'])
+            ->pluck('attachable_id')
+            ->toArray()
+        ;
 
-                // id is not null
-                // deleted at is not null.
-            });
-        });
+        $this->query->whereNotIn('transaction_journals.id', $list);
 
         return $this;
     }

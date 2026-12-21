@@ -28,7 +28,7 @@
                         <div class="form-group">
                             <label for="email" class="col-sm-4 control-label">{{ trans('form.new_email_address') }}</label>
                             <div class="col-sm-8">
-                                <input type="email" class="form-control" id="email" placeholder="{{ __('firefly.new_email_address') }}" spellcheck="false" value="{{ old('email') ?? $email }}" name="email">
+                                <input type="email" class="form-control" id="email" placeholder="{{ __('form.new_email_address') }}" spellcheck="false" value="{{ old('email') ?? $email }}" name="email">
                             </div>
                         </div>
                         <p>{!! trans('firefly.email_verification') !!}</p>

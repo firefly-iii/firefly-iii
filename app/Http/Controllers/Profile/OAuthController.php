@@ -111,7 +111,7 @@ final class OAuthController extends Controller
         }
         $link  = route('index');
 
-        return view('profile.oauth.index', compact('link'));
+        return view('profile.oauth.index', ['link' => $link]);
     }
 
     public function listClients(): JsonResponse

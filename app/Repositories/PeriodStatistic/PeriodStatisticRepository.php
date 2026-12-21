@@ -96,6 +96,11 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
         $model->primaryPeriodStatistics()->where('start', '<=', $date)->where('end', '>=', $date)->delete();
     }
 
+    public function deleteStatisticsForMoment(Carbon $date): void
+    {
+        PeriodStatistic::query()->where('start', '<=', $date)->where('end', '>=', $date)->delete();
+    }
+
     #[Override]
     public function deleteStatisticsForPrefix(string $prefix, Collection $dates): void
     {

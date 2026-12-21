@@ -11,7 +11,7 @@ parameters:
     noParameterWithNullableTypeDeclaration:
       enabled: false
     noCompact:
-      enabled: false
+      enabled: true
     noSwitch:
       enabled: false
     noNullableReturnTypeDeclaration:

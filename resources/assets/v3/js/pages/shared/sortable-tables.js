@@ -43,7 +43,7 @@ export class sortableTable {
     }
 
     init(parent) {
-        //console.log("Now in sortable tables init()");
+        console.log("Now in sortable tables init()");
 
         //this.tableId = tableId;
         for (let i = 0; i < this.tableIds.length; i++) {
@@ -66,7 +66,7 @@ export class sortableTable {
         this.handleFunc = this.handlePageClick.bind(this);
         this.parent = parent;
         queueMicrotask(() => {
-            // console.log("Now calling update header classes from init-queuemicrotask");
+            console.log("Now calling update header classes from init-queuemicrotask");
             this.updateHeaderClasses();
             this.addClickEvents();
             this.addWatch();
@@ -88,19 +88,21 @@ export class sortableTable {
                 const key = "filter[" + tableId + "][" + column + "]";
                 let urlValue = params[key] ?? null;
                 let fromStore = window.store.get(this.storageKey);
-                let storeValue = fromStore ? (fromStore.filter[column] ?? null) : null;
+                let storeValue = fromStore ? (fromStore.filter[tableId][column] ?? null) : null;
                 let valueToUse = null !== urlValue ? urlValue : storeValue;
 
                 // we do this in the parent because Alpine has the watch function that is needed.
                 this.parent.$watch("filter." + tableId + "." + column, (newValue) => {
+                    console.log("Fire on filter with new value", newValue);
                     this.fireSortOrDataChangeEvent(tableId);
                     if ("" !== newValue) {
                         showSearchBox(th);
                     }
                 });
 
+                console.log("Value to use is ", valueToUse);
                 if (null !== valueToUse && "" !== valueToUse) {
-                    this.disableRefresh = true;
+                    //this.disableRefresh = true;
                     this.parent.isFiltering = true;
                     this.parent.filter[tableId][column] = valueToUse;
                     // make sure the button is visible.
@@ -182,17 +184,21 @@ export class sortableTable {
     }
 
     fireSortOrDataChangeEvent(tableId) {
-        // console.log("Now calling update header classes from fireSortOrDataChangeEvent");
+        console.log("fireSortOrDataChangeEvent");
         this.updateHeaderClasses();
         let obj = {
             tableId: tableId,
             sortColumn: this.sortColumns[tableId],
             sortDirection: this.sortDirections[tableId],
+            filter: this.filter[tableId],
         };
         // console.log("Change sort instructions", obj);
         let event = new CustomEvent("sortable-table-sort-change", {
             detail: obj,
         });
+        if (this.disableRefresh) {
+            console.log("refresh is disabled, will not fire event.", tableId);
+        }
         if (!this.disableRefresh) {
             // console.log("Fire event!");
             document.dispatchEvent(event);
@@ -219,6 +225,7 @@ export class sortableTable {
         // add sortable click events.
         for (let i in this.tableIds) {
             const tableId = this.tableIds[i];
+            console.log('Found table "' + tableId + '" for addClickEvents()');
             // add click events to column title:
             document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] th[data-sort-column] span.title').forEach((el) => {
                 el.addEventListener("click", this.clickColumnTitle.bind(this));
@@ -248,6 +255,7 @@ export class sortableTable {
             // add event to close form button.
             document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] .close-edit-button').forEach((el) => {
                 el.addEventListener("click", () => {
+                    console.log("Detected close-edit-button click");
                     // const th = el.parentNode.parentNode;
                     this.hideEditOptions(el);
                 });
@@ -291,6 +299,7 @@ export class sortableTable {
         //
     }
     hideEditOptions(el) {
+        console.log("Hideeditoptions", el);
         if ("name" !== el.dataset.column) {
             el.classList.add("invisible");
             return;
@@ -301,6 +310,9 @@ export class sortableTable {
         // reset value in (now hidden) text input.
         let input = cell.querySelector('input[type="text"]');
         input.value = input.dataset.originalValue;
+
+        // clear the filter for this group.
+        console.log("Where are we? ", el.dataset);
 
         cell.childNodes.forEach((elx) => {
             if (elx.classList) {
@@ -407,6 +419,7 @@ export class sortableTable {
 }
 
 function showSearchBox(th) {
+    console.log("showSearchBox", th);
     // let column = th.dataset.filterColumn;
 
     // hide search buttons etc.
@@ -446,12 +459,11 @@ function objectToQueryString(obj, prefix) {
 }
 
 export function initFromLocalStorage() {
-    // grab state from localStorage.
     let fromStore = window.store.get(this.storageKey);
     if (fromStore) {
-        //console.log("From store", JSON.parse(JSON.stringify(fromStore)));
         this.defaultSortColumns = fromStore.column;
         this.defaultSortDirections = fromStore.direction;
+        this.defaultFilters = fromStore.filter;
     }
 }
 
@@ -482,8 +494,6 @@ export function initFromQueryParams() {
     const params = parseQueryParams();
     this.defaultPages = params.page || this.defaultPages;
 
-    //console.log("From query params", JSON.parse(JSON.stringify(params)));
-
     // make sure all defaultPages are integers:
     for (let tableId in this.defaultPages) {
         this.defaultPages[tableId] = parseInt(this.defaultPages[tableId]);
@@ -491,13 +501,15 @@ export function initFromQueryParams() {
 
     this.defaultSortColumns = params.column ?? this.defaultSortColumns;
     this.defaultSortDirections = params.direction ?? this.defaultSortDirections;
+    this.defaultFilters = params.filter ?? this.defaultFilters;
 }
 
 export function respondToSortChange(event) {
-    //console.log("sortable-table-sort-change", event.detail);
+    console.log("sortable-table-sort-change", event.detail);
     const tableId = event.detail.tableId;
     this.sortableTable.sortColumns[tableId] = event.detail.sortColumn;
     this.sortableTable.sortDirections[tableId] = event.detail.sortDirection;
+    this.sortableTable.filter[tableId] = event.detail.filter;
     this.sortableTable.loadingNewSorts[tableId] = true;
     this.updateHistory();
     this.storeFilterAndSort(this.storageKey, this.sortableTable.sortColumns, this.sortableTable.sortDirections, this.filter); // TODO store for ALL.
@@ -627,19 +639,22 @@ export function launchSortableTable(groupedObjects) {
 
     for (let i = 0; i < tables.length; i++) {
         let table = tables[i];
-        this.filter[table] = {};
+        console.log("Now initializing table, and reset filter for table", table);
+        console.log("Filter before reset", this.filter[table] ?? {});
+        console.log("Filter before reset", this.defaultFilters[table] ?? {});
+        this.filter[table] = this.defaultFilters[table] ?? {};
+
+        console.log("Filter after reset", this.filter[table] ?? {});
 
         // make sure grouped items is not longer than listpagesize.
         this.sortableTable.totalPages[table] = Math.ceil(groupedObjects[table].total / this.listpagesize);
     }
 
-    // console.log("final sort columns", JSON.parse(JSON.stringify(this.defaultSortColumns)));
-    // console.log("final sort directions", JSON.parse(JSON.stringify(this.defaultSortDirections)));
-
     // configure sortable table with final result (not filter).
     this.sortableTable.sortColumns = this.defaultSortColumns;
     this.sortableTable.sortDirections = this.defaultSortDirections;
     this.sortableTable.storageKey = this.storageKey;
+    this.sortableTable.filter = this.defaultFilters;
     this.sortableTable.pages = this.defaultPages;
     this.groupedObjects = groupedObjects;
     this.sortableTable.init(this);

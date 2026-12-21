@@ -187,6 +187,7 @@ return [
     'journals_in_period_for_account_js'                   => 'All transactions for account {title} between {start} and {end}',
     'transferred'                                         => 'Transferred',
     'all_withdrawal'                                      => 'All expenses',
+    'all_all'                                             => 'All transactions',
     'all_transactions'                                    => 'All transactions',
     'title_withdrawal_between'                            => 'All expenses between :start and :end',
     'title_all_between'                                   => 'All transactions between :start and :end',
@@ -2869,10 +2870,10 @@ return [
     'no_piggies_intro_default'                            => 'You have no piggy banks yet. You can create piggy banks to divide your savings and keep track of what you\'re saving up for.',
     'no_piggies_imperative_default'                       => 'Do you have things you\'re saving money for? Create a piggy bank and keep track:',
     'no_piggies_create_default'                           => 'Create a new piggy bank',
-    'no_bills_title_default'                              => 'Let\'s create a subscription!',
-    'no_bills_intro_default'                              => 'You have no subscriptions yet. You can create subscriptions to keep track of regular expenses, like your rent or insurance.',
-    'no_bills_imperative_default'                         => 'Do you have such regular subscriptions? Create a subscription and keep track of your payments:',
-    'no_bills_create_default'                             => 'Create a subscription',
+    'no_subscriptions_title_default'                      => 'Let\'s create a subscription!',
+    'no_subscriptions_intro_default'                      => 'You have no subscriptions yet. You can create subscriptions to keep track of regular expenses, like your rent or insurance.',
+    'no_subscriptions_imperative_default'                 => 'Do you have such regular subscriptions? Create a subscription and keep track of your payments:',
+    'no_subscriptions_create_default'                     => 'Create a subscription',
 
     // recurring transactions
     'recurrence_max_count'                                => 'This recurring transactions will be created at most :max time(s), and has been created :count time(s) already.',
