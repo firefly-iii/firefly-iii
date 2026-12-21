@@ -39,9 +39,10 @@ interface PeriodStatisticRepositoryInterface
     public function allInRangeForPrefix(string $prefix, Carbon $start, Carbon $end): Collection;
 
     public function deleteStatisticsForCollection(Collection $set): void;
-    public function deleteStatisticsForMoment(Carbon $date): void;
 
     public function deleteStatisticsForModel(Model $model, Carbon $date): void;
+
+    public function deleteStatisticsForMoment(Carbon $date): void;
 
     public function deleteStatisticsForPrefix(string $prefix, Collection $dates): void;
 

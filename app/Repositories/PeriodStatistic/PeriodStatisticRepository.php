@@ -96,6 +96,11 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
         $model->primaryPeriodStatistics()->where('start', '<=', $date)->where('end', '>=', $date)->delete();
     }
 
+    public function deleteStatisticsForMoment(Carbon $date): void
+    {
+        PeriodStatistic::query()->where('start', '<=', $date)->where('end', '>=', $date)->delete();
+    }
+
     #[Override]
     public function deleteStatisticsForPrefix(string $prefix, Collection $dates): void
     {
@@ -193,10 +198,5 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
         Log::debug(sprintf('Saved #%d [currency #%d, Model %s #%d, %s to %s, %d, %s] as new statistic.', $stat->id, $model::class, $model->id, $stat->transaction_currency_id, $stat->start->toW3cString(), $stat->end->toW3cString(), $count, $amount));
 
         return $stat;
-    }
-
-    public function deleteStatisticsForMoment(Carbon $date): void
-    {
-        PeriodStatistic::query()->where('start', '<=', $date)->where('end', '>=', $date)->delete();
     }
 }
