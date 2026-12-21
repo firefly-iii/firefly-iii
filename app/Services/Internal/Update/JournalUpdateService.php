@@ -666,12 +666,11 @@ final class JournalUpdateService
                 $value->setTimezone(config('app.timezone'));
 
                 // if the date is set to a different day, reset statistics in both directions.
-                if(!$value->isSameDay($this->transactionJournal->date)) {
+                if (!$value->isSameDay($this->transactionJournal->date)) {
                     $periodRepos = app(PeriodStatisticRepositoryInterface::class);
                     $periodRepos->deleteStatisticsForMoment($value);
                     $periodRepos->deleteStatisticsForMoment($this->transactionJournal->date);
                 }
-
 
                 // 2024-11-22, overrule timezone with UTC and store it as UTC.
                 if (true === AppConfiguration::get('utc', false)->data) {
