@@ -44,6 +44,7 @@ export function disableSplitInputs() {
         }
         this.entries[i].source_account.disabled = false;
         this.entries[i].destination_account.disabled = false;
+        this.entries[i].date_disabled = false;
         if (i > 0) {
             // disable dates
             this.entries[i].date_disabled = true;
