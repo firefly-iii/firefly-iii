@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.23 - 2026-12-22
+
+### Fixed
+
+- Picking up the locale as possible language file gave some bugs in Vivaldi, reported by @erenfro
+
 ## v6.7.23 - 2026-12-21
 
 <!-- summary: This release fixes some minor bugs, and tightens security. -->
