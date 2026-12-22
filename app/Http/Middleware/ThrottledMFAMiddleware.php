@@ -1,4 +1,5 @@
 <?php
+
 /*
  * MFAMiddleware.php
  * Copyright (c) 2026 james@firefly-iii.org
@@ -20,6 +21,7 @@
  */
 
 declare(strict_types=1);
+
 namespace FireflyIII\Http\Middleware;
 
 use Closure;
@@ -31,14 +33,15 @@ class ThrottledMFAMiddleware
     /**
      * Handle an incoming request.
      *
-     * @param  Closure(Request): (Response)  $next
+     * @param Closure(Request): (Response) $next
      */
     public function handle(Request $request, Closure $next): Response
     {
         $key = config('google2fa.otp_input');
-        if(!('POST' === $request->method() && $request->route()->getName() === 'two-factor.submit')) {
+        if (!('POST' === $request->method() && 'two-factor.submit' === $request->route()->getName())) {
             $request->request->remove($key);
         }
+
         return $next($request);
     }
 }

@@ -189,12 +189,12 @@ final class UserController extends Controller
     public function invite(InviteUserFormRequest $request): RedirectResponse
     {
         $address = (string) $request->input('invited_user');
-        $user = $this->repository->findByEmail($address);
-        if(null !== $user && $user->email === $address) {
+        $user    = $this->repository->findByEmail($address);
+        if (null !== $user && $user->email === $address) {
             session()->flash('error', trans('firefly.cannot_invite_user', ['address' => $address]));
+
             return redirect(route('settings.users'));
         }
-
 
         $invitee = $this->repository->inviteUser(auth()->user(), $address);
         session()->flash('info', trans('firefly.user_is_invited', ['address' => $address]));

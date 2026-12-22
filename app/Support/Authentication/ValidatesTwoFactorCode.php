@@ -1,4 +1,5 @@
 <?php
+
 /*
  * ValidatesTwoFactorCode.php
  * Copyright (c) 2026 james@firefly-iii.org
@@ -31,22 +32,27 @@ use Illuminate\Support\Facades\Log;
 
 trait ValidatesTwoFactorCode
 {
-    /**
-     * Each MFA history has a timestamp and a code, saving the MFA entries for 5 minutes. So if the
-     * submitted MFA code has been submitted in the last 5 minutes, it won't work despite being valid.
-     */
-    private function inMFAHistory(string $mfaCode, array $mfaHistory): bool
+    private function addToMFAFailureCounter(): void
     {
-        $now = Carbon::now()->getTimestamp();
-        foreach ($mfaHistory as $entry) {
-            $time = $entry['time'];
-            $code = $entry['code'];
-            if ($code === $mfaCode && ($now - $time) <= 300) {
-                return true;
-            }
-        }
+        $preference = (int) Preferences::get('mfa_failure_count', 0, true)->data;
+        ++$preference;
+        Log::channel('audit')->info(sprintf('MFA failure count is set to %d.', $preference));
+        Preferences::set('mfa_failure_count', $preference, true);
+        $preference = clamp($preference, 2, 4);
+        $count      = 2 ** $preference;
+        Log::debug(sprintf('Sleeping for %d seconds to slow down brute force attacks.', $count));
+        sleep($count);
+    }
 
-        return false;
+    private function addToMFAHistory(string $mfaCode): void
+    {
+        /** @var array $mfaHistory */
+        $mfaHistory   = Preferences::get('mfa_history', [], true)->data;
+        $entry        = ['time' => Carbon::now()->getTimestamp(), 'code' => $mfaCode];
+        $mfaHistory[] = $entry;
+
+        Preferences::set('mfa_history', $mfaHistory, true);
+        $this->filterMFAHistory();
     }
 
     /**
@@ -68,22 +74,43 @@ trait ValidatesTwoFactorCode
         Preferences::set('mfa_history', $newHistory, true);
     }
 
-    private function addToMFAFailureCounter(): void
+    private function getMFAFailureCounter(): int
     {
-        $preference = (int) Preferences::get('mfa_failure_count', 0, true)->data;
-        ++$preference;
-        Log::channel('audit')->info(sprintf('MFA failure count is set to %d.', $preference));
-        Preferences::set('mfa_failure_count', $preference, true);
-        $preference = clamp($preference, 2, 4);
-        $count      = 2 ** $preference;
-        Log::debug(sprintf('Sleeping for %d seconds to slow down brute force attacks.', $count));
-        sleep($count);
+        $value = (int) Preferences::get('mfa_failure_count', 0, true)->data;
+        Log::channel('audit')->info(sprintf('MFA failure count is %d.', $value));
+
+        return $value;
     }
 
-    private function resetMFAFailureCounter(): void
+    /**
+     * Each MFA history has a timestamp and a code, saving the MFA entries for 5 minutes. So if the
+     * submitted MFA code has been submitted in the last 5 minutes, it won't work despite being valid.
+     */
+    private function inMFAHistory(string $mfaCode, array $mfaHistory): bool
     {
-        Preferences::set('mfa_failure_count', 0, true);
-        Log::channel('audit')->info('MFA failure count is set to zero.');
+        $now = Carbon::now()->getTimestamp();
+        foreach ($mfaHistory as $entry) {
+            $time = $entry['time'];
+            $code = $entry['code'];
+            if ($code === $mfaCode && ($now - $time) <= 300) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Checks if code is in users backup codes.
+     */
+    private function isBackupCode(string $mfaCode): bool
+    {
+        $list = Preferences::get('mfa_recovery', [], true)->data;
+        if (!is_array($list)) {
+            $list = [];
+        }
+
+        return in_array($mfaCode, $list, true);
     }
 
     /**
@@ -113,39 +140,9 @@ trait ValidatesTwoFactorCode
         Preferences::set('mfa_recovery', $newList, true);
     }
 
-    /**
-     * Checks if code is in users backup codes.
-     */
-    private function isBackupCode(string $mfaCode): bool
+    private function resetMFAFailureCounter(): void
     {
-        $list = Preferences::get('mfa_recovery', [], true)->data;
-        if (!is_array($list)) {
-            $list = [];
-        }
-
-        return in_array($mfaCode, $list, true);
-    }
-
-
-
-    private function getMFAFailureCounter(): int
-    {
-        $value = (int) Preferences::get('mfa_failure_count', 0, true)->data;
-        Log::channel('audit')->info(sprintf('MFA failure count is %d.', $value));
-
-        return $value;
-    }
-
-
-
-    private function addToMFAHistory(string $mfaCode): void
-    {
-        /** @var array $mfaHistory */
-        $mfaHistory   = Preferences::get('mfa_history', [], true)->data;
-        $entry        = ['time' => Carbon::now()->getTimestamp(), 'code' => $mfaCode];
-        $mfaHistory[] = $entry;
-
-        Preferences::set('mfa_history', $mfaHistory, true);
-        $this->filterMFAHistory();
+        Preferences::set('mfa_failure_count', 0, true);
+        Log::channel('audit')->info('MFA failure count is set to zero.');
     }
 }
