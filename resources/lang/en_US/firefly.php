@@ -2619,6 +2619,7 @@ return [
     'invited_user_mail'                                   => 'Email address',
     'invite_user'                                         => 'Invite user',
     'user_is_invited'                                     => 'Email address ":address" was invited to Firefly III',
+    'cannot_invite_user'                                  => 'Email address ":address" cannot be invited to Firefly III',
     'administration'                                      => 'Administration',
     'system_settings'                                     => 'System settings',
     'code_already_used'                                   => 'Invite code has been used',
