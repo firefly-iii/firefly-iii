@@ -371,9 +371,9 @@ if (!function_exists('account_get_meta_field')) {
 if (!function_exists('menu_sub_item_active')) {
     function menu_sub_item_active(string $route, string $objectType): string
     {
-        $name = Route::getCurrentRoute()->getName() ?? '';
+        $name = Route::current()->getName() ?? '';
         // Log::debug(sprintf('menuSubItemActive("%s" = "%s","%s" = "%s")', $route, $name, $objectType, Route::getCurrentRoute()->parameter('objectType')));
-        if ($name === $route && $objectType === Route::getCurrentRoute()->parameter('objectType')) {
+        if ($name === $route && $objectType === Route::current()->parameter('objectType')) {
             return 'active';
         }
 
@@ -384,7 +384,7 @@ if (!function_exists('menu_sub_item_active')) {
 if (!function_exists('menu_item_active')) {
     function menu_item_active(string $route): string
     {
-        $name = Route::getCurrentRoute()->getName() ?? '';
+        $name = Route::current()->getName() ?? '';
         if ($name === $route) {
             return 'active';
         }
@@ -396,7 +396,7 @@ if (!function_exists('menu_item_active')) {
 if (!function_exists('menu_item_active_partial')) {
     function menu_item_active_partial(string $route): string
     {
-        $name = Route::getCurrentRoute()->getName() ?? '';
+        $name = Route::current()->getName() ?? '';
         // Log::debug(sprintf('menuItemActivePartial("%s" starts with "%s")', $name, $route));
         if (str_starts_with($name, $route)) {
             return 'active';
@@ -409,7 +409,7 @@ if (!function_exists('menu_item_active_partial')) {
 if (!function_exists('menu_open_partial')) {
     function menu_open_partial(string $route): string
     {
-        $name = Route::getCurrentRoute()->getName() ?? '';
+        $name = Route::current()->getName() ?? '';
         // Log::debug(sprintf('menuOpenPartial("%s" starts with "%s")', $name, $route));
         if (str_starts_with($name, $route)) {
             return 'menu-open';
