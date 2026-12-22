@@ -121,10 +121,10 @@ final class StandardWebhookSender implements WebhookSenderInterface
             'connect_timeout' => 3.14,
             'timeout'         => 10,
             'headers'         => [
-                'Content-Type'    => 'application/json',
-                'Accept'          => 'application/json',
-                'Signature'       => $signature,
-                'User-Agent'      => sprintf('FireflyIII/%s', config('firefly.version')),
+                'Content-Type' => 'application/json',
+                'Accept'       => 'application/json',
+                'Signature'    => $signature,
+                'User-Agent'   => sprintf('FireflyIII/%s', config('firefly.version')),
             ],
         ];
         $client              = new Client();
