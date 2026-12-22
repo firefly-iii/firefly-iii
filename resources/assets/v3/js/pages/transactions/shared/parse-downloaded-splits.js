@@ -91,37 +91,36 @@ export function parseDownloadedSplits(downloads, groupId) {
                 current.zoom_level = download.zoom_level;
             }
             // enable fields if they contain data:
-            if(current.hasLocation) {
+            if (current.hasLocation) {
                 this.formBehaviour.customFields.location = true;
             }
-            if("" !== current.external_url && null !== current.external_url) {
+            if ("" !== current.external_url && null !== current.external_url) {
                 this.formBehaviour.customFields.external_url = true;
             }
-            if("" !== current.internal_reference && null !== current.internal_reference) {
+            if ("" !== current.internal_reference && null !== current.internal_reference) {
                 this.formBehaviour.customFields.internal_reference = true;
             }
-            if("" !== current.notes && null !== current.notes) {
+            if ("" !== current.notes && null !== current.notes) {
                 this.formBehaviour.customFields.notes = true;
             }
-            if("" !== current.book_date) {
+            if ("" !== current.book_date) {
                 this.formBehaviour.customFields.book_date = true;
             }
-            if("" !== current.due_date) {
+            if ("" !== current.due_date) {
                 this.formBehaviour.customFields.due_date = true;
             }
-            if("" !== current.interest_date) {
+            if ("" !== current.interest_date) {
                 this.formBehaviour.customFields.interest_date = true;
             }
-            if("" !== current.invoice_date) {
+            if ("" !== current.invoice_date) {
                 this.formBehaviour.customFields.invoice_date = true;
             }
-            if("" !== current.payment_date) {
+            if ("" !== current.payment_date) {
                 this.formBehaviour.customFields.payment_date = true;
             }
-            if("" !== current.process_date) {
+            if ("" !== current.process_date) {
                 this.formBehaviour.customFields.process_date = true;
             }
-
 
             returnArray.push(current);
         }

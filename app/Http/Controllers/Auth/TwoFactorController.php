@@ -23,9 +23,6 @@ declare(strict_types=1);
 
 namespace FireflyIII\Http\Controllers\Auth;
 
-use Carbon\Carbon;
-use FireflyIII\Events\Security\User\UserHasFewMFABackupCodesLeft;
-use FireflyIII\Events\Security\User\UserHasNoMFABackupCodesLeft;
 use FireflyIII\Events\Security\User\UserHasUsedBackupCode;
 use FireflyIII\Events\Security\User\UserKeepsFailingMFA;
 use FireflyIII\Http\Controllers\Controller;
@@ -48,6 +45,7 @@ use Psr\Container\NotFoundExceptionInterface;
 final class TwoFactorController extends Controller
 {
     use ValidatesTwoFactorCode;
+
     /**
      * What to do if 2FA lost?
      */
@@ -134,15 +132,4 @@ final class TwoFactorController extends Controller
 
         return redirect(route('home'));
     }
-
-
-
-
-
-
-
-
-
-
-
 }
