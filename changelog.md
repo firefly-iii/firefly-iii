@@ -12,6 +12,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Security
 
 - Fixed an issue in MFA token validation, found by @chrispham-cyber
+- Fixed an issue in webhook timeouts, found by @Morro888
 
 ## v6.7.23 - 2026-12-21
 
