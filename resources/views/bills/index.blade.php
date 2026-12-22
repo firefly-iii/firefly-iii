@@ -18,6 +18,7 @@
         </template>
         <template x-if="false === loadingPage && 0 !== count">
         <template x-for="(data, tableId) in groupedObjects" :key="tableId">
+            <template x-if="data.items.length > 0">
             <div class="col-lg-12 col-md-12 col-sm-12 data-holder mb-2">
                 <div class="card subscriptions-card" :id="'subscription-index-' + tableId" :data-group="tableId">
                     <div class="card-header">
@@ -239,6 +240,7 @@
                     </div>
                 </div>
             </div>
+            </template>
         </template>
         </template>
 
