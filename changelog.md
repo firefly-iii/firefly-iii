@@ -9,6 +9,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 - Picking up the locale as possible language file gave some bugs in Vivaldi, reported by @erenfro
 
+### Security
+
+- Fixed an issue in MFA token validation, found by @chrispham-cyber
+
 ## v6.7.23 - 2026-12-21
 
 <!-- summary: This release fixes some minor bugs, and tightens security. -->
