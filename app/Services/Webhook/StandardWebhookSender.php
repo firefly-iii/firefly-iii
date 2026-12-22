@@ -118,13 +118,13 @@ final class StandardWebhookSender implements WebhookSenderInterface
         $options             = [
             'body'            => $json,
             'allow_redirects' => false,
+            'connect_timeout' => 3.14,
+            'timeout'         => 10,
             'headers'         => [
                 'Content-Type'    => 'application/json',
                 'Accept'          => 'application/json',
                 'Signature'       => $signature,
-                'connect_timeout' => 3.14,
                 'User-Agent'      => sprintf('FireflyIII/%s', config('firefly.version')),
-                'timeout'         => 10,
             ],
         ];
         $client              = new Client();
