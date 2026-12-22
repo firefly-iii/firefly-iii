@@ -34,8 +34,9 @@ class ThrottledMFAMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
+        $key = config('google2fa.otp_input');
         if(!('POST' === $request->method() && $request->route()->getName() === 'two-factor.submit')) {
-            $request->request->remove('one_time_password');
+            $request->request->remove($key);
         }
         return $next($request);
     }

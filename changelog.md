@@ -7,7 +7,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- Picking up the locale as possible language file gave some bugs in Vivaldi, reported by @erenfro
+- Picking up the locale as possible language file gave some bugs in Vivaldi, reported by @erenfro. The issues are still present but at least it's only in Vivaldi :wink: 
 
 ### Security
 
