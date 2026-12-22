@@ -417,6 +417,11 @@ let index = function () {
                             this.getRules(id);
                         }
                     }
+                    if(0 === downloadedObjectGroups["ungrouped"].items.length) {
+                        // unset:
+                        delete downloadedObjectGroups["ungrouped"];
+                    }
+
                     // done with download
                     if (null !== tableId) {
                         this.sortableTable.loadingNewSorts[tableId] = false;

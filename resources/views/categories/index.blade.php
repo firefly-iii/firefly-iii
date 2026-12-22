@@ -15,6 +15,7 @@
                 <x-empty-page :route="route('categories.create')" type="categories" object-type="default" />
             </div>
         </template>
+        <template x-if="false === loadingPage && 0 !== count">
         <template x-for="(data, tableId) in groupedObjects" :key="tableId">
             <div class="col-lg-12 col-md-12 col-sm-12 data-holder mb-2">
                 <div class="card categories-card" :id="'category-index-' + tableId" :data-group="tableId">
@@ -67,7 +68,7 @@
                     </thead>
                     <tbody>
                     <template x-for="category in data.items" :key="category.id">
-                        <tr>
+                        <tr :data-id="category.id">
                             <td>
                                 <template x-if="0 !== category.id">
                                     <span>
@@ -76,8 +77,7 @@
                                     </span>
                                 </template>
                                 <template x-if="0 === category.id">
-                                <a href="./categories/list/no-category" :title="category.name"
-                                   x-text="category.name"></a>
+                                <a href="./categories/list/no-category" :title="category.name" x-text="category.name"></a>
                                 </template>
                                 <form class="row row-cols-lg-auto g-3 align-items-center edit-form d-none">
                                     <div class="col-12">
@@ -143,6 +143,7 @@
         --}}
 
     </div>
+        </template>
         </template>
     </div>
 
