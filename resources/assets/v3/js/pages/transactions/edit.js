@@ -170,6 +170,7 @@ let transactions = function () {
         },
 
         // shared functions between edit/create
+        parseDownloadedSplits: parseDownloadedSplits,
         parseTotalAmount: parseTotalAmount,
         disableSplitInputs: disableSplitInputs,
         processUploadError: processUploadError,
@@ -252,7 +253,7 @@ let transactions = function () {
                     this.groupProperties.id = parseInt(data.id);
                     this.groupProperties.transactionType = data.attributes.transactions[0].type.toLowerCase();
                     this.groupProperties.title = data.attributes.group_title ?? data.attributes.transactions[0].description;
-                    this.entries = parseDownloadedSplits(data.attributes.transactions, parseInt(data.id));
+                    this.entries = this.parseDownloadedSplits(data.attributes.transactions, parseInt(data.id));
                     // set empty arrays
                     for (let i = 0; i < this.entries.length; i++) {
                         this.links[i] = []; // empty set of links.
@@ -346,6 +347,7 @@ let transactions = function () {
             // load custom field preference and enable/disable those fields.
             this.loadCustomFields().then((data) => {
                 this.formBehaviour.customFields = data;
+                // console.log(this.formBehaviour.customFields);
                 this.autoStep();
             });
 

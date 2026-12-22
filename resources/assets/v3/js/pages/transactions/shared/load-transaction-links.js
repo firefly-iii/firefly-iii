@@ -45,6 +45,7 @@ export function loadTransactionLinks(index, journalId) {
                             editMode: false,
                             stored: false,
                         });
+                        this.formBehaviour.customFields.links = true;
                     }
                 });
             }
