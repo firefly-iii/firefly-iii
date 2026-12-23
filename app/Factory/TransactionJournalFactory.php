@@ -577,6 +577,12 @@ final class TransactionJournalFactory
             $set['data'] = $data[$field]->format('Y-m-d H:i:s');
         }
 
+        if ('' === $set['data']) {
+            // storeMeta() is only used for a journal that was just created, so there is no meta-field to update or delete.
+            // Skip the lookup that updateOrCreate() would do for each of the ~25 empty fields.
+            return;
+        }
+
         Log::debug(sprintf('Going to store meta-field "%s", with value "%s".', $set['name'], $set['data']));
 
         /** @var TransactionJournalMetaFactory $factory */
