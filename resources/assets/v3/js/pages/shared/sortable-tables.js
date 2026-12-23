@@ -20,6 +20,7 @@
 
 import i18next from "i18next";
 import getNearestParent from "../shared/get-nearest-parent.js";
+import Alpine from "@alpinejs/csp";
 
 export class sortableTable {
     tableIds = {};
@@ -43,7 +44,7 @@ export class sortableTable {
     }
 
     init(parent) {
-        console.log("Now in sortable tables init()");
+        //console.log("Now in sortable tables init()");
         //this.tableId = tableId;
         for (let i = 0; i < this.tableIds.length; i++) {
             let tableId = this.tableIds[i];
@@ -57,22 +58,27 @@ export class sortableTable {
             //     sortDirection: "asc",
             //     page: 1,
             // };
-            console.log('Initialized sort table "' + tableId + '"');
+            //console.log('Initialized sort table "' + tableId + '"');
             // console.log('Sort column: ', this.sortColumns[tableId])
             // console.log('Sort direction: ', this.sortDirections[tableId])
         }
 
         this.handleFunc = this.handlePageClick.bind(this);
         this.parent = parent;
-        queueMicrotask(() => {
-            // TODO I REALLY HATE THIS CONSTRUCTION
-            setTimeout(() => {
-                console.log("Now calling update header classes from init-queuemicrotask");
-                this.updateHeaderClasses();
-                this.addClickEvents();
-                this.addWatch();
-            },100);
+
+        Alpine.nextTick(() => {
+            //console.log("Now calling update header classes from Alpine nexttick init-queuemicrotask");
+            this.updateHeaderClasses();
+            this.addClickEvents();
+            this.addWatch();
         });
+        //
+        // queueMicrotask(() => {
+        //     // TODO I REALLY HATE THIS CONSTRUCTION
+        //     setTimeout(() => {
+        //
+        //     },100);
+        // });
     }
 
     addWatch() {
@@ -90,7 +96,7 @@ export class sortableTable {
                 const key = "filter[" + tableId + "][" + column + "]";
                 let urlValue = params[key] ?? null;
                 let fromStore = window.store.get(this.storageKey);
-                console.log('Key is', key);
+                // console.log('Key is', key);
                 let storeValue = null;
                 if(fromStore !== undefined && Object.hasOwn(fromStore,'filter') && Object.hasOwn(fromStore.filter, tableId) && Object.hasOwn(fromStore.filter[tableId], column)) {
                     storeValue =  fromStore.filter[tableId][column];
@@ -132,7 +138,7 @@ export class sortableTable {
 
     clickColumnTitle(event) {
         let parent = event.currentTarget.parentNode;
-        console.log('clickColumnTitle', parent);
+        // console.log('clickColumnTitle', parent);
         const parentTable = getNearestParent(parent, "table");
         const tableId = parentTable.dataset.sortIdentifier;
         let newColumn = parent.dataset.sortColumn;
@@ -192,7 +198,7 @@ export class sortableTable {
     }
 
     fireSortOrDataChangeEvent(tableId) {
-        console.log("fireSortOrDataChangeEvent");
+        // console.log("fireSortOrDataChangeEvent");
         this.updateHeaderClasses();
         let obj = {
             tableId: tableId,
@@ -205,10 +211,10 @@ export class sortableTable {
             detail: obj,
         });
         if (this.disableRefresh) {
-            console.log("refresh is disabled, will not fire event.", tableId);
+            // console.log("refresh is disabled, will not fire event.", tableId);
         }
         if (!this.disableRefresh) {
-            console.log("Fire event!");
+            // console.log("Fire event!");
             document.dispatchEvent(event);
         }
     }
@@ -233,7 +239,7 @@ export class sortableTable {
         // add sortable click events.
         for (let i in this.tableIds) {
             const tableId = this.tableIds[i];
-            console.log('Found table "' + tableId + '" for addClickEvents()');
+            // console.log('Found table "' + tableId + '" for addClickEvents()');
             // add click events to column title:
             document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] th[data-sort-column] span.title').forEach((el) => {
                 el.addEventListener("click", this.clickColumnTitle.bind(this));
@@ -386,11 +392,11 @@ export class sortableTable {
     }
 
     updateHeaderClasses() {
-        console.log("Now in updateHeaderClasses()");
+        // console.log("Now in updateHeaderClasses()");
         for (let i in this.tableIds) {
             const tableId = this.tableIds[i];
-            console.log('Update headers for table "' + tableId + '"', tableId);
-            console.log('Found headers: ', document.querySelectorAll('table[data-sort-identifier="' + tableId + '"]').length);
+            // console.log('Update headers for table "' + tableId + '"', tableId);
+            // console.log('Found headers: ', document.querySelectorAll('table[data-sort-identifier="' + tableId + '"]').length);
             document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] thead th[data-sort-column]').forEach((th) => {
                 if (this.sortColumns[tableId] === th.dataset.sortColumn) {
                     th.classList.add("sortable_sorted");
@@ -634,7 +640,7 @@ export function sortGroupedObjects(downloadedObjectGroups, pageSize) {
                 array[i].items = array[i].items.slice(0, pageSize);
             }
         }
-        console.log('Sorted group', group);
+        // console.log('Sorted group', group);
         downloadedObjectGroups[group] = array[i];
     }
 
@@ -644,7 +650,7 @@ export function sortGroupedObjects(downloadedObjectGroups, pageSize) {
 export function launchSortableTable(groupedObjects) {
     // create sortable table.
     const tables = Object.keys(groupedObjects);
-    console.log("All tables are", tables);
+    // console.log("All tables are", tables);
     this.sortableTable = new sortableTable(tables);
 
     for (let i = 0; i < tables.length; i++) {

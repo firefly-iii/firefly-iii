@@ -47,7 +47,7 @@ final class SafeDecrypter
     public static function decrypt(mixed $payload): mixed
     {
         if (!is_string($payload)) {
-            Log::error('The payload is not a string.');
+            //Log::error('The payload is not a string.');
 
             throw new DecryptException('The payload is not a string.');
         }
