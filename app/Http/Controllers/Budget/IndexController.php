@@ -258,10 +258,13 @@ final class IndexController extends Controller
             // #10463
             Log::debug('Looping currencies');
 
+            // one query for all currencies: the result is grouped by currency already.
+            $spentAll                     = $this->opsRepository->sumExpenses($start, $end, null, new Collection()->push($budget));
+
             /** @var TransactionCurrency $currency */
             foreach ($currencies as $currency) {
                 $spentInLimits[$currency->id] = array_key_exists($currency->id, $spentInLimits) ? $spentInLimits[$currency->id] : '0';
-                $spentArr                     = $this->opsRepository->sumExpenses($start, $end, null, new Collection()->push($budget), $currency);
+                $spentArr                     = $spentAll;
 
                 Log::debug(sprintf('Working on currency %s, spentInLimits is %s', $currency->code, $spentInLimits[$currency->id]));
 

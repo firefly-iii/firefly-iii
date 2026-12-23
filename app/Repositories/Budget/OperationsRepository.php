@@ -28,10 +28,8 @@ use Carbon\Carbon;
 use Deprecated;
 use FireflyIII\Enums\TransactionTypeEnum;
 use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Account;
 use FireflyIII\Models\Budget;
 use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use FireflyIII\Support\Facades\Amount;
 use FireflyIII\Support\Facades\Navigation;
 use FireflyIII\Support\Facades\Steam;
@@ -86,24 +84,15 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         // because those expenses only become expenses once they move from the liability to the friend.
         // 2024-12-24 disable the exclusion for now.
 
-        $repository = app(AccountRepositoryInterface::class);
-        $repository->setUser($this->user);
-        $subset     = $repository->getAccountsByType(config('firefly.valid_liabilities'));
-        $selection  = new Collection();
-
-        /** @var Account $account */
-        foreach ($subset as $account) {
-            if ('credit' === $repository->getMetaValue($account, 'liability_direction')) {
-                $selection->push($account);
-            }
-        }
-
+        // NOTE: the liabilities with direction 'credit' used to be looked up here (one query for the accounts plus one
+        // per liability for its meta data), but only to feed the exclusion below, which is disabled. Re-add it only
+        // together with that exclusion.
         /** @var GroupCollectorInterface $collector */
         $collector  = app(GroupCollectorInterface::class);
         $collector
             ->setUser($this->user)
             ->setRange($start, $end)
-          // ->excludeDestinationAccounts($selection)
+          // ->excludeDestinationAccounts($selection) // disabled, see note above
             ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
         ;
 
@@ -303,24 +292,15 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         // because those expenses only become expenses once they move from the liability to the friend.
         // 2024-12-24 disable the exclusion for now.
 
-        $repository = app(AccountRepositoryInterface::class);
-        $repository->setUser($this->user);
-        $subset     = $repository->getAccountsByType(config('firefly.valid_liabilities'));
-        $selection  = new Collection();
-
-        /** @var Account $account */
-        foreach ($subset as $account) {
-            if ('credit' === $repository->getMetaValue($account, 'liability_direction')) {
-                $selection->push($account);
-            }
-        }
-
+        // NOTE: the liabilities with direction 'credit' used to be looked up here (one query for the accounts plus one
+        // per liability for its meta data), but only to feed the exclusion below, which is disabled. Re-add it only
+        // together with that exclusion.
         /** @var GroupCollectorInterface $collector */
         $collector  = app(GroupCollectorInterface::class);
         $collector
             ->setUser($this->user)
             ->setRange($start, $end)
-          // ->excludeDestinationAccounts($selection)
+          // ->excludeDestinationAccounts($selection) // disabled, see note above
             ->setTypes([TransactionTypeEnum::WITHDRAWAL->value])
         ;
 
