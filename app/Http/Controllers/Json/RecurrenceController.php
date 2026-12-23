@@ -69,27 +69,14 @@ final class RecurrenceController extends Controller
     {
         $occurrences                   = [];
         $return                        = [];
-        $start                         = null;
-        $end                           = null;
         $firstDate                     = null;
-
-        try {
-            $start = Carbon::createFromFormat('Y-m-d', $request->input('start'));
-        } catch (InvalidFormatException $e) {
-            Log::debug($e->getMessage()); // not that interesting
-        }
-
-        try {
-            $end = Carbon::createFromFormat('Y-m-d', $request->input('end'));
-        } catch (InvalidFormatException $e) {
-            Log::debug($e->getMessage()); // not that interesting
-        }
 
         try {
             $firstDate = Carbon::createFromFormat('Y-m-d', $request->input('first_date'));
         } catch (InvalidFormatException $e) {
             Log::debug($e->getMessage()); // not that interesting
         }
+
         $endDate                       = '' !== (string) $request->input('end_date') ? Carbon::createFromFormat('Y-m-d', $request->input('end_date')) : null;
         $endsAt                        = (string) $request->input('ends');
         $repetitionType                = explode(',', (string) $request->input('type'))[0];
@@ -154,7 +141,7 @@ final class RecurrenceController extends Controller
         foreach ($occurrences as $current) {
             if ($current->gte($start)) {
                 $event    = [
-                    'id'        => $repetitionType.$firstDate->format('Ymd'),
+                    'id'        => $repetitionType.$current->format('Ymd'),
                     'title'     => 'X',
                     'allDay'    => true,
                     'start'     => $current->format('Y-m-d'),

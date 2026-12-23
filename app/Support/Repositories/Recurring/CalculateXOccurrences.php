@@ -42,12 +42,12 @@ trait CalculateXOccurrences
         $total    = 0;
         $attempts = 0;
         while ($total < $count) {
-            $mutator->addDay();
             if (0 === ($attempts % $skipMod)) {
                 $return[] = clone $mutator;
                 ++$total;
             }
             ++$attempts;
+            $mutator->addDay();
         }
 
         return $return;
