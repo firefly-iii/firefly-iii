@@ -111,11 +111,26 @@ export default () => ({
         const locale = window.store.get("locale");
         const formatString = i18next.t("config.month_and_day_fns", { lng: locale });
         // is start to end a full month? If so, use the month format.
-        let isFullMonth = 1 === start.getDate() && end.getDate() === new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate();
+        const isFullMonth = 1 === start.getDate() && end.getDate() === new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate();
+        const isFullYear = 1 === start.getDate() && 31 === end.getDate() && 0 === start.getMonth() && 11 === end.getMonth();
+        const isFirstHalf = 1 === start.getDate() && 30 === end.getDate() && 0 === start.getMonth() && 5 === end.getMonth();
+        const isSecondHalf = 1 === start.getDate() && 31 === end.getDate() && 6 === start.getMonth() && 11 === end.getMonth();
+
         let title = formatDate(start, formatString) + " - " + formatDate(end, formatString);
-        if (isFullMonth) {
-            title = formatDate(start, i18next.t("config.month_fns", { lng: locale }));
+
+        if (isFullYear) {
+            console.log('Returned year title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
+            return formatDate(start, i18next.t("config.year_fns", { lng: locale }));
         }
+        if(isFirstHalf || isSecondHalf) {
+            console.log('Returned half year title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
+            return formatDate(start, i18next.t("config.month_fns", { lng: locale })) + " - " + formatDate(end, i18next.t("config.month_fns", { lng: locale }));
+        }
+        if (isFullMonth) {
+            console.log('Returned month title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
+            return formatDate(start, i18next.t("config.month_fns", { lng: locale }));
+        }
+        console.log('Returned title', title);
         return title;
     },
     buildDateRange() {
@@ -184,10 +199,12 @@ export default () => ({
     },
 
     getNextRange() {
+        //console.log('getNextRange("'+formatDate(this.range.start, 'dd-MM-yyyy')+'", "'+this.viewRange+'")')
         return addPeriod(this.range.start, this.viewRange);
     },
 
     getPrevRange() {
+        //console.log('getPrevRange("'+formatDate(this.range.start, 'dd-MM-yyyy')+'", "'+this.viewRange+'")')
         return subtractPeriod(this.range.start, this.viewRange);
     },
 
