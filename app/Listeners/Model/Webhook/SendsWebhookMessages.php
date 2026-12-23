@@ -43,11 +43,15 @@ final class SendsWebhookMessages implements ShouldQueue
         }
 
         // kick off the job!
+        // messages that failed three times stay unsent (sent = false) forever. Filter on the number of attempts and
+        // limit to 5 in the query itself: counting the attempts of every unsent message, one query each, gets slower
+        // with every message that is never cleaned up, and this runs after every transaction.
         $messages = WebhookMessage::query()
             ->where('webhook_messages.sent', false)
+            ->has('webhookAttempts', '<=', 2)
+            ->orderBy('webhook_messages.id')
+            ->limit(5)
             ->get(['webhook_messages.*'])
-            ->filter(static fn (WebhookMessage $message): bool => $message->webhookAttempts()->count() <= 2)
-            ->splice(0, 5)
         ;
         Log::debug(sprintf('Found %d webhook message(s) ready to be send.', $messages->count()));
 
