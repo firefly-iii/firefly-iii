@@ -159,7 +159,6 @@ let index = function () {
                     // console.log("Generic filter", this.filter);
                     // safety catch for search.
                     if (null !== this.sortableTable) {
-
                         this.sortableTable.totalPages[fallBackId] = parseInt(response.data.meta.pagination.total_pages);
                         const length = response.data.data.length;
                         if (this.sortableTable.totalPages[fallBackId] < this.sortableTable.pages[fallBackId] && 0 === length) {
@@ -254,7 +253,7 @@ let index = function () {
                             downloadedObjectGroups[group].items.push(category);
                         }
                     }
-                    if(0 === downloadedObjectGroups["ungrouped"].items.length) {
+                    if (0 === downloadedObjectGroups["ungrouped"].items.length) {
                         // unset:
                         delete downloadedObjectGroups["ungrouped"];
                     }

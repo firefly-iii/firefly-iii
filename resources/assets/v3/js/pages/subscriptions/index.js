@@ -417,7 +417,7 @@ let index = function () {
                             this.getRules(id);
                         }
                     }
-                    if(0 === downloadedObjectGroups["ungrouped"].items.length) {
+                    if (0 === downloadedObjectGroups["ungrouped"].items.length) {
                         // unset:
                         delete downloadedObjectGroups["ungrouped"];
                     }
