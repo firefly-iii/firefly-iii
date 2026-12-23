@@ -98,8 +98,8 @@ export class sortableTable {
                 let fromStore = window.store.get(this.storageKey);
                 // console.log('Key is', key);
                 let storeValue = null;
-                if(fromStore !== undefined && Object.hasOwn(fromStore,'filter') && Object.hasOwn(fromStore.filter, tableId) && Object.hasOwn(fromStore.filter[tableId], column)) {
-                    storeValue =  fromStore.filter[tableId][column];
+                if (fromStore !== undefined && Object.hasOwn(fromStore, "filter") && Object.hasOwn(fromStore.filter, tableId) && Object.hasOwn(fromStore.filter[tableId], column)) {
+                    storeValue = fromStore.filter[tableId][column];
                 }
                 // let storeValue = fromStore ? (fromStore.filter[tableId][column] ?? null) : null;
                 let valueToUse = null !== urlValue ? urlValue : storeValue;

@@ -7,10 +7,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- #13519
-- #13526
-- #13521
-- #13527
+- [Issue 13519](https://github.com/firefly-iii/firefly-iii/issues/13519) (Removing the first split leaves the promoted split's "Date and time" field disabled) reported by @a-johanes
+- [Issue 13526](https://github.com/firefly-iii/firefly-iii/issues/13526) (Missing translation for the invited_user attribute in user invitation validation messages) reported by @Xorbio
+- [Issue 13521](https://github.com/firefly-iii/firefly-iii/issues/13521) (Previously populated optional transaction fields are hidden when disabled in preferences) reported by @Xorbio
+- [Discussion 13527](https://github.com/orgs/firefly-iii/discussions/13527) (An empty Ungrouped group is appearing on pages that support grouping) started by @alexfulton
 - Picking up the locale as possible language file gave some bugs in Vivaldi, reported by @erenfro. The issues are still present but at least it's only in Vivaldi :wink:
 
 ### Security
