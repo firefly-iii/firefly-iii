@@ -333,11 +333,10 @@ final class BudgetController extends Controller
         // is always an array
         $return      = [];
         foreach ($rows as $row) {
-
-            $label = sprintf('%s (%s)', $budget->name, Navigation::periodTitleByRange($row['start'], $row['end']));
+            $label    = sprintf('%s (%s)', $budget->name, Navigation::periodTitleByRange($row['start'], $row['end']));
 
             if ($row['start']->isSameDay($start) && $row['end']->isSameDay($end)) {
-                 $label = $budget->name;
+                $label = $budget->name;
             }
 
             $current  = [
