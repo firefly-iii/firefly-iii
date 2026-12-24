@@ -80,6 +80,9 @@ trait CollectsAccountsFromFilter
         if ('liabilities' === $queryParameters['preselected']) {
             return $this->repository->getAccountsByType([AccountTypeEnum::LOAN->value, AccountTypeEnum::DEBT->value, AccountTypeEnum::MORTGAGE->value]);
         }
+        if ('expense' === $queryParameters['preselected']) {
+            return $this->repository->getAccountsByType([AccountTypeEnum::EXPENSE->value]);
+        }
 
         return $collection;
     }
@@ -133,6 +136,9 @@ trait CollectsAccountsFromFilter
         }
         if ('liabilities' === $queryParameters['preselected']) {
             return $this->repository->groupGetAccountsByType([AccountTypeEnum::LOAN->value, AccountTypeEnum::DEBT->value, AccountTypeEnum::MORTGAGE->value]);
+        }
+        if ('expense' === $queryParameters['preselected']) {
+            return $this->repository->getAccountsByType([AccountTypeEnum::EXPENSE->value]);
         }
 
         return $collection;

@@ -3,8 +3,8 @@
     <!-- TODO internals modal voor pagina settings -->
     <!-- TODO wizard modal voor weet ik veel -->
     <x-dashboard.boxes :start="$start" :end="$end"/>
-
-    <div class="row" x-data="index">
+    <div x-data="index">
+    <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <!--ACCOUNTS -->
             <template x-if="false !== dashboard_account_chart">
@@ -240,6 +240,47 @@
             </template>
         </div>
 
+
+    </div>
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <!--EXPENSE ACCOUNTS NEW -->
+            <template x-if="false !== dashboard_expense_account_chart">
+            <div class="card mb-2">
+                <div class="card-header">
+                    <div class="card-title"><a href="{{ route('accounts.index',['expense']) }}"
+                                               title="{{ __('firefly.expense_accounts') }}">{{ __('firefly.expense_accounts') }}</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="expense-accounts-chart" class="wide-chart" height="400" width="100%"></canvas>
+                </div>
+                <div class="card-footer text-end d-print-none">
+                    <a href="{{ route('accounts.index', ['expense']) }}" class="btn btn-primary btn-sm"><span
+                            class="bi bi-cart"></span> {{ __('firefly.go_to_expense_accounts') }}</a>
+                </div>
+            </div>
+            </template>
+
+            <!--OPTIONAL REVENUE ACCOUNTS -->
+            <div class="card mb-2">
+                <div class="card-header">
+                    <div class="card-title"><a href="{{ route('accounts.index',['revenue']) }}"
+                                               title="{{ __('firefly.revenue_accounts') }}">{{ __('firefly.revenue_accounts') }}</a>
+                    </div>
+
+                </div>
+                <div class="card-body">
+                    <canvas id="revenue-accounts-chart" class="wide-chart" height="400"
+                            width="100%"></canvas>
+                </div>
+                <div class="card-footer text-end d-print-none">
+                    <a href="{{ route('accounts.index', ['revenue']) }}" class="btn btn-primary btn-sm"><span
+                            class="bi bi-box-arrow-down"></span> {{ __('firefly.go_to_revenue_accounts') }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
         <div class="modal fade" tabindex="-1" role="dialog" id="wizard_modal">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
@@ -276,6 +317,12 @@
                             </label>
                         </div>
                         <div class="form-check">
+                            <input class="form-check-input" type="checkbox" x-model="dashboard_expense_account_chart" :checked="dashboard_expense_account_chart" id="dashboard_expense_account_chart">
+                            <label class="form-check-label" for="dashboard_expense_account_chart">
+                                {{ __('firefly.dashboard_expense_account_chart') }}
+                            </label>
+                        </div>
+                        <div class="form-check">
                             <input class="form-check-input" type="checkbox" x-model="dashboard_piggy_banks" :checked="dashboard_piggy_banks" id="dashboard_piggy_banks">
                             <label class="form-check-label" for="dashboard_piggy_banks">
                                 {{ __('firefly.dashboard_piggy_banks') }}
@@ -286,58 +333,6 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{ trans('firefly.close') }}</button>
                     </div>
-                </div>
-            </div>
-        </div>
-        <!--
-        <div class="modal fade" tabindex="-1" role="dialog" id="wizard_modal">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title">{{ __('firefly.advanced_options') }}</h4>
-                    </div>
-                    <div class="modal-body"><em>{{__('firefly.here_be_dragons')}}</em></div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{ trans('firefly.close') }}</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        -->
-    </div>
-    <div class="row">
-        <div class="col-lg-12 col-md-12 col-sm-12">
-            <!--EXPENSE ACCOUNTS -->
-            <div class="card mb-2">
-                <div class="card-header">
-                    <div class="card-title"><a href="{{ route('accounts.index',['expense']) }}"
-                                               title="{{ __('firefly.expense_accounts') }}">{{ __('firefly.expense_accounts') }}</a>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <canvas id="expense-accounts-chart" class="wide-chart" height="400"
-                            width="100%"></canvas>
-                </div>
-                <div class="card-footer text-end d-print-none">
-                    <a href="{{ route('accounts.index', ['expense']) }}" class="btn btn-primary btn-sm"><span
-                            class="bi bi-cart"></span> {{ __('firefly.go_to_expense_accounts') }}</a>
-                </div>
-            </div>
-            <!--OPTIONAL REVENUE ACCOUNTS -->
-            <div class="card mb-2">
-                <div class="card-header">
-                    <div class="card-title"><a href="{{ route('accounts.index',['revenue']) }}"
-                                               title="{{ __('firefly.revenue_accounts') }}">{{ __('firefly.revenue_accounts') }}</a>
-                    </div>
-
-                </div>
-                <div class="card-body">
-                    <canvas id="revenue-accounts-chart" class="wide-chart" height="400"
-                            width="100%"></canvas>
-                </div>
-                <div class="card-footer text-end d-print-none">
-                    <a href="{{ route('accounts.index', ['revenue']) }}" class="btn btn-primary btn-sm"><span
-                            class="bi bi-box-arrow-down"></span> {{ __('firefly.go_to_revenue_accounts') }}</a>
                 </div>
             </div>
         </div>

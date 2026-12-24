@@ -46,6 +46,7 @@ let index = function () {
         dashboard_budget_chart: null,
         dashboard_sankey_chart: null,
         dashboard_category_chart: null,
+        dashboard_expense_account_chart: null,
         frontpage_accounts: [],
 
         init() {
@@ -109,7 +110,18 @@ let index = function () {
                 }
             });
 
-            getVariables(["anonymous", "dashboard_piggy_banks", "dashboard_account_chart", "dashboard_budget_chart","dashboard_category_chart", "dashboard_sankey_chart", "frontpageaccounts"]).then((values) => {
+            this.$watch("dashboard_expense_account_chart", (newValue, oldValue) => {
+                if (newValue !== oldValue) {
+                    setVariable("dashboard_expense_account_chart", newValue);
+                    if (true === newValue) {
+                        let start = new Date(window.store.get("start"));
+                        let end = new Date(window.store.get("end"));
+                        drawMultiCurrencyChart("column", "api/v1/chart/account/expense?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "expense-accounts-chart", this.anonymous, false, true);
+                    }
+                }
+            });
+
+            getVariables(["anonymous", "dashboard_piggy_banks", "dashboard_account_chart", "dashboard_budget_chart","dashboard_category_chart", "dashboard_sankey_chart","dashboard_expense_account_chart", "frontpageaccounts"]).then((values) => {
                 // let start = new Date(window.store.get("start"));
                 // let end = new Date(window.store.get("end"));
                 this.anonymous = values.anonymous;
@@ -120,6 +132,7 @@ let index = function () {
                 this.dashboard_budget_chart = null === values.dashboard_budget_chart ? true : values.dashboard_budget_chart;
                 this.dashboard_sankey_chart = null === values.dashboard_sankey_chart ? true : values.dashboard_sankey_chart;
                 this.dashboard_category_chart = null === values.dashboard_category_chart ? true : values.dashboard_category_chart;
+                this.dashboard_expense_account_chart = null === values.dashboard_expense_account_chart ? true : values.dashboard_expense_account_chart;
             });
         },
         verifyWhatsNewDialog() {

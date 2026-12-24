@@ -32,6 +32,6 @@ function drawChart() {
         multiCurrencyPieChart('chart/bill/frontpage', 'bills-chart');
     }
     // columnChart('chart/category/frontpage', 'categories-chart');
-    columnChart(accountExpenseUrl, 'expense-accounts-chart');
+    // columnChart(accountExpenseUrl, 'expense-accounts-chart');
     columnChart(accountRevenueUrl, 'revenue-accounts-chart');
 }

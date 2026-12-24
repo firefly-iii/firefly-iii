@@ -27,8 +27,10 @@ namespace FireflyIII\Api\V1\Controllers\Chart;
 use Carbon\Carbon;
 use FireflyIII\Api\V1\Controllers\Controller;
 use FireflyIII\Api\V1\Requests\Chart\ChartRequest;
+use FireflyIII\Enums\TransactionTypeEnum;
 use FireflyIII\Enums\UserRoleEnum;
 use FireflyIII\Exceptions\FireflyException;
+use FireflyIII\Helpers\Collector\GroupCollectorInterface;
 use FireflyIII\Models\Account;
 use FireflyIII\Models\TransactionCurrency;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
@@ -55,7 +57,7 @@ final class AccountController extends Controller
     #[Override]
     protected array $acceptedRoles = [UserRoleEnum::READ_ONLY];
 
-    private array $chartData       = [];
+    private array                      $chartData = [];
     private AccountRepositoryInterface $repository;
 
     /**
@@ -74,6 +76,69 @@ final class AccountController extends Controller
         });
     }
 
+    public function expenseAccounts(ChartRequest $request): JsonResponse
+    {
+
+        $queryParameters = $request->getParameters();
+        // collect accounts from all expenses in this period.
+        // move date to end of day
+        $queryParameters['start']->startOfDay();
+        $queryParameters['end']->endOfDay();
+
+        /** @var GroupCollectorInterface $collector */
+        $collector = app(GroupCollectorInterface::class);
+
+
+        $collector->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->setRange($queryParameters['start'], $queryParameters['end'])->withAccountInformation();
+        $groups    = $collector->getPaginatedGroups();
+        $collected = [];
+
+//        echo '<pre>';
+//        var_dump($groups->toArray());exit;
+
+        /** @var array $group */
+        foreach ($groups as $group) {
+            foreach ($group['transactions'] as $transaction) {
+                $currencyCode                                             = $transaction['currency_code'];
+                $accountId                                                = $transaction['destination_account_id'];
+                $collected[$currencyCode]                                 ??= [];
+                $collected[$currencyCode][$accountId]                     ??= [
+                    'label'                           => $transaction['destination_account_name'],
+                    'currency_id'                     => (string)$transaction['currency_id'],
+                    'currency_name'                   => $transaction['currency_name'],
+                    'currency_code'                   => $transaction['currency_code'],
+                    'currency_symbol'                 => $transaction['currency_symbol'],
+                    'period'                          => null,
+                    'start_date'                      => $queryParameters['start']->toAtomString(),
+                    'end_date'                        => $queryParameters['end']->toAtomString(),
+                    'yAxisID'                         => 0,
+                    'type'                            => 'bar',
+                    'currency_decimal_places'         => $transaction['currency_decimal_places'],
+                    'primary_currency_id'             => (string)$this->primaryCurrency->id,
+                    'primary_currency_name'           => $this->primaryCurrency->name,
+                    'primary_currency_code'           => $this->primaryCurrency->code,
+                    'primary_currency_symbol'         => $this->primaryCurrency->symbol,
+                    'primary_currency_decimal_places' => $this->primaryCurrency->decimal_places,
+                    'entries'                         => [
+                        'spent' => "0",
+                    ],
+                    'pc_entries'                      => [
+                        'spent' => "0",
+                    ],
+                ];
+                $collected[$currencyCode][$accountId]['entries']['spent'] = bcadd(Steam::positive($transaction['amount']), $collected[$currencyCode][$accountId]['entries']['spent']);
+                if(null !== $transaction['pc_amount']) {
+                    $collected[$currencyCode][$accountId]['pc_entries']['spent'] = bcadd(Steam::positive($transaction['pc_amount']), $collected[$currencyCode][$accountId]['pc_entries']['spent']);
+                }
+            }
+        }
+        $final = [];
+        foreach ($collected as $items) {
+            $final = array_merge($final, array_values($items));
+        }
+        return response()->json($this->clean($final));
+    }
+
     /**
      * @throws FireflyException
      */
@@ -90,7 +155,7 @@ final class AccountController extends Controller
         // loop each account, and collect info:
         /** @var Account $account */
         foreach ($accounts as $account) {
-            Log::debug(sprintf('Account #%d ("%s")', $account->id, $account->name));
+            // Log::debug(sprintf('Account #%d ("%s")', $account->id, $account->name));
             $this->renderAccountData($queryParameters, $account);
         }
 
@@ -103,28 +168,28 @@ final class AccountController extends Controller
     private function renderAccountData(array $params, Account $account): void
     {
         Log::debug(sprintf('Now in %s(array, #%d)', __METHOD__, $account->id));
-        $currency          = $this->repository->getAccountCurrency($account);
-        $currentStart      = clone $params['start'];
-        $range             = Steam::finalAccountBalanceInRange($account, $params['start'], clone $params['end'], $this->convertToPrimary);
-        $period            = $params['period'] ?? '1D';
+        $currency     = $this->repository->getAccountCurrency($account);
+        $currentStart = clone $params['start'];
+        $range        = Steam::finalAccountBalanceInRange($account, $params['start'], clone $params['end'], $this->convertToPrimary);
+        $period       = $params['period'] ?? '1D';
 
-        $previous          = array_values($range)[0]['balance'];
-        $pcPrevious        = null;
+        $previous   = array_values($range)[0]['balance'];
+        $pcPrevious = null;
         if (!$currency instanceof TransactionCurrency) {
             $currency = $this->primaryCurrency;
         }
-        $currentSet        = [
+        $currentSet = [
             'label'                   => $account->name,
 
             // the currency that belongs to the account.
-            'currency_id'             => (string) $currency->id,
+            'currency_id'             => (string)$currency->id,
             'currency_name'           => $currency->name,
             'currency_code'           => $currency->code,
             'currency_symbol'         => $currency->symbol,
             'currency_decimal_places' => $currency->decimal_places,
 
             // the primary currency
-            'primary_currency_id'     => (string) $this->primaryCurrency->id,
+            'primary_currency_id'     => (string)$this->primaryCurrency->id,
 
             // the default currency of the user (could be the same!)
             'date'                    => $params['start']->toAtomString(),
@@ -138,7 +203,7 @@ final class AccountController extends Controller
         ];
         if ($this->convertToPrimary) {
             $currentSet['pc_entries']                      = [];
-            $currentSet['primary_currency_id']             = (string) $this->primaryCurrency->id;
+            $currentSet['primary_currency_id']             = (string)$this->primaryCurrency->id;
             $currentSet['primary_currency_code']           = $this->primaryCurrency->code;
             $currentSet['primary_currency_symbol']         = $this->primaryCurrency->symbol;
             $currentSet['primary_currency_decimal_places'] = $this->primaryCurrency->decimal_places;
@@ -146,14 +211,14 @@ final class AccountController extends Controller
         }
         // create array of values to collect.
 
-        $rangeDates        = array_map(static fn (string $d): Carbon => Carbon::createFromFormat('Y-m-d', $d)->startOfDay(), array_keys($range));
-        $rangeVals         = array_values($range);
-        $rangeIdx          = 0;
-        $rangeCount        = count($rangeDates);
-        $converter         = new ExchangeRateConverter();
+        $rangeDates = array_map(static fn(string $d): Carbon => Carbon::createFromFormat('Y-m-d', $d)->startOfDay(), array_keys($range));
+        $rangeVals  = array_values($range);
+        $rangeIdx   = 0;
+        $rangeCount = count($rangeDates);
+        $converter  = new ExchangeRateConverter();
 
         while ($currentStart <= $params['end']) {
-            $label                         = $currentStart->toAtomString();
+            $label = $currentStart->toAtomString();
 
             // Advance through all range entries up to current chart date
             while ($rangeIdx < $rangeCount && $rangeDates[$rangeIdx] <= $currentStart) {
@@ -172,7 +237,7 @@ final class AccountController extends Controller
                 // convert for the current moment.
             }
 
-            $currentStart                  = Navigation::addPeriod($currentStart, $period);
+            $currentStart = Navigation::addPeriod($currentStart, $period);
         }
         $this->chartData[] = $currentSet;
     }
