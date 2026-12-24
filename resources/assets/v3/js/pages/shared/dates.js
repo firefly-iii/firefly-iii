@@ -122,7 +122,7 @@ export default () => ({
             //console.log('Returned year title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
             return formatDate(start, i18next.t("config.year_fns", { lng: locale }));
         }
-        if(isFirstHalf || isSecondHalf) {
+        if (isFirstHalf || isSecondHalf) {
             // console.log('Returned half year title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
             return formatDate(start, i18next.t("config.month_fns", { lng: locale })) + " - " + formatDate(end, i18next.t("config.month_fns", { lng: locale }));
         }
