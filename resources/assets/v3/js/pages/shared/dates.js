@@ -22,6 +22,7 @@ import { endOfDay, startOfMonth, startOfYear, subDays } from "date-fns";
 import formatDate from "../../util/format-date.js";
 import i18next from "i18next";
 import { addPeriod, subtractPeriod } from "../../support/get-viewrange.js";
+import getDateRangeTitle from "../../util/get-daterange-title.js";
 
 export default () => ({
     range: {
@@ -99,52 +100,9 @@ export default () => ({
         });
     },
 
-    getTitle(start, end) {
-        if (null === start || undefined === start) {
-            console.warn("Start date is null or undefined, using value from store.");
-            start = new Date(window.store.get("start"));
-        }
-        if (null === end || undefined === end) {
-            console.warn("End date is null or undefined, using value from store.");
-            end = new Date(window.store.get("end"));
-        }
-        const locale = window.store.get("locale");
-        const formatString = i18next.t("config.month_and_day_fns", { lng: locale });
-        // is start to end a full month? If so, use the month format.
-        const isFullMonth = 1 === start.getDate() && end.getDate() === new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate();
-        const isFullYear = 1 === start.getDate() && 31 === end.getDate() && 0 === start.getMonth() && 11 === end.getMonth();
-        const isFirstHalf = 1 === start.getDate() && 30 === end.getDate() && 0 === start.getMonth() && 5 === end.getMonth();
-        const isSecondHalf = 1 === start.getDate() && 31 === end.getDate() && 6 === start.getMonth() && 11 === end.getMonth();
-
-        const isQ1 = 1 === start.getDate() && 31 === end.getDate() && 0 === start.getMonth() && 2 === end.getMonth();
-        const isQ2 = 1 === start.getDate() && 30 === end.getDate() && 3 === start.getMonth() && 5 === end.getMonth();
-        const isQ3 = 1 === start.getDate() && 30 === end.getDate() && 6 === start.getMonth() && 8 === end.getMonth();
-        const isQ4 = 1 === start.getDate() && 31 === end.getDate() && 9 === start.getMonth() && 11 === end.getMonth();
-
-
-
-        let title = formatDate(start, formatString) + " - " + formatDate(end, formatString);
-
-        if (isFullYear) {
-            //console.log('Returned year title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
-            return formatDate(start, i18next.t("config.year_fns", { lng: locale }));
-        }
-        if (isFirstHalf || isSecondHalf) {
-            // console.log('Returned half year title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
-            return formatDate(start, i18next.t("config.month_fns", { lng: locale })) + " - " + formatDate(end, i18next.t("config.month_fns", { lng: locale }));
-        }
-        if (isQ1 || isQ2 || isQ3 || isQ4) {
-            return formatDate(start, i18next.t("config.quarter_fns", { lng: locale }));
-        }
-        if (isFullMonth) {
-            // console.log('Returned month title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
-            return formatDate(start, i18next.t("config.month_fns", { lng: locale }));
-        }
-        // console.log('Returned title', title);
-        return title;
-    },
     buildDateRange() {
         // console.log('Dates buildDateRange');
+        const locale = window.store.get("locale");
 
         // generate ranges
         let nextRange = this.getNextRange();
@@ -157,25 +115,25 @@ export default () => ({
 
         // set the title:
         let element = document.getElementsByClassName("daterange-holder")[0];
-        element.textContent = this.getTitle(this.range.start, this.range.end);
+        element.textContent = getDateRangeTitle(this.range.start, this.range.end, locale);
         element.setAttribute("data-start", formatDate(this.range.start, this.preferredFormat, "en-US"));
         element.setAttribute("data-end", formatDate(this.range.end, this.preferredFormat, "en-US"));
 
         // set the current one
         element = document.getElementsByClassName("daterange-current")[0];
-        element.textContent = this.getTitle(this.defaultRange.start, this.defaultRange.end);
+        element.textContent = getDateRangeTitle(this.defaultRange.start, this.defaultRange.end, locale);
         element.setAttribute("data-start", formatDate(this.defaultRange.start, this.preferredFormat, "en-US"));
         element.setAttribute("data-end", formatDate(this.defaultRange.end, this.preferredFormat, "en-US"));
 
         // generate next range
         element = document.getElementsByClassName("daterange-next")[0];
-        element.textContent = this.getTitle(nextRange.start, nextRange.end);
+        element.textContent = getDateRangeTitle(nextRange.start, nextRange.end, locale);
         element.setAttribute("data-start", formatDate(nextRange.start, this.preferredFormat, "en-US"));
         element.setAttribute("data-end", formatDate(nextRange.end, this.preferredFormat, "en-US"));
 
         // previous range.
         element = document.getElementsByClassName("daterange-prev")[0];
-        element.textContent = this.getTitle(prevRange.start, prevRange.end);
+        element.textContent = getDateRangeTitle(prevRange.start, prevRange.end, locale);
         element.setAttribute("data-start", formatDate(prevRange.start, this.preferredFormat, "en-US"));
         element.setAttribute("data-end", formatDate(prevRange.end, this.preferredFormat, "en-US"));
 
