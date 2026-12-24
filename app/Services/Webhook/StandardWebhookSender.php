@@ -76,7 +76,6 @@ final class StandardWebhookSender implements WebhookSenderInterface
             'url' => [new IsValidWebhookUrl()],
         ];
         $res                 = Validator::make($data, $rules)->validate();
-        Log::debug('Result of res', $res);
 
         try {
             $signature = $signatureGenerator->generate($this->message);
