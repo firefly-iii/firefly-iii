@@ -257,7 +257,7 @@ final class IndexController extends Controller
             }
             // #10463
             Log::debug('Looping currencies');
-            $all = $this->opsRepository->sumExpenses($start, $end, null,collect([$budget]));
+            $all                  = $this->opsRepository->sumExpenses($start, $end, null, collect([$budget]));
 
             /** @var TransactionCurrency $currency */
             foreach ($currencies as $currency) {
