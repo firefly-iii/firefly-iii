@@ -29,19 +29,19 @@ Chart.register(annotationPlugin);
 let defaultChartOptions = {
     elements: {
         line: {
-            cubicInterpolationMode: "monotone"
-        }
+            cubicInterpolationMode: "monotone",
+        },
     },
     plugins: {
         legend: {
-            display: false
+            display: false,
         },
         tooltip: {
             interaction: {
-                mode: "index"
+                mode: "index",
             },
-            callbacks: {}
-        }
+            callbacks: {},
+        },
     },
     responsive: true,
     maintainAspectRatio: false,
@@ -49,15 +49,15 @@ let defaultChartOptions = {
         x: {
             axis: "x",
             grid: {
-                display: false
-            }
+                display: false,
+            },
         },
         y: {
             display: true,
             beginAtZero: true,
-            ticks: {}
-        }
-    }
+            ticks: {},
+        },
+    },
 };
 
 export function drawMultiCurrencyChart(type, url, holder, anonymous, drawTodayMarker, colorData) {
@@ -74,7 +74,7 @@ export function drawMultiCurrencyChart(type, url, holder, anonymous, drawTodayMa
         return;
     }
 
-    console.error("Cannot draw a \"" + type + "\" chart yet :(");
+    console.error('Cannot draw a "' + type + '" chart yet :(');
 }
 
 export function drawSingleCurrencyChart(type, url, holder, anonymous) {
@@ -82,7 +82,7 @@ export function drawSingleCurrencyChart(type, url, holder, anonymous) {
         drawSingleCurrencyLineChart(url, holder, anonymous);
         return;
     }
-    console.error("Cannot draw a \"" + type + "\" chart yet :(");
+    console.error('Cannot draw a "' + type + '" chart yet :(');
 }
 
 function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) {
@@ -95,7 +95,7 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
             let axes = {};
             let data = {
                 datasets: [],
-                labels: []
+                labels: [],
             };
 
             // make custom options set.
@@ -145,7 +145,7 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
                                 label: key,
                                 data: [],
                                 currency_code: current.currency_code,
-                                yAxisID: "y" + current.currency_code
+                                yAxisID: "y" + current.currency_code,
                             };
                             // make sure that data set is all zeroes when we start:
                             for (let j = 0; j < all.length; j++) {
@@ -209,13 +209,13 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
                             stacked: true,
                             position: 0 === Object.keys(axes).length % 2 ? "left" : "right",
                             ticks: {
-                                callback: function(value) {
+                                callback: function (value) {
                                     if (anonymous) {
                                         value = "0";
                                     }
                                     return formatMoney(value, currencyCode);
-                                }
-                            }
+                                },
+                            },
                         };
                     }
                 }
@@ -229,19 +229,19 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
             // add the new axes.
             options.scales = {
                 ...options.scales,
-                ...axes
+                ...axes,
             };
             // console.log(options);
             // console.log(data);
 
             // add a callback for the title of the label:
-            options.plugins.tooltip.callbacks.title = function(tooltipItems) {
+            options.plugins.tooltip.callbacks.title = function (tooltipItems) {
                 "use strict";
                 return tooltipItems[0].label.replaceAll(",", " ");
             };
 
             // add a callback for the label.
-            options.plugins.tooltip.callbacks.label = function(tooltipItem) {
+            options.plugins.tooltip.callbacks.label = function (tooltipItem) {
                 "use strict";
                 let index = tooltipItem.dataIndex;
                 let amount = tooltipItem.dataset.data[index];
@@ -285,7 +285,7 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
             new Chart(ctx, {
                 type: "bar",
                 data: data,
-                options: options
+                options: options,
             });
         })
         .catch((error) => {
@@ -307,7 +307,7 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
             let axes = {};
             let data = {
                 datasets: [],
-                labels: []
+                labels: [],
             };
             let datasets = {};
 
@@ -354,7 +354,7 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
                     label: key,
                     currency_code: currencyCode,
                     data: [],
-                    yAxisID: "y" + currencyCode
+                    yAxisID: "y" + currencyCode,
                 };
                 for (let j = 0; j < data.labels.length; j++) {
                     // datasets[key].data.push(Math.floor(Math.random() * 100));
@@ -383,16 +383,15 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
                             type: "linear",
                             position: 0 === Object.keys(axes).length % 2 ? "left" : "right",
                             ticks: {
-                                callback: function(value) {
+                                callback: function (value) {
                                     if (anonymous) {
                                         value = "0";
                                     }
                                     return formatMoney(value, currentCurrencyCode);
-                                }
-                            }
+                                },
+                            },
                         };
                     }
-
 
                     let spentKey = "spent" + currentCurrencyCode;
                     let earnedKey = "earned" + currentCurrencyCode;
@@ -422,7 +421,6 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
             // console.log("All data", datasets);
 
             // return;
-
 
             // // loop all collected data.
             // for (let i = 0; i < all.length; i++) {
@@ -514,11 +512,11 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
             // add the new axes.
             options.scales = {
                 ...options.scales,
-                ...axes
+                ...axes,
             };
 
             // add a callback for the label.
-            options.plugins.tooltip.callbacks.label = function(tooltipItem) {
+            options.plugins.tooltip.callbacks.label = function (tooltipItem) {
                 "use strict";
                 let index = tooltipItem.dataIndex;
                 let amount = tooltipItem.dataset.data[index];
@@ -526,14 +524,13 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
                 let string = formatMoney(amount, tooltipItem.dataset.currency_code);
                 if (anonymous) {
                     string = formatMoney("0", tooltipItem.dataset.currency_code);
-
-                                    }
-                let currencyCode = tooltipItem.dataset.label.replace(/^(spent|earned)/, "");
-                if(tooltipItem.dataset.label.startsWith("spent")) {
-                    return i18next.t("firefly.spent") + ' (' + currencyCode + ')' + ": " + string;
                 }
-                if(tooltipItem.dataset.label.startsWith("earned")) {
-                    return i18next.t("firefly.earned") + ' (' + currencyCode + ')' + ": " + string;
+                let currencyCode = tooltipItem.dataset.label.replace(/^(spent|earned)/, "");
+                if (tooltipItem.dataset.label.startsWith("spent")) {
+                    return i18next.t("firefly.spent") + " (" + currencyCode + ")" + ": " + string;
+                }
+                if (tooltipItem.dataset.label.startsWith("earned")) {
+                    return i18next.t("firefly.earned") + " (" + currencyCode + ")" + ": " + string;
                 }
                 return tooltipItem.dataset.label + ": " + string;
             };
@@ -556,7 +553,7 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
             new Chart(ctx, {
                 type: "bar",
                 data: data,
-                options: options
+                options: options,
             });
         })
         .catch((error) => {
@@ -578,7 +575,7 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
             let axes = {};
             let data = {
                 datasets: [],
-                labels: []
+                labels: [],
             };
 
             // make custom options set.
@@ -623,10 +620,10 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                                     formatDate(
                                         date,
                                         i18next.t("config.month_and_day_fns", {
-                                            lng: locale
+                                            lng: locale,
                                         }),
-                                        locale
-                                    )
+                                        locale,
+                                    ),
                                 );
                             }
                         }
@@ -637,7 +634,7 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                         label: current.label,
                         currency_code: currentCurrencyCode,
                         data: [],
-                        yAxisID: "y" + currentCurrencyCode
+                        yAxisID: "y" + currentCurrencyCode,
                     };
                     // add the data to the dataset.
                     for (let j in current[currentEntryKey]) {
@@ -657,13 +654,13 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                             type: "linear",
                             position: 0 === Object.keys(axes).length % 2 ? "left" : "right",
                             ticks: {
-                                callback: function(value) {
+                                callback: function (value) {
                                     if (anonymous) {
                                         value = "0";
                                     }
                                     return formatMoney(value, currentCurrencyCode);
-                                }
-                            }
+                                },
+                            },
                         };
                     }
                 }
@@ -674,11 +671,11 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
             // add the new axes.
             options.scales = {
                 ...options.scales,
-                ...axes
+                ...axes,
             };
 
             // add a callback for the label.
-            options.plugins.tooltip.callbacks.label = function(tooltipItem) {
+            options.plugins.tooltip.callbacks.label = function (tooltipItem) {
                 "use strict";
                 let index = tooltipItem.dataIndex;
                 let amount = tooltipItem.dataset.data[index];
@@ -710,12 +707,12 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                 let markDate = formatDate(
                     new Date(drawTodayLabel),
                     i18next.t("config.month_and_day_fns", {
-                        lng: locale
+                        lng: locale,
                     }),
-                    locale
+                    locale,
                 );
                 let today = i18next.t("firefly.today", {
-                    lng: language
+                    lng: language,
                 });
                 let xAdjust = 0;
                 if (drawTodayIndex < 3) {
@@ -741,10 +738,10 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                                 content: today,
                                 enabled: true,
                                 display: true,
-                                position: "center"
-                            }
-                        }
-                    }
+                                position: "center",
+                            },
+                        },
+                    },
                 };
             }
             // lineChart
@@ -752,7 +749,7 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
             new Chart(ctx, {
                 type: "line",
                 data: data,
-                options: options
+                options: options,
             });
         })
         .catch((error) => {
@@ -773,13 +770,13 @@ function drawSingleCurrencyLineChart(url, holder, anonymous) {
             let data = all.data;
             let currency = all.currency;
 
-            let yAxisCallback = function(value) {
+            let yAxisCallback = function (value) {
                 if (anonymous) {
                     value = "0";
                 }
                 return formatMoney(value, currency.code);
             };
-            let labelCallback = function(tooltipItem) {
+            let labelCallback = function (tooltipItem) {
                 "use strict";
                 let index = tooltipItem.dataIndex;
                 let amount = tooltipItem.dataset.data[index];
@@ -792,7 +789,7 @@ function drawSingleCurrencyLineChart(url, holder, anonymous) {
             };
 
             let options = {
-                ...defaultChartOptions
+                ...defaultChartOptions,
             };
             options.scales.y.ticks.callback = yAxisCallback;
             options.plugins.tooltip.callbacks.label = labelCallback;
@@ -815,7 +812,7 @@ function drawSingleCurrencyLineChart(url, holder, anonymous) {
             new Chart(ctx, {
                 type: "line",
                 data: data,
-                options: options
+                options: options,
             });
         })
         .catch((error) => {
@@ -852,7 +849,7 @@ const colors = [
     [92, 107, 192],
     [240, 98, 146],
     [0, 121, 107],
-    [194, 24, 91]
+    [194, 24, 91],
 ];
 
 function colorizeAllData(data) {
@@ -896,7 +893,7 @@ function formatLabel(str, maxWidth) {
     let words = str.split(" ");
     let temp = "";
 
-    words.forEach(function(item, index) {
+    words.forEach(function (item, index) {
         if (temp.length > 0) {
             let concat = temp + " " + item;
 

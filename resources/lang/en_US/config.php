@@ -32,7 +32,7 @@ return [
     // 'month_and_day'           => '%B %e, %Y',
     'month_and_day_moment_js'  => 'MMM D, YYYY',
     'month_and_day_fns'        => 'MMMM d, y',
-    'year_fns' => 'yyyy',
+    'year_fns'                 => 'yyyy',
     'month_and_day_js'         => 'MMMM Do, YYYY',
 
     // 'month_and_date_day'      => '%A %B %e, %Y',
