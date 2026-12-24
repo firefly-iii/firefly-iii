@@ -54,11 +54,6 @@
                     <div>
                         <canvas id="budgets-chart" class="wide-chart" height="400" width="100%"></canvas>
                     </div>
-                    <!--
-                    <div>
-                        <canvas id="budgets-two-chart" class="wide-chart" height="400" width="100%"></canvas>
-                    </div>
-                    -->
                 </div>
                 <div class="card-footer text-end d-print-none">
                     <a href="{{ route('budgets.index') }}" class="btn btn-primary btn-sm">
@@ -79,7 +74,7 @@
                     </div>
                     <div class="card-body">
                         <div>
-                            <canvas id="cat-new-chart" class="wide-chart" height="400" width="100%"></canvas>
+                            <canvas id="categories-chart" class="wide-chart" height="400" width="100%"></canvas>
                         </div>
                     </div>
                     <div class="card-footer text-end d-print-none">
@@ -90,24 +85,6 @@
                     </div>
                 </div>
             </template>
-            <!--CATEGORIES -->
-            <div class="card mb-2 card-outline">
-                <div class="card-header">
-                    <div class="card-title"><a href="{{ route('categories.index') }}"
-                                               title="{{ __('firefly.categories') }}">{{ __('firefly.categories') }}</a>
-                    </div>
-
-                </div>
-                <div class="card-body">
-                    <canvas id="categories-chart" class="wide-chart" height="400" width="100%"></canvas>
-                </div>
-                <div class="card-footer text-end d-print-none">
-                    <a href="{{ route('categories.index') }}" class="btn btn-primary btn-sm">
-                        <span class="bi bi-bookmark"></span>
-                        <span>{{ __('firefly.go_to_categories') }}</span>
-                    </a>
-                </div>
-            </div>
         </div>
         <div class="col-lg-4 col-md-12 col-sm-12" id="all_transactions">
             <!--TRANSACTIONS -->
