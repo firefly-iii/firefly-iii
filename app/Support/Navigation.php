@@ -46,8 +46,6 @@ final class Navigation
         $this->calculator = $calculator instanceof Calculator ? $calculator : new Calculator();
     }
 
-
-
     public function addPeriod(Carbon $theDate, string $repeatFreq, int $skip = 0): Carbon
     {
         $date        = clone $theDate;
@@ -465,37 +463,6 @@ final class Navigation
         return $epoch;
     }
 
-    public function periodTitleByRange(Carbon $start, Carbon $end): string {
-        $isFullMonth = 1 === $start->day && $end->day === $end->copy()->endOfMonth()->day;
-        $isFullYear = $start->isSameYear($end) && $start->isSameDay($start->copy()->startOfYear()) && $end->isSameDay($end->copy()->endOfYear());
-        $isFirstHalf = $start->isSameYear($end) && $start->month === 1 && $end->month === 6 && $start->isSameDay($start->copy()->startOfYear()) && $end->isSameDay($end->copy()->endOfMonth());
-        $isSecondHalf = $start->isSameYear($end) && $start->month === 7 && $end->month === 12 && $start->isSameDay($start->copy()->startOfMonth()) && $end->isSameDay($end->copy()->endOfYear());
-
-        $isQ1 = $start->isSameYear($end) && $start->month === 1 && $end->month === 3 && $start->isSameDay($start->copy()->startOfYear()) && $end->isSameDay($end->copy()->endOfMonth());
-        $isQ2 = $start->isSameYear($end) && $start->month === 4 && $end->month === 6 && $start->isSameDay($start->copy()->startOfMonth()) && $end->isSameDay($end->copy()->endOfMonth());
-        $isQ3 = $start->isSameYear($end) && $start->month === 7 && $end->month === 9 && $start->isSameDay($start->copy()->startOfMonth()) && $end->isSameDay($end->copy()->endOfMonth());
-        $isQ4 = $start->isSameYear($end) && $start->month === 10 && $end->month === 12 && $start->isSameDay($start->copy()->startOfMonth()) && $end->isSameDay($end->copy()->endOfYear());
-
-        if($isFullMonth) {
-            return $start->isoFormat(trans('config.month_js'));
-        }
-        if($isFirstHalf) {
-            return sprintf('H1 %s', $start->isoFormat(trans('config.year_js')));
-        }
-        if($isSecondHalf) {
-            return sprintf('H2 %s', $start->isoFormat(trans('config.year_js')));
-        }
-        if($isQ1 || $isQ2 || $isQ3 || $isQ4) {
-            return $start->isoFormat(trans('config.half_year_js'));
-        }
-        if($isFullYear) {
-            return $start->isoFormat(trans('config.year_js'));
-        }
-
-        // return date range by default:
-        return sprintf('%s - %s', $start->isoFormat(trans('config.month_and_day_moment_js')), $end->isoFormat(trans('config.month_and_day_moment_js')));
-    }
-
     public function periodShow(Carbon $theDate, string $repeatFrequency): string
     {
         $date      = clone $theDate;
@@ -535,6 +502,38 @@ final class Navigation
         Log::error(sprintf('No date formats for frequency "%s"!', $repeatFrequency));
 
         throw new FireflyException(sprintf('No date formats for frequency "%s"!', $repeatFrequency));
+    }
+
+    public function periodTitleByRange(Carbon $start, Carbon $end): string
+    {
+        $isFullMonth  = 1 === $start->day && $end->day === $end->copy()->endOfMonth()->day;
+        $isFullYear   = $start->isSameYear($end) && $start->isSameDay($start->copy()->startOfYear()) && $end->isSameDay($end->copy()->endOfYear());
+        $isFirstHalf  = $start->isSameYear($end) && 1 === $start->month && 6 === $end->month && $start->isSameDay($start->copy()->startOfYear()) && $end->isSameDay($end->copy()->endOfMonth());
+        $isSecondHalf = $start->isSameYear($end) && 7 === $start->month && 12 === $end->month && $start->isSameDay($start->copy()->startOfMonth()) && $end->isSameDay($end->copy()->endOfYear());
+
+        $isQ1         = $start->isSameYear($end) && 1 === $start->month && 3 === $end->month && $start->isSameDay($start->copy()->startOfYear()) && $end->isSameDay($end->copy()->endOfMonth());
+        $isQ2         = $start->isSameYear($end) && 4 === $start->month && 6 === $end->month && $start->isSameDay($start->copy()->startOfMonth()) && $end->isSameDay($end->copy()->endOfMonth());
+        $isQ3         = $start->isSameYear($end) && 7 === $start->month && 9 === $end->month && $start->isSameDay($start->copy()->startOfMonth()) && $end->isSameDay($end->copy()->endOfMonth());
+        $isQ4         = $start->isSameYear($end) && 10 === $start->month && 12 === $end->month && $start->isSameDay($start->copy()->startOfMonth()) && $end->isSameDay($end->copy()->endOfYear());
+
+        if ($isFullMonth) {
+            return $start->isoFormat(trans('config.month_js'));
+        }
+        if ($isFirstHalf) {
+            return sprintf('H1 %s', $start->isoFormat(trans('config.year_js')));
+        }
+        if ($isSecondHalf) {
+            return sprintf('H2 %s', $start->isoFormat(trans('config.year_js')));
+        }
+        if ($isQ1 || $isQ2 || $isQ3 || $isQ4) {
+            return $start->isoFormat(trans('config.half_year_js'));
+        }
+        if ($isFullYear) {
+            return $start->isoFormat(trans('config.year_js'));
+        }
+
+        // return date range by default:
+        return sprintf('%s - %s', $start->isoFormat(trans('config.month_and_day_moment_js')), $end->isoFormat(trans('config.month_and_day_moment_js')));
     }
 
     /**

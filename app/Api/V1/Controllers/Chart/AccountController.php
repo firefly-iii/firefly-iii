@@ -130,13 +130,12 @@ final class AccountController extends Controller
                 }
             }
         }
-        $return           = [];
+        $return          = [];
         foreach ($collected as $items) {
             $return = array_merge($return, array_values($items));
         }
         // order by amount
         usort($return, static fn (array $a, array $b): int => (float) $a['entries']['spent'] < (float) $b['entries']['spent'] ? 1 : -1);
-
 
         return response()->json($this->clean($return));
     }
