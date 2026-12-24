@@ -134,44 +134,10 @@
 
                 </div>
         </div>
-
-                {{--
-        <template x-if="0 === groupedObjects.ungrouped.length && false === loadingPage && false === sortableTable.isFiltering">
-            <x-empty-page :route="route('categories.create') . '?_from=' . urlencode($FF3_FROM)"
-                          type="categories" object-type=""/>
-        </template>
-        --}}
-
     </div>
         </template>
         </template>
     </div>
-
-
-
-    {{--
-    @if(0 === $categories->count() && 1 === $page)
-        @php
-            $shownDemo = true
-        @endphp
-        <x-empty-page :route="route('categories.create')" type="categories" object-type="default" />
-    @endif
-    @if($categories->count() > 0)
-        <div class="row">
-            <div class="col-lg-12 col-md-12 col-sm-12">
-                <div class="card mb-2">
-                    <x-elements.card-header-with-menu :cardTitle="trans('firefly.categories')" :route="route('categories.create')" :linkTitle="__('firefly.new_category')"/>
-
-                    <div class="card-body p-0">
-                        <x-lists.categories :categories="$categories" />
-                    </div>
-                    <x-elements.card-footer-with-menu :route="route('categories.create')" :linkTitle="__('firefly.new_category')" />
-                </div>
-
-            </div>
-        </div>
-    @endif
---}}
 @endsection
 @section('styles')
 

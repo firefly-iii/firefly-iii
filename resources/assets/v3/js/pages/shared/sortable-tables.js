@@ -33,7 +33,6 @@ export class sortableTable {
     storageKey = "";
     disableRefresh = false;
     parent = null;
-    isFiltering = true; // TODO do not use
     loadingNewSort = true; // TODO do not use.
     filter = {};
 
@@ -116,7 +115,6 @@ export class sortableTable {
                 // console.log("Value to use is ", valueToUse);
                 if (null !== valueToUse && "" !== valueToUse) {
                     //this.disableRefresh = true;
-                    this.parent.isFiltering = true;
                     this.parent.filter[tableId][column] = valueToUse;
                     // make sure the button is visible.
                     queueMicrotask(() => {
@@ -539,10 +537,6 @@ export function updateHistory() {
             direction: this.sortableTable.sortDirections,
             filter: JSON.parse(JSON.stringify(this.filter)),
         };
-        if (this.filter.length > 0) {
-            this.isFiltering = true;
-            // this.loadingPage = true;
-        }
         let string = objectToQueryString(obj);
         // console.log("Update history", string);
         let newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?" + string;

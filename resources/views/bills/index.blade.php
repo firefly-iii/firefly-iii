@@ -1,6 +1,5 @@
 @extends('layout.v3.session')
 @section('content')
-
     <div class="row" x-data="index">
         <template x-if="true === loadingPage">
             <div class="col-lg-12 text-center">
@@ -241,23 +240,7 @@
             </div>
         </template>
         </template>
-
     </div>
-
-
-
-
-{{--
-    @if(0 === $total)
-        @php
-            $shownDemo = true
-        @endphp
-        <x-empty-page :route="route('subscriptions.create')" type="bills" object-type="default" />
-    @endif
-    @if($total > 0)
-        <x-lists.subscriptions :bills="$bills" :sums="$sums" :totals="$totals" :today="$today" />
-   @endif
-   --}}
 @endsection
 @section('scripts')
     @vite(['js/pages/subscriptions/index.js'])

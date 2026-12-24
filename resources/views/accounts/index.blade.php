@@ -17,7 +17,6 @@
         </template>
         <template x-if="false === loadingPage && 0 !== count">
         <template x-for="(data, tableId) in groupedObjects" :key="tableId">
-            <template x-if="data.items.length > 0">
                 <div class="col-lg-12 col-md-12 col-sm-12 data-holder mb-2">
                 <div class="card accounts-card"  :data-group="tableId" data-type="{{ $objectType }}" :id="'account-index-{{ $objectType }}-' + tableId">
                     <div class="card-header">
@@ -430,14 +429,9 @@
 
                 </div>
             </div>
-            </template>
         </template>
         </template>
 
-        <template x-if="0 === groupedObjects.length && true === active && false === loadingPage && false === sortableTable.isFiltering">
-            <x-empty-page :route="route('accounts.create', [$objectType]) . '?_from=' . urlencode($FF3_FROM)"
-                          type="accounts" :object-type="$objectType"/>
-        </template>
         <template x-if="0 === groupedObjects.length && true === active">
             <p class="text-center"><small>
                     <em>

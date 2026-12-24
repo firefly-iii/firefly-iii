@@ -43,9 +43,6 @@ let index = function () {
         convertToPrimary: false,
         active: true,
 
-        // is filtering.
-        isFiltering: false,
-
         // grouped objects per object group.
         groupedObjects: {},
         count: 0,
