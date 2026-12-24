@@ -116,6 +116,13 @@ export default () => ({
         const isFirstHalf = 1 === start.getDate() && 30 === end.getDate() && 0 === start.getMonth() && 5 === end.getMonth();
         const isSecondHalf = 1 === start.getDate() && 31 === end.getDate() && 6 === start.getMonth() && 11 === end.getMonth();
 
+        const isQ1 = 1 === start.getDate() && 31 === end.getDate() && 0 === start.getMonth() && 2 === end.getMonth();
+        const isQ2 = 1 === start.getDate() && 30 === end.getDate() && 3 === start.getMonth() && 5 === end.getMonth();
+        const isQ3 = 1 === start.getDate() && 30 === end.getDate() && 6 === start.getMonth() && 8 === end.getMonth();
+        const isQ4 = 1 === start.getDate() && 31 === end.getDate() && 9 === start.getMonth() && 11 === end.getMonth();
+
+
+
         let title = formatDate(start, formatString) + " - " + formatDate(end, formatString);
 
         if (isFullYear) {
@@ -125,6 +132,9 @@ export default () => ({
         if (isFirstHalf || isSecondHalf) {
             // console.log('Returned half year title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
             return formatDate(start, i18next.t("config.month_fns", { lng: locale })) + " - " + formatDate(end, i18next.t("config.month_fns", { lng: locale }));
+        }
+        if (isQ1 || isQ2 || isQ3 || isQ4) {
+            return formatDate(start, i18next.t("config.quarter_fns", { lng: locale }));
         }
         if (isFullMonth) {
             // console.log('Returned month title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
