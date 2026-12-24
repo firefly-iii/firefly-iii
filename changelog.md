@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.24 - 2026-12-24
+
+### Added
+
+- You can disable specific charts on the dashboad. More options to come!
+
+
+
 ## v6.7.23 - 2026-12-22
 
 ### Fixed

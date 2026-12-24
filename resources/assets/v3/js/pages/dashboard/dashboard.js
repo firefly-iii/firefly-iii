@@ -45,6 +45,7 @@ let index = function () {
         dashboard_account_chart: null,
         dashboard_budget_chart: null,
         dashboard_sankey_chart: null,
+        dashboard_category_chart: null,
         frontpage_accounts: [],
 
         init() {
@@ -97,7 +98,18 @@ let index = function () {
                 }
             });
 
-            getVariables(["anonymous", "dashboard_piggy_banks", "dashboard_account_chart", "dashboard_budget_chart", "dashboard_sankey_chart", "frontpageaccounts"]).then((values) => {
+            this.$watch("dashboard_category_chart", (newValue, oldValue) => {
+                if (newValue !== oldValue) {
+                    setVariable("dashboard_category_chart", newValue);
+                    if (true === newValue) {
+                        let start = new Date(window.store.get("start"));
+                        let end = new Date(window.store.get("end"));
+                        drawMultiCurrencyChart("column", "api/v1/chart/category/overview?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "cat-new-chart", this.anonymous, false, true);
+                    }
+                }
+            });
+
+            getVariables(["anonymous", "dashboard_piggy_banks", "dashboard_account_chart", "dashboard_budget_chart","dashboard_category_chart", "dashboard_sankey_chart", "frontpageaccounts"]).then((values) => {
                 // let start = new Date(window.store.get("start"));
                 // let end = new Date(window.store.get("end"));
                 this.anonymous = values.anonymous;
@@ -107,20 +119,7 @@ let index = function () {
                 this.dashboard_account_chart = null === values.dashboard_account_chart ? true : values.dashboard_account_chart;
                 this.dashboard_budget_chart = null === values.dashboard_budget_chart ? true : values.dashboard_budget_chart;
                 this.dashboard_sankey_chart = null === values.dashboard_sankey_chart ? true : values.dashboard_sankey_chart;
-
-                // if(false !== this.dashboard_piggy_banks) {
-                //     this.loadPiggyBanks();
-                // }
-                // if(false !== this.dashboard_account_chart) {
-                //     drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "accounts-chart", this.anonymous, true, true);
-                // }
-                // if(false !== this.dashboard_budget_chart) {
-                //     drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "budgets-chart", this.anonymous, false, true);
-                // }
-                // if(false !== this.dashboard_sankey_chart) {
-                //     let sankey = new SankeyChart(start, end, this.anonymous, values.frontpageaccounts, "sankey-chart");
-                //     sankey.loadChart();
-                // }
+                this.dashboard_category_chart = null === values.dashboard_category_chart ? true : values.dashboard_category_chart;
             });
         },
         verifyWhatsNewDialog() {

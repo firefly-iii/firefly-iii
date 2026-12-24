@@ -68,6 +68,28 @@
                 </div>
             </div>
             </template>
+            <!-- CATEGORIES NEW -->
+            <template x-if="false !== dashboard_category_chart">
+
+                <div class="card mb-2 card-outline">
+                    <div class="card-header">
+                        <div class="card-title"><a href="{{ route('categories.index') }}"
+                                                   title="{{ __('firefly.categories') }}">{{ __('firefly.categories') }}</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <canvas id="cat-new-chart" class="wide-chart" height="400" width="100%"></canvas>
+                        </div>
+                    </div>
+                    <div class="card-footer text-end d-print-none">
+                        <a href="{{ route('categories.index') }}" class="btn btn-primary btn-sm">
+                            <span class="bi bi-bookmark"></span>
+                            <span>{{ __('firefly.go_to_categories') }}</span>
+                        </a>
+                    </div>
+                </div>
+            </template>
             <!--CATEGORIES -->
             <div class="card mb-2 card-outline">
                 <div class="card-header">

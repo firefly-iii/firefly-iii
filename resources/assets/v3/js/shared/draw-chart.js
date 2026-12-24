@@ -29,19 +29,19 @@ Chart.register(annotationPlugin);
 let defaultChartOptions = {
     elements: {
         line: {
-            cubicInterpolationMode: "monotone",
-        },
+            cubicInterpolationMode: "monotone"
+        }
     },
     plugins: {
         legend: {
-            display: false,
+            display: false
         },
         tooltip: {
             interaction: {
-                mode: "index",
+                mode: "index"
             },
-            callbacks: {},
-        },
+            callbacks: {}
+        }
     },
     responsive: true,
     maintainAspectRatio: false,
@@ -49,15 +49,15 @@ let defaultChartOptions = {
         x: {
             axis: "x",
             grid: {
-                display: false,
-            },
+                display: false
+            }
         },
         y: {
             display: true,
             beginAtZero: true,
-            ticks: {},
-        },
-    },
+            ticks: {}
+        }
+    }
 };
 
 export function drawMultiCurrencyChart(type, url, holder, anonymous, drawTodayMarker, colorData) {
@@ -65,12 +65,16 @@ export function drawMultiCurrencyChart(type, url, holder, anonymous, drawTodayMa
         drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, colorData);
         return;
     }
+    if ("column" === type) {
+        drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, colorData);
+        return;
+    }
     if ("stacked-column" === type) {
         drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData);
         return;
     }
 
-    console.error('Cannot draw a "' + type + '" chart yet :(');
+    console.error("Cannot draw a \"" + type + "\" chart yet :(");
 }
 
 export function drawSingleCurrencyChart(type, url, holder, anonymous) {
@@ -78,7 +82,7 @@ export function drawSingleCurrencyChart(type, url, holder, anonymous) {
         drawSingleCurrencyLineChart(url, holder, anonymous);
         return;
     }
-    console.error('Cannot draw a "' + type + '" chart yet :(');
+    console.error("Cannot draw a \"" + type + "\" chart yet :(");
 }
 
 function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) {
@@ -91,7 +95,7 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
             let axes = {};
             let data = {
                 datasets: [],
-                labels: [],
+                labels: []
             };
 
             // make custom options set.
@@ -100,7 +104,7 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
             //             interaction: {
             //                 mode: 'x'
             //             },
-            options.plugins.tooltip.interaction.mode = "nearest";
+            /// options.plugins.tooltip.interaction.mode = "nearest";
             // options.plugins.tooltip.interaction.mode = 'index';
             // options.plugins.tooltip.interaction.axis = 'y';
 
@@ -141,7 +145,7 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
                                 label: key,
                                 data: [],
                                 currency_code: current.currency_code,
-                                yAxisID: "y" + current.currency_code,
+                                yAxisID: "y" + current.currency_code
                             };
                             // make sure that data set is all zeroes when we start:
                             for (let j = 0; j < all.length; j++) {
@@ -205,13 +209,13 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
                             stacked: true,
                             position: 0 === Object.keys(axes).length % 2 ? "left" : "right",
                             ticks: {
-                                callback: function (value) {
+                                callback: function(value) {
                                     if (anonymous) {
                                         value = "0";
                                     }
                                     return formatMoney(value, currencyCode);
-                                },
-                            },
+                                }
+                            }
                         };
                     }
                 }
@@ -225,19 +229,19 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
             // add the new axes.
             options.scales = {
                 ...options.scales,
-                ...axes,
+                ...axes
             };
             // console.log(options);
             // console.log(data);
 
             // add a callback for the title of the label:
-            options.plugins.tooltip.callbacks.title = function (tooltipItems) {
+            options.plugins.tooltip.callbacks.title = function(tooltipItems) {
                 "use strict";
                 return tooltipItems[0].label.replaceAll(",", " ");
             };
 
             // add a callback for the label.
-            options.plugins.tooltip.callbacks.label = function (tooltipItem) {
+            options.plugins.tooltip.callbacks.label = function(tooltipItem) {
                 "use strict";
                 let index = tooltipItem.dataIndex;
                 let amount = tooltipItem.dataset.data[index];
@@ -281,7 +285,254 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
             new Chart(ctx, {
                 type: "bar",
                 data: data,
-                options: options,
+                options: options
+            });
+        })
+        .catch((error) => {
+            console.error(error);
+            let el = document.getElementById(holder).parentElement;
+            el.innerHTML = "";
+            el.classList.add("general-chart-error");
+            el.innerText = i18next.t("firefly.could_not_load_chart") + " " + error;
+        });
+}
+
+function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, colorData) {
+    document.getElementById(holder).classList.remove("general-chart-error");
+    window.axios
+        .get(url)
+        .then((response) => {
+            // prep some chart variables first.
+            let all = response.data;
+            let axes = {};
+            let data = {
+                datasets: [],
+                labels: []
+            };
+            let datasets = {};
+
+            // make custom options set.
+            let options = structuredClone(defaultChartOptions);
+            // let spentKey = "spent";
+            // let earnedKey = "earned";
+
+            // collect labels and currencies and create empty data sets:
+            let collectedLabels = [];
+            let currencyCodes = [];
+
+            for (let i = 0; i < all.length; i++) {
+                if (Object.hasOwn(all, i)) {
+                    let current = all[i];
+                    let currentCurrencyCode = current.currency_code;
+                    if (window.store.get("convert_to_primary") && current.currency_code !== current.primary_currency_code) {
+                        currentCurrencyCode = current.primary_currency_code;
+                    }
+                    let spentKey = "spent" + currentCurrencyCode;
+                    let earnedKey = "earned" + currentCurrencyCode;
+                    if (!collectedLabels.includes(spentKey)) {
+                        collectedLabels.push(spentKey);
+                    }
+                    if (!collectedLabels.includes(earnedKey)) {
+                        collectedLabels.push(earnedKey);
+                    }
+
+                    if (!data.labels.includes(current.label)) {
+                        data.labels.push(current.label);
+                    }
+                }
+            }
+            // make empty data sets.
+            for (let i = 0; i < collectedLabels.length; i++) {
+                const key = collectedLabels[i];
+                let currencyCode = key.replace(/^(spent|earned)/, "");
+                currencyCodes.push(currencyCode);
+                datasets[key] = {
+                    label: key,
+                    currency_code: currencyCode,
+                    data: [],
+                    yAxisID: "y" + currencyCode
+                };
+                for (let j = 0; j < data.labels.length; j++) {
+                    // datasets[key].data.push(Math.floor(Math.random() * 100));
+                    datasets[key].data.push(0);
+                }
+            }
+            // loop again to give the numbers a real place.
+            for (let i = 0; i < all.length; i++) {
+                if (Object.hasOwn(all, i)) {
+                    let current = all[i];
+                    // find index in labels:
+                    let index = data.labels.indexOf(current.label);
+                    let currentCurrencyCode = current.currency_code;
+                    if (window.store.get("convert_to_primary") && current.currency_code !== current.primary_currency_code) {
+                        currentCurrencyCode = current.primary_currency_code;
+                    }
+
+                    // if there is no axis yet for this currency, create one.
+                    let axisId = "y" + currentCurrencyCode;
+                    if (!Object.hasOwn(axes, axisId)) {
+                        axes[axisId] = {
+                            id: axisId,
+                            type: "linear",
+                            position: 0 === Object.keys(axes).length % 2 ? "left" : "right",
+                            ticks: {
+                                callback: function(value) {
+                                    if (anonymous) {
+                                        value = "0";
+                                    }
+                                    return formatMoney(value, currentCurrencyCode);
+                                }
+                            }
+                        };
+                    }
+
+
+                    let spentKey = "spent" + currentCurrencyCode;
+                    let earnedKey = "earned" + currentCurrencyCode;
+
+                    if (window.store.get("convert_to_primary") && current.currency_code !== current.primary_currency_code) {
+                        datasets[spentKey].data[index] = parseFloat(current.entries.pc_spent);
+                        datasets[earnedKey].data[index] = parseFloat(current.entries.pc_earned);
+                        continue;
+                    }
+                    datasets[spentKey].data[index] = parseFloat(current.entries.spent);
+                    datasets[earnedKey].data[index] = parseFloat(current.entries.earned);
+                }
+            }
+            currencyCodes = [...new Set(currencyCodes)];
+            console.log("All collected labels", collectedLabels);
+            console.log("All currency codes", currencyCodes);
+            console.log("All labels", data.labels);
+            console.log("All data", datasets);
+
+            // return;
+
+
+            // // loop all collected data.
+            // for (let i = 0; i < all.length; i++) {
+            //     if (Object.hasOwn(all, i)) {
+            //         let current = all[i];
+            //         console.log("Now processing category \"" + current.label + "\"");
+            //         let currentCurrencyCode = current.currency_code;
+            //         if (window.store.get("convert_to_primary") && current.currency_code !== current.primary_currency_code) {
+            //             currentCurrencyCode = current.primary_currency_code;
+            //             spentKey = "pc_spent";
+            //             earnedKey = "pc_earned";
+            //         }
+            //         // if there is no data for this category + currency combo, continue.
+            //         if (parseFloat(current.entries[spentKey]) === 0 && parseFloat(current.entries[earnedKey]) === 0) {
+            //             continue;
+            //         }
+            //
+            //         if (!data.labels.includes(current.label)) {
+            //             data.labels.push(current.label);
+            //         }
+            //
+            //
+            //         let spentDataKey = "spent" + currentCurrencyCode;
+            //         let earnedDataKey = "earned" + currentCurrencyCode;
+            //         if (!Object.hasOwn(datasets, spentDataKey) && parseFloat(current.entries[spentKey]) !== 0) {
+            //             datasets[spentDataKey] = {
+            //                 label: currentCurrencyCode + " (spent)",
+            //                 currency_code: currentCurrencyCode,
+            //                 data: [],
+            //                 yAxisID: "y" + currentCurrencyCode
+            //             };
+            //             console.log("Created new data set for ", spentDataKey);
+            //         }
+            //
+            //         if (!Object.hasOwn(datasets, earnedDataKey) && parseFloat(current.entries[earnedKey]) !== 0) {
+            //             datasets[earnedDataKey] = {
+            //                 label: currentCurrencyCode + " (earned)",
+            //                 currency_code: currentCurrencyCode,
+            //                 data: [],
+            //                 yAxisID: "y" + currentCurrencyCode
+            //             };
+            //             console.log("Created new data set for ", earnedDataKey);
+            //         }
+            //         // push zero to all data sets, except when the key matches
+            //         for (let j in datasets) {
+            //             if (Object.hasOwn(datasets, j)) {
+            //                 if (j !== spentDataKey && j !== earnedDataKey) {
+            //                     console.log("Add zero to data set \"" + earnedDataKey + "\" at position " + datasets[j].data.length);
+            //                     datasets[j].data.push(0);
+            //                     continue;
+            //                 }
+            //                 if (j === spentDataKey) {
+            //                     console.log("Push spent  amount (" + parseFloat(current.entries[spentKey]) + ") to data set \"" + spentDataKey + "\" at position " + datasets[j].data.length);
+            //                     datasets[j].data.push(parseFloat(current.entries[spentKey]));
+            //                 }
+            //                 if (j === earnedDataKey) {
+            //                     console.log("Push earned amount (" + parseFloat(current.entries[earnedKey]) + ") to data set \"" + earnedDataKey + "\" at position " + datasets[j].data.length);
+            //                     datasets[j].data.push(parseFloat(current.entries[earnedKey]));
+            //                 }
+            //
+            //             }
+            //         }
+            //         // if there is no axis yet for this currency, create one.
+            //         //let currencyCode = current.currency_code;
+            //         let axisId = "y" + currentCurrencyCode;
+            //         if (!Object.hasOwn(axes, axisId)) {
+            //             axes[axisId] = {
+            //                 id: axisId,
+            //                 type: "linear",
+            //                 position: 0 === Object.keys(axes).length % 2 ? "left" : "right",
+            //                 ticks: {
+            //                     callback: function(value) {
+            //                         if (anonymous) {
+            //                             value = "0";
+            //                         }
+            //                         return formatMoney(value, currentCurrencyCode);
+            //                     }
+            //                 }
+            //             };
+            //         }
+            //     }
+            // }
+            data.datasets = Object.values(datasets);
+            // console.log('data sets', datasets);
+
+            // remove the standard y-axis, do not need it.
+            delete options.scales.y;
+            // options.scales.y.stacked = true;
+            // add the new axes.
+            options.scales = {
+                ...options.scales,
+                ...axes
+            };
+
+            // add a callback for the label.
+            options.plugins.tooltip.callbacks.label = function(tooltipItem) {
+                "use strict";
+                let index = tooltipItem.dataIndex;
+                let amount = tooltipItem.dataset.data[index];
+
+                let string = formatMoney(amount, tooltipItem.dataset.currency_code);
+                if (anonymous) {
+                    string = formatMoney("0", tooltipItem.dataset.currency_code);
+                }
+                return tooltipItem.dataset.label + ": " + string;
+            };
+
+            // safety catch in case there is no data.
+            if (typeof data === "undefined" || 0 === data.length || (typeof data === "object" && typeof data.labels === "object" && 0 === data.labels.length)) {
+                let el = document.getElementById(holder).parentElement;
+                el.innerHTML = "";
+                el.classList.add("general-chart-error");
+                el.innerText = i18next.t("firefly.no_data_for_chart");
+                return;
+            }
+            console.log("Final data", data);
+            if (colorData) {
+                data = colorizeAllData(data);
+            }
+
+            // lineChart
+            const ctx = document.getElementById(holder).getContext("2d");
+            new Chart(ctx, {
+                type: "bar",
+                data: data,
+                options: options
             });
         })
         .catch((error) => {
@@ -303,7 +554,7 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
             let axes = {};
             let data = {
                 datasets: [],
-                labels: [],
+                labels: []
             };
 
             // make custom options set.
@@ -348,10 +599,10 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                                     formatDate(
                                         date,
                                         i18next.t("config.month_and_day_fns", {
-                                            lng: locale,
+                                            lng: locale
                                         }),
-                                        locale,
-                                    ),
+                                        locale
+                                    )
                                 );
                             }
                         }
@@ -362,7 +613,7 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                         label: current.label,
                         currency_code: currentCurrencyCode,
                         data: [],
-                        yAxisID: "y" + currentCurrencyCode,
+                        yAxisID: "y" + currentCurrencyCode
                     };
                     // add the data to the dataset.
                     for (let j in current[currentEntryKey]) {
@@ -382,13 +633,13 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                             type: "linear",
                             position: 0 === Object.keys(axes).length % 2 ? "left" : "right",
                             ticks: {
-                                callback: function (value) {
+                                callback: function(value) {
                                     if (anonymous) {
                                         value = "0";
                                     }
                                     return formatMoney(value, currentCurrencyCode);
-                                },
-                            },
+                                }
+                            }
                         };
                     }
                 }
@@ -399,11 +650,11 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
             // add the new axes.
             options.scales = {
                 ...options.scales,
-                ...axes,
+                ...axes
             };
 
             // add a callback for the label.
-            options.plugins.tooltip.callbacks.label = function (tooltipItem) {
+            options.plugins.tooltip.callbacks.label = function(tooltipItem) {
                 "use strict";
                 let index = tooltipItem.dataIndex;
                 let amount = tooltipItem.dataset.data[index];
@@ -435,12 +686,12 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                 let markDate = formatDate(
                     new Date(drawTodayLabel),
                     i18next.t("config.month_and_day_fns", {
-                        lng: locale,
+                        lng: locale
                     }),
-                    locale,
+                    locale
                 );
                 let today = i18next.t("firefly.today", {
-                    lng: language,
+                    lng: language
                 });
                 let xAdjust = 0;
                 if (drawTodayIndex < 3) {
@@ -466,10 +717,10 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                                 content: today,
                                 enabled: true,
                                 display: true,
-                                position: "center",
-                            },
-                        },
-                    },
+                                position: "center"
+                            }
+                        }
+                    }
                 };
             }
             // lineChart
@@ -477,7 +728,7 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
             new Chart(ctx, {
                 type: "line",
                 data: data,
-                options: options,
+                options: options
             });
         })
         .catch((error) => {
@@ -498,13 +749,13 @@ function drawSingleCurrencyLineChart(url, holder, anonymous) {
             let data = all.data;
             let currency = all.currency;
 
-            let yAxisCallback = function (value) {
+            let yAxisCallback = function(value) {
                 if (anonymous) {
                     value = "0";
                 }
                 return formatMoney(value, currency.code);
             };
-            let labelCallback = function (tooltipItem) {
+            let labelCallback = function(tooltipItem) {
                 "use strict";
                 let index = tooltipItem.dataIndex;
                 let amount = tooltipItem.dataset.data[index];
@@ -517,7 +768,7 @@ function drawSingleCurrencyLineChart(url, holder, anonymous) {
             };
 
             let options = {
-                ...defaultChartOptions,
+                ...defaultChartOptions
             };
             options.scales.y.ticks.callback = yAxisCallback;
             options.plugins.tooltip.callbacks.label = labelCallback;
@@ -540,7 +791,7 @@ function drawSingleCurrencyLineChart(url, holder, anonymous) {
             new Chart(ctx, {
                 type: "line",
                 data: data,
-                options: options,
+                options: options
             });
         })
         .catch((error) => {
@@ -577,7 +828,7 @@ const colors = [
     [92, 107, 192],
     [240, 98, 146],
     [0, 121, 107],
-    [194, 24, 91],
+    [194, 24, 91]
 ];
 
 function colorizeAllData(data) {
@@ -621,7 +872,7 @@ function formatLabel(str, maxWidth) {
     let words = str.split(" ");
     let temp = "";
 
-    words.forEach(function (item, index) {
+    words.forEach(function(item, index) {
         if (temp.length > 0) {
             let concat = temp + " " + item;
 

@@ -119,18 +119,18 @@ export default () => ({
         let title = formatDate(start, formatString) + " - " + formatDate(end, formatString);
 
         if (isFullYear) {
-            console.log('Returned year title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
+            //console.log('Returned year title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
             return formatDate(start, i18next.t("config.year_fns", { lng: locale }));
         }
         if(isFirstHalf || isSecondHalf) {
-            console.log('Returned half year title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
+            // console.log('Returned half year title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
             return formatDate(start, i18next.t("config.month_fns", { lng: locale })) + " - " + formatDate(end, i18next.t("config.month_fns", { lng: locale }));
         }
         if (isFullMonth) {
-            console.log('Returned month title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
+            // console.log('Returned month title', formatDate(start, 'd MMMM y'), formatDate(end, 'd MMMM y'));
             return formatDate(start, i18next.t("config.month_fns", { lng: locale }));
         }
-        console.log('Returned title', title);
+        // console.log('Returned title', title);
         return title;
     },
     buildDateRange() {
