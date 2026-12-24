@@ -122,7 +122,7 @@ final class CategoryController extends Controller
             $pcAmount                       = null;
 
             if ($this->convertToPrimary && $journalCurrencyId !== $this->primaryCurrency->id) {
-                $pcAmount              = $converter->convert($currency, $this->primaryCurrency, $journal['date'], $amount);
+                $pcAmount = $converter->convert($currency, $this->primaryCurrency, $journal['date'], $amount);
                 Log::debug(sprintf('Converted %s %s to %s %s', $journal['currency_code'], $amount, $this->primaryCurrency->code, $pcAmount));
             }
 

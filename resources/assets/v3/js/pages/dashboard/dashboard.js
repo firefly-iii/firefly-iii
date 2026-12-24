@@ -121,7 +121,7 @@ let index = function () {
                 }
             });
 
-            getVariables(["anonymous", "dashboard_piggy_banks", "dashboard_account_chart", "dashboard_budget_chart","dashboard_category_chart", "dashboard_sankey_chart","dashboard_expense_account_chart", "frontpageaccounts"]).then((values) => {
+            getVariables(["anonymous", "dashboard_piggy_banks", "dashboard_account_chart", "dashboard_budget_chart", "dashboard_category_chart", "dashboard_sankey_chart", "dashboard_expense_account_chart", "frontpageaccounts"]).then((values) => {
                 // let start = new Date(window.store.get("start"));
                 // let end = new Date(window.store.get("end"));
                 this.anonymous = values.anonymous;
