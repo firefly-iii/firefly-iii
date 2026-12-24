@@ -511,10 +511,10 @@ final class Navigation
         $isFirstHalf  = $start->isSameYear($end) && 1 === $start->month && 6 === $end->month && $start->isSameDay($start->copy()->startOfYear()) && $end->isSameDay($end->copy()->endOfMonth());
         $isSecondHalf = $start->isSameYear($end) && 7 === $start->month && 12 === $end->month && $start->isSameDay($start->copy()->startOfMonth()) && $end->isSameDay($end->copy()->endOfYear());
 
-        $isQ1         = $start->isSameYear($end) && 1 === $start->month && 1 === $start->dayOfMonth && 3 === $end->month && 31 ===$end->dayOfMonth;
-        $isQ2         = $start->isSameYear($end) && 4 === $start->month && 1 === $start->dayOfMonth && 6 === $end->month && 30 ===$end->dayOfMonth;
-        $isQ3         = $start->isSameYear($end) && 7 === $start->month && 1 === $start->dayOfMonth && 9 === $end->month && 30 ===$end->dayOfMonth;
-        $isQ4         = $start->isSameYear($end) && 10 === $start->month && 1 === $start->dayOfMonth && 12 === $end->month && 31 ===$end->dayOfMonth;
+        $isQ1         = $start->isSameYear($end) && 1 === $start->month && 1 === $start->dayOfMonth && 3 === $end->month && 31 === $end->dayOfMonth;
+        $isQ2         = $start->isSameYear($end) && 4 === $start->month && 1 === $start->dayOfMonth && 6 === $end->month && 30 === $end->dayOfMonth;
+        $isQ3         = $start->isSameYear($end) && 7 === $start->month && 1 === $start->dayOfMonth && 9 === $end->month && 30 === $end->dayOfMonth;
+        $isQ4         = $start->isSameYear($end) && 10 === $start->month && 1 === $start->dayOfMonth && 12 === $end->month && 31 === $end->dayOfMonth;
 
         if ($isFullYear) {
             return $start->isoFormat(trans('config.year_js'));
