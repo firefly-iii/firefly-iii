@@ -133,7 +133,7 @@ final class StandardWebhookSender implements WebhookSenderInterface
         } catch (ConnectException|RequestException $e) {
             Log::error('The webhook could NOT be submitted but Firefly III caught the error below.');
             Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+            //Log::error($e->getTraceAsString());
 
             $logs                   = sprintf("%s\n%s", $e->getMessage(), $e->getTraceAsString());
 
