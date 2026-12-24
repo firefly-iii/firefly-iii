@@ -270,6 +270,12 @@
                             </label>
                         </div>
                         <div class="form-check">
+                            <input class="form-check-input" type="checkbox" x-model="dashboard_category_chart" :checked="dashboard_category_chart" id="dashboard_category_chart">
+                            <label class="form-check-label" for="dashboard_category_chart">
+                                {{ __('firefly.dashboard_category_chart') }}
+                            </label>
+                        </div>
+                        <div class="form-check">
                             <input class="form-check-input" type="checkbox" x-model="dashboard_piggy_banks" :checked="dashboard_piggy_banks" id="dashboard_piggy_banks">
                             <label class="form-check-label" for="dashboard_piggy_banks">
                                 {{ __('firefly.dashboard_piggy_banks') }}

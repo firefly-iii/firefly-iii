@@ -257,6 +257,7 @@ return [
     'dashboard_budget_chart'                              => 'Show budget chart',
     'dashboard_sankey_chart'                              => 'Show sankey chart',
     'dashboard_piggy_banks'                               => 'Show list of piggy banks',
+    'dashboard_category_chart'=>'Show category chart',
 
     // Webhooks
     'webhooks'                                            => 'Webhooks',
