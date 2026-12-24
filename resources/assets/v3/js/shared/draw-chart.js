@@ -354,7 +354,7 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
                 };
                 for (let j = 0; j < data.labels.length; j++) {
                     // datasets[key].data.push(Math.floor(Math.random() * 100));
-                    datasets[key].data.push(0);
+                    // datasets[key].data.push(0);
                 }
             }
             // loop again to give the numbers a real place.
@@ -510,6 +510,14 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
                 let string = formatMoney(amount, tooltipItem.dataset.currency_code);
                 if (anonymous) {
                     string = formatMoney("0", tooltipItem.dataset.currency_code);
+
+                                    }
+                let currencyCode = tooltipItem.dataset.label.replace(/^(spent|earned)/, "");
+                if(tooltipItem.dataset.label.startsWith("spent")) {
+                    return i18next.t("firefly.spent") + ' (' + currencyCode + ')' + ": " + string;
+                }
+                if(tooltipItem.dataset.label.startsWith("earned")) {
+                    return i18next.t("firefly.earned") + ' (' + currencyCode + ')' + ": " + string;
                 }
                 return tooltipItem.dataset.label + ": " + string;
             };

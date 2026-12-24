@@ -189,6 +189,7 @@ return [
                 'interest_calc_half-year',
                 'interest_calc_quarterly',
                 'spent',
+                'earned',
                 'budgeted',
                 'administration_owner',
                 'administration_you',
