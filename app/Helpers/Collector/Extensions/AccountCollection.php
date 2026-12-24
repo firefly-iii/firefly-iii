@@ -69,11 +69,13 @@ trait AccountCollection
                 // so inclusive = false
                 Log::debug(sprintf('accountBalanceIs: Call accountsBalancesOptimized with date/time "%s"', $transaction['date']->toIso8601String()));
                 $balance   = Steam::accountsBalancesOptimized(new Collection()->push($account), $transaction['date'], convertToPrimary: null, inclusive: false)[$account->id];
+
                 // $balance   = Steam::finalAccountBalance($account, $date);
                 try {
-                $result    = bccomp((string) $balance['balance'], $value);
-                } catch(ValueError) {
+                    $result = bccomp((string) $balance['balance'], $value);
+                } catch (ValueError) {
                     Log::error(sprintf('GroupCollector: accountBalanceIs: bccomp failed with balance "%s" and value "%s"', $balance['balance'], $value));
+
                     return false;
                 }
                 Log::debug(sprintf('"%s" vs "%s" is %d', $balance['balance'], $value, $result));
