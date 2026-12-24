@@ -90,8 +90,6 @@ let index = function () {
         getSortInstructions: getSortInstructions,
         sortableTable: null,
 
-
-
         init() {
             // basic count for empty page thing.
             new Get()
