@@ -104,7 +104,7 @@ let index = function () {
                     if (true === newValue) {
                         let start = new Date(window.store.get("start"));
                         let end = new Date(window.store.get("end"));
-                        drawMultiCurrencyChart("column", "api/v1/chart/category/overview?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "cat-new-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("column", "api/v1/chart/category/overview?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "categories-chart", this.anonymous, false, true);
                     }
                 }
             });
