@@ -396,7 +396,7 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
                     // console.log("current", current);
                     if (window.store.get("convert_to_primary") && current.currency_code !== current.primary_currency_code) {
                         // console.log("Grab the pc_entries.", parseFloat(current.pc_entries.spent));
-                        if(includeSpent) {
+                        if (includeSpent) {
                             datasets[spentKey].data[index] = parseFloat(current.pc_entries.spent);
                         }
 
@@ -407,7 +407,7 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
                         // console.log("continue!");
                         continue;
                     }
-                    if(includeSpent) {
+                    if (includeSpent) {
                         datasets[spentKey].data[index] = parseFloat(current.entries.spent);
                     }
                     // console.log("Grab the normal entries.", parseFloat(current.entries.spent));
