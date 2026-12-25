@@ -21,7 +21,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - [Issue 13534](https://github.com/firefly-iii/firefly-iii/issues/13534) (Incorrect previous and next year date ranges when using the yearly view (1Y)) reported by @Xorbio
 - [Issue 13541](https://github.com/firefly-iii/firefly-iii/issues/13541) (Unsent webhook messages that failed 3 times cost one query each, on every transaction) reported by @alexdrl
 - [Issue 13542](https://github.com/firefly-iii/firefly-iii/issues/13542) (Storing a transaction does ~25 useless journal_meta selects) reported by @alexdrl
-- [PR 13543](https://github.com/firefly-iii/firefly-iii/pull/13543) (Fewer queries on the budget overview) reported by @alexdrl
+- #13540
 - [Issue 13557](https://github.com/firefly-iii/firefly-iii/issues/13557) (Changing the date range after paging through an account's transactions has no effect) reported by @a-johanes
 - Picking up the locale as possible language file gave some bugs in Vivaldi, reported by @erenfro. The issues are still present but at least it's only in Vivaldi :wink:
 
