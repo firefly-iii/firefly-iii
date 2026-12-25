@@ -73,6 +73,12 @@ return [
                 'left_to_pay_active_bills',
                 'no_transactions_account',
 
+                'report_type_default',
+                'report_type_audit',
+                'report_type_category',
+                'report_type_budget',
+                'report_type_tag',
+                'report_type_double',
 
                 // repeat frequencies:
                 'repeat_freq_yearly',

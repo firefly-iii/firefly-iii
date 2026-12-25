@@ -81,7 +81,7 @@ final class ReportController extends Controller
     public function auditReport(Collection $accounts, Carbon $start, Carbon $end)
     {
         if ($end < $start) {
-            return view('errors.error')->with('message', (string) trans('firefly.end_after_start_date'));
+            [$end, $start] = [$start, $end];
         }
         $this->repository->cleanupBudgets();
         $start->endOfDay(); // end of day so the final balance is at the end of that day.
@@ -108,7 +108,7 @@ final class ReportController extends Controller
     public function budgetReport(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end)
     {
         if ($end < $start) {
-            return view('errors.error')->with('message', (string) trans('firefly.end_after_start_date'));
+            [$end, $start] = [$start, $end];
         }
         $this->repository->cleanupBudgets();
         $start->endOfDay(); // end of day so the final balance is at the end of that day.
@@ -136,7 +136,7 @@ final class ReportController extends Controller
     public function categoryReport(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
         if ($end < $start) {
-            return view('errors.error')->with('message', (string) trans('firefly.end_after_start_date'));
+            [$end, $start] = [$start, $end];
         }
         $this->repository->cleanupBudgets();
         $start->endOfDay(); // end of day so the final balance is at the end of that day.
@@ -164,7 +164,7 @@ final class ReportController extends Controller
     public function defaultReport(Collection $accounts, Carbon $start, Carbon $end)
     {
         if ($end < $start) {
-            return view('errors.error')->with('message', (string) trans('firefly.end_after_start_date'));
+            [$end, $start] = [$start, $end];
         }
 
         $this->repository->cleanupBudgets();
@@ -190,7 +190,7 @@ final class ReportController extends Controller
     public function doubleReport(Collection $accounts, Collection $expense, Carbon $start, Carbon $end): string
     {
         if ($end < $start) {
-            [$start, $end] = [$end, $start];
+            [$end, $start] = [$start, $end];
         }
 
         $this->repository->cleanupBudgets();

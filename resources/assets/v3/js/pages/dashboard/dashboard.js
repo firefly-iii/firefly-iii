@@ -48,6 +48,8 @@ let index = function () {
         loadingPiggyBanks: true,
         loadingSubscriptions: true,
         convertToPrimary: false,
+        start: null,
+        end: null,
 
         dashboard_piggy_banks: null,
         dashboard_account_chart: null,
@@ -62,6 +64,8 @@ let index = function () {
         i18next: null,
 
         init() {
+            this.start = new Date(window.store.get("start"));
+            this.end = new Date(window.store.get("end"));
             this.i18next = i18next;
             this.convertToPrimary = window.store.get("convert_to_primary");
             // only if no tour!
@@ -97,9 +101,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_account_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "accounts-chart", this.anonymous, true, true);
+                        drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(this.start, "yyyy-LL-dd") + "&end=" + formatDate(this.end, "yyyy-LL-dd"), "accounts-chart", this.anonymous, true, true);
                     }
                 }
             });
@@ -108,9 +110,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_budget_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "budgets-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(this.start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "budgets-chart", this.anonymous, false, true);
                     }
                 }
             });
@@ -119,9 +119,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_sankey_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        let sankey = new SankeyChart(start, end, this.anonymous, this.frontpage_accounts, "sankey-chart");
+                        let sankey = new SankeyChart(this.start, end, this.anonymous, this.frontpage_accounts, "sankey-chart");
                         sankey.loadChart();
                     }
                 }
@@ -131,9 +129,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_category_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        drawMultiCurrencyChart("column", "api/v1/chart/category/overview?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "categories-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("column", "api/v1/chart/category/overview?start=" + formatDate(this.start, "yyyy-LL-dd") + "&end=" + formatDate(this.end, "yyyy-LL-dd"), "categories-chart", this.anonymous, false, true);
                     }
                 }
             });
@@ -142,9 +138,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_expense_account_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        drawMultiCurrencyChart("column", "api/v1/chart/account/expense?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "expense-accounts-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("column", "api/v1/chart/account/expense?start=" + formatDate(this.start, "yyyy-LL-dd") + "&end=" + formatDate(this.end, "yyyy-LL-dd"), "expense-accounts-chart", this.anonymous, false, true);
                     }
                 }
             });
@@ -153,9 +147,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_revenue_account_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        drawMultiCurrencyChart("column", "api/v1/chart/account/revenue?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "revenue-accounts-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("column", "api/v1/chart/account/revenue?start=" + formatDate(this.start, "yyyy-LL-dd") + "&end=" + formatDate(this.end, "yyyy-LL-dd"), "revenue-accounts-chart", this.anonymous, false, true);
                     }
                 }
             });
@@ -172,8 +164,6 @@ let index = function () {
                 "dashboard_revenue_account_chart",
                 "frontpageaccounts",
             ]).then((values) => {
-                // let start = new Date(window.store.get("start"));
-                // let end = new Date(window.store.get("end"));
                 this.anonymous = values.anonymous;
                 this.frontpage_accounts = values.frontpageaccounts;
                 // store values, default to true:
@@ -278,7 +268,7 @@ let index = function () {
             // get transactions and account info at the same time,
             new AccountGet().get(accountId).then((response) => {
                 let current = response.data.data;
-                console.log(current);
+                //console.log(current);
                 this.accounts[accountId].name = current.attributes.name;
                 this.accounts[accountId].balance = formatMoney(current.attributes.current_balance, current.attributes.currency_code);
                 this.accounts[accountId].balance_date = current.attributes.current_balance_date;
@@ -289,8 +279,6 @@ let index = function () {
                     this.accounts[accountId].balance = formatMoney(current.attributes.pc_current_balance, current.attributes.primary_currency_code);
                 }
             });
-            let start = new Date(window.store.get("start"));
-            let end = new Date(window.store.get("end"));
 
             let icons = {
                 withdrawal: "bi-arrow-left",
@@ -298,7 +286,7 @@ let index = function () {
                 transfer: "bi-arrow-left-right",
             };
 
-            new AccountGet().transactions(accountId, { limit: 10, start: start, end: end }).then((response) => {
+            new AccountGet().transactions(accountId, { limit: 10, start: this.start, end: this.end }).then((response) => {
                 let all = response.data.data;
                 for (let i = 0; i < all.length; i++) {
                     if (Object.hasOwn(all, i)) {
@@ -360,7 +348,7 @@ let index = function () {
                             let current = response.data.data[i];
 
                             let currentAmount = null === current.attributes.current_amount ? "0" : current.attributes.current_amount;
-                            let groupId = parseInt(current.attributes.object_group_id);
+                            let groupId = null === current.attributes.object_group_id ? 0 :  parseInt(current.attributes.object_group_id);
                             let targetAmount = null === current.attributes.target_amount ? "0" : current.attributes.target_amount;
                             let groupOrder = current.attributes.object_group_order;
                             let groupTitle = current.attributes.object_group_title ?? i18next.t("firefly.default_group_title_name");
@@ -412,19 +400,17 @@ let index = function () {
             this.downloadSubscriptions(1);
         },
         downloadSubscriptions(page) {
-            let start = new Date(window.store.get("start"));
-            let end = new Date(window.store.get("end"));
             new SubscriptionGet()
                 .list({
                     page: page,
-                    start: formatDate(start, "yyyy-LL-dd"),
-                    end: formatDate(end, "yyyy-LL-dd"),
+                    start: formatDate(this.start, "yyyy-LL-dd"),
+                    end: formatDate(this.end, "yyyy-LL-dd"),
                 })
                 .then((response) => {
                     for (let i = 0; i < response.data.data.length; i++) {
                         if (Object.hasOwn(response.data.data, i)) {
                             let current = response.data.data[i];
-                            let groupId = parseInt(current.attributes.object_group_id);
+                            let groupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
                             let groupTitle = current.attributes.object_group_title ?? i18next.t("firefly.default_group_title_name");
                             let groupOrder = current.attributes.object_group_order;
                             this.subscriptions[groupId] ??= {
@@ -439,7 +425,7 @@ let index = function () {
                             let include = false;
                             for (let j = 0; j < current.attributes.pay_dates.length; j++) {
                                 let payDate = new Date(current.attributes.pay_dates[j]);
-                                if (payDate >= start && payDate <= end) {
+                                if (payDate >= this.start && payDate <= this.end) {
                                     include = true;
                                     break;
                                 }

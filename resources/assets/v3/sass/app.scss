@@ -674,7 +674,6 @@ td.thirty th.thirty {
         visibility 0s 1s,
         opacity 1s linear;
 }
-
 // @import "admin-lte/dist/css/adminlte.min.css";
 
 //
@@ -773,3 +772,119 @@ td.thirty th.thirty {
 //// hover buttons
 //
 //
+
+// combo box start
+.demo-card {
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    padding: 1.25rem;
+}
+.demo-status {
+    margin-block-end: 1rem;
+}
+output {
+    display: block;
+    white-space: pre-wrap;
+    margin-block-start: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-tertiary-bg);
+    font: 0.8125rem / 1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* --- Map the combobox chrome onto Bootstrap 5.3 form/dropdown tokens ----
+   bootstrap5-tags replaced <select multiple> with a form-control shell
+   holding badges and an input. The combobox already produces that shell:
+   .cb-control = form-control, .cb-chip = .badge, .cb-popover = dropdown.
+   Everything goes through CSS variables, scoped to this demo. */
+combo-box {
+    --cb-border-color: var(--bs-border-color);
+    --cb-border-radius: var(--bs-border-radius, 0.375rem);
+    --cb-bg: var(--bs-form-control-bg, var(--bs-body-bg));
+    --cb-color: var(--bs-body-color);
+    --cb-muted-color: var(--bs-secondary-color);
+    --cb-focus-color: var(--bs-primary);
+
+    /* badge chip */
+    --cb-chip-bg: var(--bs-primary);
+    --cb-chip-color: #fff;
+    --cb-chip-border-radius: var(--bs-border-radius);
+    --cb-chip-font-size: 0.75em;
+    --cb-chip-border-width: 0;
+
+    /* picker = dropdown-menu */
+    --cb-picker-bg: var(--bs-body-bg);
+    --cb-option-active-bg: var(--bs-primary);
+    --cb-option-selected-bg: color-mix(in srgb, var(--bs-primary) 15%, transparent);
+}
+
+/* form-control shell */
+.cb-control,
+.cb-text-control,
+.cb-fallback-input,
+.cb-fallback-add {
+    min-block-size: calc(1.5em + 0.75rem + 2px);
+    border: 1px solid var(--bs-border-color-translucent);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-form-control-bg, var(--bs-body-bg));
+    color: var(--bs-body-color);
+}
+
+/* focus ring like form-control:focus, scoped to the search input itself so
+   a focused chip keeps its own inner ring instead of haloing the whole
+   control. Bootstrap's ring is a box-shadow, so forced colors drops it;
+   the media query below restores a real outline there. */
+.cb-control:has(.cb-input:focus-visible),
+.cb-text-control:focus-visible {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+    outline: 0;
+}
+.cb-control:has([aria-invalid="true"]) {
+    border-color: var(--bs-danger);
+}
+.cb-control:has([aria-invalid="true"]):has(.cb-input:focus-visible) {
+    border-color: var(--bs-danger);
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-danger-rgb), 0.25);
+}
+
+@media (forced-colors: active) {
+    .cb-control:has(.cb-input:focus-visible),
+    .cb-text-control:focus-visible {
+        outline: 2px solid;
+        outline-offset: -2px;
+    }
+}
+
+/* badge chip: .badge with an inline remove × */
+.cb-chip {
+    padding-block: 0.25em;
+    padding-inline: 0.45em;
+    font-weight: 700;
+    line-height: 1;
+}
+.cb-chip .cb-chip-remove {
+    color: currentColor;
+}
+
+/* dropdown menu */
+.cb-popover {
+    padding: 0.25rem;
+    border: 1px solid var(--bs-border-color-translucent);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-body-bg);
+    box-shadow: var(--bs-dropdown-box-shadow);
+}
+.cb-option,
+.cb-empty {
+    border-radius: var(--bs-border-radius-sm);
+}
+.cb-option[aria-selected="true"]::after {
+    color: var(--bs-primary);
+}
+.cb-option[aria-disabled="true"] {
+    opacity: 0.5;
+}
+
+// combo box end

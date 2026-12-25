@@ -30,6 +30,7 @@ import { getSortInstructions, initFromLocalStorage, initFromQueryParams, launchS
 import Get from "../../api/model/subscription/get.js";
 import Put from "../../api/model/subscription/put.js";
 import { addDrag } from "../shared/drag-and-droppable-rows.js";
+import { getViewRange } from "../../support/get-viewrange.js";
 
 window.enableDates = false;
 
@@ -145,8 +146,11 @@ let index = function () {
             this.convertToPrimary = window.store.get("convert_to_primary");
             let downloadParams = {};
             const locale = window.store.get("locale");
-            const start = window.store.get("start");
-            const end = window.store.get("end");
+            const viewRange = window.store.get("viewrange");
+            const today = new Date();
+            const range = getViewRange(viewRange, today);
+            const start = range.start;
+            const end = range.end;
 
             //        // give the end some extra space when the user has last7, last30 or last90.
             //        if ('last7' === $viewRange || 'last30' === $viewRange) {

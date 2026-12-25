@@ -81,6 +81,9 @@ export default defineConfig(({ command }) => {
                     // preferences
                     "js/pages/preferences/notifications.js",
 
+                    // reports
+                    "js/pages/reports/index.js",
+
                     // rules
 
                     // recurring transactions

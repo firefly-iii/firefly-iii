@@ -32,6 +32,13 @@ use FireflyIII\Enums\AccountTypeEnum;
 trait AccountFilter
 {
     protected array $types = [
+        'assets_and_liabilities' => [
+            AccountTypeEnum::DEFAULT->value,
+            AccountTypeEnum::ASSET->value,
+            AccountTypeEnum::LOAN->value,
+            AccountTypeEnum::DEBT->value,
+            AccountTypeEnum::MORTGAGE->value,
+        ],
         'all'                                    => [
             AccountTypeEnum::DEFAULT->value,
             AccountTypeEnum::CASH->value,
