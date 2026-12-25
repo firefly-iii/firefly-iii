@@ -34,39 +34,39 @@ var defaultMultiSelect = {
 
 $(function () {
     "use strict";
-    // set report type from cookie, if any:
-    if (null !== readCookie('report-type')) {
-        $('select[name="report_type"]').val(readCookie('report-type'));
-    }
-
-    // set accounts from cookie, if any
-    if ((readCookie('report-accounts') !== null)) {
-        var arr = readCookie('report-accounts').split(',');
-        arr.forEach(function (val) {
-            $('#inputAccounts').find('option[value="' + val + '"]').prop('selected', true);
-        });
-    }
-
-    // set date from cookie, if any.
-    var startStr = readCookie('report-start');
-    var endStr = readCookie('report-end');
-    if (startStr !== null && endStr !== null && startStr.length === 8 && endStr.length === 8) {
-        var startDate = moment(startStr, "YYYY-MM-DD").format('YYYY-MM-DD');
-        var endDate = moment(endStr, "YYYY-MM-DD").format('YYYY-MM-DD');
-        document.getElementById('dateRange-start').value = startDate;
-        document.getElementById('dateRange-end').value = endDate;
-    }
-
-    // pre-select dates
-    $('.date-select').on('click', preSelectDate);
-
-    // submit form
-    $('#report-form').on('submit', catchSubmit);
-
-    // get report options.
-    $('select[name="report_type"]').on('change', getReportOptions);
-
-    getReportOptions();
+    // // set report type from cookie, if any:
+    // if (null !== readCookie('report-type')) {
+    //     $('select[name="report_type"]').val(readCookie('report-type'));
+    // }
+    //
+    // // set accounts from cookie, if any
+    // if ((readCookie('report-accounts') !== null)) {
+    //     var arr = readCookie('report-accounts').split(',');
+    //     arr.forEach(function (val) {
+    //         $('#inputAccounts').find('option[value="' + val + '"]').prop('selected', true);
+    //     });
+    // }
+    //
+    // // set date from cookie, if any.
+    // var startStr = readCookie('report-start');
+    // var endStr = readCookie('report-end');
+    // if (startStr !== null && endStr !== null && startStr.length === 8 && endStr.length === 8) {
+    //     var startDate = moment(startStr, "YYYY-MM-DD").format('YYYY-MM-DD');
+    //     var endDate = moment(endStr, "YYYY-MM-DD").format('YYYY-MM-DD');
+    //     document.getElementById('dateRange-start').value = startDate;
+    //     document.getElementById('dateRange-end').value = endDate;
+    // }
+    //
+    // // pre-select dates
+    // $('.date-select').on('click', preSelectDate);
+    //
+    // // submit form
+    // $('#report-form').on('submit', catchSubmit);
+    //
+    // // get report options.
+    // $('select[name="report_type"]').on('change', getReportOptions);
+    //
+    // getReportOptions();
 
 });
 

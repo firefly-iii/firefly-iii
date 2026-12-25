@@ -25,6 +25,7 @@ declare(strict_types=1);
 namespace FireflyIII\Api\V1\Controllers\Models\Transaction;
 
 use FireflyIII\Api\V1\Controllers\Controller;
+use FireflyIII\Api\V1\Requests\Models\Transaction\ShowRequest;
 use FireflyIII\Helpers\Collector\GroupCollectorInterface;
 use FireflyIII\Models\TransactionGroup;
 use FireflyIII\Models\TransactionJournal;
@@ -52,13 +53,20 @@ final class ShowController extends Controller
      *
      * Show all transactions.
      */
-    public function index(Request $request): JsonResponse
+    public function index(ShowRequest $request): JsonResponse
     {
-        $pageSize     = $this->parameters->get('limit');
-        $type         = $request->input('type') ?? 'default';
-        $this->parameters->set('type', $type);
+        [
+            'types'  => $types,
+            'page'   => $page,
+            'limit'  => $limit,
+            'sort'   => $sort,
+            'filter' => $filter,
+            'start'  => $start,
+            'end'    => $end,
+            'active' => $active,
+            //'date'   => $date,
+        ]            = $request->attributes->all();
 
-        $types        = $this->mapTransactionTypes($this->parameters->get('type'));
         $manager      = $this->getManager();
 
         /** @var User $admin */
@@ -72,14 +80,14 @@ final class ShowController extends Controller
           // all info needed for the API:
             ->withAPIInformation()
           // set page size:
-            ->setLimit($pageSize)
+            ->setLimit($limit)
           // set page to retrieve
-            ->setPage($this->parameters->get('page'))
+            ->setPage($page)
           // set types of transactions to return.
             ->setTypes($types)
-        ;
-        if (null !== $this->parameters->get('start') || null !== $this->parameters->get('end')) {
-            $collector->setRange($this->parameters->get('start'), $this->parameters->get('end'));
+            ->setSorting($sort);
+        if (null !== $start || null !== $end) {
+            $collector->setRange($start, $end);
         }
         $paginator    = $collector->getPaginatedGroups();
         $paginator->setPath(route('api.v1.transactions.index').$this->buildParams());
@@ -91,7 +99,6 @@ final class ShowController extends Controller
 
         /** @var TransactionGroupTransformer $transformer */
         $transformer  = app(TransactionGroupTransformer::class);
-        $transformer->setParameters($this->parameters);
 
         $resource     = new FractalCollection($transactions, $transformer, 'transactions');
         $resource->setPaginator(new IlluminatePaginatorAdapter($paginator));

@@ -26,6 +26,8 @@ import i18next from "i18next";
 import Get from "../../api/model/account/get.js";
 import "@lekoala/combobox/define";
 import "@lekoala/combobox/combobox.css";
+import { getViewRange } from "../../support/get-viewrange.js";
+import formatDate from "../../util/format-date.js";
 
 window.enableDates = false;
 
@@ -38,10 +40,22 @@ let index = function() {
         reportType: "default",
         accounts: {},
         loadingAccounts: true,
+        start: '',
+        end: '',
+        startDate: null,
+        endDate: null,
 
         init() {
             this.i18next = i18next;
             this.loadAccounts();
+
+            const viewRange = window.store.get("viewrange");
+            const today = new Date();
+            const range = getViewRange(viewRange, today);
+            this.startDate = range.start;
+            this.endDate = range.end;
+            this.start = formatDate(range.start, "yyyy-MM-dd");
+            this.end = formatDate(range.end, "yyyy-MM-dd");
         },
         loadAccounts() {
             this.loadingAccounts = true;

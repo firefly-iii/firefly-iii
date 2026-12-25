@@ -881,6 +881,10 @@ return [
         ],
     ],
     'allowed_sort_parameters'                  => [
+        'TransactionGroup'  => [
+            'id',
+            'date',
+            ],
         'Account'  => [
             'id',
             'order',
@@ -922,6 +926,7 @@ return [
         'Account'  => ['id', 'order', 'name', 'iban', 'active', 'account_type_id'],
         'Category' => ['id', 'name'],
         'Bill'     => ['id', 'name', 'order'],
+        'TransactionGroup'  => ['id', 'date','description'],
     ],
 
 
