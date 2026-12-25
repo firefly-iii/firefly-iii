@@ -24,6 +24,7 @@ import dates from "../shared/dates.js";
 import boxes from "./boxes.js";
 import Alpine from "@alpinejs/csp";
 import Get from "../../api/model/piggy-bank/get.js";
+import SubscriptionGet from "../../api/model/subscription/get.js";
 import formatMoney from "../../util/format-money.js";
 import { setVariable } from "../../store/set-variable.js";
 import { getVariables } from "../../store/get-variables.js";
@@ -35,11 +36,16 @@ import Post from "../../api/preferences/post.js";
 import { Modal } from "bootstrap";
 import i18next from "i18next";
 
-let index = function () {
+let index = function() {
     return {
         piggyBanks: {},
+        subscriptions: {},
+        piggyBankCount: 0,
+        subscriptionCount: 0,
         anonymous: false,
         loadingPiggyBanks: true,
+        loadingSubscriptions: true,
+        convertToPrimary: false,
 
         dashboard_piggy_banks: null,
         dashboard_account_chart: null,
@@ -48,9 +54,14 @@ let index = function () {
         dashboard_category_chart: null,
         dashboard_expense_account_chart: null,
         dashboard_revenue_account_chart: null,
+        dashboard_subscriptions: null,
         frontpage_accounts: [],
 
+        i18next: null,
+
         init() {
+            this.i18next = i18next;
+            this.convertToPrimary = window.store.get("convert_to_primary");
             // only if no tour!
             if (!window.showTour) {
                 this.verifyWhatsNewDialog();
@@ -62,6 +73,14 @@ let index = function () {
                     setVariable("dashboard_piggy_banks", newValue);
                     if (true === newValue) {
                         this.loadPiggyBanks();
+                    }
+                }
+            });
+            this.$watch("dashboard_subscriptions", (newValue, oldValue) => {
+                if (newValue !== oldValue) {
+                    setVariable("dashboard_subscriptions", newValue);
+                    if (true === newValue) {
+                        this.loadSubscriptions();
                     }
                 }
             });
@@ -133,12 +152,13 @@ let index = function () {
                 }
             });
 
-            getVariables(["anonymous", "dashboard_piggy_banks", "dashboard_account_chart", "dashboard_budget_chart", "dashboard_category_chart", "dashboard_sankey_chart", "dashboard_expense_account_chart", "dashboard_revenue_account_chart", "frontpageaccounts"]).then((values) => {
+            getVariables(["anonymous", "dashboard_subscriptions", "dashboard_piggy_banks", "dashboard_account_chart", "dashboard_budget_chart", "dashboard_category_chart", "dashboard_sankey_chart", "dashboard_expense_account_chart", "dashboard_revenue_account_chart", "frontpageaccounts"]).then((values) => {
                 // let start = new Date(window.store.get("start"));
                 // let end = new Date(window.store.get("end"));
                 this.anonymous = values.anonymous;
                 this.frontpage_accounts = values.frontpageaccounts;
                 // store values, default to true:
+                this.dashboard_subscriptions = null === values.dashboard_subscriptions ? true : values.dashboard_subscriptions;
                 this.dashboard_piggy_banks = null === values.dashboard_piggy_banks ? true : values.dashboard_piggy_banks;
                 this.dashboard_account_chart = null === values.dashboard_account_chart ? true : values.dashboard_account_chart;
                 this.dashboard_budget_chart = null === values.dashboard_budget_chart ? true : values.dashboard_budget_chart;
@@ -150,7 +170,7 @@ let index = function () {
         },
         verifyWhatsNewDialog() {
             // get config, then get preference.
-            const version = document.head.querySelector('meta[name="x-firefly-iii-version"]').content;
+            const version = document.head.querySelector("meta[name=\"x-firefly-iii-version\"]").content;
             const whatsNewDialog = "wn_" + version;
             const lastTimeDialog = "lt_" + version;
             getVariables([whatsNewDialog, lastTimeDialog]).then((values) => {
@@ -196,11 +216,11 @@ let index = function () {
                     let element = document.getElementById("releaseNotesModal");
                     let modal = new Modal(element, {});
                     element.querySelector(".modal-title").innerHTML = i18next.t("firefly.release_notes_title", {
-                        version: version,
+                        version: version
                     });
                     element.querySelector(".modal-body").innerHTML = releaseNotes;
                     modal.show();
-                    element.addEventListener("hidden.bs.modal", function () {
+                    element.addEventListener("hidden.bs.modal", function() {
                         let checkBox = document.getElementById("revisitCheckbox");
                         const revisit = !checkBox.checked;
                         const now = parseInt(new Date().getTime() / 1000);
@@ -216,12 +236,13 @@ let index = function () {
         },
         loadPiggyBanks() {
             this.piggyBanks = {};
+            this.piggyBankCount = 0;
             this.downloadPiggyBanks(1);
         },
         downloadPiggyBanks(page) {
             new Get()
                 .list({
-                    page: page,
+                    page: page
                 })
                 .then((response) => {
                     for (let i = 0; i < response.data.data.length; i++) {
@@ -243,14 +264,14 @@ let index = function () {
                                 id: groupId,
                                 title: groupTitle,
                                 order: groupOrder,
-                                items: [],
+                                items: []
                             };
 
                             let piggy = {
                                 id: current.id,
                                 name: current.attributes.name,
                                 percentage: null === current.attributes.percentage ? 0 : parseInt(current.attributes.percentage),
-                                amount: formatMoney(currentAmount, current.attributes.currency_code) + " / " + formatMoney(targetAmount, current.attributes.currency_code),
+                                amount: formatMoney(currentAmount, current.attributes.currency_code) + " / " + formatMoney(targetAmount, current.attributes.currency_code)
                             };
                             if (null === current.attributes.target_amount) {
                                 piggy.amount = formatMoney(currentAmount, current.attributes.currency_code) + " / ∞";
@@ -260,6 +281,7 @@ let index = function () {
                             }
 
                             this.piggyBanks[groupId].items.push(piggy);
+                            this.piggyBankCount++;
                         }
                     }
 
@@ -274,6 +296,77 @@ let index = function () {
                     // console.log("Loaded piggy banks: ", this.piggyBanks);
                 });
         },
+        loadSubscriptions() {
+            this.subscriptions = {};
+            this.subscriptionCount = 0;
+            this.downloadSubscriptions(1);
+        },
+        downloadSubscriptions(page) {
+            let start = new Date(window.store.get("start"));
+            let end = new Date(window.store.get("end"));
+            new SubscriptionGet()
+                .list({
+                    page: page,
+                    start: formatDate(start, "yyyy-LL-dd"),
+                    end: formatDate(end, "yyyy-LL-dd")
+                })
+                .then((response) => {
+                    for (let i = 0; i < response.data.data.length; i++) {
+                        if (Object.hasOwn(response.data.data, i)) {
+                            let current = response.data.data[i];
+                            let groupId = parseInt(current.attributes.object_group_id);
+                            let groupTitle = current.attributes.object_group_title ?? i18next.t("firefly.default_group_title_name");
+                            let groupOrder = current.attributes.object_group_order;
+                            this.subscriptions[groupId] ??= {
+                                id: groupId,
+                                title: groupTitle,
+                                order: groupOrder,
+                                items: []
+                            };
+                            if (!current.attributes.active) {
+                                continue;
+                            }
+                            let include = false;
+                            for (let j = 0; j < current.attributes.pay_dates.length; j++) {
+                                let payDate = new Date(current.attributes.pay_dates[j]);
+                                if (payDate >= start && payDate <= end) {
+                                    include = true;
+                                    break;
+                                }
+                            }
+                            if (!include) {
+                                continue;
+                            }
+                            let currencyCode = current.attributes.currency_code;
+                            let key = "amount_avg";
+                            if (this.convertToPrimary) {
+                                currencyCode = current.attributes.primary_currency_code;
+                                key = "pc_amount_avg";
+                            }
+
+                            let subscription = {
+                                id: current.id,
+                                name: current.attributes.name,
+                                amount: formatMoney(current.attributes[key], currencyCode)
+                            };
+                            if (this.anonymous) {
+                                subscription.amount = formatMoney("0", currencyCode);
+                            }
+                            console.log(current.attributes.name, current.attributes);
+                            this.subscriptions[groupId].items.push(subscription);
+                            this.subscriptionCount++;
+                        }
+                    }
+                    let totalPages = parseInt(response.data.meta.pagination.total_pages);
+                    if (totalPages > page) {
+                        this.downloadSubscriptions(page + 1);
+                        return;
+                    }
+                    // sort groups.
+                    this.subscriptions = Object.values(this.subscriptions).sort((a, b) => a.order - b.order);
+                    this.loadingSubscriptions = false;
+                });
+        }
     };
 };
 
@@ -281,7 +374,7 @@ const comps = {
     index,
     sidebar,
     boxes,
-    dates,
+    dates
 };
 
 function loadPage(comps) {

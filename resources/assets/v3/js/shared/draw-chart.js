@@ -417,95 +417,7 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
                     }
                 }
             }
-            // currencyCodes = [...new Set(currencyCodes)];
-            // console.log("All collected labels", collectedLabels);
-            // console.log("All currency codes", currencyCodes);
-            // console.log("All labels", data.labels);
-            // console.log("All data", datasets);
 
-            // return;
-
-            // // loop all collected data.
-            // for (let i = 0; i < all.length; i++) {
-            //     if (Object.hasOwn(all, i)) {
-            //         let current = all[i];
-            //         console.log("Now processing category \"" + current.label + "\"");
-            //         let currentCurrencyCode = current.currency_code;
-            //         if (window.store.get("convert_to_primary") && current.currency_code !== current.primary_currency_code) {
-            //             currentCurrencyCode = current.primary_currency_code;
-            //             spentKey = "pc_spent";
-            //             earnedKey = "pc_earned";
-            //         }
-            //         // if there is no data for this category + currency combo, continue.
-            //         if (parseFloat(current.entries[spentKey]) === 0 && parseFloat(current.entries[earnedKey]) === 0) {
-            //             continue;
-            //         }
-            //
-            //         if (!data.labels.includes(current.label)) {
-            //             data.labels.push(current.label);
-            //         }
-            //
-            //
-            //         let spentDataKey = "spent" + currentCurrencyCode;
-            //         let earnedDataKey = "earned" + currentCurrencyCode;
-            //         if (!Object.hasOwn(datasets, spentDataKey) && parseFloat(current.entries[spentKey]) !== 0) {
-            //             datasets[spentDataKey] = {
-            //                 label: currentCurrencyCode + " (spent)",
-            //                 currency_code: currentCurrencyCode,
-            //                 data: [],
-            //                 yAxisID: "y" + currentCurrencyCode
-            //             };
-            //             console.log("Created new data set for ", spentDataKey);
-            //         }
-            //
-            //         if (!Object.hasOwn(datasets, earnedDataKey) && parseFloat(current.entries[earnedKey]) !== 0) {
-            //             datasets[earnedDataKey] = {
-            //                 label: currentCurrencyCode + " (earned)",
-            //                 currency_code: currentCurrencyCode,
-            //                 data: [],
-            //                 yAxisID: "y" + currentCurrencyCode
-            //             };
-            //             console.log("Created new data set for ", earnedDataKey);
-            //         }
-            //         // push zero to all data sets, except when the key matches
-            //         for (let j in datasets) {
-            //             if (Object.hasOwn(datasets, j)) {
-            //                 if (j !== spentDataKey && j !== earnedDataKey) {
-            //                     console.log("Add zero to data set \"" + earnedDataKey + "\" at position " + datasets[j].data.length);
-            //                     datasets[j].data.push(0);
-            //                     continue;
-            //                 }
-            //                 if (j === spentDataKey) {
-            //                     console.log("Push spent  amount (" + parseFloat(current.entries[spentKey]) + ") to data set \"" + spentDataKey + "\" at position " + datasets[j].data.length);
-            //                     datasets[j].data.push(parseFloat(current.entries[spentKey]));
-            //                 }
-            //                 if (j === earnedDataKey) {
-            //                     console.log("Push earned amount (" + parseFloat(current.entries[earnedKey]) + ") to data set \"" + earnedDataKey + "\" at position " + datasets[j].data.length);
-            //                     datasets[j].data.push(parseFloat(current.entries[earnedKey]));
-            //                 }
-            //
-            //             }
-            //         }
-            //         // if there is no axis yet for this currency, create one.
-            //         //let currencyCode = current.currency_code;
-            //         let axisId = "y" + currentCurrencyCode;
-            //         if (!Object.hasOwn(axes, axisId)) {
-            //             axes[axisId] = {
-            //                 id: axisId,
-            //                 type: "linear",
-            //                 position: 0 === Object.keys(axes).length % 2 ? "left" : "right",
-            //                 ticks: {
-            //                     callback: function(value) {
-            //                         if (anonymous) {
-            //                             value = "0";
-            //                         }
-            //                         return formatMoney(value, currentCurrencyCode);
-            //                     }
-            //                 }
-            //             };
-            //         }
-            //     }
-            // }
             data.datasets = Object.values(datasets);
             // console.log('data sets', datasets);
 
@@ -546,7 +458,7 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
                 el.innerText = i18next.t("firefly.no_data_for_chart");
                 return;
             }
-            console.log("Final data", data);
+            // console.log("Final data", data);
             if (colorData) {
                 data = colorizeAllData(data);
             }

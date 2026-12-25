@@ -260,6 +260,7 @@ return [
     'dashboard_category_chart'                            => 'Show category chart',
     'dashboard_expense_account_chart'                     => 'Show expense account chart',
     'dashboard_revenue_account_chart' => 'Show revenue account chart',
+    'dashboard_subscriptions' => 'Show list of unpaid subscriptions',
 
     // Webhooks
     'webhooks'                                            => 'Webhooks',

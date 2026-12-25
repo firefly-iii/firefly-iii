@@ -161,18 +161,45 @@
             @endforeach
 
                 <!--BILLS -->
+            <template  x-if="false !== dashboard_subscriptions">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <div class="card-title"><a href="{{ route('subscriptions.index') }}" title="{{ __('firefly.bills') }}">{{ __('firefly.bills') }}</a></div>
+                        <div class="card-title"><a href="{{ route('subscriptions.index') }}" title="{{ __('firefly.bills') }}">{{ __('firefly.bills') }}</a>
+                        <small>(<span x-text="i18next.t('firefly.left_to_pay_active_bills')"></span>)</small></div>
 
                     </div>
                     <div class="card-body">
-                        Lijst met expected bills en het bedrag.
+                        <template x-if="loadingSubscriptions">
+                            <div class="text-center">
+                                <div class="spinner-border spinner-border-sm" role="status">
+                                    <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                                </div>
+                            </div>
+                        </template>
+                        <template x-if="!loadingSubscriptions && 0 === subscriptionCount">
+                            <p><em>{{ __('firefly.no_subscriptions_intro_default') }}</em></p>
+                        </template>
+                        <template x-for="group in subscriptions" :key="group.id">
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <h5 x-text="group.title"></h5>
+                                </div>
+                                <div>
+                                    <template x-for="subscription in group.items" :key="subscription.id">
+                                        <div>
+                                            <a :href="'./subscriptions/show/' + subscription.id" :title="subscription.name"><span
+                                                    x-text="subscription.name"></span></a>: ~ <span class="money-negative" x-text="subscription.amount"></span>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
                     </div>
                     <div class="card-footer text-end d-print-none">
                         <a href="{{ route('bills.index') }}" class="btn  btn-primary btn-sm"><span class="bi bi-calendar"></span> {{ __('firefly.go_to_bills') }}</a>
                     </div>
                 </div>
+            </template>
 
             <!--box for piggy bank data (JSON) -->
             <template  x-if="false !== dashboard_piggy_banks">
@@ -191,7 +218,7 @@
                                 </div>
                             </div>
                         </template>
-                        <template x-if="!loadingPiggyBanks && piggyBanks.length === 0">
+                        <template x-if="!loadingPiggyBanks && 0 === piggyBankCount">
                             <p><em>{{ __('firefly.no_piggies_intro_default') }}</em></p>
                         </template>
                         <template x-for="group in piggyBanks" :key="group.id">
@@ -321,6 +348,13 @@
                             <input class="form-check-input" type="checkbox" x-model="dashboard_revenue_account_chart" :checked="dashboard_revenue_account_chart" id="dashboard_revenue_account_chart">
                             <label class="form-check-label" for="dashboard_revenue_account_chart">
                                 {{ __('firefly.dashboard_revenue_account_chart') }}
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" x-model="dashboard_subscriptions" :checked="dashboard_subscriptions" id="dashboard_subscriptions">
+                            <label class="form-check-label" for="dashboard_subscriptions">
+                                {{ __('firefly.dashboard_subscriptions') }}
                             </label>
                         </div>
 
