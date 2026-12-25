@@ -93,13 +93,14 @@ final class ShowController extends Controller
         if (!$this->isEditableAccount($account)) {
             return $this->redirectAccountToAccount($account);
         }
-        $viewRange             = Navigation::getViewRange(true);
-        if(null === $start) {
+        $viewRange        = Navigation::getViewRange(true);
+        if (null === $start) {
             $start = Navigation::startOfPeriod(now(), $viewRange);
         }
-        if(null === $end) {
+        if (null === $end) {
             $end = Navigation::endOfPeriod($start, $viewRange);
         }
+
         /** @var Carbon $start */
         /** @var Carbon $end */
         if ($end->lt($start)) {
