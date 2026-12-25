@@ -36,7 +36,7 @@ import Post from "../../api/preferences/post.js";
 import { Modal } from "bootstrap";
 import i18next from "i18next";
 
-let index = function() {
+let index = function () {
     return {
         piggyBanks: {},
         subscriptions: {},
@@ -152,7 +152,18 @@ let index = function() {
                 }
             });
 
-            getVariables(["anonymous", "dashboard_subscriptions", "dashboard_piggy_banks", "dashboard_account_chart", "dashboard_budget_chart", "dashboard_category_chart", "dashboard_sankey_chart", "dashboard_expense_account_chart", "dashboard_revenue_account_chart", "frontpageaccounts"]).then((values) => {
+            getVariables([
+                "anonymous",
+                "dashboard_subscriptions",
+                "dashboard_piggy_banks",
+                "dashboard_account_chart",
+                "dashboard_budget_chart",
+                "dashboard_category_chart",
+                "dashboard_sankey_chart",
+                "dashboard_expense_account_chart",
+                "dashboard_revenue_account_chart",
+                "frontpageaccounts",
+            ]).then((values) => {
                 // let start = new Date(window.store.get("start"));
                 // let end = new Date(window.store.get("end"));
                 this.anonymous = values.anonymous;
@@ -170,7 +181,7 @@ let index = function() {
         },
         verifyWhatsNewDialog() {
             // get config, then get preference.
-            const version = document.head.querySelector("meta[name=\"x-firefly-iii-version\"]").content;
+            const version = document.head.querySelector('meta[name="x-firefly-iii-version"]').content;
             const whatsNewDialog = "wn_" + version;
             const lastTimeDialog = "lt_" + version;
             getVariables([whatsNewDialog, lastTimeDialog]).then((values) => {
@@ -216,11 +227,11 @@ let index = function() {
                     let element = document.getElementById("releaseNotesModal");
                     let modal = new Modal(element, {});
                     element.querySelector(".modal-title").innerHTML = i18next.t("firefly.release_notes_title", {
-                        version: version
+                        version: version,
                     });
                     element.querySelector(".modal-body").innerHTML = releaseNotes;
                     modal.show();
-                    element.addEventListener("hidden.bs.modal", function() {
+                    element.addEventListener("hidden.bs.modal", function () {
                         let checkBox = document.getElementById("revisitCheckbox");
                         const revisit = !checkBox.checked;
                         const now = parseInt(new Date().getTime() / 1000);
@@ -242,7 +253,7 @@ let index = function() {
         downloadPiggyBanks(page) {
             new Get()
                 .list({
-                    page: page
+                    page: page,
                 })
                 .then((response) => {
                     for (let i = 0; i < response.data.data.length; i++) {
@@ -264,14 +275,14 @@ let index = function() {
                                 id: groupId,
                                 title: groupTitle,
                                 order: groupOrder,
-                                items: []
+                                items: [],
                             };
 
                             let piggy = {
                                 id: current.id,
                                 name: current.attributes.name,
                                 percentage: null === current.attributes.percentage ? 0 : parseInt(current.attributes.percentage),
-                                amount: formatMoney(currentAmount, current.attributes.currency_code) + " / " + formatMoney(targetAmount, current.attributes.currency_code)
+                                amount: formatMoney(currentAmount, current.attributes.currency_code) + " / " + formatMoney(targetAmount, current.attributes.currency_code),
                             };
                             if (null === current.attributes.target_amount) {
                                 piggy.amount = formatMoney(currentAmount, current.attributes.currency_code) + " / ∞";
@@ -308,7 +319,7 @@ let index = function() {
                 .list({
                     page: page,
                     start: formatDate(start, "yyyy-LL-dd"),
-                    end: formatDate(end, "yyyy-LL-dd")
+                    end: formatDate(end, "yyyy-LL-dd"),
                 })
                 .then((response) => {
                     for (let i = 0; i < response.data.data.length; i++) {
@@ -321,7 +332,7 @@ let index = function() {
                                 id: groupId,
                                 title: groupTitle,
                                 order: groupOrder,
-                                items: []
+                                items: [],
                             };
                             if (!current.attributes.active) {
                                 continue;
@@ -347,7 +358,7 @@ let index = function() {
                             let subscription = {
                                 id: current.id,
                                 name: current.attributes.name,
-                                amount: formatMoney(current.attributes[key], currencyCode)
+                                amount: formatMoney(current.attributes[key], currencyCode),
                             };
                             if (this.anonymous) {
                                 subscription.amount = formatMoney("0", currencyCode);
@@ -366,7 +377,7 @@ let index = function() {
                     this.subscriptions = Object.values(this.subscriptions).sort((a, b) => a.order - b.order);
                     this.loadingSubscriptions = false;
                 });
-        }
+        },
     };
 };
 
@@ -374,7 +385,7 @@ const comps = {
     index,
     sidebar,
     boxes,
-    dates
+    dates,
 };
 
 function loadPage(comps) {

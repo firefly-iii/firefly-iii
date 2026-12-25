@@ -76,13 +76,6 @@ final class AccountController extends Controller
         });
     }
 
-    public function revenueAccounts(ChartRequest $request): JsonResponse {
-        return $this->accountChart($request, 'revenue');
-    }
-    public function expenseAccounts(ChartRequest $request): JsonResponse {
-        return $this->accountChart($request, 'expense');
-    }
-
     public function accountChart(ChartRequest $request, string $type): JsonResponse
     {
         $queryParameters = $request->getParameters();
@@ -93,13 +86,13 @@ final class AccountController extends Controller
 
         /** @var GroupCollectorInterface $collector */
         $collector       = app(GroupCollectorInterface::class);
-        $types = [TransactionTypeEnum::WITHDRAWAL->value];
-        $idKey = 'destination_account_id';
-        $nameKey = 'destination_account_name';
-        $dataKey = 'spent';
-        if ($type === 'revenue') {
-            $types = [TransactionTypeEnum::DEPOSIT->value];
-            $idKey = 'source_account_id';
+        $types           = [TransactionTypeEnum::WITHDRAWAL->value];
+        $idKey           = 'destination_account_id';
+        $nameKey         = 'destination_account_name';
+        $dataKey         = 'spent';
+        if ('revenue' === $type) {
+            $types   = [TransactionTypeEnum::DEPOSIT->value];
+            $idKey   = 'source_account_id';
             $nameKey = 'source_account_name';
             $dataKey = 'earned';
         }
@@ -114,8 +107,8 @@ final class AccountController extends Controller
         /** @var array $group */
         foreach ($groups as $group) {
             foreach ($group['transactions'] as $transaction) {
-                $currencyCode                                             = $transaction['currency_code'];
-                $accountId                                                = $transaction[$idKey];
+                $currencyCode                                              = $transaction['currency_code'];
+                $accountId                                                 = $transaction[$idKey];
                 $collected[$currencyCode]             ??= [];
                 $collected[$currencyCode][$accountId] ??= [
                     'label'                           => $transaction[$nameKey],
@@ -157,6 +150,11 @@ final class AccountController extends Controller
         return response()->json($this->clean($return));
     }
 
+    public function expenseAccounts(ChartRequest $request): JsonResponse
+    {
+        return $this->accountChart($request, 'expense');
+    }
+
     /**
      * @throws FireflyException
      */
@@ -178,6 +176,11 @@ final class AccountController extends Controller
         }
 
         return response()->json($this->clean($this->chartData));
+    }
+
+    public function revenueAccounts(ChartRequest $request): JsonResponse
+    {
+        return $this->accountChart($request, 'revenue');
     }
 
     /**
