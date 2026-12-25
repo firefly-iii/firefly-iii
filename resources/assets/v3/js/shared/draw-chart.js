@@ -314,10 +314,14 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
             // make custom options set.
             let options = structuredClone(defaultChartOptions);
             let includeEarned = true;
+            let includeSpent = true;
             if (all.length > 0) {
                 const first = all[0];
                 if (!Object.hasOwn(first.entries, "earned")) {
                     includeEarned = false;
+                }
+                if (!Object.hasOwn(first.entries, "spent")) {
+                    includeSpent = false;
                 }
             }
             // collect labels and currencies and create empty data sets:
@@ -356,16 +360,11 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
                     data: [],
                     yAxisID: "y" + currencyCode,
                 };
-                for (let j = 0; j < data.labels.length; j++) {
-                    // datasets[key].data.push(Math.floor(Math.random() * 100));
-                    // datasets[key].data.push(0);
-                }
             }
 
             // loop again to give the numbers a real place.
             for (let i = 0; i < all.length; i++) {
                 if (Object.hasOwn(all, i)) {
-                    console.log("start!");
                     let current = all[i];
                     // find index in labels:
                     let index = data.labels.indexOf(current.label);
@@ -394,21 +393,26 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
 
                     let spentKey = "spent" + currentCurrencyCode;
                     let earnedKey = "earned" + currentCurrencyCode;
-                    console.log("current", current);
+                    // console.log("current", current);
                     if (window.store.get("convert_to_primary") && current.currency_code !== current.primary_currency_code) {
-                        console.log("Grab the pc_entries.", parseFloat(current.pc_entries.spent));
-                        datasets[spentKey].data[index] = parseFloat(current.pc_entries.spent);
+                        // console.log("Grab the pc_entries.", parseFloat(current.pc_entries.spent));
+                        if(includeSpent) {
+                            datasets[spentKey].data[index] = parseFloat(current.pc_entries.spent);
+                        }
+
                         if (includeEarned) {
-                            console.log("Grab the pc_entries 2. ", parseFloat(current.pc_entries.earned));
+                            // console.log("Grab the pc_entries 2. ", parseFloat(current.pc_entries.earned));
                             datasets[earnedKey].data[index] = parseFloat(current.pc_entries.earned);
                         }
-                        console.log("continue!");
+                        // console.log("continue!");
                         continue;
                     }
-                    datasets[spentKey].data[index] = parseFloat(current.entries.spent);
-                    console.log("Grab the normal entries.", parseFloat(current.entries.spent));
+                    if(includeSpent) {
+                        datasets[spentKey].data[index] = parseFloat(current.entries.spent);
+                    }
+                    // console.log("Grab the normal entries.", parseFloat(current.entries.spent));
                     if (includeEarned) {
-                        console.log("Grab the normal entries 2.", parseFloat(current.entries.earned));
+                        // console.log("Grab the normal entries 2.", parseFloat(current.entries.earned));
                         datasets[earnedKey].data[index] = parseFloat(current.entries.earned);
                     }
                 }

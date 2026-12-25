@@ -141,6 +141,7 @@ Route::group(
     static function (): void {
         Route::get('overview', ['uses' => 'AccountController@overview', 'as' => 'overview']);
         Route::get('expense', ['uses' => 'AccountController@expenseAccounts', 'as' => 'expense']);
+        Route::get('revenue', ['uses' => 'AccountController@revenueAccounts', 'as' => 'revenue']);
     }
 );
 

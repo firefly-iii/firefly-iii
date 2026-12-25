@@ -160,25 +160,19 @@
                 </div>
             @endforeach
 
-            @if($billCount > 0)
                 <!--BILLS -->
                 <div class="card mb-2">
                     <div class="card-header">
-                        <div class="card-title"><a href="{{ route('subscriptions.index') }}"
-                                                   title="{{ __('firefly.bills') }}">{{ __('firefly.bills') }}</a></div>
+                        <div class="card-title"><a href="{{ route('subscriptions.index') }}" title="{{ __('firefly.bills') }}">{{ __('firefly.bills') }}</a></div>
 
                     </div>
                     <div class="card-body">
-                        <div class="center-chart">
-                            <canvas id="bills-chart" class="low-chart" height="200"></canvas>
-                        </div>
+                        Lijst met expected bills en het bedrag.
                     </div>
                     <div class="card-footer text-end d-print-none">
-                        <a href="{{ route('bills.index') }}" class="btn  btn-primary btn-sm"><span
-                                class="bi bi-calendar"></span> {{ __('firefly.go_to_bills') }}</a>
+                        <a href="{{ route('bills.index') }}" class="btn  btn-primary btn-sm"><span class="bi bi-calendar"></span> {{ __('firefly.go_to_bills') }}</a>
                     </div>
                 </div>
-            @endif
 
             <!--box for piggy bank data (JSON) -->
             <template  x-if="false !== dashboard_piggy_banks">
@@ -262,23 +256,23 @@
             </div>
             </template>
 
-            <!--OPTIONAL REVENUE ACCOUNTS -->
-            <div class="card mb-2">
-                <div class="card-header">
-                    <div class="card-title"><a href="{{ route('accounts.index',['revenue']) }}"
-                                               title="{{ __('firefly.revenue_accounts') }}">{{ __('firefly.revenue_accounts') }}</a>
+            <!--REVENUE ACCOUNTS NEW -->
+            <template x-if="false !== dashboard_revenue_account_chart">
+                <div class="card mb-2">
+                    <div class="card-header">
+                        <div class="card-title"><a href="{{ route('accounts.index',['revenue']) }}"
+                                                   title="{{ __('firefly.revenue_accounts') }}">{{ __('firefly.revenue_accounts') }}</a>
+                        </div>
                     </div>
+                    <div class="card-body">
+                        <canvas id="revenue-accounts-chart" class="wide-chart" height="400" width="100%"></canvas>
+                    </div>
+                    <div class="card-footer text-end d-print-none">
+                        <a href="{{ route('accounts.index', ['revenue']) }}" class="btn btn-primary btn-sm"><span class="bi bi-cart"></span> {{ __('firefly.go_to_revenue_accounts') }}</a>
+                    </div>
+                </div>
+            </template>
 
-                </div>
-                <div class="card-body">
-                    <canvas id="revenue-accounts-chart" class="wide-chart" height="400"
-                            width="100%"></canvas>
-                </div>
-                <div class="card-footer text-end d-print-none">
-                    <a href="{{ route('accounts.index', ['revenue']) }}" class="btn btn-primary btn-sm"><span
-                            class="bi bi-box-arrow-down"></span> {{ __('firefly.go_to_revenue_accounts') }}</a>
-                </div>
-            </div>
         </div>
     </div>
         <div class="modal fade" tabindex="-1" role="dialog" id="wizard_modal">
@@ -322,12 +316,22 @@
                                 {{ __('firefly.dashboard_expense_account_chart') }}
                             </label>
                         </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" x-model="dashboard_revenue_account_chart" :checked="dashboard_revenue_account_chart" id="dashboard_revenue_account_chart">
+                            <label class="form-check-label" for="dashboard_revenue_account_chart">
+                                {{ __('firefly.dashboard_revenue_account_chart') }}
+                            </label>
+                        </div>
+
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" x-model="dashboard_piggy_banks" :checked="dashboard_piggy_banks" id="dashboard_piggy_banks">
                             <label class="form-check-label" for="dashboard_piggy_banks">
                                 {{ __('firefly.dashboard_piggy_banks') }}
                             </label>
                         </div>
+
+
 
                     </div>
                     <div class="modal-footer">
@@ -341,26 +345,4 @@
 @endsection
 @section('scripts')
     @vite(['js/pages/dashboard/dashboard.js'])
-
-     <script nonce="{{ $JS_NONCE }}">
-        var lineColor = 'red';
-        var lineTextColor = '#000';
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            lineColor = '#a00';
-            lineTextColor = '#bec5cb';
-        }
-        var billCount = {{ $billCount }};
-        var accountRevenueUrl = '{{ route('chart.account.revenue') }}';
-        var accountExpenseUrl = '{{ route('chart.account.expense') }}';
-    </script>
-
-     <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FF_BUILD_TIME }}"
-            nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/lib/chartjs-plugin-annotation.min.js?v={{ $FF_BUILD_TIME }}"
-            nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.defaults.js?v={{ $FF_BUILD_TIME }}"
-            nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/index.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-
 @endsection

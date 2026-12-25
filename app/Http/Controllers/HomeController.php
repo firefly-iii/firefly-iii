@@ -164,9 +164,6 @@ final class HomeController extends Controller
 
         Log::debug('Frontpage accounts are ', $frontpageArray);
 
-        /** @var BillRepositoryInterface $billRepository */
-        $billRepository = app(BillRepositoryInterface::class);
-        $billCount      = $billRepository->getBills()->count();
         // collect groups for each transaction.
         foreach ($accounts as $account) {
             /** @var GroupCollectorInterface $collector */
@@ -185,7 +182,6 @@ final class HomeController extends Controller
             'subTitleIcon' => $subTitleIcon,
             'subTitle'     => $subTitle,
             'transactions' => $transactions,
-            'billCount'    => $billCount,
             'start'        => $start,
             'end'          => $end,
             'today'        => $today,

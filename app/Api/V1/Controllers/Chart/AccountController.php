@@ -76,7 +76,14 @@ final class AccountController extends Controller
         });
     }
 
-    public function expenseAccounts(ChartRequest $request): JsonResponse
+    public function revenueAccounts(ChartRequest $request): JsonResponse {
+        return $this->accountChart($request, 'revenue');
+    }
+    public function expenseAccounts(ChartRequest $request): JsonResponse {
+        return $this->accountChart($request, 'expense');
+    }
+
+    public function accountChart(ChartRequest $request, string $type): JsonResponse
     {
         $queryParameters = $request->getParameters();
         // collect accounts from all expenses in this period.
@@ -86,8 +93,18 @@ final class AccountController extends Controller
 
         /** @var GroupCollectorInterface $collector */
         $collector       = app(GroupCollectorInterface::class);
+        $types = [TransactionTypeEnum::WITHDRAWAL->value];
+        $idKey = 'destination_account_id';
+        $nameKey = 'destination_account_name';
+        $dataKey = 'spent';
+        if ($type === 'revenue') {
+            $types = [TransactionTypeEnum::DEPOSIT->value];
+            $idKey = 'source_account_id';
+            $nameKey = 'source_account_name';
+            $dataKey = 'earned';
+        }
 
-        $collector->setTypes([TransactionTypeEnum::WITHDRAWAL->value])->setRange($queryParameters['start'], $queryParameters['end'])->withAccountInformation();
+        $collector->setTypes($types)->setRange($queryParameters['start'], $queryParameters['end'])->withAccountInformation();
         $groups          = $collector->getPaginatedGroups();
         $collected       = [];
 
@@ -98,10 +115,10 @@ final class AccountController extends Controller
         foreach ($groups as $group) {
             foreach ($group['transactions'] as $transaction) {
                 $currencyCode                                             = $transaction['currency_code'];
-                $accountId                                                = $transaction['destination_account_id'];
+                $accountId                                                = $transaction[$idKey];
                 $collected[$currencyCode]             ??= [];
                 $collected[$currencyCode][$accountId] ??= [
-                    'label'                           => $transaction['destination_account_name'],
+                    'label'                           => $transaction[$nameKey],
                     'currency_id'                     => (string) $transaction['currency_id'],
                     'currency_name'                   => $transaction['currency_name'],
                     'currency_code'                   => $transaction['currency_code'],
@@ -118,15 +135,15 @@ final class AccountController extends Controller
                     'primary_currency_symbol'         => $this->primaryCurrency->symbol,
                     'primary_currency_decimal_places' => $this->primaryCurrency->decimal_places,
                     'entries'                         => [
-                        'spent' => '0',
+                        $dataKey => '0',
                     ],
                     'pc_entries'                      => [
-                        'spent' => '0',
+                        $dataKey => '0',
                     ],
                 ];
-                $collected[$currencyCode][$accountId]['entries']['spent'] = bcadd(Steam::positive($transaction['amount']), $collected[$currencyCode][$accountId]['entries']['spent']);
+                $collected[$currencyCode][$accountId]['entries'][$dataKey] = bcadd(Steam::positive($transaction['amount']), $collected[$currencyCode][$accountId]['entries'][$dataKey]);
                 if (null !== $transaction['pc_amount']) {
-                    $collected[$currencyCode][$accountId]['pc_entries']['spent'] = bcadd(Steam::positive($transaction['pc_amount']), $collected[$currencyCode][$accountId]['pc_entries']['spent']);
+                    $collected[$currencyCode][$accountId]['pc_entries'][$dataKey] = bcadd(Steam::positive($transaction['pc_amount']), $collected[$currencyCode][$accountId]['pc_entries'][$dataKey]);
                 }
             }
         }
@@ -135,7 +152,7 @@ final class AccountController extends Controller
             $return = array_merge($return, array_values($items));
         }
         // order by amount
-        usort($return, static fn (array $a, array $b): int => (float) $a['entries']['spent'] < (float) $b['entries']['spent'] ? 1 : -1);
+        usort($return, static fn (array $a, array $b): int => (float) $a['entries'][$dataKey] < (float) $b['entries'][$dataKey] ? 1 : -1);
 
         return response()->json($this->clean($return));
     }
