@@ -180,6 +180,7 @@
                             <p><em>{{ __('firefly.no_subscriptions_intro_default') }}</em></p>
                         </template>
                         <template x-for="group in subscriptions" :key="group.id">
+                            <template x-if="group.items.length > 0">
                             <div class="mb-2">
                                 <div class="d-flex justify-content-between">
                                     <h5 x-text="group.title"></h5>
@@ -193,6 +194,7 @@
                                     </template>
                                 </div>
                             </div>
+                            </template>
                         </template>
                     </div>
                     <div class="card-footer text-end d-print-none">
