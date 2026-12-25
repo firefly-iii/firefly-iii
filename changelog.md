@@ -5,6 +5,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## v6.7.24 - 2026-12-24
 
+<!-- summary: This release fixes some minor bugs, tightens security, and introduces a more configurable dashboard. -->
+
 ### Added
 
 - You can disable specific charts and items on the dashboard.
