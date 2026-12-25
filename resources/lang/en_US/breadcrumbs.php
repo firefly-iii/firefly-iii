@@ -58,6 +58,7 @@ return [
     'create_deposit'         => 'Create new deposit',
     'create_transfer'        => 'Create new transfer',
     'create_new_transaction' => 'Create a new transaction',
+    'create_all'             => 'Create a new transaction',
     'edit_journal'           => 'Edit transaction ":description"',
     'edit_reconciliation'    => 'Edit ":description"',
     'delete_journal'         => 'Delete transaction ":description"',

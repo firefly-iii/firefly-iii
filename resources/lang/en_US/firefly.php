@@ -257,6 +257,10 @@ return [
     'dashboard_budget_chart'                              => 'Show budget chart',
     'dashboard_sankey_chart'                              => 'Show sankey chart',
     'dashboard_piggy_banks'                               => 'Show list of piggy banks',
+    'dashboard_category_chart'                            => 'Show category chart',
+    'dashboard_expense_account_chart'                     => 'Show expense account chart',
+    'dashboard_revenue_account_chart'                     => 'Show revenue account chart',
+    'dashboard_subscriptions'                             => 'Show list of unpaid subscriptions',
 
     // Webhooks
     'webhooks'                                            => 'Webhooks',
@@ -2619,6 +2623,7 @@ return [
     'invited_user_mail'                                   => 'Email address',
     'invite_user'                                         => 'Invite user',
     'user_is_invited'                                     => 'Email address ":address" was invited to Firefly III',
+    'cannot_invite_user'                                  => 'Email address ":address" cannot be invited to Firefly III',
     'administration'                                      => 'Administration',
     'system_settings'                                     => 'System settings',
     'code_already_used'                                   => 'Invite code has been used',

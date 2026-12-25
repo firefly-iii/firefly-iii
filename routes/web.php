@@ -1307,9 +1307,7 @@ Route::group(
     static function (): void {
         // show groups:
         // TODO improve these routes
-        Route::get('{objectType}/all', ['uses' => 'Transaction\IndexController@indexAll', 'as' => 'index.all'])->where(
-            ['objectType' => 'withdrawal|deposit|transfers|transfer|all']
-        );
+        Route::get('{objectType}/all', ['uses' => 'Transaction\IndexController@indexAll', 'as' => 'index.all'])->where(['objectType' => 'withdrawal|deposit|transfers|transfer|all']);
 
         Route::get('{objectType}/{start_date?}/{end_date?}', ['uses' => 'Transaction\IndexController@index', 'as' => 'index'])->where(
             ['objectType' => 'withdrawal|deposit|transfers|transfer|all']
@@ -1318,7 +1316,7 @@ Route::group(
         ;
 
         // create group:
-        Route::get('create/{objectType}', ['uses' => 'Transaction\CreateController@create', 'as' => 'create']);
+        Route::get('create/{objectType}', ['uses' => 'Transaction\CreateController@create', 'as' => 'create'])->where(['objectType' => 'withdrawal|deposit|transfers|transfer|all']);
         Route::post('store', ['uses' => 'Transaction\CreateController@store', 'as' => 'store']);
 
         // clone group

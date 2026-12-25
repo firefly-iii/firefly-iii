@@ -27,8 +27,10 @@ namespace FireflyIII\Api\V1\Controllers\Chart;
 use Carbon\Carbon;
 use FireflyIII\Api\V1\Controllers\Controller;
 use FireflyIII\Api\V1\Requests\Chart\ChartRequest;
+use FireflyIII\Enums\TransactionTypeEnum;
 use FireflyIII\Enums\UserRoleEnum;
 use FireflyIII\Exceptions\FireflyException;
+use FireflyIII\Helpers\Collector\GroupCollectorInterface;
 use FireflyIII\Models\Account;
 use FireflyIII\Models\TransactionCurrency;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
@@ -74,6 +76,85 @@ final class AccountController extends Controller
         });
     }
 
+    public function accountChart(ChartRequest $request, string $type): JsonResponse
+    {
+        $queryParameters = $request->getParameters();
+        // collect accounts from all expenses in this period.
+        // move date to end of day
+        $queryParameters['start']->startOfDay();
+        $queryParameters['end']->endOfDay();
+
+        /** @var GroupCollectorInterface $collector */
+        $collector       = app(GroupCollectorInterface::class);
+        $types           = [TransactionTypeEnum::WITHDRAWAL->value];
+        $idKey           = 'destination_account_id';
+        $nameKey         = 'destination_account_name';
+        $dataKey         = 'spent';
+        if ('revenue' === $type) {
+            $types   = [TransactionTypeEnum::DEPOSIT->value];
+            $idKey   = 'source_account_id';
+            $nameKey = 'source_account_name';
+            $dataKey = 'earned';
+        }
+
+        $collector->setTypes($types)->setRange($queryParameters['start'], $queryParameters['end'])->withAccountInformation();
+        $groups          = $collector->getPaginatedGroups();
+        $collected       = [];
+
+        //        echo '<pre>';
+        //        var_dump($groups->toArray());exit;
+
+        /** @var array $group */
+        foreach ($groups as $group) {
+            foreach ($group['transactions'] as $transaction) {
+                $currencyCode                                              = $transaction['currency_code'];
+                $accountId                                                 = $transaction[$idKey];
+                $collected[$currencyCode]             ??= [];
+                $collected[$currencyCode][$accountId] ??= [
+                    'label'                           => $transaction[$nameKey],
+                    'currency_id'                     => (string) $transaction['currency_id'],
+                    'currency_name'                   => $transaction['currency_name'],
+                    'currency_code'                   => $transaction['currency_code'],
+                    'currency_symbol'                 => $transaction['currency_symbol'],
+                    'period'                          => null,
+                    'start_date'                      => $queryParameters['start']->toAtomString(),
+                    'end_date'                        => $queryParameters['end']->toAtomString(),
+                    'yAxisID'                         => 0,
+                    'type'                            => 'bar',
+                    'currency_decimal_places'         => $transaction['currency_decimal_places'],
+                    'primary_currency_id'             => (string) $this->primaryCurrency->id,
+                    'primary_currency_name'           => $this->primaryCurrency->name,
+                    'primary_currency_code'           => $this->primaryCurrency->code,
+                    'primary_currency_symbol'         => $this->primaryCurrency->symbol,
+                    'primary_currency_decimal_places' => $this->primaryCurrency->decimal_places,
+                    'entries'                         => [
+                        $dataKey => '0',
+                    ],
+                    'pc_entries'                      => [
+                        $dataKey => '0',
+                    ],
+                ];
+                $collected[$currencyCode][$accountId]['entries'][$dataKey] = bcadd(Steam::positive($transaction['amount']), $collected[$currencyCode][$accountId]['entries'][$dataKey]);
+                if (null !== $transaction['pc_amount']) {
+                    $collected[$currencyCode][$accountId]['pc_entries'][$dataKey] = bcadd(Steam::positive($transaction['pc_amount']), $collected[$currencyCode][$accountId]['pc_entries'][$dataKey]);
+                }
+            }
+        }
+        $return          = [];
+        foreach ($collected as $items) {
+            $return = array_merge($return, array_values($items));
+        }
+        // order by amount
+        usort($return, static fn (array $a, array $b): int => (float) $a['entries'][$dataKey] < (float) $b['entries'][$dataKey] ? 1 : -1);
+
+        return response()->json($this->clean($return));
+    }
+
+    public function expenseAccounts(ChartRequest $request): JsonResponse
+    {
+        return $this->accountChart($request, 'expense');
+    }
+
     /**
      * @throws FireflyException
      */
@@ -90,11 +171,16 @@ final class AccountController extends Controller
         // loop each account, and collect info:
         /** @var Account $account */
         foreach ($accounts as $account) {
-            Log::debug(sprintf('Account #%d ("%s")', $account->id, $account->name));
+            // Log::debug(sprintf('Account #%d ("%s")', $account->id, $account->name));
             $this->renderAccountData($queryParameters, $account);
         }
 
         return response()->json($this->clean($this->chartData));
+    }
+
+    public function revenueAccounts(ChartRequest $request): JsonResponse
+    {
+        return $this->accountChart($request, 'revenue');
     }
 
     /**

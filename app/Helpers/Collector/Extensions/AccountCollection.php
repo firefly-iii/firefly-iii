@@ -31,6 +31,7 @@ use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Override;
+use ValueError;
 
 /**
  * Trait AccountCollection
@@ -68,8 +69,15 @@ trait AccountCollection
                 // so inclusive = false
                 Log::debug(sprintf('accountBalanceIs: Call accountsBalancesOptimized with date/time "%s"', $transaction['date']->toIso8601String()));
                 $balance   = Steam::accountsBalancesOptimized(new Collection()->push($account), $transaction['date'], convertToPrimary: null, inclusive: false)[$account->id];
+
                 // $balance   = Steam::finalAccountBalance($account, $date);
-                $result    = bccomp((string) $balance['balance'], $value);
+                try {
+                    $result = bccomp((string) $balance['balance'], $value);
+                } catch (ValueError) {
+                    Log::error(sprintf('GroupCollector: accountBalanceIs: bccomp failed with balance "%s" and value "%s"', $balance['balance'], $value));
+
+                    return false;
+                }
                 Log::debug(sprintf('"%s" vs "%s" is %d', $balance['balance'], $value, $result));
 
                 switch ($operator) {

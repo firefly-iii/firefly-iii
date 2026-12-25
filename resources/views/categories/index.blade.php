@@ -15,6 +15,7 @@
                 <x-empty-page :route="route('categories.create')" type="categories" object-type="default" />
             </div>
         </template>
+        <template x-if="false === loadingPage && 0 !== count">
         <template x-for="(data, tableId) in groupedObjects" :key="tableId">
             <div class="col-lg-12 col-md-12 col-sm-12 data-holder mb-2">
                 <div class="card categories-card" :id="'category-index-' + tableId" :data-group="tableId">
@@ -67,7 +68,7 @@
                     </thead>
                     <tbody>
                     <template x-for="category in data.items" :key="category.id">
-                        <tr>
+                        <tr :data-id="category.id">
                             <td>
                                 <template x-if="0 !== category.id">
                                     <span>
@@ -76,8 +77,7 @@
                                     </span>
                                 </template>
                                 <template x-if="0 === category.id">
-                                <a href="./categories/list/no-category" :title="category.name"
-                                   x-text="category.name"></a>
+                                <a href="./categories/list/no-category" :title="category.name" x-text="category.name"></a>
                                 </template>
                                 <form class="row row-cols-lg-auto g-3 align-items-center edit-form d-none">
                                     <div class="col-12">
@@ -134,43 +134,10 @@
 
                 </div>
         </div>
-
-                {{--
-        <template x-if="0 === groupedObjects.ungrouped.length && false === loadingPage && false === sortableTable.isFiltering">
-            <x-empty-page :route="route('categories.create') . '?_from=' . urlencode($FF3_FROM)"
-                          type="categories" object-type=""/>
-        </template>
-        --}}
-
     </div>
         </template>
+        </template>
     </div>
-
-
-
-    {{--
-    @if(0 === $categories->count() && 1 === $page)
-        @php
-            $shownDemo = true
-        @endphp
-        <x-empty-page :route="route('categories.create')" type="categories" object-type="default" />
-    @endif
-    @if($categories->count() > 0)
-        <div class="row">
-            <div class="col-lg-12 col-md-12 col-sm-12">
-                <div class="card mb-2">
-                    <x-elements.card-header-with-menu :cardTitle="trans('firefly.categories')" :route="route('categories.create')" :linkTitle="__('firefly.new_category')"/>
-
-                    <div class="card-body p-0">
-                        <x-lists.categories :categories="$categories" />
-                    </div>
-                    <x-elements.card-footer-with-menu :route="route('categories.create')" :linkTitle="__('firefly.new_category')" />
-                </div>
-
-            </div>
-        </div>
-    @endif
---}}
 @endsection
 @section('styles')
 

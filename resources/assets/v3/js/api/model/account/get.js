@@ -33,6 +33,17 @@ export default class Get {
         return api.get("/api/v1/accounts/" + parseInt(id), config);
     }
 
+    transactions(id, params) {
+        const headers = {
+            "X-CSRF-TOKEN": document.head.querySelector('meta[name="csrf-token"]').content,
+        };
+        const config = {
+            headers: headers,
+            params: params,
+        };
+        return api.get("/api/v1/accounts/" + parseInt(id) + "/transactions", config);
+    }
+
     list(params) {
         const headers = {
             "X-CSRF-TOKEN": document.head.querySelector('meta[name="csrf-token"]').content,

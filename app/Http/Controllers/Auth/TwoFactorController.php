@@ -23,12 +23,10 @@ declare(strict_types=1);
 
 namespace FireflyIII\Http\Controllers\Auth;
 
-use Carbon\Carbon;
-use FireflyIII\Events\Security\User\UserHasFewMFABackupCodesLeft;
-use FireflyIII\Events\Security\User\UserHasNoMFABackupCodesLeft;
 use FireflyIII\Events\Security\User\UserHasUsedBackupCode;
 use FireflyIII\Events\Security\User\UserKeepsFailingMFA;
 use FireflyIII\Http\Controllers\Controller;
+use FireflyIII\Support\Authentication\ValidatesTwoFactorCode;
 use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\User;
 use Illuminate\Contracts\View\Factory;
@@ -46,6 +44,8 @@ use Psr\Container\NotFoundExceptionInterface;
  */
 final class TwoFactorController extends Controller
 {
+    use ValidatesTwoFactorCode;
+
     /**
      * What to do if 2FA lost?
      */
@@ -67,7 +67,7 @@ final class TwoFactorController extends Controller
     {
         /** @var array $mfaHistory */
         $mfaHistory    = Preferences::get('mfa_history', [], true)->data;
-        $mfaCode       = (string) $request->input('one_time_password');
+        $mfaCode       = (string) $request->post('one_time_password');
 
         // is in history? then refuse to use it.
         if ($this->inMFAHistory($mfaCode, $mfaHistory)) {
@@ -131,119 +131,5 @@ final class TwoFactorController extends Controller
         session()->flash('error', trans('firefly.wrong_mfa_code'));
 
         return redirect(route('home'));
-    }
-
-    private function addToMFAFailureCounter(): void
-    {
-        $preference = (int) Preferences::get('mfa_failure_count', 0, true)->data;
-        ++$preference;
-        Log::channel('audit')->info(sprintf('MFA failure count is set to %d.', $preference));
-        Preferences::set('mfa_failure_count', $preference, true);
-        $preference = clamp($preference, 2, 4);
-        $count      = 2 ** $preference;
-        Log::debug(sprintf('Sleeping for %d seconds to slow down brute force attacks.', $count));
-        sleep($count);
-    }
-
-    private function addToMFAHistory(string $mfaCode): void
-    {
-        /** @var array $mfaHistory */
-        $mfaHistory   = Preferences::get('mfa_history', [], true)->data;
-        $entry        = ['time' => Carbon::now()->getTimestamp(), 'code' => $mfaCode];
-        $mfaHistory[] = $entry;
-
-        Preferences::set('mfa_history', $mfaHistory, true);
-        $this->filterMFAHistory();
-    }
-
-    /**
-     * Remove old entries from the preferences array.
-     */
-    private function filterMFAHistory(): void
-    {
-        /** @var array $mfaHistory */
-        $mfaHistory = Preferences::get('mfa_history', [], true)->data;
-        $newHistory = [];
-        $now        = Carbon::now()->getTimestamp();
-        foreach ($mfaHistory as $entry) {
-            $time = $entry['time'];
-            $code = $entry['code'];
-            if (($now - $time) <= 300) {
-                $newHistory[] = ['time' => $time, 'code' => $code];
-            }
-        }
-        Preferences::set('mfa_history', $newHistory, true);
-    }
-
-    private function getMFAFailureCounter(): int
-    {
-        $value = (int) Preferences::get('mfa_failure_count', 0, true)->data;
-        Log::channel('audit')->info(sprintf('MFA failure count is %d.', $value));
-
-        return $value;
-    }
-
-    /**
-     * Each MFA history has a timestamp and a code, saving the MFA entries for 5 minutes. So if the
-     * submitted MFA code has been submitted in the last 5 minutes, it won't work despite being valid.
-     */
-    private function inMFAHistory(string $mfaCode, array $mfaHistory): bool
-    {
-        $now = Carbon::now()->getTimestamp();
-        foreach ($mfaHistory as $entry) {
-            $time = $entry['time'];
-            $code = $entry['code'];
-            if ($code === $mfaCode && ($now - $time) <= 300) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
-     * Checks if code is in users backup codes.
-     */
-    private function isBackupCode(string $mfaCode): bool
-    {
-        $list = Preferences::get('mfa_recovery', [], true)->data;
-        if (!is_array($list)) {
-            $list = [];
-        }
-
-        return in_array($mfaCode, $list, true);
-    }
-
-    /**
-     * Remove the used code from the list of backup codes.
-     */
-    private function removeFromBackupCodes(string $mfaCode): void
-    {
-        $list    = Preferences::get('mfa_recovery', [], true)->data;
-        if (!is_array($list)) {
-            $list = [];
-        }
-        $newList = array_values(array_diff($list, [$mfaCode]));
-
-        // if the list is 3 or less, send a notification.
-        if (count($newList) <= 3 && count($newList) > 0) {
-            $user = auth()->user();
-            Log::channel('audit')->info(sprintf('User "%s" has used a backup code. They have %d backup codes left.', $user->email, count($newList)));
-            event(new UserHasFewMFABackupCodesLeft($user, count($newList)));
-        }
-        // if the list is empty, send notification
-        if (0 === count($newList)) {
-            $user = auth()->user();
-            Log::channel('audit')->info(sprintf('User "%s" has used their last backup code.', $user->email));
-            event(new UserHasNoMFABackupCodesLeft($user));
-        }
-
-        Preferences::set('mfa_recovery', $newList, true);
-    }
-
-    private function resetMFAFailureCounter(): void
-    {
-        Preferences::set('mfa_failure_count', 0, true);
-        Log::channel('audit')->info('MFA failure count is set to zero.');
     }
 }

@@ -51,6 +51,7 @@ use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
 use PragmaRX\Google2FALaravel\Middleware as MFAMiddleware;
+use FireflyIII\Http\Middleware\ThrottledMFAMiddleware;
 use function Safe\define;
 /*
 |--------------------------------------------------------------------------
@@ -135,6 +136,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
                       // incidentally, this group also includes the range middleware and the message thing.
                       $middleware->appendToGroup('user-full-auth', [
                           Authenticate::class,
+                          ThrottledMFAMiddleware::class,
                           MFAMiddleware::class,
                           Range::class,
                           InterestingMessage::class,
@@ -142,6 +144,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
                       ]);
                       $middleware->appendToGroup('2fa-check', [
                           Authenticate::class,
+                          ThrottledMFAMiddleware::class,
                           MFAMiddleware::class,
                       ]);
                       // This middleware is added to ensure that the user is not only logged in and

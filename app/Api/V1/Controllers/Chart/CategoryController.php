@@ -121,17 +121,8 @@ final class CategoryController extends Controller
             $amount                         = Steam::positive((string) $journal['amount']);
             $pcAmount                       = null;
 
-            // overrule if necessary:
-            if ($this->convertToPrimary && $journalCurrencyId === $this->primaryCurrency->id) {
-                $pcAmount = $amount;
-            }
             if ($this->convertToPrimary && $journalCurrencyId !== $this->primaryCurrency->id) {
-                $currencyId            = $this->primaryCurrency->id;
-                $currencyName          = $this->primaryCurrency->name;
-                $currencyCode          = $this->primaryCurrency->code;
-                $currencySymbol        = $this->primaryCurrency->symbol;
-                $currencyDecimalPlaces = $this->primaryCurrency->decimal_places;
-                $pcAmount              = $converter->convert($currency, $this->primaryCurrency, $journal['date'], $amount);
+                $pcAmount = $converter->convert($currency, $this->primaryCurrency, $journal['date'], $amount);
                 Log::debug(sprintf('Converted %s %s to %s %s', $journal['currency_code'], $amount, $this->primaryCurrency->code, $pcAmount));
             }
 

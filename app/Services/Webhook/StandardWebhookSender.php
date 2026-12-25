@@ -76,7 +76,6 @@ final class StandardWebhookSender implements WebhookSenderInterface
             'url' => [new IsValidWebhookUrl()],
         ];
         $res                 = Validator::make($data, $rules)->validate();
-        Log::debug('Result of res', $res);
 
         try {
             $signature = $signatureGenerator->generate($this->message);
@@ -118,13 +117,13 @@ final class StandardWebhookSender implements WebhookSenderInterface
         $options             = [
             'body'            => $json,
             'allow_redirects' => false,
+            'connect_timeout' => 3.14,
+            'timeout'         => 10,
             'headers'         => [
-                'Content-Type'    => 'application/json',
-                'Accept'          => 'application/json',
-                'Signature'       => $signature,
-                'connect_timeout' => 3.14,
-                'User-Agent'      => sprintf('FireflyIII/%s', config('firefly.version')),
-                'timeout'         => 10,
+                'Content-Type' => 'application/json',
+                'Accept'       => 'application/json',
+                'Signature'    => $signature,
+                'User-Agent'   => sprintf('FireflyIII/%s', config('firefly.version')),
             ],
         ];
         $client              = new Client();
@@ -134,7 +133,7 @@ final class StandardWebhookSender implements WebhookSenderInterface
         } catch (ConnectException|RequestException $e) {
             Log::error('The webhook could NOT be submitted but Firefly III caught the error below.');
             Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+            // Log::error($e->getTraceAsString());
 
             $logs                   = sprintf("%s\n%s", $e->getMessage(), $e->getTraceAsString());
 

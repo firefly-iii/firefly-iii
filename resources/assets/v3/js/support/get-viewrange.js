@@ -219,6 +219,7 @@ function addPeriod(date, viewRange) {
                 nextPeriodStart.setMonth(6);
                 nextPeriodStart.setDate(1);
                 nextPeriodStart = startOfDay(nextPeriodStart);
+
                 nextPeriodEnd = new Date(date);
                 nextPeriodEnd.setMonth(11);
                 nextPeriodEnd.setDate(31);
@@ -232,9 +233,10 @@ function addPeriod(date, viewRange) {
                 nextPeriodStart.setFullYear(nextPeriodStart.getFullYear() + 1);
                 nextPeriodStart = startOfDay(nextPeriodStart);
 
-                nextPeriodEnd = new Date(nextPeriodStart);
-                nextPeriodEnd.setMonth(6);
-                nextPeriodEnd.setDate(31);
+                nextPeriodEnd = new Date(date);
+                nextPeriodEnd.setMonth(5);
+                nextPeriodEnd.setDate(30);
+                nextPeriodEnd.setFullYear(nextPeriodEnd.getFullYear() + 1);
                 nextPeriodEnd = endOfDay(nextPeriodEnd);
             }
             break;
@@ -249,17 +251,12 @@ function addPeriod(date, viewRange) {
             nextPeriodEnd = new Date(date);
             nextPeriodEnd.setMonth(11);
             nextPeriodEnd.setDate(31);
-            nextPeriodStart.setFullYear(nextPeriodStart.getFullYear() + 1);
-            nextPeriodStart = endOfDay(nextPeriodStart);
+            nextPeriodEnd.setFullYear(nextPeriodEnd.getFullYear() + 1);
+            nextPeriodEnd = endOfDay(nextPeriodEnd);
             break;
     }
-    // console.log("addPeriod (" + viewRange + "): " + format(date, "yyyy-MM-dd HH:mm:ss"));
-    // console.log(
-    //     "To:   ",
-    //     format(nextPeriodStart, "yyyy-MM-dd HH:mm:ss"),
-    //     " - ",
-    //     format(nextPeriodEnd, "yyyy-MM-dd HH:mm:ss"),
-    // );
+    // console.log("addPeriod (" + viewRange + "): " + formatDate(date, "yyyy-MM-dd HH:mm:ss"));
+    // console.log("To:   ", formatDate(nextPeriodStart, "yyyy-MM-dd HH:mm:ss"), " - ", formatDate(nextPeriodEnd, "yyyy-MM-dd HH:mm:ss"),);
     return {
         start: nextPeriodStart,
         end: nextPeriodEnd,
@@ -335,7 +332,7 @@ function subtractPeriod(date, viewRange) {
                 prevPeriodEnd = new Date(date);
                 prevPeriodEnd.setMonth(11);
                 prevPeriodEnd.setDate(31);
-                prevPeriodEnd.setFullYear(prevPeriodStart.getFullYear() - 1);
+                prevPeriodEnd.setFullYear(prevPeriodEnd.getFullYear() - 1);
                 prevPeriodEnd = endOfDay(prevPeriodEnd);
             }
             // jump to first half of this year.
@@ -345,9 +342,9 @@ function subtractPeriod(date, viewRange) {
                 prevPeriodStart.setDate(1);
                 prevPeriodStart = startOfDay(prevPeriodStart);
 
-                prevPeriodEnd = new Date(prevPeriodStart);
-                prevPeriodEnd.setMonth(6);
-                prevPeriodEnd.setDate(31);
+                prevPeriodEnd = new Date(date);
+                prevPeriodEnd.setMonth(5);
+                prevPeriodEnd.setDate(30);
                 prevPeriodEnd = endOfDay(prevPeriodEnd);
             }
             break;
@@ -362,17 +359,12 @@ function subtractPeriod(date, viewRange) {
             prevPeriodEnd = new Date(date);
             prevPeriodEnd.setMonth(11);
             prevPeriodEnd.setDate(31);
-            prevPeriodStart.setFullYear(prevPeriodStart.getFullYear() - 1);
-            prevPeriodStart = endOfDay(prevPeriodStart);
+            prevPeriodEnd.setFullYear(prevPeriodEnd.getFullYear() - 1);
+            prevPeriodEnd = endOfDay(prevPeriodEnd);
             break;
     }
-    // console.log("subtractPeriod (" + viewRange + "): " + format(date, "yyyy-MM-dd HH:mm:ss"));
-    // console.log(
-    //     "To:   ",
-    //     format(prevPeriodStart, "yyyy-MM-dd HH:mm:ss"),
-    //     " - ",
-    //     format(prevPeriodEnd, "yyyy-MM-dd HH:mm:ss"),
-    // );
+    // console.log("subtractPeriod (" + viewRange + "): " + formatDate(date, "yyyy-MM-dd HH:mm:ss"));
+    // console.log("To:   ", formatDate(prevPeriodStart, "yyyy-MM-dd HH:mm:ss"), " - ", formatDate(prevPeriodEnd, "yyyy-MM-dd HH:mm:ss"),);
     return {
         start: prevPeriodStart,
         end: prevPeriodEnd,

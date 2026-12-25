@@ -32,7 +32,6 @@ use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Helpers\Collector\GroupCollectorInterface;
 use FireflyIII\Http\Middleware\Installer;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
 use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\User;
 use Illuminate\Http\JsonResponse;
@@ -164,9 +163,6 @@ final class HomeController extends Controller
 
         Log::debug('Frontpage accounts are ', $frontpageArray);
 
-        /** @var BillRepositoryInterface $billRepository */
-        $billRepository = app(BillRepositoryInterface::class);
-        $billCount      = $billRepository->getBills()->count();
         // collect groups for each transaction.
         foreach ($accounts as $account) {
             /** @var GroupCollectorInterface $collector */
@@ -185,7 +181,6 @@ final class HomeController extends Controller
             'subTitleIcon' => $subTitleIcon,
             'subTitle'     => $subTitle,
             'transactions' => $transactions,
-            'billCount'    => $billCount,
             'start'        => $start,
             'end'          => $end,
             'today'        => $today,

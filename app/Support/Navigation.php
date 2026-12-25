@@ -504,6 +504,38 @@ final class Navigation
         throw new FireflyException(sprintf('No date formats for frequency "%s"!', $repeatFrequency));
     }
 
+    public function periodTitleByRange(Carbon $start, Carbon $end): string
+    {
+        $isFullMonth  = 1 === $start->day && $end->day === $end->copy()->endOfMonth()->day;
+        $isFullYear   = $start->isSameYear($end) && $start->isSameDay($start->copy()->startOfYear()) && $end->isSameDay($end->copy()->endOfYear());
+        $isFirstHalf  = $start->isSameYear($end) && 1 === $start->month && 6 === $end->month && $start->isSameDay($start->copy()->startOfYear()) && $end->isSameDay($end->copy()->endOfMonth());
+        $isSecondHalf = $start->isSameYear($end) && 7 === $start->month && 12 === $end->month && $start->isSameDay($start->copy()->startOfMonth()) && $end->isSameDay($end->copy()->endOfYear());
+
+        $isQ1         = $start->isSameYear($end) && 1 === $start->month && 1 === $start->dayOfMonth && 3 === $end->month && 31 === $end->dayOfMonth;
+        $isQ2         = $start->isSameYear($end) && 4 === $start->month && 1 === $start->dayOfMonth && 6 === $end->month && 30 === $end->dayOfMonth;
+        $isQ3         = $start->isSameYear($end) && 7 === $start->month && 1 === $start->dayOfMonth && 9 === $end->month && 30 === $end->dayOfMonth;
+        $isQ4         = $start->isSameYear($end) && 10 === $start->month && 1 === $start->dayOfMonth && 12 === $end->month && 31 === $end->dayOfMonth;
+
+        if ($isFullYear) {
+            return $start->isoFormat(trans('config.year_js'));
+        }
+        if ($isFirstHalf) {
+            return sprintf('H1 %s', $start->isoFormat(trans('config.year_js')));
+        }
+        if ($isSecondHalf) {
+            return sprintf('H2 %s', $start->isoFormat(trans('config.year_js')));
+        }
+        if ($isQ1 || $isQ2 || $isQ3 || $isQ4) {
+            return $start->isoFormat(trans('config.half_year_js'));
+        }
+        if ($isFullMonth) {
+            return $start->isoFormat(trans('config.month_js'));
+        }
+
+        // return date range by default:
+        return sprintf('%s - %s', $start->isoFormat(trans('config.month_and_day_moment_js')), $end->isoFormat(trans('config.month_and_day_moment_js')));
+    }
+
     /**
      * If the date difference between start and end is less than a month, method returns "Y-m-d". If the difference is
      * less than a year, method returns "Y-m". If the date difference is larger, method returns "Y".

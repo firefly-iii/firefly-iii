@@ -220,6 +220,7 @@ return [
         'match'                   => 'match',
         'amount_min'              => 'minimum amount',
         'amount_max'              => 'maximum amount',
+        'invited_user'            => 'invited user',
         'title'                   => 'title',
         'tag'                     => 'tag',
         'transaction_description' => 'transaction description',

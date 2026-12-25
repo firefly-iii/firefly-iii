@@ -27,6 +27,7 @@ namespace FireflyIII\Support\System;
 use ErrorException;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Log;
 
 use function Safe\unserialize;
 
@@ -46,10 +47,14 @@ final class SafeDecrypter
     public static function decrypt(mixed $payload): mixed
     {
         if (!is_string($payload)) {
+            // Log::error('The payload is not a string.');
+
             throw new DecryptException('The payload is not a string.');
         }
         $plain = Crypt::decrypt($payload, false);
         if ('b:0;' === $plain) {
+            Log::error('The payload is "b:0;".');
+
             return false;
         }
 

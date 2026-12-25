@@ -257,17 +257,17 @@ final class IndexController extends Controller
             }
             // #10463
             Log::debug('Looping currencies');
+            $all                  = $this->opsRepository->sumExpenses($start, $end, null, collect([$budget]));
 
             /** @var TransactionCurrency $currency */
             foreach ($currencies as $currency) {
                 $spentInLimits[$currency->id] = array_key_exists($currency->id, $spentInLimits) ? $spentInLimits[$currency->id] : '0';
-                $spentArr                     = $this->opsRepository->sumExpenses($start, $end, null, new Collection()->push($budget), $currency);
 
                 Log::debug(sprintf('Working on currency %s, spentInLimits is %s', $currency->code, $spentInLimits[$currency->id]));
 
-                if (array_key_exists($currency->id, $spentArr) && array_key_exists('sum', $spentArr[$currency->id])) {
-                    $array['spent'][$currency->id]['spent']                   = $spentArr[$currency->id]['sum'];
-                    $array['spent'][$currency->id]['spent_outside']           = Steam::negative(bcsub($spentInLimits[$currency->id], $spentArr[$currency->id]['sum']));
+                if (array_key_exists($currency->id, $all) && array_key_exists('sum', $all[$currency->id])) {
+                    $array['spent'][$currency->id]['spent']                   = $all[$currency->id]['sum'];
+                    $array['spent'][$currency->id]['spent_outside']           = Steam::negative(bcsub($spentInLimits[$currency->id], $all[$currency->id]['sum']));
                     $array['spent'][$currency->id]['currency_id']             = $currency->id;
                     $array['spent'][$currency->id]['currency_symbol']         = $currency->symbol;
                     $array['spent'][$currency->id]['currency_decimal_places'] = $currency->decimal_places;
