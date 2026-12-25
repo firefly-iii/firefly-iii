@@ -71,6 +71,7 @@ return [
                 'no_subscriptions_create_default',
                 'default_group_title_name',
                 'left_to_pay_active_bills',
+                'no_transactions_account',
 
 
                 // repeat frequencies:

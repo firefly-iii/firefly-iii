@@ -24,6 +24,7 @@ import dates from "../shared/dates.js";
 import boxes from "./boxes.js";
 import Alpine from "@alpinejs/csp";
 import Get from "../../api/model/piggy-bank/get.js";
+import AccountGet from "../../api/model/account/get.js";
 import SubscriptionGet from "../../api/model/subscription/get.js";
 import formatMoney from "../../util/format-money.js";
 import { setVariable } from "../../store/set-variable.js";
@@ -40,6 +41,7 @@ let index = function () {
     return {
         piggyBanks: {},
         subscriptions: {},
+        accounts: {},
         piggyBankCount: 0,
         subscriptionCount: 0,
         anonymous: false,
@@ -74,6 +76,12 @@ let index = function () {
                     if (true === newValue) {
                         this.loadPiggyBanks();
                     }
+                }
+            });
+            this.$watch("frontpage_accounts", (newValue, oldValue) => {
+                if (newValue !== oldValue) {
+                    setVariable("frontpage_accounts", newValue);
+                    this.loadAccounts();
                 }
             });
             this.$watch("dashboard_subscriptions", (newValue, oldValue) => {
@@ -250,6 +258,88 @@ let index = function () {
             this.piggyBankCount = 0;
             this.downloadPiggyBanks(1);
         },
+        loadAccounts() {
+            this.accounts = {};
+            this.accountCount = 0;
+            for(let i= 0; i < this.frontpage_accounts.length; i++) {
+                let accountId = this.frontpage_accounts[i];
+                this.loadAccount(accountId);
+            }
+        },
+        loadAccount(accountId) {
+            this.accounts[accountId] ??= {
+                id: accountId,
+                name: '',
+                loading: true,
+                items: [],
+            };
+            // get transactions and account info at the same time,
+            (new AccountGet).get(accountId).then((response) => {
+                let current = response.data.data;
+                this.accounts[accountId].name = current.attributes.name;
+            });
+            let start = new Date(window.store.get("start"));
+            let end = new Date(window.store.get("end"));
+
+            let icons = {
+                'withdrawal': 'bi-arrow-left',
+                'deposit': 'bi-arrow-right',
+                'transfer': 'bi-arrow-left-right',
+            };
+
+            (new AccountGet).transactions(accountId, {limit: 10, start: start, end: end}).then((response) => {
+                let all = response.data.data;
+                for (let i = 0; i < all.length; i++) {
+                    if (Object.hasOwn(all, i)) {
+                        let group = all[i];
+                        console.log(group);
+                        for(let j = 0; j < group.attributes.transactions.length; j++) {
+                            if(Object.hasOwn(group.attributes.transactions, j)) {
+                                let current = group.attributes.transactions[j];
+                                let floatAmount = parseFloat(current.amount);
+                                let currencyCode = current.currency_code;
+                                let amountClass = 'money-transfer';
+
+                                if(this.convertToPrimary) {
+                                    floatAmount = parseFloat(current.pc_amount);
+                                    currencyCode = current.primary_currency_code;
+                                }
+                                if('withdrawal' === current.type) {
+                                    floatAmount = -1 * floatAmount;
+                                    amountClass= 'money-negative';
+                                }
+                                if('deposit' === current.type) {
+                                    amountClass= 'money-positive';
+                                }
+                                if('transfer' === current.type && parseInt(current.source_id) === accountId) {
+                                    floatAmount = -1 * floatAmount;
+                                }
+
+                                if(this.anonymous) {
+                                    floatAmount = 0;
+                                }
+
+                                let transaction = {
+                                    id: group.id,
+                                    type: current.type,
+                                    icon: icons[current.type] ?? 'bi-question',
+                                    group_title: group.attributes.group_title,
+                                    description: current.description,
+                                    amount: formatMoney(floatAmount, currencyCode),
+                                    amount_class: amountClass,
+                                };
+
+                                this.accounts[accountId].items.push(transaction);
+                            }
+
+                        }
+                        // this.accounts[accountId].items.push(transaction);
+                    }
+                }
+                this.accounts[accountId].loading = false;
+            });
+
+        },
         downloadPiggyBanks(page) {
             new Get()
                 .list({
@@ -363,7 +453,7 @@ let index = function () {
                             if (this.anonymous) {
                                 subscription.amount = formatMoney("0", currencyCode);
                             }
-                            console.log(current.attributes.name, current.attributes);
+                            //console.log(current.attributes.name, current.attributes);
                             this.subscriptions[groupId].items.push(subscription);
                             this.subscriptionCount++;
                         }

@@ -1,7 +1,3 @@
-
-
-
-
 @if(\FireflyIII\Enums\TransactionTypeEnum::DEPOSIT->value === $transaction['transaction_type_type'])
     {!! format_amount_by_symbol(bcmul($transaction['amount'],'-1'), $transaction['currency_symbol'], $transaction['currency_decimal_places']) !!}
     @if(null !== $transaction['foreign_amount'])
