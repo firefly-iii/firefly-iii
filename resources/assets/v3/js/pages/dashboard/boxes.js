@@ -48,6 +48,9 @@ export default () => ({
     boxData: null,
     boxOptions: null,
     anonymous: false,
+    start: null,
+    end: null,
+    formatDate: formatDate,
     eventListeners: {
         ["@convert-to-primary.window"](event) {
             this.convertToPrimary = event.detail;
@@ -59,13 +62,11 @@ export default () => ({
     },
 
     getFreshData() {
-        const start = new Date(window.store.get("start"));
-        const end = new Date(window.store.get("end"));
         // TODO cache key is hard coded, problem?
         const boxesCacheKey = getCacheKey("ds_boxes_data", {
             convertToPrimary: this.convertToPrimary,
-            start: start,
-            end: end,
+            start: this.start,
+            end: this.end,
         });
         cleanupCache();
 
@@ -83,7 +84,7 @@ export default () => ({
         // get stuff
         let getter = new Summary();
         getter
-            .get(formatDate(start, "yyyy-MM-dd"), formatDate(end, "yyyy-MM-dd"), null)
+            .get(formatDate(this.start, "yyyy-MM-dd"), formatDate(this.end, "yyyy-MM-dd"), null)
             .then((response) => {
                 this.boxData = response.data;
                 window.store.set(boxesCacheKey, response.data);
@@ -191,6 +192,8 @@ export default () => ({
 
     // Getter
     init() {
+        this.start = new Date(window.store.get("start"));
+        this.end = new Date(window.store.get("end"));
         getVariables(["convert_to_primary", "anonymous"]).then((values) => {
             afterPromises = true;
             this.convertToPrimary = values.convert_to_primary;

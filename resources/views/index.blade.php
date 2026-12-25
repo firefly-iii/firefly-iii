@@ -2,7 +2,7 @@
 @section('content')
     <!-- TODO internals modal voor pagina settings -->
     <!-- TODO wizard modal voor weet ik veel -->
-    <x-dashboard.boxes :start="$start" :end="$end" />
+    <x-dashboard.boxes />
     <div x-data="index">
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">

@@ -133,58 +133,19 @@ final class HomeController extends Controller
         if (0 === $count) {
             return redirect(route('new-user.index'));
         }
-
-        // ignore v2.
-        return $this->indexV1($repository);
-    }
-
-    private function indexV1(AccountRepositoryInterface $repository): mixed
-    {
-        $types          = config('firefly.accountTypesByIdentifier.asset');
         $pageTitle      = (string) trans('firefly.main_dashboard_page_title');
-        $count          = $repository->count($types);
         $subTitle       = (string) trans('firefly.welcome_back');
         $subTitleIcon   = 'bi-piggy-bank';
-        $transactions   = [];
-        $frontpage      = Preferences::getFresh('frontpageAccounts', $repository->groupGetAccountsByType([AccountTypeEnum::ASSET->value])->pluck('id')->toArray());
-        $frontpageArray = $frontpage->data;
-        if (!is_array($frontpageArray)) {
-            $frontpageArray = [];
-        }
-
-        /** @var Carbon $start */
-        $start          = session('start', today(config('app.timezone'))->startOfMonth());
-
-        /** @var Carbon $end */
-        $end            = session('end', today(config('app.timezone'))->endOfMonth());
-        $accounts       = $repository->getAccountsById($frontpageArray);
-        $today          = today(config('app.timezone'));
-        $accounts       = $accounts->sortBy('order'); // sort frontpage accounts by order
-
-        Log::debug('Frontpage accounts are ', $frontpageArray);
-
-        // collect groups for each transaction.
-        foreach ($accounts as $account) {
-            /** @var GroupCollectorInterface $collector */
-            $collector      = app(GroupCollectorInterface::class);
-            $collector->setAccounts(new Collection()->push($account))->withAccountInformation()->setRange($start, $end)->setLimit(10)->setPage(1);
-            $set            = $collector->getExtractedJournals();
-            $transactions[] = ['transactions' => $set, 'account' => $account];
-        }
 
         /** @var User $user */
         $user           = auth()->user();
         event(new SystemRequestedVersionCheck($user));
 
         return view('index', [
-            'count'        => $count,
             'subTitleIcon' => $subTitleIcon,
             'subTitle'     => $subTitle,
-            'transactions' => $transactions,
-            'start'        => $start,
-            'end'          => $end,
-            'today'        => $today,
             'pageTitle'    => $pageTitle,
         ]);
     }
+
 }

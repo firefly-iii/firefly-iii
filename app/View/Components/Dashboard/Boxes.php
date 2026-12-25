@@ -34,10 +34,7 @@ final class Boxes extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct(
-        public Carbon $start,
-        public Carbon $end,
-    ) {}
+    public function __construct() {}
 
     /**
      * Get the view / contents that represent the component.
