@@ -33,6 +33,7 @@ return [
                 'date_time_fns_short',
                 'month_fns',
                 'quarter_fns',
+                'year_fns'
             ],
             'form'       => [
                 'title',
