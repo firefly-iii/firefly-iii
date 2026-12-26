@@ -74,7 +74,7 @@ final class ReportController extends Controller
     /**
      * Show audit report.
      *
-     * @return Factory|string|View
+     * @return string
      *
      * @throws FireflyException
      */
@@ -101,7 +101,7 @@ final class ReportController extends Controller
     /**
      * Show budget report.
      *
-     * @return Factory|string|View
+     * @return string
      *
      * @throws FireflyException
      */
@@ -129,7 +129,7 @@ final class ReportController extends Controller
     /**
      * Show category report.
      *
-     * @return Factory|string|View
+     * @return string
      *
      * @throws FireflyException
      */
@@ -157,7 +157,7 @@ final class ReportController extends Controller
     /**
      * Show default report.
      *
-     * @return Factory|string|View
+     * @return string
      *
      * @throws FireflyException
      */
@@ -212,12 +212,12 @@ final class ReportController extends Controller
     /**
      * Show index.
      *
-     * @return Factory|View
+     * @return View
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
-    public function index(AccountRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View
+    public function index(AccountRepositoryInterface $repository): \Illuminate\Contracts\View\View
     {
         $this->repository->cleanupBudgets();
         return view('reports.index');
@@ -228,12 +228,19 @@ final class ReportController extends Controller
      *
      * @throws FireflyException
      */
-    public function postIndex(ReportFormRequest $request): RedirectResponse|View
+    public function postIndex(ReportFormRequest $request): RedirectResponse
     {
         // report type:
         $reportType = $request->input('report_type');
-        $start      = $request->getStartDate()->format('Ymd');
-        $end        = $request->getEndDate()->format('Ymd');
+        $startDate = $request->getStartDate();
+        $endDate = $request->getEndDate();
+
+        if ($endDate < $startDate) {
+            [$endDate, $startDate] = [$startDate, $endDate];
+        }
+
+        $start      = $startDate->format('Ymd');
+        $end        = $endDate->format('Ymd');
         $accounts   = implode(',', $request->getAccountList()->pluck('id')->toArray());
         $categories = implode(',', $request->getCategoryList()->pluck('id')->toArray());
         $budgets    = implode(',', $request->getBudgetList()->pluck('id')->toArray());
@@ -271,10 +278,6 @@ final class ReportController extends Controller
             return redirect(route('reports.index'));
         }
 
-        if ($request->getEndDate() < $request->getStartDate()) {
-            return view('errors.error')->with('message', (string) trans('firefly.end_after_start_date'));
-        }
-
         $url        = match ($reportType) {
             default    => route('reports.report.default', [$accounts, $start, $end]),
             'category' => route('reports.report.category', [$accounts, $categories, $start, $end]),
@@ -290,14 +293,12 @@ final class ReportController extends Controller
     /**
      * Get a tag report.
      *
-     * @return Factory|string|View
-     *
      * @throws FireflyException
      */
-    public function tagReport(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
+    public function tagReport(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): string
     {
         if ($end < $start) {
-            return view('errors.error')->with('message', (string) trans('firefly.end_after_start_date'));
+            [$end, $start] = [$start, $end];
         }
         $this->repository->cleanupBudgets();
         $start->endOfDay(); // end of day so the final balance is at the end of that day.
