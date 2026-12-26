@@ -219,68 +219,8 @@ final class ReportController extends Controller
      */
     public function index(AccountRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View
     {
-        /** @var Carbon $start */
-        $start            = clone session('first', today(config('app.timezone')));
-        $months           = $this->helper->listOfMonths($start);
-        $customFiscalYear = Preferences::get('customFiscalYear', 0)->data;
-        $accounts         = $repository->getAccountsByType([
-            AccountTypeEnum::DEFAULT->value,
-            AccountTypeEnum::ASSET->value,
-            AccountTypeEnum::DEBT->value,
-            AccountTypeEnum::LOAN->value,
-            AccountTypeEnum::MORTGAGE->value,
-        ]);
-
-        // group accounts by role:
-        $groupedAccounts  = [];
-
-        /** @var Account $account */
-        foreach ($accounts as $account) {
-            $type                                                                        = $account->accountType->type;
-            $role                                                                        = sprintf('opt_group_%s', $repository->getMetaValue($account, 'account_role'));
-
-            if (in_array($type, [AccountTypeEnum::MORTGAGE->value, AccountTypeEnum::DEBT->value, AccountTypeEnum::LOAN->value], true)) {
-                $role = sprintf('opt_group_l_%s', $type);
-            }
-
-            if ('opt_group_' === $role) {
-                $role = 'opt_group_defaultAsset';
-            }
-            $groupedAccounts[(string) trans(sprintf('firefly.%s', $role))][$account->id] = $account;
-        }
-        ksort($groupedAccounts);
-
-        $accountList      = implode(',', $accounts->pluck('id')->toArray());
         $this->repository->cleanupBudgets();
-
-        return view('reports.index', [
-            'months'           => $months,
-            'accounts'         => $accounts,
-            'start'            => $start,
-            'accountList'      => $accountList,
-            'groupedAccounts'  => $groupedAccounts,
-            'customFiscalYear' => $customFiscalYear,
-        ]);
-    }
-
-    /**
-     * Show options for reports.
-     *
-     * @return JsonResponse
-     *
-     * @throws FireflyException
-     */
-    public function options(string $reportType)
-    {
-        $result = match ($reportType) {
-            default    => $this->noReportOptions(),
-            'category' => $this->categoryReportOptions(),
-            'budget'   => $this->budgetReportOptions(),
-            'tag'      => $this->tagReportOptions(),
-            'double'   => $this->doubleReportOptions(),
-        };
-
-        return response()->json(['html' => $result]);
+        return view('reports.index');
     }
 
     /**

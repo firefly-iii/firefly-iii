@@ -79,6 +79,7 @@ return [
                 'report_type_budget',
                 'report_type_tag',
                 'report_type_double',
+                'no_date',
 
                 // repeat frequencies:
                 'repeat_freq_yearly',

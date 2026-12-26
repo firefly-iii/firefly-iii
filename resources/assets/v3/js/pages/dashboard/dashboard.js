@@ -101,7 +101,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_account_chart", newValue);
                     if (true === newValue) {
-                        drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(this.start, "yyyy-LL-dd") + "&end=" + formatDate(this.end, "yyyy-LL-dd"), "accounts-chart", this.anonymous, true, true);
+                        drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "accounts-chart", this.anonymous, true, true);
                     }
                 }
             });
@@ -110,7 +110,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_budget_chart", newValue);
                     if (true === newValue) {
-                        drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(this.start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "budgets-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "budgets-chart", this.anonymous, false, true);
                     }
                 }
             });
@@ -119,7 +119,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_sankey_chart", newValue);
                     if (true === newValue) {
-                        let sankey = new SankeyChart(this.start, end, this.anonymous, this.frontpage_accounts, "sankey-chart");
+                        let sankey = new SankeyChart(this.start, this.end, this.anonymous, this.frontpage_accounts, "sankey-chart");
                         sankey.loadChart();
                     }
                 }
@@ -129,7 +129,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_category_chart", newValue);
                     if (true === newValue) {
-                        drawMultiCurrencyChart("column", "api/v1/chart/category/overview?start=" + formatDate(this.start, "yyyy-LL-dd") + "&end=" + formatDate(this.end, "yyyy-LL-dd"), "categories-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("column", "api/v1/chart/category/overview?start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "categories-chart", this.anonymous, false, true);
                     }
                 }
             });
@@ -138,7 +138,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_expense_account_chart", newValue);
                     if (true === newValue) {
-                        drawMultiCurrencyChart("column", "api/v1/chart/account/expense?start=" + formatDate(this.start, "yyyy-LL-dd") + "&end=" + formatDate(this.end, "yyyy-LL-dd"), "expense-accounts-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("column", "api/v1/chart/account/expense?start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "expense-accounts-chart", this.anonymous, false, true);
                     }
                 }
             });
@@ -147,7 +147,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_revenue_account_chart", newValue);
                     if (true === newValue) {
-                        drawMultiCurrencyChart("column", "api/v1/chart/account/revenue?start=" + formatDate(this.start, "yyyy-LL-dd") + "&end=" + formatDate(this.end, "yyyy-LL-dd"), "revenue-accounts-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("column", "api/v1/chart/account/revenue?start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "revenue-accounts-chart", this.anonymous, false, true);
                     }
                 }
             });
@@ -403,8 +403,8 @@ let index = function () {
             new SubscriptionGet()
                 .list({
                     page: page,
-                    start: formatDate(this.start, "yyyy-LL-dd"),
-                    end: formatDate(this.end, "yyyy-LL-dd"),
+                    start: formatDate(this.start, "yyyy-MM-dd"),
+                    end: formatDate(this.end, "yyyy-MM-dd"),
                 })
                 .then((response) => {
                     for (let i = 0; i < response.data.data.length; i++) {
