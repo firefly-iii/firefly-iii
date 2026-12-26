@@ -45,7 +45,7 @@
         "postcss": "^8.5.14",
         "prettier": "^3",
         "rolldown": "1.5.0",
-        "sass": "^1",
+        "sass": "^2",
         "tailwindcss": "^4.3.4",
         "vite-plugin-manifest-sri": "^0.2.0"
     }
