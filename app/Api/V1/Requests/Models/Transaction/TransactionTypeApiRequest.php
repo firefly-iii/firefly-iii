@@ -43,17 +43,19 @@ final class TransactionTypeApiRequest extends ApiRequest
             if (count($validator->failed()) > 0) {
                 return;
             }
-            $data = $validator->getData();
-            if(!array_key_exists('type', $data)) {
+            $data      = $validator->getData();
+            if (!array_key_exists('type', $data)) {
                 $this->attributes->add(['types' => ['all']]);
+
                 return;
             }
             $types     = explode(',', $data['type']);
             $validKeys = array_keys($this->transactionTypes);
-            $allTypes = [];
+            $allTypes  = [];
             foreach ($types as $current) {
                 if (!in_array($current, $validKeys, true)) {
                     $validator->errors()->add('type', sprintf('"%s" is not a valid transaction type.', $current));
+
                     return;
                 }
                 array_push($allTypes, ...$this->mapTransactionTypes($current));
