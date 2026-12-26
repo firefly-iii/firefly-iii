@@ -44,7 +44,7 @@ final class ShowRequest extends AggregateFormRequest
             DateRangeRequest::class,
             ActiveObjectRequest::class,
             // DateRequest::class,
-            AccountTypeApiRequest::class,
+            // AccountTypeApiRequest::class,
             TransactionTypeApiRequest::class,
             // [ObjectTypeApiRequest::class, 'object_type' => Account::class],
         ];

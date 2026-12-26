@@ -34,7 +34,7 @@ final class TransactionTypeApiRequest extends ApiRequest
 
     public function rules(): array
     {
-        return ['type' => sprintf('in:%s', implode(',', array_keys($this->transactionTypes)))];
+        return ['type' => 'string'];
     }
 
     public function withValidator(Validator $validator): void
@@ -43,9 +43,22 @@ final class TransactionTypeApiRequest extends ApiRequest
             if (count($validator->failed()) > 0) {
                 return;
             }
-
-            $type = $this->convertString('type', 'all');
-            $this->attributes->add(['type' => $type, 'types' => $this->mapTransactionTypes($type)]);
+            $data = $validator->getData();
+            if(!array_key_exists('type', $data)) {
+                $this->attributes->add(['types' => ['all']]);
+                return;
+            }
+            $types     = explode(',', $data['type']);
+            $validKeys = array_keys($this->transactionTypes);
+            $allTypes = [];
+            foreach ($types as $current) {
+                if (!in_array($current, $validKeys, true)) {
+                    $validator->errors()->add('type', sprintf('"%s" is not a valid transaction type.', $current));
+                    return;
+                }
+                array_push($allTypes, ...$this->mapTransactionTypes($current));
+            }
+            $this->attributes->add(['types' => $allTypes]);
         });
     }
 }
