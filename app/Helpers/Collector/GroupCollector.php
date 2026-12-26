@@ -1189,11 +1189,11 @@ final class GroupCollector implements GroupCollectorInterface
             ->whereNotNull('transaction_groups.id')
             ->whereNull('destination.deleted_at')
         ;
+
         //            ->orderBy('transaction_journals.date', 'DESC')
         //            ->orderBy('transaction_journals.order', 'ASC')
         //            ->orderBy('transaction_journals.id', 'DESC')
         //            ->orderBy('transaction_journals.description', 'DESC')
         //            ->orderBy('source.amount', 'DESC')
-
     }
 }
