@@ -457,36 +457,42 @@ final class GroupCollector implements GroupCollectorInterface
             // add to query:
             $this->query->orWhereIn('transaction_journals.transaction_group_id', $groupIds);
         }
-        $dbSorting = false;
-        if(count($this->sorting) >0) {
-
+        $dbSorting   = false;
+        if (count($this->sorting) > 0) {
             // check sort instructions.
-            foreach($this->sorting as $sort) {
-                switch($sort[0]) {
+            foreach ($this->sorting as $sort) {
+                switch ($sort[0]) {
                     default:
                         throw new FireflyException(sprintf('Unknown sort field "%s" for transaction groups.', $sort[0]));
+
                     case 'id':
                         $dbSorting = true;
                         $this->query->orderBy('transaction_groups.id', $sort[1]);
+
                         break;
+
                     case 'date':
                         $dbSorting = true;
                         $this->query->orderBy('transaction_journals.date', $sort[1]);
+
                         break;
+
                     case 'description':
                         $dbSorting = true;
                         $this->query->orderBy('transaction_journals.description', $sort[1]);
+
                         break;
                 }
             }
         }
-        if(false === $dbSorting) {
+        if (false === $dbSorting) {
             // default sort:
             $this->query->orderBy('transaction_journals.date', 'DESC')
                 ->orderBy('transaction_journals.order', 'ASC')
                 ->orderBy('transaction_journals.id', 'DESC')
                 ->orderBy('transaction_journals.description', 'DESC')
-                ->orderBy('source.amount', 'DESC');
+                ->orderBy('source.amount', 'DESC')
+            ;
         }
 
         // if no post-filters are present, it can be limited before fetching the results.
@@ -495,15 +501,13 @@ final class GroupCollector implements GroupCollectorInterface
             $this->query->offset($offset)->limit($this->limit);
         }
 
-
-
         $result      = $this->query->get($this->fields);
         $this->total = $result->count();
-//        // if no post-filters are present, it can be sliced and returned.
-//        if (0 === count($this->sorting) && 0 === count($this->postFilters) && null !== $this->limit && null !== $this->page) {
-//            $offset = ($this->page - 1) * $this->limit;
-//            $result = $result->slice($offset, $this->limit);
-//        }
+        //        // if no post-filters are present, it can be sliced and returned.
+        //        if (0 === count($this->sorting) && 0 === count($this->postFilters) && null !== $this->limit && null !== $this->page) {
+        //            $offset = ($this->page - 1) * $this->limit;
+        //            $result = $result->slice($offset, $this->limit);
+        //        }
 
         // $this->dumpQueryInLogs();
         // now to parse the rest into an array.
@@ -855,7 +859,8 @@ final class GroupCollector implements GroupCollectorInterface
             ->whereNull('transaction_groups.deleted_at')
             ->whereNull('transaction_journals.deleted_at')
             ->whereNull('source.deleted_at')
-            ->whereNull('destination.deleted_at');
+            ->whereNull('destination.deleted_at')
+        ;
     }
 
     private function mergeAttachments(array $existingJournal, TransactionJournal $newJournal): array
@@ -1182,12 +1187,13 @@ final class GroupCollector implements GroupCollectorInterface
             ->whereNull('transaction_journals.deleted_at')
             ->whereNull('source.deleted_at')
             ->whereNotNull('transaction_groups.id')
-            ->whereNull('destination.deleted_at');
-//            ->orderBy('transaction_journals.date', 'DESC')
-//            ->orderBy('transaction_journals.order', 'ASC')
-//            ->orderBy('transaction_journals.id', 'DESC')
-//            ->orderBy('transaction_journals.description', 'DESC')
-//            ->orderBy('source.amount', 'DESC')
+            ->whereNull('destination.deleted_at')
         ;
+        //            ->orderBy('transaction_journals.date', 'DESC')
+        //            ->orderBy('transaction_journals.order', 'ASC')
+        //            ->orderBy('transaction_journals.id', 'DESC')
+        //            ->orderBy('transaction_journals.description', 'DESC')
+        //            ->orderBy('source.amount', 'DESC')
+
     }
 }

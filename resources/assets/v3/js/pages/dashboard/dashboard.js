@@ -348,7 +348,7 @@ let index = function () {
                             let current = response.data.data[i];
 
                             let currentAmount = null === current.attributes.current_amount ? "0" : current.attributes.current_amount;
-                            let groupId = null === current.attributes.object_group_id ? 0 :  parseInt(current.attributes.object_group_id);
+                            let groupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
                             let targetAmount = null === current.attributes.target_amount ? "0" : current.attributes.target_amount;
                             let groupOrder = current.attributes.object_group_order;
                             let groupTitle = current.attributes.object_group_title ?? i18next.t("firefly.default_group_title_name");

@@ -34,7 +34,6 @@ use FireflyIII\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
 use FireflyIII\Transformers\TransactionGroupTransformer;
 use FireflyIII\User;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;
 use League\Fractal\Resource\Collection as FractalCollection;
 use League\Fractal\Resource\Item;
@@ -64,8 +63,8 @@ final class ShowController extends Controller
             'start'  => $start,
             'end'    => $end,
             'active' => $active,
-            //'date'   => $date,
-        ]            = $request->attributes->all();
+            // 'date'   => $date,
+        ]             = $request->attributes->all();
 
         $manager      = $this->getManager();
 
@@ -85,7 +84,8 @@ final class ShowController extends Controller
             ->setPage($page)
           // set types of transactions to return.
             ->setTypes($types)
-            ->setSorting($sort);
+            ->setSorting($sort)
+        ;
         if (null !== $start || null !== $end) {
             $collector->setRange($start, $end);
         }

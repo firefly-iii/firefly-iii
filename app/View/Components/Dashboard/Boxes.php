@@ -24,7 +24,6 @@ declare(strict_types=1);
 
 namespace FireflyIII\View\Components\Dashboard;
 
-use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 use Override;

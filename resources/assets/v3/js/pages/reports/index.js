@@ -36,15 +36,13 @@ import formatDate from "../../util/format-date.js";
 
 window.enableDates = false;
 
-let index = function() {
+let index = function () {
     return {
         i18next: null,
         formatDate: formatDate,
 
         // report type:
-        reportTypes: [
-            "default", "audit", "budget", "category", "tag", "double"
-        ],
+        reportTypes: ["default", "audit", "budget", "category", "tag", "double"],
         reportType: "default",
 
         // form data:
@@ -87,7 +85,6 @@ let index = function() {
                     this.loadReportOptions();
                     // set cookie:
                     this.createCookie("report-type", newValue, 14);
-
                 }
             });
             this.loadReportOptions(); // it's "default" at this point.
@@ -163,19 +160,19 @@ let index = function() {
                         quarters: {},
                         months: {},
                         start: formatDate(yearRange.start, "yyyy-MM-dd"),
-                        end: formatDate(yearRange.end, "yyyy-MM-dd")
+                        end: formatDate(yearRange.end, "yyyy-MM-dd"),
                     };
                     this.dateMoments[year].quarters[key] ??= {
                         title: formatDate(start, i18next.t("config.quarter_fns")),
                         start: formatDate(quarterRange.start, "yyyy-MM-dd"),
-                        end: formatDate(quarterRange.end, "yyyy-MM-dd")
+                        end: formatDate(quarterRange.end, "yyyy-MM-dd"),
                     };
 
                     // add month to quarter array:
                     this.dateMoments[year].months["M" + (start.getMonth() + 1)] = {
                         title: formatDate(start, i18next.t("config.month_fns")),
                         start: formatDate(monthRange.start, "yyyy-MM-dd"),
-                        end: formatDate(monthRange.end, "yyyy-MM-dd")
+                        end: formatDate(monthRange.end, "yyyy-MM-dd"),
                     };
 
                     // add a month to the first date:
@@ -213,7 +210,7 @@ let index = function() {
             new Get()
                 .list({
                     page: page,
-                    type: "assets_and_liabilities"
+                    type: "assets_and_liabilities",
                 })
                 .then((response) => {
                     for (let i = 0; i < response.data.data.length; i++) {
@@ -227,7 +224,7 @@ let index = function() {
                                 id: groupId,
                                 title: groupTitle,
                                 order: groupOrder,
-                                items: []
+                                items: [],
                             };
                             if (!current.attributes.active) {
                                 continue;
@@ -236,7 +233,7 @@ let index = function() {
                             let account = {
                                 id: current.id,
                                 name: current.attributes.name,
-                                type: current.attributes.type
+                                type: current.attributes.type,
                             };
 
                             //console.log(current.attributes.name, current.attributes);
@@ -283,40 +280,43 @@ let index = function() {
         loadDoubleAccounts() {
             this.userDoubleAccounts = {};
             let accountNames = [];
-            (new GetAccounts).list({ page: 1, "type": "revenue", limit: 1337 }).then((response) => {
-                let all = response.data.data;
-                for (let i = 0; i < all.length; i++) {
-                    if (Object.hasOwn(all, i)) {
-                        let current = all[i];
-                        accountNames.push(current.attributes.name);
-                    }
-                }
-            }).then(() => {
-                (new GetAccounts).list({ page: 1, "type": "expense", limit: 1337 }).then((response) => {
+            new GetAccounts()
+                .list({ page: 1, type: "revenue", limit: 1337 })
+                .then((response) => {
                     let all = response.data.data;
                     for (let i = 0; i < all.length; i++) {
                         if (Object.hasOwn(all, i)) {
                             let current = all[i];
-                            let name = current.attributes.name;
-                            let label = current.attributes.name;
-                            if (null !== current.attributes.iban) {
-                                label += " (" + current.attributes.iban + ")";
-                            }
-                            if (accountNames.includes(name)) {
-                                this.userDoubleAccounts[current.id] = {
-                                    id: current.id,
-                                    label: label
-                                };
-                            }
+                            accountNames.push(current.attributes.name);
                         }
                     }
-                    this.loadingExtras = false;
+                })
+                .then(() => {
+                    new GetAccounts().list({ page: 1, type: "expense", limit: 1337 }).then((response) => {
+                        let all = response.data.data;
+                        for (let i = 0; i < all.length; i++) {
+                            if (Object.hasOwn(all, i)) {
+                                let current = all[i];
+                                let name = current.attributes.name;
+                                let label = current.attributes.name;
+                                if (null !== current.attributes.iban) {
+                                    label += " (" + current.attributes.iban + ")";
+                                }
+                                if (accountNames.includes(name)) {
+                                    this.userDoubleAccounts[current.id] = {
+                                        id: current.id,
+                                        label: label,
+                                    };
+                                }
+                            }
+                        }
+                        this.loadingExtras = false;
+                    });
                 });
-            });
         },
         loadTags() {
             this.userTags = {};
-            (new GetTags).list({ page: 1, limit: 1337 }).then((response) => {
+            new GetTags().list({ page: 1, limit: 1337 }).then((response) => {
                 let all = response.data.data;
                 for (let i = 0; i < all.length; i++) {
                     if (Object.hasOwn(all, i)) {
@@ -328,12 +328,12 @@ let index = function() {
                             id: year,
                             title: year,
                             order: yearOrder,
-                            items: []
+                            items: [],
                         };
 
                         let tag = {
                             id: current.id,
-                            tag: current.attributes.tag
+                            tag: current.attributes.tag,
                         };
 
                         //console.log(current.attributes.name, current.attributes);
@@ -346,7 +346,7 @@ let index = function() {
         },
         loadCategories() {
             this.userCategories = {};
-            (new GetCategories).list({ page: 1, limit: 1337 }).then((response) => {
+            new GetCategories().list({ page: 1, limit: 1337 }).then((response) => {
                 let all = response.data.data;
                 for (let i = 0; i < all.length; i++) {
                     if (Object.hasOwn(all, i)) {
@@ -359,13 +359,13 @@ let index = function() {
                             id: groupId,
                             title: groupTitle,
                             order: groupOrder,
-                            items: []
+                            items: [],
                         };
 
                         let category = {
                             id: current.id,
                             name: current.attributes.name,
-                            type: current.attributes.type
+                            type: current.attributes.type,
                         };
 
                         //console.log(current.attributes.name, current.attributes);
@@ -378,7 +378,7 @@ let index = function() {
         },
         loadBudgets() {
             this.userBudgets = {};
-            (new GetBudgets).list({ page: 1, limit: 1337 }).then((response) => {
+            new GetBudgets().list({ page: 1, limit: 1337 }).then((response) => {
                 let all = response.data.data;
                 for (let i = 0; i < all.length; i++) {
                     if (Object.hasOwn(all, i)) {
@@ -391,7 +391,7 @@ let index = function() {
                             id: groupId,
                             title: groupTitle,
                             order: groupOrder,
-                            items: []
+                            items: [],
                         };
                         if (!current.attributes.active) {
                             continue;
@@ -401,7 +401,7 @@ let index = function() {
                             id: current.id,
                             order: current.attributes.order,
                             name: current.attributes.name,
-                            type: current.attributes.type
+                            type: current.attributes.type,
                         };
 
                         //console.log(current.attributes.name, current.attributes);
@@ -452,19 +452,19 @@ let index = function() {
 
             if (days) {
                 let date = new Date();
-                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
                 expires = "; expires=" + date.toUTCString();
             }
             //console.log("createCookie: ", name, value, expires);
             document.cookie = encodeURIComponent(name) + "=" + encodeURIComponent(value) + expires + "; path=/";
-        }
+        },
     };
 };
 
 const comps = {
     index,
     sidebar,
-    dates
+    dates,
 };
 
 function loadPage(comps) {

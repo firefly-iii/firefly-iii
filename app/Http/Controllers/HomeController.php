@@ -26,18 +26,14 @@ namespace FireflyIII\Http\Controllers;
 use Carbon\Carbon;
 use Carbon\Exceptions\InvalidFormatException;
 use Exception;
-use FireflyIII\Enums\AccountTypeEnum;
 use FireflyIII\Events\Security\System\SystemRequestedVersionCheck;
 use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
 use FireflyIII\Http\Middleware\Installer;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -127,18 +123,18 @@ final class HomeController extends Controller
      */
     public function index(AccountRepositoryInterface $repository): mixed
     {
-        $types = config('firefly.accountTypesByIdentifier.asset');
-        $count = $repository->count($types);
+        $types        = config('firefly.accountTypesByIdentifier.asset');
+        $count        = $repository->count($types);
         Log::channel('audit')->info('User visits homepage.');
         if (0 === $count) {
             return redirect(route('new-user.index'));
         }
-        $pageTitle      = (string) trans('firefly.main_dashboard_page_title');
-        $subTitle       = (string) trans('firefly.welcome_back');
-        $subTitleIcon   = 'bi-piggy-bank';
+        $pageTitle    = (string) trans('firefly.main_dashboard_page_title');
+        $subTitle     = (string) trans('firefly.welcome_back');
+        $subTitleIcon = 'bi-piggy-bank';
 
         /** @var User $user */
-        $user           = auth()->user();
+        $user         = auth()->user();
         event(new SystemRequestedVersionCheck($user));
 
         return view('index', [
@@ -147,5 +143,4 @@ final class HomeController extends Controller
             'pageTitle'    => $pageTitle,
         ]);
     }
-
 }

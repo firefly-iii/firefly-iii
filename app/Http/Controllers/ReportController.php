@@ -24,7 +24,6 @@ declare(strict_types=1);
 namespace FireflyIII\Http\Controllers;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
 use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Generator\Report\ReportGeneratorFactory;
 use FireflyIII\Helpers\Report\ReportHelperInterface;
@@ -32,10 +31,7 @@ use FireflyIII\Http\Requests\ReportFormRequest;
 use FireflyIII\Models\Account;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
 use FireflyIII\Support\Http\Controllers\RenderPartialViews;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -220,6 +216,7 @@ final class ReportController extends Controller
     public function index(AccountRepositoryInterface $repository): \Illuminate\Contracts\View\View
     {
         $this->repository->cleanupBudgets();
+
         return view('reports.index');
     }
 
@@ -232,8 +229,8 @@ final class ReportController extends Controller
     {
         // report type:
         $reportType = $request->input('report_type');
-        $startDate = $request->getStartDate();
-        $endDate = $request->getEndDate();
+        $startDate  = $request->getStartDate();
+        $endDate    = $request->getEndDate();
 
         if ($endDate < $startDate) {
             [$endDate, $startDate] = [$startDate, $endDate];

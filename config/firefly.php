@@ -80,8 +80,8 @@ return [
         // see cer.php for exchange rates feature flag.
         'single_user_group'      => true,
     ],
-'version' => '6.7.24',
-'build_time' => 1798207538,
+'version' => 'develop/2026-12-26',
+'build_time' => 1798265160,
     'api_version'                              => '2.1.0', // field is no longer used.
     'db_version'                               => 28, // field is no longer used.
 
@@ -884,8 +884,8 @@ return [
         'TransactionGroup'  => [
             'id',
             'date',
-            ],
-        'Account'  => [
+        ],
+        'Account'           => [
             'id',
             'order',
             'name',
@@ -909,12 +909,12 @@ return [
             'balance_difference',
             'pc_balance_difference',
         ],
-        'Category' => [
+        'Category'          => [
             'id',
             'name',
             'last_activity',
         ],
-        'Bill'     => [
+        'Bill'              => [
             'id',
             'order',
             'name',
@@ -923,10 +923,10 @@ return [
         ],
     ],
     'allowed_db_sort_parameters'               => [
-        'Account'  => ['id', 'order', 'name', 'iban', 'active', 'account_type_id'],
-        'Category' => ['id', 'name'],
-        'Bill'     => ['id', 'name', 'order'],
-        'TransactionGroup'  => ['id', 'date','description'],
+        'Account'           => ['id', 'order', 'name', 'iban', 'active', 'account_type_id'],
+        'Category'          => ['id', 'name'],
+        'Bill'              => ['id', 'name', 'order'],
+        'TransactionGroup'  => ['id', 'date', 'description'],
     ],
 
 
