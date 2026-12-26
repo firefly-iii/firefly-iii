@@ -934,7 +934,7 @@ Route::group(
     ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'reports', 'as' => 'reports.'],
     static function (): void {
         Route::get('', ['uses' => 'ReportController@index', 'as' => 'index']);
-        //Route::get('options/{reportType}', ['uses' => 'ReportController@options', 'as' => 'options']);
+        // Route::get('options/{reportType}', ['uses' => 'ReportController@options', 'as' => 'options']);
         Route::get('default/{accountList}/{start_date}/{end_date}', ['uses' => 'ReportController@defaultReport', 'as' => 'report.default']);
         Route::get('audit/{accountList}/{start_date}/{end_date}', ['uses' => 'ReportController@auditReport', 'as' => 'report.audit']);
         Route::get(

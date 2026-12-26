@@ -790,7 +790,11 @@ output {
     border: 1px solid var(--bs-border-color);
     border-radius: var(--bs-border-radius);
     background: var(--bs-tertiary-bg);
-    font: 0.8125rem / 1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+    font:
+        0.8125rem / 1.5 ui-monospace,
+        SFMono-Regular,
+        Consolas,
+        monospace;
 }
 
 /* --- Map the combobox chrome onto Bootstrap 5.3 form/dropdown tokens ----

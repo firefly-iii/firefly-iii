@@ -51,7 +51,8 @@ final class SendsWebhookMessages implements ShouldQueue
             ->groupBy(['webhook_messages.id', 'webhook_messages.created_at', 'webhook_messages.updated_at', 'webhook_messages.deleted_at', 'webhook_messages.sent', 'webhook_messages.errored', 'webhook_messages.webhook_id', 'webhook_messages.uuid', 'webhook_messages.message'])
             ->having(DB::raw('COUNT(webhook_attempts.id)'), '<=', 2)
             ->limit(5)
-            ->get(['webhook_messages.*', DB::raw('COUNT(webhook_attempts.id) AS attempts')]);
+            ->get(['webhook_messages.*', DB::raw('COUNT(webhook_attempts.id) AS attempts')])
+        ;
         Log::debug(sprintf('Found %d webhook message(s) ready to be send.', $messages->count()));
 
         /** @var WebhookMessage $message */

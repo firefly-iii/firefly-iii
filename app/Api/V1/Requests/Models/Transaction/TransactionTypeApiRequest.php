@@ -25,7 +25,6 @@ declare(strict_types=1);
 namespace FireflyIII\Api\V1\Requests\Models\Transaction;
 
 use FireflyIII\Api\V1\Requests\ApiRequest;
-use FireflyIII\Support\Http\Api\AccountFilter;
 use FireflyIII\Support\Http\Api\TransactionFilter;
 use Illuminate\Contracts\Validation\Validator;
 
