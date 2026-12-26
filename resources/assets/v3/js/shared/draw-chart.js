@@ -62,8 +62,7 @@ let defaultChartOptions = {
 
 export function drawMultiCurrencyChart(type, url, holder, anonymous, drawTodayMarker, colorData) {
     if ("line" === type) {
-        drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, colorData);
-        return;
+        return drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, colorData);
     }
     if ("column" === type) {
         drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, colorData);
@@ -482,7 +481,7 @@ function drawMultiCurrencyColumnChart(url, holder, anonymous, drawTodayMarker, c
 
 function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, colorData) {
     document.getElementById(holder).classList.remove("general-chart-error");
-    window.axios
+    return window.axios
         .get(url)
         .then((response) => {
             // prep some chart variables first.
@@ -661,7 +660,7 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
             }
             // lineChart
             const ctx = document.getElementById(holder).getContext("2d");
-            new Chart(ctx, {
+            return new Chart(ctx, {
                 type: "line",
                 data: data,
                 options: options,

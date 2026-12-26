@@ -200,11 +200,13 @@ let index = function () {
                 this.loadingDates = false;
             });
         },
+        // TODO this is duplicate with dashboard.
         loadAccounts() {
             this.loadingAccounts = true;
             this.userAccounts = {};
             this.downloadAccounts(1);
         },
+        // TODO this is duplicate with dashboard.
         downloadAccounts(page) {
             // assets_and_liabilities
             new Get()

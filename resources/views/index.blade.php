@@ -110,70 +110,78 @@
                         </template>
                         <template x-if="!account.loading && account.items.length > 0">
                             <div>
-                            <div class="card-body p-0">
-                                <table class="table table-valign-middle table-sm table-hover">
-                                    <tr style="display:none;">
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <template x-for="transaction in account.items" :key="transaction.id">
-                                        <tr>
-                                            <td class="w-10">
-                                                <span :class="'bi ' + transaction.icon" :title="i18next.t('firefly.' + transaction.type)"></span>
-                                            </td>
-                                            <td>
-                                                <template x-if="null !== transaction.group_title && '' !== transaction.group_title">
-                                                    <small x-text="transaction.group_title + ':'"></small>
-                                                </template>
-                                                <a class="" :href="'./transactions/show/' + transaction.id" x-text="transaction.description"></a>
-                                            </td>
-                                            <td class="text-end w-30">
+                                <div class="card-body p-0">
+                                    <table class="table table-valign-middle table-sm table-hover">
+                                        <tr style="display:none;">
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <template x-for="transaction in account.items" :key="transaction.id">
+                                            <tr>
+                                                <td class="w-10">
+                                                    <span :class="'bi ' + transaction.icon" :title="i18next.t('firefly.' + transaction.type)"></span>
+                                                </td>
+                                                <td>
+                                                    <template x-if="null !== transaction.group_title && '' !== transaction.group_title">
+                                                        <small x-text="transaction.group_title + ':'"></small>
+                                                    </template>
+                                                    <a class="" :href="'./transactions/show/' + transaction.id" x-text="transaction.description"></a>
+                                                </td>
+                                                <td class="text-end w-30">
                                                 <span class="small">
                                                     <span :class="transaction.amount_class" x-text="transaction.amount"></span>
                                                 </span>
-                                            </td>
-                                        </tr>
-                                    </template>
-                                </table>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </table>
 
-                            </div>
-                            <div class="card-footer d-print-none">
-                                <div class="row">
-                                    <div class="col-6">
-                                        <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">{{ __('firefly.sidebar_frontpage_create') }}</button>
-                                        <ul class="dropdown-menu">
-                                            <li>
-                                                <a class="dropdown-item" :href="'{{ route('transactions.create', ['withdrawal']) }}?source=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_withdrawal') }}</a>
-                                            </li>
-                                            <li>
-                                                <a class="dropdown-item" :href="'{{ route('transactions.create', ['deposit']) }}?destination=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_deposit') }}</a>
-                                            </li>
-                                            <li>
-                                                <a class="dropdown-item" :href="'{{ route('transactions.create', ['transfer']) }}?source=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_transfer') }}</a>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                    <div class="col-6 text-end">
-                                        <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" :title="account.balance_date" aria-expanded="false" x-text="account.balance"></button>
-                                        <ul class="dropdown-menu">
-                                            <li>
-                                                <a class="dropdown-item" :href="'./accounts/show/' + account.id">{{ __('firefly.show') }}</a>
-                                            </li>
-                                            <li>
-                                                <a class="dropdown-item" :href="'./accounts/reconcile/' + account.id + '/index'">{{ __('firefly.reconcile') }}</a>
-                                            </li>
-                                            <li>
-                                                <a class="dropdown-item" :href="'./accounts/edit/' + account.id + '?_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.edit') }}</a>
-                                            </li>
-                                            <li>
-                                                <a class="dropdown-item" :href="'./accounts/delete/' + account.id + '?_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.delete') }}</a>
-                                            </li>
-                                        </ul>
+                                </div>
+                                <div class="card-footer d-print-none">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown"
+                                                    aria-expanded="false">{{ __('firefly.sidebar_frontpage_create') }}</button>
+                                            <ul class="dropdown-menu">
+                                                <li>
+                                                    <a class="dropdown-item"
+                                                       :href="'{{ route('transactions.create', ['withdrawal']) }}?source=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_withdrawal') }}</a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item"
+                                                       :href="'{{ route('transactions.create', ['deposit']) }}?destination=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_deposit') }}</a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item"
+                                                       :href="'{{ route('transactions.create', ['transfer']) }}?source=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_transfer') }}</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-6 text-end">
+                                            <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown"
+                                                    :title="account.balance_date" aria-expanded="false" x-text="account.balance"></button>
+                                            <ul class="dropdown-menu">
+                                                <li>
+                                                    <a class="dropdown-item" :href="'./accounts/show/' + account.id">{{ __('firefly.show') }}</a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item"
+                                                       :href="'./accounts/reconcile/' + account.id + '/index'">{{ __('firefly.reconcile') }}</a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item"
+                                                       :href="'./accounts/edit/' + account.id + '?_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.edit') }}</a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item"
+                                                       :href="'./accounts/delete/' + account.id + '?_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.delete') }}</a>
+                                                </li>
+                                            </ul>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                                </div>
                         </template>
                     </div>
                 </template>
@@ -337,68 +345,99 @@
                         <h4 class="modal-title">{{ __('firefly.advanced_options') }}</h4>
                     </div>
                     <div class="modal-body">
+                        <div class="row">
+                            <div class="col">
+                                <h5>{{ __('firefly.boxes_to_show') }}</h5>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" x-model="dashboard_account_chart" :checked="dashboard_account_chart"
+                                           id="dashboard_account_chart">
+                                    <label class="form-check-label" for="dashboard_account_chart">
+                                        {{ __('firefly.dashboard_account_chart') }}
+                                    </label>
+                                </div>
 
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" x-model="dashboard_budget_chart" :checked="dashboard_budget_chart"
+                                           id="dashboard_budget_chart">
+                                    <label class="form-check-label" for="dashboard_budget_chart">
+                                        {{ __('firefly.dashboard_budget_chart') }}
+                                    </label>
+                                </div>
 
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" x-model="dashboard_account_chart" :checked="dashboard_account_chart"
-                                   id="dashboard_account_chart">
-                            <label class="form-check-label" for="dashboard_account_chart">
-                                {{ __('firefly.dashboard_account_chart') }}
-                            </label>
-                        </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" x-model="dashboard_sankey_chart" :checked="dashboard_sankey_chart"
+                                           id="dashboard_sankey_chart">
+                                    <label class="form-check-label" for="dashboard_sankey_chart">
+                                        {{ __('firefly.dashboard_sankey_chart') }}
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" x-model="dashboard_category_chart" :checked="dashboard_category_chart"
+                                           id="dashboard_category_chart">
+                                    <label class="form-check-label" for="dashboard_category_chart">
+                                        {{ __('firefly.dashboard_category_chart') }}
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" x-model="dashboard_expense_account_chart"
+                                           :checked="dashboard_expense_account_chart"
+                                           id="dashboard_expense_account_chart">
+                                    <label class="form-check-label" for="dashboard_expense_account_chart">
+                                        {{ __('firefly.dashboard_expense_account_chart') }}
+                                    </label>
+                                </div>
 
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" x-model="dashboard_budget_chart" :checked="dashboard_budget_chart"
-                                   id="dashboard_budget_chart">
-                            <label class="form-check-label" for="dashboard_budget_chart">
-                                {{ __('firefly.dashboard_budget_chart') }}
-                            </label>
-                        </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" x-model="dashboard_revenue_account_chart"
+                                           :checked="dashboard_revenue_account_chart"
+                                           id="dashboard_revenue_account_chart">
+                                    <label class="form-check-label" for="dashboard_revenue_account_chart">
+                                        {{ __('firefly.dashboard_revenue_account_chart') }}
+                                    </label>
+                                </div>
 
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" x-model="dashboard_sankey_chart" :checked="dashboard_sankey_chart"
-                                   id="dashboard_sankey_chart">
-                            <label class="form-check-label" for="dashboard_sankey_chart">
-                                {{ __('firefly.dashboard_sankey_chart') }}
-                            </label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" x-model="dashboard_category_chart" :checked="dashboard_category_chart"
-                                   id="dashboard_category_chart">
-                            <label class="form-check-label" for="dashboard_category_chart">
-                                {{ __('firefly.dashboard_category_chart') }}
-                            </label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" x-model="dashboard_expense_account_chart" :checked="dashboard_expense_account_chart"
-                                   id="dashboard_expense_account_chart">
-                            <label class="form-check-label" for="dashboard_expense_account_chart">
-                                {{ __('firefly.dashboard_expense_account_chart') }}
-                            </label>
-                        </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" x-model="dashboard_subscriptions" :checked="dashboard_subscriptions"
+                                           id="dashboard_subscriptions">
+                                    <label class="form-check-label" for="dashboard_subscriptions">
+                                        {{ __('firefly.dashboard_subscriptions') }}
+                                    </label>
+                                </div>
 
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" x-model="dashboard_revenue_account_chart" :checked="dashboard_revenue_account_chart"
-                                   id="dashboard_revenue_account_chart">
-                            <label class="form-check-label" for="dashboard_revenue_account_chart">
-                                {{ __('firefly.dashboard_revenue_account_chart') }}
-                            </label>
-                        </div>
-
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" x-model="dashboard_subscriptions" :checked="dashboard_subscriptions"
-                                   id="dashboard_subscriptions">
-                            <label class="form-check-label" for="dashboard_subscriptions">
-                                {{ __('firefly.dashboard_subscriptions') }}
-                            </label>
-                        </div>
-
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" x-model="dashboard_piggy_banks" :checked="dashboard_piggy_banks"
-                                   id="dashboard_piggy_banks">
-                            <label class="form-check-label" for="dashboard_piggy_banks">
-                                {{ __('firefly.dashboard_piggy_banks') }}
-                            </label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" x-model="dashboard_piggy_banks" :checked="dashboard_piggy_banks"
+                                           id="dashboard_piggy_banks">
+                                    <label class="form-check-label" for="dashboard_piggy_banks">
+                                        {{ __('firefly.dashboard_piggy_banks') }}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <h5>{{ __('firefly.accounts_to_show') }}</h5>
+                                <template x-if="loadingAllAccounts">
+                                    <div class="text-center">
+                                        <div class="spinner-border spinner-border-sm" role="status">
+                                            <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template x-if="!loadingAllAccounts">
+                                    <template x-for="group in userAccounts" :key="group.id">
+                                        <div>
+                                            <strong x-text="group.title"></strong><br />
+                                            <template x-for="account in group.items" :key="account.id">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" @change="selectAccount" :disabled="selectedAccount(account.id) && frontpage_accounts.length <= 1"
+                                                           :checked="isCheckedAccount(account.id)" :value="account.id" :id="'dashboard_account_' + account.id">
+                                                    <label class="form-check-label" :for="'dashboard_account_' + account.id">
+                                                        <span x-text="account.name"></span>
+                                                    </label>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
                         </div>
 
 
