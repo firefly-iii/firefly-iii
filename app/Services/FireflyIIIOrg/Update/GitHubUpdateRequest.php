@@ -103,14 +103,14 @@ final class GitHubUpdateRequest implements UpdateRequestInterface
     private function filterReleases(array $releases): array
     {
         $return  = [];
-        $weekAgo = now()->subDays(3); // ok so its less than a week.
+        $weekAgo = now()->subDays(3); // ok so it's less than a week.
 
         /** @var array $release */
         foreach ($releases as $release) {
             if ($release['published_at']->lte($this->currentBuild)) {
-                Log::debug(sprintf('Skip older version "%s"', $release['version']));
+                 Log::debug(sprintf('Skip older version "%s"', $release['version']));
 
-                continue;
+                 continue;
             }
             // new version must be at least a week old, unless it is a develop release.
             if ($release['published_at']->gt($weekAgo) && !str_contains($release['version'], 'develop')) {
