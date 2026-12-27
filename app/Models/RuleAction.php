@@ -120,10 +120,12 @@ final class RuleAction extends Model
 
     private function sanitizeJournal(array $journal): array
     {
-        $fields = ['date', 'created_at', 'updated_at', 'interest_date', 'book_date', 'process_date', 'due_date', 'payment_date', 'invoice_date',];
-        foreach ($fields as $field) {
-            if (array_key_exists($field, $journal) && $journal[$field] instanceof Carbon) {
-                $journal[$field] = $journal[$field]->toW3cString();
+        foreach($journal as $key => $value) {
+            if (is_array($value)) {
+                $journal[$key] = $this->sanitizeJournal($value);
+            }
+            if ($value instanceof Carbon) {
+                $journal[$key] = $value->toW3cString();
             }
         }
 
