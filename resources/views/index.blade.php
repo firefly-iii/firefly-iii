@@ -427,7 +427,7 @@
                                             <strong x-text="group.title"></strong><br />
                                             <template x-for="account in group.items" :key="account.id">
                                                 <div class="form-check">
-                                                    <input class="form-check-input" type="checkbox" @change="selectAccount" :disabled="selectedAccount(account.id) && frontpage_accounts.length <= 1"
+                                                    <input class="form-check-input account-select-input" type="checkbox" @change="selectAccount" :disabled="selectedAccount(account.id) && frontpage_accounts.length <= 1"
                                                            :checked="isCheckedAccount(account.id)" :value="account.id" :id="'dashboard_account_' + account.id">
                                                     <label class="form-check-label" :for="'dashboard_account_' + account.id">
                                                         <span x-text="account.name"></span>

@@ -43,6 +43,7 @@ let index = function () {
         subscriptions: {},
         accounts: {},
         userAccounts: {},
+        userAccountOrders: {},
         loadingAllAccounts: true,
         piggyBankCount: 0,
         subscriptionCount: 0,
@@ -77,7 +78,6 @@ let index = function () {
             if (!window.showTour) {
                 this.verifyWhatsNewDialog();
             }
-            this.loadAllAccounts();
 
             // watch page config:
             this.$watch("dashboard_piggy_banks", (newValue, oldValue) => {
@@ -93,7 +93,7 @@ let index = function () {
                     setVariable("frontpageaccounts", newValue);
                     this.loadAccounts();
                     if (0 !== oldValue.length) {
-                        console.log("WILL REDRAW CHART [1]", newValue);
+                        //console.log("WILL REDRAW CHART [1]", newValue);
                         this.accountChart?.destroy();
                         drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "accounts-chart", this.anonymous, true, true).then(
                             (chart) => {
@@ -170,30 +170,33 @@ let index = function () {
                     }
                 }
             });
+            this.loadAllAccounts().then(() => {
+                // console.log('Final after ALL');
+                getVariables([
+                    "anonymous",
+                    "dashboard_subscriptions",
+                    "dashboard_piggy_banks",
+                    "dashboard_account_chart",
+                    "dashboard_budget_chart",
+                    "dashboard_category_chart",
+                    "dashboard_sankey_chart",
+                    "dashboard_expense_account_chart",
+                    "dashboard_revenue_account_chart",
+                    "frontpageaccounts",
+                ]).then((values) => {
+                    this.anonymous = values.anonymous;
 
-            getVariables([
-                "anonymous",
-                "dashboard_subscriptions",
-                "dashboard_piggy_banks",
-                "dashboard_account_chart",
-                "dashboard_budget_chart",
-                "dashboard_category_chart",
-                "dashboard_sankey_chart",
-                "dashboard_expense_account_chart",
-                "dashboard_revenue_account_chart",
-                "frontpageaccounts",
-            ]).then((values) => {
-                this.anonymous = values.anonymous;
-                this.frontpage_accounts = values.frontpageaccounts;
-                // store values, default to true:
-                this.dashboard_subscriptions = null === values.dashboard_subscriptions ? true : values.dashboard_subscriptions;
-                this.dashboard_piggy_banks = null === values.dashboard_piggy_banks ? true : values.dashboard_piggy_banks;
-                this.dashboard_account_chart = null === values.dashboard_account_chart ? true : values.dashboard_account_chart;
-                this.dashboard_budget_chart = null === values.dashboard_budget_chart ? true : values.dashboard_budget_chart;
-                this.dashboard_sankey_chart = null === values.dashboard_sankey_chart ? true : values.dashboard_sankey_chart;
-                this.dashboard_category_chart = null === values.dashboard_category_chart ? true : values.dashboard_category_chart;
-                this.dashboard_expense_account_chart = null === values.dashboard_expense_account_chart ? true : values.dashboard_expense_account_chart;
-                this.dashboard_revenue_account_chart = null === values.dashboard_revenue_account_chart ? true : values.dashboard_revenue_account_chart;
+                    this.frontpage_accounts = this.sortFrontPageAccounts(values.frontpageaccounts);
+                    // store values, default to true:
+                    this.dashboard_subscriptions = null === values.dashboard_subscriptions ? true : values.dashboard_subscriptions;
+                    this.dashboard_piggy_banks = null === values.dashboard_piggy_banks ? true : values.dashboard_piggy_banks;
+                    this.dashboard_account_chart = null === values.dashboard_account_chart ? true : values.dashboard_account_chart;
+                    this.dashboard_budget_chart = null === values.dashboard_budget_chart ? true : values.dashboard_budget_chart;
+                    this.dashboard_sankey_chart = null === values.dashboard_sankey_chart ? true : values.dashboard_sankey_chart;
+                    this.dashboard_category_chart = null === values.dashboard_category_chart ? true : values.dashboard_category_chart;
+                    this.dashboard_expense_account_chart = null === values.dashboard_expense_account_chart ? true : values.dashboard_expense_account_chart;
+                    this.dashboard_revenue_account_chart = null === values.dashboard_revenue_account_chart ? true : values.dashboard_revenue_account_chart;
+                });
             });
         },
         selectAccount(e) {
@@ -203,12 +206,21 @@ let index = function () {
                 e.currentTarget.checked = true;
                 return;
             }
+            let frontpageAccounts = this.frontpage_accounts;
             if (!isChecked) {
-                this.frontpage_accounts = this.frontpage_accounts.filter((id) => id !== accountId);
+                frontpageAccounts = this.frontpage_accounts.filter((id) => id !== accountId);
             }
             if (isChecked) {
-                this.frontpage_accounts.push(accountId);
+                frontpageAccounts.push(accountId);
             }
+            this.frontpage_accounts = this.sortFrontPageAccounts(frontpageAccounts);
+        },
+        sortFrontPageAccounts(accounts) {
+            return accounts.sort((a, b) => {
+                const aIndex = this.userAccountOrders[a];
+                const bIndex = this.userAccountOrders[b];
+                return aIndex - bIndex;
+            });
         },
         selectedAccount(accountId) {
             return this.frontpage_accounts.includes(accountId);
@@ -286,6 +298,7 @@ let index = function () {
         },
         loadAccounts() {
             this.accounts = {};
+            //console.log("Loading accounts for frontpage_accounts: ", this.frontpage_accounts);
             for (let i = 0; i < this.frontpage_accounts.length; i++) {
                 let accountId = this.frontpage_accounts[i];
                 this.loadAccount(accountId);
@@ -294,7 +307,7 @@ let index = function () {
         loadAllAccounts() {
             this.loadingAllAccounts = true;
             this.userAccounts = {};
-            this.downloadAllAccounts(1);
+            return this.downloadAllAccounts(1);
         },
         isCheckedAccount(accountId) {
             accountId = parseInt(accountId);
@@ -302,9 +315,11 @@ let index = function () {
         },
 
         downloadAllAccounts(page) {
-            new AccountGet()
+            return new AccountGet()
                 .list({
                     page: page,
+                    limit: 1337,
+                    sort: 'order',
                     type: "assets_and_liabilities",
                 })
                 .then((response) => {
@@ -326,19 +341,20 @@ let index = function () {
                             }
 
                             let account = {
-                                id: current.id,
+                                id: parseInt(current.id),
                                 name: current.attributes.name,
                                 type: current.attributes.type,
+                                order: parseInt(current.attributes.order),
                             };
 
                             //console.log(current.attributes.name, current.attributes);
                             this.userAccounts[groupId].items.push(account);
+                            this.userAccountOrders[parseInt(current.id)] = parseInt(current.attributes.order);
                         }
                     }
                     let totalPages = parseInt(response.data.meta.pagination.total_pages);
                     if (totalPages > page) {
-                        this.downloadAllAccounts(page + 1);
-                        return;
+                        return this.downloadAllAccounts(page + 1);
                     }
                     // sort groups.
                     this.userAccounts = Object.values(this.userAccounts).sort((a, b) => a.order - b.order);
@@ -346,7 +362,9 @@ let index = function () {
                 });
         },
         loadAccount(accountId) {
-            this.accounts[accountId] ??= {
+            //console.log("Loading account: ", accountId);
+            const key = "account_" + accountId;
+            this.accounts[key] ??= {
                 id: accountId,
                 name: "",
                 balance: "",
@@ -358,14 +376,14 @@ let index = function () {
             new AccountGet().get(accountId).then((response) => {
                 let current = response.data.data;
                 //console.log(current);
-                this.accounts[accountId].name = current.attributes.name;
-                this.accounts[accountId].balance = formatMoney(current.attributes.current_balance, current.attributes.currency_code);
-                this.accounts[accountId].balance_date = current.attributes.current_balance_date;
+                this.accounts[key].name = current.attributes.name;
+                this.accounts[key].balance = formatMoney(current.attributes.current_balance, current.attributes.currency_code);
+                this.accounts[key].balance_date = current.attributes.current_balance_date;
                 if (this.anonymous) {
-                    this.accounts[accountId].balance = formatMoney(0, current.attributes.currency_code);
+                    this.accounts[key].balance = formatMoney(0, current.attributes.currency_code);
                 }
                 if (this.anonymous && this.convertToPrimary) {
-                    this.accounts[accountId].balance = formatMoney(current.attributes.pc_current_balance, current.attributes.primary_currency_code);
+                    this.accounts[key].balance = formatMoney(current.attributes.pc_current_balance, current.attributes.primary_currency_code);
                 }
             });
 
@@ -417,13 +435,13 @@ let index = function () {
                                     amount_class: amountClass,
                                 };
 
-                                this.accounts[accountId].items.push(transaction);
+                                this.accounts[key].items.push(transaction);
                             }
                         }
-                        // this.accounts[accountId].items.push(transaction);
+                        // this.accounts[key].items.push(transaction);
                     }
                 }
-                this.accounts[accountId].loading = false;
+                this.accounts[key].loading = false;
             });
         },
         downloadPiggyBanks(page) {

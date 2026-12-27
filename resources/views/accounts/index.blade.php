@@ -55,7 +55,7 @@
                             </template>
                             <tr>
                                 <th data-sort-column="order" data-edit-column="name" class="w-5">
-                                    <span class="title">&nbsp;</span>
+                                    <span class="title">&nbsp;&nbsp;&nbsp;</span>
                                 </th>
                                 <th data-sort-column="name" data-filter-column="name" class="w-20"><span class="title">{{ trans('list.name') }}</span></th>
                                 <template x-if="'asset' === objectType">
