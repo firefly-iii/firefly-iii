@@ -29,21 +29,12 @@ import formatDate from "../../util/format-date.js";
 import formatMoney from "../../util/format-money.js";
 import i18next from "i18next";
 import { addDrag } from "../shared/drag-and-droppable-rows.js";
-import {
-    getSortInstructions,
-    initFromLocalStorage,
-    initFromQueryParams,
-    launchSortableTable,
-    respondToSortChange,
-    sortGroupedObjects,
-    storeFilterAndSort,
-    updateHistory
-} from "../shared/sortable-tables.js";
+import { getSortInstructions, initFromLocalStorage, initFromQueryParams, launchSortableTable, respondToSortChange, sortGroupedObjects, storeFilterAndSort, updateHistory } from "../shared/sortable-tables.js";
 import { getViewRange } from "../../support/get-viewrange.js";
 
 window.enableDates = false;
 
-let index = function() {
+let index = function () {
     return {
         // necessary for index
         listPageSize: 50,
@@ -64,13 +55,13 @@ let index = function() {
         // default settings for sortable tables.
         storageKey: "",
         defaultSortColumns: {
-            main: "order"
+            main: "order",
         },
         defaultSortDirections: {
-            main: "asc"
+            main: "asc",
         },
         defaultPages: {
-            main: 1
+            main: 1,
         },
         defaultFilters: {},
         pageNavUrl: "./accounts/",
@@ -95,8 +86,8 @@ let index = function() {
             this.defaultSortColumns =
                 "expense" === this.objectType || "revenue" === this.objectType
                     ? {
-                        main: "name"
-                    }
+                          main: "name",
+                      }
                     : this.defaultSortColumns;
             this.storageKey = "accounts-" + this.objectType + (this.active ? "-active" : "-inactive");
             this.i18next = i18next;
@@ -109,7 +100,7 @@ let index = function() {
                 .list({
                     type: this.objectType,
                     limit: 1,
-                    page: 1
+                    page: 1,
                 })
                 .then((response) => {
                     this.count = response.data.data.length;
@@ -133,11 +124,11 @@ let index = function() {
                                 // PUT new order to system.
                                 new Put().put(
                                     {
-                                        order: item.order
+                                        order: item.order,
                                     },
                                     {
-                                        id: item.id
-                                    }
+                                        id: item.id,
+                                    },
                                 );
 
                                 // save new order as current order in the row.
@@ -162,7 +153,7 @@ let index = function() {
                             let submission = {};
                             submission[field] = value;
                             put.put(submission, {
-                                id: id
+                                id: id,
                             })
                                 .then(() => {
                                     this.groupedObjects[tableId].items[i][field] = value;
@@ -253,7 +244,7 @@ let index = function() {
                     type: this.objectType,
                     start: start,
                     filter: filter,
-                    end: end
+                    end: end,
                 };
             }
             if (null !== tableId) {
@@ -274,7 +265,7 @@ let index = function() {
                     type: this.objectType,
                     start: start,
                     filter: filter, // same.
-                    end: end
+                    end: end,
                 };
             }
             new Get()
@@ -306,7 +297,7 @@ let index = function() {
                             title: "ungrouped",
                             order: 0,
                             items: [],
-                            total: 0
+                            total: 0,
                         };
                     }
 
@@ -337,7 +328,7 @@ let index = function() {
                                     title: null === current.attributes.object_group_title ? "ungrouped" : current.attributes.object_group_title,
                                     order: null === current.attributes.object_group_order ? 0 : parseInt(current.attributes.object_group_order),
                                     items: [],
-                                    total: 0
+                                    total: 0,
                                 };
                             }
                             downloadedObjectGroups[group].total += 1;
@@ -371,9 +362,9 @@ let index = function() {
                             let lastActivity = formatDate(
                                 current.attributes.last_activity,
                                 i18next.t("config.date_time_fns_short", {
-                                    lng: locale
+                                    lng: locale,
                                 }),
-                                locale
+                                locale,
                             );
                             let lastActivityTimestamp = new Date(current.attributes.last_activity).getTime();
                             let noLastActivity = false;
@@ -426,7 +417,7 @@ let index = function() {
                                 liability_type: i18next.t("firefly.account_type_" + current.attributes.liability_type),
                                 liability_direction: i18next.t("firefly.liability_direction_" + current.attributes.liability_direction + "_short"),
                                 liability_interest: current.attributes.interest,
-                                liability_interest_period: i18next.t("firefly.interest_calc_" + current.attributes.interest_period).toLowerCase()
+                                liability_interest_period: i18next.t("firefly.interest_calc_" + current.attributes.interest_period).toLowerCase(),
                             };
                             downloadedObjectGroups[group].items.push(account);
                         }
@@ -444,20 +435,19 @@ let index = function() {
                     }
                 })
                 .then(() => {
-
                     // check for collapsed cards:
-                    document.querySelectorAll(".accounts-card").forEach(function(v) {
+                    document.querySelectorAll(".accounts-card").forEach(function (v) {
                         let key = v.dataset.group + v.dataset.type;
                         let configName = "account-card-collapse-" + key;
 
                         // also listen for close and open.
-                        v.addEventListener("collapsed.lte.card-widget", function(e) {
+                        v.addEventListener("collapsed.lte.card-widget", function (e) {
                             var box = e.currentTarget;
                             let key = box.dataset.group + box.dataset.type;
                             let configName = "account-card-collapse-" + key;
                             window.store.set(configName, "collapsed");
                         });
-                        v.addEventListener("expanded.lte.card-widget", function(e) {
+                        v.addEventListener("expanded.lte.card-widget", function (e) {
                             var box = e.currentTarget;
                             let key = box.dataset.group + box.dataset.type;
                             let configName = "account-card-collapse-" + key;
@@ -470,15 +460,16 @@ let index = function() {
                     });
 
                     this.loadingPage = false;
-                }).then(() => {
-                queueMicrotask(() => {
-                    const tBodies = document.querySelectorAll(".sortable tbody");
-                    // console.log("Adding drag and drop to " + tBodies.length + " tables.");
-                    tBodies.forEach((tbody) => {
-                        addDrag(tbody);
+                })
+                .then(() => {
+                    queueMicrotask(() => {
+                        const tBodies = document.querySelectorAll(".sortable tbody");
+                        // console.log("Adding drag and drop to " + tBodies.length + " tables.");
+                        tBodies.forEach((tbody) => {
+                            addDrag(tbody);
+                        });
                     });
                 });
-            });
         },
 
         addSpaces(iban) {
@@ -486,14 +477,14 @@ let index = function() {
                 return "";
             }
             return iban.match(/.{1,4}/g).join(" ");
-        }
+        },
     };
 };
 
 const comps = {
     index,
     sidebar,
-    dates
+    dates,
 };
 
 function loadPage(comps) {

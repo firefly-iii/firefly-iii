@@ -319,7 +319,7 @@ let index = function () {
                 .list({
                     page: page,
                     limit: 1337,
-                    sort: 'order',
+                    sort: "order",
                     type: "assets_and_liabilities",
                 })
                 .then((response) => {
