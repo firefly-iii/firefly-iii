@@ -66,7 +66,7 @@ final class Preferences
             return new Collection();
         }
         $hiddenPreferences = config('firefly.api_hidden_preference_keys');
-        if($user->hasRole('demo')) {
+        if ($user->hasRole('demo')) {
             $hiddenPreferences = array_merge($hiddenPreferences, config('firefly.demo_hidden_preference_keys'));
         }
 

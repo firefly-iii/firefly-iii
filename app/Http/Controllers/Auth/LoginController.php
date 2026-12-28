@@ -50,6 +50,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\UnauthorizedException;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response as ResponseAlias;
+
 use function Safe\json_encode;
 
 /**
@@ -90,10 +91,11 @@ final class LoginController extends Controller
     public function login(Request $request): JsonResponse|RedirectResponse
     {
         $username = $request->input($this->username());
-        if(is_array($username)) {
+        if (is_array($username)) {
             // should not be an array
             Log::channel('audit')->info(sprintf('User is trying to login using ARRAY %s', json_encode($username)));
             Log::error(sprintf('User is trying to login using ARRAY %s', json_encode($username)));
+
             throw new UnauthorizedException('This does not work.');
         }
         $username = trim((string) $username);
