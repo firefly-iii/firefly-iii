@@ -136,7 +136,7 @@ final class PreferencesController extends Controller
         $manager     = $this->getManager();
         $data        = $request->getAll();
 
-        if ('currencyPreference' === $data['name']) {
+        if ('currencypreference' === $data['name']) {
             throw new FireflyException('Please use api/v1/currencies/default instead.');
         }
         if ('language' === $data['name'] && !in_array($data['data'], array_keys(config('firefly.languages')), true)) {
@@ -171,7 +171,7 @@ final class PreferencesController extends Controller
      */
     public function update(PreferenceUpdateRequest $request, Preference $preference): JsonResponse
     {
-        if ('currencyPreference' === $preference->name) {
+        if ('currencypreference' === $preference->name) {
             throw new FireflyException('Please use api/v1/currencies/primary instead.');
         }
 

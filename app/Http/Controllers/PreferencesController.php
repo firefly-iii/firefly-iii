@@ -133,36 +133,7 @@ final class PreferencesController extends Controller
         $tjOptionalFields['links']        ??= false;
 
         $availableDarkModes    = config('firefly.available_dark_modes');
-
-        // notifications settings
-        //        $slackUrl                       = Preferences::getEncrypted('slack_webhook_url', '')->data;
-        //        $pushoverAppToken               = (string) Preferences::getEncrypted('pushover_app_token', '')->data;
-        //        $pushoverUserToken              = (string) Preferences::getEncrypted('pushover_user_token', '')->data;
-        //        $ntfyServer                     = Preferences::getEncrypted('ntfy_server', 'https://ntfy.sh')->data;
-        //        $ntfyTopic                      = (string) Preferences::getEncrypted('ntfy_topic', '')->data;
-        //        $ntfyAuth                       = '1' === Preferences::get('ntfy_auth', false)->data;
-        //        $ntfyUser                       = Preferences::getEncrypted('ntfy_user', '')->data;
-        //        $ntfyPass                       = (string) Preferences::getEncrypted('ntfy_pass', '')->data;
-        //        $channels                       = config('notifications.channels');
-        //        $forcedAvailability             = [];
         $anonymous             = Steam::anonymous();
-
-        // notification preferences
-        //        $notifications                  = [];
-        //        foreach (config('notifications.notifications.user') as $key => $info) {
-        //            if (true === $info['enabled']) {
-        //                $notifications[$key] = [
-        //                    'enabled'      => true === Preferences::get(sprintf('notification_%s', $key), true)->data,
-        //                    'configurable' => $info['configurable'],
-        //                ];
-        //            }
-        //        }
-        // loop all channels to see if they are available.
-        //        foreach ($channels as $channel => $info) {
-        //            $forcedAvailability[$channel] = true;
-        //        }
-        //        $forcedAvailability['ntfy']     = '' !== $ntfyTopic;
-        //        $forcedAvailability['pushover'] = '' !== $pushoverAppToken && '' !== $pushoverUserToken;
 
         ksort($languages);
 
@@ -181,18 +152,6 @@ final class PreferencesController extends Controller
             $frontpageAccounts = $accountIds;
         }
 
-        // for the demo user, the notification settings are automatically emptied.
-        // this isn't really secure, but it means that the demo site has semi-secret notification settings.
-        //        if (auth()->user()->hasRole('demo')) {
-        //            $slackUrl          = '';
-        //            $pushoverAppToken  = '';
-        //            $pushoverUserToken = '';
-        //            $ntfyServer        = '';
-        //            $ntfyTopic         = '';
-        //            $ntfyAuth          = false;
-        //            $ntfyUser          = '';
-        //            $ntfyPass          = '';
-        //        }
 
         $mapEnabled            = true === AppConfiguration::get('enable_external_map', config('firefly.enable_external_map', false))->data;
 
@@ -200,24 +159,13 @@ final class PreferencesController extends Controller
             'anonymous'          => $anonymous,
             'language'           => $language,
             'mapEnabled'         => $mapEnabled,
-            //            'pushoverAppToken'   => $pushoverAppToken,
-            //            'pushoverUserToken'  => $pushoverUserToken,
-            //            'ntfyServer'         => $ntfyServer,
-            //            'ntfyTopic'          => $ntfyTopic,
-            //            'ntfyAuth'           => $ntfyAuth,
-            //            'channels'           => $channels,
-            //            'ntfyUser'           => $ntfyUser,
-            //            'forcedAvailability' => $forcedAvailability,
-            //            'ntfyPass'           => $ntfyPass,
             'groupedAccounts'    => $groupedAccounts,
             'isDocker'           => $isDocker,
             'frontpageAccounts'  => $frontpageAccounts,
             'languages'          => $languages,
             'darkMode'           => $darkMode,
             'availableDarkModes' => $availableDarkModes,
-            //            'notifications'      => $notifications,
             'convertToPrimary'   => $convertToPrimary,
-            //            'slackUrl'           => $slackUrl,
             'locales'            => $locales,
             'locale'             => $locale,
             'tjOptionalFields'   => $tjOptionalFields,
