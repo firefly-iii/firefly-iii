@@ -71,7 +71,7 @@ final class RuleAction extends Model
         if (false === AppConfiguration::get('enable_expression_engine', false)->data) {
             Log::debug('Expression engine is disabled, returning action value as string.');
 
-            return (string)$this->action_value;
+            return (string) $this->action_value;
         }
         if (true === AppConfiguration::get('enable_expression_engine', false)->data && str_starts_with($this->action_value, '\=')) {
             // return literal string.
@@ -84,7 +84,7 @@ final class RuleAction extends Model
             $result  = $expr->evaluate($journal);
         } catch (SyntaxError $e) {
             Log::error(sprintf('Expression engine failed to evaluate expression "%s" with error "%s".', $this->action_value, $e->getMessage()));
-            $result = (string)$this->action_value;
+            $result = (string) $this->action_value;
         }
         Log::debug(sprintf('Expression engine is enabled, result of expression "%s" is "%s".', $this->action_value, $result));
 
@@ -93,7 +93,7 @@ final class RuleAction extends Model
 
     public function order(): Attribute
     {
-        return Attribute::make(get: static fn($value): int => (int)$value);
+        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
     public function rule(): BelongsTo
@@ -103,7 +103,7 @@ final class RuleAction extends Model
 
     public function ruleId(): Attribute
     {
-        return Attribute::make(get: static fn($value): int => (int)$value);
+        return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
     #[Override]
@@ -120,7 +120,7 @@ final class RuleAction extends Model
 
     private function sanitizeJournal(array $journal): array
     {
-        foreach($journal as $key => $value) {
+        foreach ($journal as $key => $value) {
             if (is_array($value)) {
                 $journal[$key] = $this->sanitizeJournal($value);
             }
