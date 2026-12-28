@@ -1,5 +1,5 @@
 @component('mail::message')
-{{ trans('email.access_token_created_body') }}
+{{ trans('email.access_token_created_body', ['ip' => $ip]) }}
 
 {{ trans('email.access_token_created_explanation') }}
 

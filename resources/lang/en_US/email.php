@@ -56,7 +56,7 @@ return [
 
     // access token created
     'access_token_created_subject'               => 'A new access token was created',
-    'access_token_created_body'                  => 'Somebody (hopefully you) just created a new Firefly III API Access Token for your user account.',
+    'access_token_created_body'                  => 'Somebody (hopefully you) with ip :ip just created a new Firefly III API Access Token for your user account.',
     'access_token_created_explanation'           => 'With this token, they can access **all** of your financial records through the Firefly III API.',
     'access_token_created_revoke'                => 'If this wasn\'t you, please revoke this token as soon as possible at :url',
 
