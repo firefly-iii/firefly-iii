@@ -261,6 +261,7 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         if (true === $active) {
             $query->where('active', true);
         }
+
         return $query->get();
     }
 

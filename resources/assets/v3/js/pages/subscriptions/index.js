@@ -386,7 +386,7 @@ let index = function () {
 
                             if (subscription.active) {
                                 // to be paid:
-                                console.log('processing pay dates for subscription', subscription.name);
+                                console.log("processing pay dates for subscription", subscription.name);
                                 for (let j = 0; j < current.attributes.pay_dates.length; j++) {
                                     let currentPayDate = new Date(current.attributes.pay_dates[j]);
                                     // only add for the current period
