@@ -923,9 +923,11 @@ return [
         ],
         'Bill'              => [
             'id',
-            'order',
             'name',
-            'active',
+            'order',
+            'last_paid_date',
+            'next_expected_match',
+            'repeat_freq',
             'amount',
         ],
     ],

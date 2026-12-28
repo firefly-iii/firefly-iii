@@ -495,19 +495,15 @@ final class GroupCollector implements GroupCollectorInterface
             ;
         }
 
-        // if no post-filters are present, it can be limited before fetching the results.
-        if (0 === count($this->postFilters) && null !== $this->limit && null !== $this->page) {
-            $offset = ($this->page - 1) * $this->limit;
-            $this->query->offset($offset)->limit($this->limit);
-        }
-
         $result      = $this->query->get($this->fields);
         $this->total = $result->count();
-        //        // if no post-filters are present, it can be sliced and returned.
-        //        if (0 === count($this->sorting) && 0 === count($this->postFilters) && null !== $this->limit && null !== $this->page) {
-        //            $offset = ($this->page - 1) * $this->limit;
-        //            $result = $result->slice($offset, $this->limit);
-        //        }
+
+        // if no post-filters are present, it can be sliced and returned.
+        // this is done after the fact so the total count stays intact.
+        if (0 === count($this->postFilters) && null !== $this->limit && null !== $this->page) {
+            $offset = ($this->page - 1) * $this->limit;
+            $result = $result->slice($offset, $this->limit);
+        }
 
         // $this->dumpQueryInLogs();
         // now to parse the rest into an array.

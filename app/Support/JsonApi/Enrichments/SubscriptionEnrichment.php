@@ -27,7 +27,6 @@ namespace FireflyIII\Support\JsonApi\Enrichments;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Carbon\Exceptions\InvalidFormatException;
-use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Models\Bill;
 use FireflyIII\Models\Note;
 use FireflyIII\Models\ObjectGroup;
@@ -47,20 +46,20 @@ use Override;
 
 final class SubscriptionEnrichment implements EnrichmentInterface
 {
-    private BillDateCalculator $calculator;
-    private Collection $collection;
-    private readonly bool $convertToPrimary;
-    private ?Carbon $end                 = null;
-    private array       $mappedObjects   = [];
-    private array       $notes           = [];
-    private array       $objectGroups    = [];
-    private array       $paidDates       = [];
-    private array       $payDates        = [];
-    private array       $sort            = [];
+    private BillDateCalculator           $calculator;
+    private Collection                   $collection;
+    private readonly bool                $convertToPrimary;
+    private ?Carbon                      $end             = null;
+    private array                        $mappedObjects   = [];
+    private array                        $notes           = [];
+    private array                        $objectGroups    = [];
+    private array                        $paidDates       = [];
+    private array                        $payDates        = [];
+    private array                        $sort            = [];
     private readonly TransactionCurrency $primaryCurrency;
-    private ?Carbon $start               = null;
-    private array       $subscriptionIds = [];
-    private User $user;
+    private ?Carbon                      $start           = null;
+    private array                        $subscriptionIds = [];
+    private User                         $user;
 
     public function __construct()
     {
@@ -79,7 +78,6 @@ final class SubscriptionEnrichment implements EnrichmentInterface
         $this->collectObjectGroups();
         $this->collectPaidDates();
         $this->collectPayDates();
-        $this->sortData();
 
         // TODO clean me up.
 
@@ -87,11 +85,11 @@ final class SubscriptionEnrichment implements EnrichmentInterface
         $paidDates        = $this->paidDates;
         $payDates         = $this->payDates;
         $this->collection = $this->collection->map(function (Bill $item) use ($notes, $paidDates, $payDates): Bill {
-            $id            = (int) $item->id;
-            $currency      = $item->transactionCurrency;
-            $nem           = $this->getNextExpectedMatch($payDates[$id] ?? []);
+            $id       = (int)$item->id;
+            $currency = $item->transactionCurrency;
+            $nem      = $this->getNextExpectedMatch($payDates[$id] ?? []);
 
-            $meta          = [
+            $meta    = [
                 'notes'              => null,
                 'object_group_id'    => null,
                 'object_group_title' => null,
@@ -102,7 +100,7 @@ final class SubscriptionEnrichment implements EnrichmentInterface
                 'nem'                => $nem,
                 'nem_diff'           => $this->getNextExpectedMatchDiff($nem, $payDates[$id] ?? []),
             ];
-            $amounts       = [
+            $amounts = [
                 'amount_min'    => Steam::bcround($item->amount_min, $currency->decimal_places),
                 'amount_max'    => Steam::bcround($item->amount_max, $currency->decimal_places),
                 'average'       => Steam::bcround(bcdiv(bcadd($item->amount_min, $item->amount_max), '2'), $currency->decimal_places),
@@ -125,7 +123,7 @@ final class SubscriptionEnrichment implements EnrichmentInterface
             if (array_key_exists($id, $this->mappedObjects)) {
                 $key = $this->mappedObjects[$id];
                 if (array_key_exists($key, $this->objectGroups)) {
-                    $meta['object_group_id']    = (string) $this->objectGroups[$key]['id'];
+                    $meta['object_group_id']    = (string)$this->objectGroups[$key]['id'];
                     $meta['object_group_title'] = $this->objectGroups[$key]['title'];
                     $meta['object_group_order'] = $this->objectGroups[$key]['order'];
                 }
@@ -141,12 +139,13 @@ final class SubscriptionEnrichment implements EnrichmentInterface
 
             return $item;
         });
+        $this->sortData();
 
-        return $collection;
+        return $this->collection;
     }
 
     #[Override]
-    public function enrichSingle(array|Model $model): array|Model
+    public function enrichSingle(array | Model $model): array | Model
     {
         Log::debug(__METHOD__);
         $collection = new Collection()->push($model);
@@ -182,15 +181,14 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     private function collectNotes(): void
     {
         $notes = Note::query()
-            ->whereIn('noteable_id', $this->subscriptionIds)
-            ->whereNotNull('notes.text')
-            ->where('notes.text', '!=', '')
-            ->where('noteable_type', Bill::class)
-            ->get(['notes.noteable_id', 'notes.text'])
-            ->toArray()
-        ;
+                     ->whereIn('noteable_id', $this->subscriptionIds)
+                     ->whereNotNull('notes.text')
+                     ->where('notes.text', '!=', '')
+                     ->where('noteable_type', Bill::class)
+                     ->get(['notes.noteable_id', 'notes.text'])
+                     ->toArray();
         foreach ($notes as $note) {
-            $this->notes[(int) $note['noteable_id']] = (string) $note['text'];
+            $this->notes[(int)$note['noteable_id']] = (string)$note['text'];
         }
 
         //        Log::debug(sprintf('Enrich with %d note(s)', count($this->notes)));
@@ -198,19 +196,19 @@ final class SubscriptionEnrichment implements EnrichmentInterface
 
     private function collectObjectGroups(): void
     {
-        $set    = DB::table('object_groupables')->whereIn('object_groupable_id', $this->subscriptionIds)->where('object_groupable_type', Bill::class)->get(['object_groupable_id', 'object_group_id']);
+        $set = DB::table('object_groupables')->whereIn('object_groupable_id', $this->subscriptionIds)->where('object_groupable_type', Bill::class)->get(['object_groupable_id', 'object_group_id']);
 
-        $ids    = array_unique($set->pluck('object_group_id')->toArray());
+        $ids = array_unique($set->pluck('object_group_id')->toArray());
 
         foreach ($set as $entry) {
-            $this->mappedObjects[(int) $entry->object_groupable_id] = (int) $entry->object_group_id;
+            $this->mappedObjects[(int)$entry->object_groupable_id] = (int)$entry->object_group_id;
         }
 
         $groups = ObjectGroup::query()->whereIn('id', $ids)->get(['id', 'title', 'order'])->toArray();
         foreach ($groups as $group) {
-            $group['id']                            = (int) $group['id'];
-            $group['order']                         = (int) $group['order'];
-            $this->objectGroups[(int) $group['id']] = $group;
+            $group['id']                           = (int)$group['id'];
+            $group['order']                        = (int)$group['order'];
+            $this->objectGroups[(int)$group['id']] = $group;
         }
     }
 
@@ -228,13 +226,13 @@ final class SubscriptionEnrichment implements EnrichmentInterface
         // 2023-07-18 this particular date is used to search for the last paid date.
         // 2023-07-18 the cloned $searchDate is used to grab the correct transactions.
         /** @var Carbon $start */
-        $start           = clone $this->start;
-        $searchStart     = clone $start;
+        $start       = clone $this->start;
+        $searchStart = clone $start;
         $start->subDay();
 
         /** @var Carbon $end */
-        $end             = clone $this->end;
-        $searchEnd       = clone $end;
+        $end       = clone $this->end;
+        $searchEnd = clone $end;
 
         // move the search dates to the start of the day.
         $searchStart->startOfDay();
@@ -243,58 +241,57 @@ final class SubscriptionEnrichment implements EnrichmentInterface
         Log::debug(sprintf('Search parameters are: start: %s, end: %s', $searchStart->format('Y-m-d H:i:s'), $searchEnd->format('Y-m-d H:i:s')));
 
         // Get from database when bills were paid.
-        $set             = $this->user->transactionJournals()
-            ->whereIn('bill_id', $this->subscriptionIds)
-            ->leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
-            ->leftJoin('transaction_currencies AS currency', 'currency.id', '=', 'transactions.transaction_currency_id')
-            ->leftJoin('transaction_currencies AS foreign_currency', 'foreign_currency.id', '=', 'transactions.foreign_currency_id')
-            ->where('transactions.amount', '>', 0)
-            ->before($searchEnd)
-            ->after($searchStart)
-            ->get([
-                'transaction_journals.id',
-                'transaction_journals.date',
-                'transaction_journals.bill_id',
-                'transaction_journals.transaction_group_id',
-                'transactions.transaction_currency_id',
-                'currency.code AS transaction_currency_code',
-                'currency.symbol AS transaction_currency_symbol',
-                'currency.decimal_places AS transaction_currency_decimal_places',
-                'transactions.foreign_currency_id',
-                'foreign_currency.code AS foreign_currency_code',
-                'foreign_currency.symbol AS foreign_currency_symbol',
-                'foreign_currency.decimal_places AS foreign_currency_decimal_places',
-                'transactions.amount',
-                'transactions.foreign_amount',
-            ])
-        ;
+        $set = $this->user->transactionJournals()
+                          ->whereIn('bill_id', $this->subscriptionIds)
+                          ->leftJoin('transactions', 'transactions.transaction_journal_id', '=', 'transaction_journals.id')
+                          ->leftJoin('transaction_currencies AS currency', 'currency.id', '=', 'transactions.transaction_currency_id')
+                          ->leftJoin('transaction_currencies AS foreign_currency', 'foreign_currency.id', '=', 'transactions.foreign_currency_id')
+                          ->where('transactions.amount', '>', 0)
+                          ->before($searchEnd)
+                          ->after($searchStart)
+                          ->get([
+                                    'transaction_journals.id',
+                                    'transaction_journals.date',
+                                    'transaction_journals.bill_id',
+                                    'transaction_journals.transaction_group_id',
+                                    'transactions.transaction_currency_id',
+                                    'currency.code AS transaction_currency_code',
+                                    'currency.symbol AS transaction_currency_symbol',
+                                    'currency.decimal_places AS transaction_currency_decimal_places',
+                                    'transactions.foreign_currency_id',
+                                    'foreign_currency.code AS foreign_currency_code',
+                                    'foreign_currency.symbol AS foreign_currency_symbol',
+                                    'foreign_currency.decimal_places AS foreign_currency_decimal_places',
+                                    'transactions.amount',
+                                    'transactions.foreign_amount',
+                                ]);
         Log::debug(sprintf('Count %d entries in set', $set->count()));
 
         // for each bill, do a loop.
-        $converter       = new ExchangeRateConverter();
+        $converter = new ExchangeRateConverter();
 
         /** @var Bill $subscription */
         foreach ($this->collection as $subscription) {
             // Grab from array the most recent payment. If none exist, fall back to the start date and pretend *that* was the last paid date.
             Log::debug(sprintf('Grab last paid date from function, return %s if it comes up with nothing.', $start->format('Y-m-d')));
-            $lastPaidDate                             = $this->lastPaidDate($subscription, $set, $start);
+            $lastPaidDate = $this->lastPaidDate($subscription, $set, $start);
             Log::debug(sprintf('Result of lastPaidDate is %s', $lastPaidDate->format('Y-m-d')));
 
             // At this point the "next match" is exactly after the last time the bill was paid.
-            $result                                   = [];
-            $filtered                                 = $set->filter(static fn (TransactionJournal $journal): bool => (int) $journal->bill_id === (int) $subscription->id);
+            $result   = [];
+            $filtered = $set->filter(static fn(TransactionJournal $journal): bool => (int)$journal->bill_id === (int)$subscription->id);
             foreach ($filtered as $entry) {
-                $array    = [
-                    'transaction_group_id'            => (string) $entry->transaction_group_id,
-                    'transaction_journal_id'          => (string) $entry->id,
+                $array = [
+                    'transaction_group_id'            => (string)$entry->transaction_group_id,
+                    'transaction_journal_id'          => (string)$entry->id,
                     'date'                            => $entry->date->toAtomString(),
                     'date_object'                     => $entry->date,
-                    'subscription_id'                 => (string) $entry->bill_id,
-                    'currency_id'                     => (string) $entry->transaction_currency_id,
+                    'subscription_id'                 => (string)$entry->bill_id,
+                    'currency_id'                     => (string)$entry->transaction_currency_id,
                     'currency_code'                   => $entry->transaction_currency_code,
                     'currency_symbol'                 => $entry->transaction_currency_symbol,
                     'currency_decimal_places'         => $entry->transaction_currency_decimal_places,
-                    'primary_currency_id'             => (string) $this->primaryCurrency->id,
+                    'primary_currency_id'             => (string)$this->primaryCurrency->id,
                     'primary_currency_code'           => $this->primaryCurrency->code,
                     'primary_currency_symbol'         => $this->primaryCurrency->symbol,
                     'primary_currency_decimal_places' => $this->primaryCurrency->decimal_places,
@@ -304,34 +301,34 @@ final class SubscriptionEnrichment implements EnrichmentInterface
                     'pc_foreign_amount'               => null,
                 ];
                 if (null !== $entry->foreign_amount && null !== $entry->foreign_currency_code) {
-                    $array['foreign_currency_id']             = (string) $entry->foreign_currency_id;
+                    $array['foreign_currency_id']             = (string)$entry->foreign_currency_id;
                     $array['foreign_currency_code']           = $entry->foreign_currency_code;
                     $array['foreign_currency_symbol']         = $entry->foreign_currency_symbol;
                     $array['foreign_currency_decimal_places'] = $entry->foreign_currency_decimal_places;
-                    $array['foreign_amount']                  = Steam::bcround((string) $entry->foreign_amount, $entry->foreign_currency_decimal_places);
+                    $array['foreign_amount']                  = Steam::bcround((string)$entry->foreign_amount, $entry->foreign_currency_decimal_places);
                 }
                 // convert to primary, but is already primary.
-                if ($this->convertToPrimary && (int) $entry->transaction_currency_id === $this->primaryCurrency->id) {
+                if ($this->convertToPrimary && (int)$entry->transaction_currency_id === $this->primaryCurrency->id) {
                     $array['pc_amount'] = $array['amount'];
                 }
                 // convert to primary, but is NOT already primary.
-                if ($this->convertToPrimary && (int) $entry->transaction_currency_id !== $this->primaryCurrency->id) {
-                    $array['pc_amount'] = $converter->convert($entry->transactionCurrency, $this->primaryCurrency, $entry->date, (string) $entry->amount);
+                if ($this->convertToPrimary && (int)$entry->transaction_currency_id !== $this->primaryCurrency->id) {
+                    $array['pc_amount'] = $converter->convert($entry->transactionCurrency, $this->primaryCurrency, $entry->date, (string)$entry->amount);
                 }
                 // convert to primary, but foreign is already primary.
-                if ($this->convertToPrimary && (int) $entry->foreign_currency_id === $this->primaryCurrency->id) {
+                if ($this->convertToPrimary && (int)$entry->foreign_currency_id === $this->primaryCurrency->id) {
                     $array['pc_foreign_amount'] = $array['foreign_amount'];
                 }
                 // convert to primary, but foreign is NOT already primary.
-                if ($this->convertToPrimary && null !== $entry->foreign_currency_id && (int) $entry->foreign_currency_id !== $this->primaryCurrency->id) {
+                if ($this->convertToPrimary && null !== $entry->foreign_currency_id && (int)$entry->foreign_currency_id !== $this->primaryCurrency->id) {
                     // TODO this is very database intensive.
                     /** @var TransactionCurrency $foreignCurrency */
                     $foreignCurrency            = Amount::getTransactionCurrencyById($entry->foreign_currency_id);
-                    $array['pc_foreign_amount'] = $converter->convert($foreignCurrency, $this->primaryCurrency, $entry->date, (string) $entry->amount);
+                    $array['pc_foreign_amount'] = $converter->convert($foreignCurrency, $this->primaryCurrency, $entry->date, (string)$entry->amount);
                 }
                 $result[] = $array;
             }
-            $this->paidDates[(int) $subscription->id] = $result;
+            $this->paidDates[(int)$subscription->id] = $result;
         }
     }
 
@@ -345,12 +342,12 @@ final class SubscriptionEnrichment implements EnrichmentInterface
 
         /** @var Bill $subscription */
         foreach ($this->collection as $subscription) {
-            $id                  = (int) $subscription->id;
-            $lastPaidDate        = $this->getLastPaidDate($this->paidDates[$id] ?? []);
-            $payDates            = $this->calculator->getPayDates($this->start, $this->end, $subscription->date, $subscription->repeat_freq, $subscription->skip, $lastPaidDate);
-            $payDatesFormatted   = [];
+            $id                = (int)$subscription->id;
+            $lastPaidDate      = $this->getLastPaidDate($this->paidDates[$id] ?? []);
+            $payDates          = $this->calculator->getPayDates($this->start, $this->end, $subscription->date, $subscription->repeat_freq, $subscription->skip, $lastPaidDate);
+            $payDatesFormatted = [];
             foreach ($payDates as $string) {
-                $date                = Carbon::createFromFormat('!Y-m-d', $string, config('app.timezone'));
+                $date = Carbon::createFromFormat('!Y-m-d', $string, config('app.timezone'));
                 if (!$date instanceof Carbon) {
                     $date = today(config('app.timezone'));
                 }
@@ -364,7 +361,7 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     {
         /** @var Bill $bill */
         foreach ($this->collection as $bill) {
-            $this->subscriptionIds[] = (int) $bill->id;
+            $this->subscriptionIds[] = (int)$bill->id;
         }
         $this->subscriptionIds = array_unique($this->subscriptionIds);
     }
@@ -459,13 +456,13 @@ final class SubscriptionEnrichment implements EnrichmentInterface
      */
     private function lastPaidDate(Bill $subscription, Collection $dates, Carbon $default): Carbon
     {
-        $filtered = $dates->filter(static fn (TransactionJournal $journal): bool => (int) $journal->bill_id === (int) $subscription->id);
+        $filtered = $dates->filter(static fn(TransactionJournal $journal): bool => (int)$journal->bill_id === (int)$subscription->id);
         Log::debug(sprintf('Filtered down from %d to %d entries for bill #%d.', $dates->count(), $filtered->count(), $subscription->id));
         if (0 === $filtered->count()) {
             return $default;
         }
 
-        $latest   = $filtered->first()->date;
+        $latest = $filtered->first()->date;
 
         /** @var TransactionJournal $journal */
         foreach ($filtered as $journal) {
@@ -482,21 +479,47 @@ final class SubscriptionEnrichment implements EnrichmentInterface
 
     private function sortData(): void
     {
-        $dbParams = config('firefly.allowed_db_sort_parameters.Bill', []);
+        $dbParams = config('firefly.allowed_sort_parameters.Bill', []);
+
 
         /** @var array $parameter */
         foreach ($this->sort as $parameter) {
-            if (in_array($parameter[0], $dbParams, true)) {
-                continue;
-            }
             $field = $parameter[0];
+            if (in_array($field, $dbParams, true)) {
+                $bottomSortInteger = 'desc' === $parameter[1] ? 0 : 2105267280;
 
-            switch ($field) {
-                default:
-                    throw new FireflyException(sprintf('Bill enrichment cannot sort on field "%s"', $field));
-
-                case 'amount':
-                    $this->collection = $this->collection->sortBy(static fn (Bill $subscription) => ((float) $subscription->amount_max + (float) $subscription->amount_min) / 2, SORT_NUMERIC, 'desc' === $parameter[1]);
+                switch ($field) {
+                    case 'amount':
+                        $this->collection = $this->collection->sortBy(static function (Bill $bill): float {
+                            return (float)bcdiv(bcadd((string)$bill->amount_min, (string)$bill->amount_max), '2');
+                        }, SORT_NUMERIC, 'desc' === $parameter[1]);
+                        break;
+                    case 'last_paid_date':
+                        $this->collection = $this->collection->sortBy(static function (Bill $bill) use ($bottomSortInteger): int {
+                            if(false === $bill->active) {
+                                return $bottomSortInteger;
+                            }
+                            if($bill->meta['last_paid_date'] instanceof Carbon) {
+                                return $bill->meta['last_paid_date']->timestamp;
+                            }
+                            return $bottomSortInteger+ 1;
+                        }, SORT_REGULAR, 'desc' === $parameter[1]);
+                        break;
+                    case 'next_expected_match':
+                        Log::debug('Sort by next_expected_match');
+                        $this->collection = $this->collection->sortBy(static function (Bill $bill) use ($bottomSortInteger): int {
+                            if(false === $bill->active) {
+                                return $bottomSortInteger;
+                            }
+                            if($bill->meta['nem'] instanceof Carbon) {
+                                Log::debug(sprintf('Return "%d" (%s) for bill "%s"', $bill->meta['nem']->timestamp, $bill->meta['nem']->toW3cString(), $bill->name));
+                                return $bill->meta['nem']->timestamp;
+                            }
+                            Log::debug(sprintf('Return ZERO for bill "%s"', $bill->name));
+                            return $bottomSortInteger+ 1; // 17 sep 2038.
+                        }, SORT_REGULAR, 'desc' === $parameter[1]);
+                        break;
+                }
             }
         }
     }

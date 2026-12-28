@@ -383,12 +383,15 @@ let index = function () {
                                 };
                                 subscription.paid_dates.push(item);
                             }
+
                             if (subscription.active) {
                                 // to be paid:
+                                console.log('processing pay dates for subscription', subscription.name);
                                 for (let j = 0; j < current.attributes.pay_dates.length; j++) {
+                                    let currentPayDate = new Date(current.attributes.pay_dates[j]);
                                     // only add for the current period
-                                    if (current.attributes.pay_dates[j] >= start && current.attributes.pay_dates[j] <= end) {
-                                        subscription.pay_dates.push(formatDate(current.attributes.pay_dates[j], this.dateFormat, locale));
+                                    if (currentPayDate >= start && currentPayDate <= end) {
+                                        subscription.pay_dates.push(formatDate(currentPayDate, this.dateFormat, locale));
 
                                         // add to list of expected amounts for this period, if it is IN this period.
                                         if (!this.convertToPrimary) {
