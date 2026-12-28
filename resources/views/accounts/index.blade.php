@@ -328,8 +328,7 @@
                             </template>
                             </tbody>
                             <tfoot>
-                            <template
-                                x-if="data.items.length > 0 && ('asset' === objectType || 'liabilities' === objectType)">
+                            <template x-if="data.items.length > 0 && ('asset' === objectType || 'liabilities' === objectType)">
                                 <tr>
                                     <td colspan="3">&nbsp;</td>
                                     <template x-if="'asset' === objectType">
@@ -340,7 +339,7 @@
                                     </template>
                                     <template x-if="'liabilities' !== objectType">
                                         <td class="text-end">
-                                            <template x-for="(sum, code) in sums">
+                                            <template x-for="(sum, code) in sums[tableId]">
                                         <span>
                                             <template x-if="sum > 0">
                                                 <span>
@@ -360,7 +359,7 @@
                                     </template>
                                     <template x-if="'liabilities' === objectType">
                                         <td class="text-end">
-                                            <template x-for="(sum, code) in debts">
+                                            <template x-for="(sum, code) in debts[tableId]">
                                         <span>
                                             <template x-if="sum > 0">
                                                 <span>
@@ -383,7 +382,7 @@
                                         <td>&nbsp;</td> {{-- last activity column --}}
                                     </template>
                                     <td class="text-end">
-                                        <template x-for="(sum, code) in differences">
+                                        <template x-for="(sum, code) in differences[tableId]">
                                         <span>
                                             <template x-if="sum > 0">
                                                 <span>
