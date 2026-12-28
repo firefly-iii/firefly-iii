@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.25 - 2026-12-28
+
+<!-- summary: This release fixes some minor bugs and tightens security. -->
+
+### Fixed
+
+- #13562
+- Fix missing translation.
+
+### Security
+
+- Added some fields to the Carbon object sanitization in the rule engine, found by @RahilSahu.
+- Make sure MFA backup codes are deleted when MFA is disabled, found by @khalifdarma.
+
 ## v6.7.24 - 2026-12-24
 
 <!-- summary: This release fixes some minor bugs, tightens security, and introduces a more configurable dashboard. -->
