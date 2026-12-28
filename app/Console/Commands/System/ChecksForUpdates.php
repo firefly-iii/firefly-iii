@@ -39,8 +39,8 @@ class ChecksForUpdates extends Command
     public function handle(): int
     {
         $force      = $this->option('force');
-        $permission = AppConfiguration::get('permission_update_check', -1);
-        $channel    = AppConfiguration::get('update_channel', 'stable');
+        $permission = AppConfiguration::get('permission_update_check', -1)->data;
+        $channel    = AppConfiguration::get('update_channel', 'stable')->data;
         if (-1 === $permission && !$force) {
             $this->warn('Update check permission is set to "ask me later". You must force it using --F or --force.');
             return Command::FAILURE;
@@ -52,7 +52,7 @@ class ChecksForUpdates extends Command
             $this->error('Update check permission is set to "never". You must change this in your settings first.');
             return Command::FAILURE;
         }
-        $this->info(sprintf('The update channel to use is "%s".', $channel->data));
+        $this->info(sprintf('The update channel to use is "%s".', $channel));
 
         $release = $this->getLatestRelease();
         $level   = 'info';
