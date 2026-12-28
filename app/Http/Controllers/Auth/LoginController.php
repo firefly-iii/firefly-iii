@@ -50,6 +50,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\UnauthorizedException;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response as ResponseAlias;
+use function Safe\json_encode;
 
 /**
  * Class LoginController
