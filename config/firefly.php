@@ -147,7 +147,14 @@ return [
         'mfa_failure_count',
         'mfa_history',
         'mfa_recovery',
-        'temp-mfa-secret'],
+        'temp-mfa-secret'
+    ],
+    // cannot be accessed by the demo user:
+    'demo_hidden_preference_keys' => [
+        'slack_webhook_url',
+        'pushover_app_token',
+        'pushover_user_token'
+    ],
 
 
     // enabled languages

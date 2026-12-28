@@ -65,7 +65,10 @@ final class Preferences
         if (null === $user) {
             return new Collection();
         }
-        $systemPreferences = config('firefly.api_hidden_preference_keys');
+        $hiddenPreferences = config('firefly.api_hidden_preference_keys');
+        if($user->hasRole('demo')) {
+            $hiddenPreferences = array_merge($hiddenPreferences, config('firefly.demo_hidden_preference_keys'));
+        }
 
         $set               = Preference::query()
             ->where('user_id', $user->id)
@@ -74,15 +77,15 @@ final class Preferences
                 $q->whereNull('user_group_id');
                 $q->orWhere('user_group_id', $user->user_group_id);
             })
-            ->whereNotIn('name', $systemPreferences)
+            ->whereNotIn('name', $hiddenPreferences)
             ->get()
         ;
 
         // still needs some filtering:
-        return $set->filter(static function (Preference $preference) use ($systemPreferences): bool {
-            foreach ($systemPreferences as $systemPreference) {
+        return $set->filter(static function (Preference $preference) use ($hiddenPreferences): bool {
+            foreach ($hiddenPreferences as $hiddenPreference) {
                 $name = Preference::normalizeName($preference->name);
-                if (str_starts_with($name, $systemPreference)) {
+                if (str_starts_with($name, $hiddenPreference)) {
                     return false;
                 }
             }

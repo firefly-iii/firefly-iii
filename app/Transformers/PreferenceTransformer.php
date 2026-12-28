@@ -55,7 +55,7 @@ final class PreferenceTransformer extends AbstractTransformer
             'created_at'    => $preference->created_at->toAtomString(),
             'updated_at'    => $preference->updated_at->toAtomString(),
             'user_group_id' => $userGroupId,
-            'name'          => strtolower($preference->name),
+            'name'          => Preference::normalizeName($preference->name),
             'data'          => $preference->data,
         ];
     }
