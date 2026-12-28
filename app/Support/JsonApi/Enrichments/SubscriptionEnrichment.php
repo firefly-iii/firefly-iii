@@ -519,6 +519,33 @@ final class SubscriptionEnrichment implements EnrichmentInterface
                             return $bottomSortInteger+ 1; // 17 sep 2038.
                         }, SORT_REGULAR, 'desc' === $parameter[1]);
                         break;
+                    case 'repeat_freq':
+                        // returns the number of times per year.
+                        $this->collection = $this->collection->sortBy(static function (Bill $bill): int {
+                            $number = 1;
+                            switch($bill->repeat_freq) {
+                                case 'daily':
+                                    $number = 365;
+                                    break;
+                                case 'weekly':
+                                    $number = 52;
+                                    break;
+                                case 'monthly':
+                                    $number = 12;
+                                    break;
+                                case 'quarterly':
+                                    $number = 4;
+                                    break;
+                                case 'half-year':
+                                    $number = 2;
+                                    break;
+                                case 'yearly':
+                                    $number = 1;
+                                    break;
+                            }
+                            return $number / ((int)$bill->skip + 1);
+                        }, SORT_NUMERIC, 'desc' === $parameter[1]);
+                        break;
                 }
             }
         }
