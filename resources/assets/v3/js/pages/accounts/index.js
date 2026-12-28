@@ -196,11 +196,11 @@ let index = function () {
             let keys = ["balance_difference", "current_balance", "debt_amount"];
             for (let i = 0; i < keys.length; i++) {
                 let key = keys[i];
-                if(null === account.attributes[prefix + key]) {
+                if (null === account.attributes[prefix + key]) {
                     account.attributes[prefix + key + "_formatted"] = "";
                     account.attributes[prefix + key + "_float"] = 0.0;
                 }
-                if(null !== account.attributes[prefix + key]) {
+                if (null !== account.attributes[prefix + key]) {
                     account.attributes[prefix + key + "_formatted"] = formatMoney(account.attributes[prefix + key], code, true);
                     account.attributes[prefix + key + "_float"] = parseFloat(account.attributes[prefix + key]);
                 }
@@ -443,9 +443,9 @@ let index = function () {
                     if (null === tableId) {
                         downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listPageSize);
                         this.launchSortableTable(downloadedObjectGroups);
-                        console.log('sums', this.sums);
-                        console.log('debts', this.debts);
-                        console.log('differences', this.differences);
+                        console.log("sums", this.sums);
+                        console.log("debts", this.debts);
+                        console.log("differences", this.differences);
                     }
                 })
                 .then(() => {
