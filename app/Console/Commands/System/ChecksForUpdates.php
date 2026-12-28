@@ -46,6 +46,7 @@ class ChecksForUpdates extends Command
         $channel    = AppConfiguration::get('update_channel', 'stable')->data;
         if (-1 === $permission && !$force) {
             $this->warn('Update check permission is set to "ask me later". You must force it using --F or --force.');
+
             return Command::FAILURE;
         }
         if (-1 === $permission) {
@@ -53,13 +54,14 @@ class ChecksForUpdates extends Command
         }
         if (0 === $permission) {
             $this->error('Update check permission is set to "never". You must change this in your settings first.');
+
             return Command::FAILURE;
         }
         $this->info(sprintf('The update channel to use is "%s".', $channel));
 
-        $release = $this->getLatestRelease();
-        $level   = 'info';
-        $message = trans('firefly.no_new_release_available');
+        $release    = $this->getLatestRelease();
+        $level      = 'info';
+        $message    = trans('firefly.no_new_release_available');
         if ('' !== $release->getError()) {
             $level   = 'error';
             $message = $release->getError();
@@ -79,9 +81,11 @@ class ChecksForUpdates extends Command
         }
         if ('info' === $level) {
             $this->info($message);
+
             return Command::SUCCESS;
         }
         $this->error($message);
+
         return Command::FAILURE;
     }
 }

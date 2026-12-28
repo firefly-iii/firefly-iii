@@ -108,9 +108,9 @@ final class GitHubUpdateRequest implements UpdateRequestInterface
         /** @var array $release */
         foreach ($releases as $release) {
             if ($release['published_at']->lte($this->currentBuild)) {
-                 Log::debug(sprintf('Skip older version "%s"', $release['version']));
+                Log::debug(sprintf('Skip older version "%s"', $release['version']));
 
-                 continue;
+                continue;
             }
             // new version must be at least a week old, unless it is a develop release.
             if ($release['published_at']->gt($weekAgo) && !str_contains($release['version'], 'develop')) {

@@ -9,7 +9,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- #13562
+- [Issue 13562](https://github.com/firefly-iii/firefly-iii/issues/13562) (Error after creating a transaction with postgres DB and webhooks enabled) reported by @absdjfh
 - Fix missing translation.
 
 ### Security
