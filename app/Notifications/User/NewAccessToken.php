@@ -75,7 +75,8 @@ final class NewAccessToken extends Notification
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
-        $ip        = Request::ip();
+        $ip = Request::ip();
+
         return PushoverMessage::create((string) trans('email.access_token_created_body', ['ip' => $ip]))->title((string) trans('email.access_token_created_subject'));
     }
 
@@ -84,7 +85,8 @@ final class NewAccessToken extends Notification
      */
     public function toSlack(User $notifiable): SlackMessage
     {
-        $ip        = Request::ip();
+        $ip = Request::ip();
+
         return new SlackMessage()->content((string) trans('email.access_token_created_body', ['ip' => $ip]));
     }
 
