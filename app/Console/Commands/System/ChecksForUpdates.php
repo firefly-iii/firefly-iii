@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 /*
  * ChecksForUpdates.php
  * Copyright (c) 2026 james@firefly-iii.org
@@ -38,14 +41,14 @@ class ChecksForUpdates extends Command
      */
     public function handle(): int
     {
-        $force      = $this->option('force');
+        $force      = (bool) $this->option('force');
         $permission = AppConfiguration::get('permission_update_check', -1)->data;
         $channel    = AppConfiguration::get('update_channel', 'stable')->data;
         if (-1 === $permission && !$force) {
             $this->warn('Update check permission is set to "ask me later". You must force it using --F or --force.');
             return Command::FAILURE;
         }
-        if (-1 === $permission && $force) {
+        if (-1 === $permission) {
             $this->warn('Update check permission is set to "ask me later", and you have forced the update check to continue.');
         }
         if (0 === $permission) {
