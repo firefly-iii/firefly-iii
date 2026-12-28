@@ -81,7 +81,7 @@ return [
         'single_user_group'      => true,
     ],
 'version' => 'develop/2026-12-28',
-'build_time' => 1798437022,
+'build_time' => 1798440586,
     'api_version'                              => '2.1.0', // field is no longer used.
     'db_version'                               => 28, // field is no longer used.
 
@@ -147,13 +147,13 @@ return [
         'mfa_failure_count',
         'mfa_history',
         'mfa_recovery',
-        'temp-mfa-secret'
+        'temp-mfa-secret',
     ],
     // cannot be accessed by the demo user:
-    'demo_hidden_preference_keys' => [
+    'demo_hidden_preference_keys'              => [
         'slack_webhook_url',
         'pushover_app_token',
-        'pushover_user_token'
+        'pushover_user_token',
     ],
 
 

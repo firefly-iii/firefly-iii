@@ -56,7 +56,7 @@ final class PreferenceList implements BinderInterface
             Log::debug('List of preferences is', $list);
             $result            = new Collection();
             $hiddenPreferences = config('firefly.api_hidden_preference_keys');
-            if(auth()->user()->hasRole('demo')) {
+            if (auth()->user()->hasRole('demo')) {
                 $hiddenPreferences = array_merge($hiddenPreferences, config('firefly.demo_hidden_preference_keys'));
             }
 

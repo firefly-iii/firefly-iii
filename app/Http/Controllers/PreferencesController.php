@@ -152,7 +152,6 @@ final class PreferencesController extends Controller
             $frontpageAccounts = $accountIds;
         }
 
-
         $mapEnabled            = true === AppConfiguration::get('enable_external_map', config('firefly.enable_external_map', false))->data;
 
         return view('preferences.index', [
