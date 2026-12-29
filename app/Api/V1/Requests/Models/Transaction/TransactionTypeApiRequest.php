@@ -45,7 +45,7 @@ final class TransactionTypeApiRequest extends ApiRequest
             }
             $data      = $validator->getData();
             if (!array_key_exists('type', $data)) {
-                $this->attributes->add(['types' => ['all']]);
+                $this->attributes->add(['types' => []]);
 
                 return;
             }

@@ -474,7 +474,6 @@ final class GroupCollector implements GroupCollectorInterface
                     case 'date':
                         $dbSorting = true;
                         $this->query->orderBy('transaction_journals.date', $sort[1]);
-
                         break;
 
                     case 'description':
@@ -756,7 +755,7 @@ final class GroupCollector implements GroupCollectorInterface
          * @var string $direction
          */
         foreach ($this->sorting as $field => $direction) {
-            $func       = 'ASC' === $direction ? 'sortBy' : 'sortByDesc';
+            $func       = 'asc' === $direction ? 'sortBy' : 'sortByDesc';
             $collection = $collection->{$func}(static function (array $product, int $key) use ($field) {
                 // depends on $field:
                 if ('description' === $field) {

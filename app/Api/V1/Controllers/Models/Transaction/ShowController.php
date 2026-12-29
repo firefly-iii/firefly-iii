@@ -83,9 +83,10 @@ final class ShowController extends Controller
           // set page to retrieve
             ->setPage($page)
           // set types of transactions to return.
-            ->setTypes($types)
-            ->setSorting($sort)
-        ;
+            ->setSorting($sort);
+        if(count($types) > 0) {
+            $collector->setTypes($types);
+        }
         if (null !== $start || null !== $end) {
             $collector->setRange($start, $end);
         }
