@@ -53,20 +53,20 @@
                                 </tr>
                             </template>
                             <tr>
-                                <th data-sort-column="order" class="w-5"><span class="title">&nbsp;</span></th>
+                                <th x-cloak x-show.important="visibleColumns.includes('order')" data-sort-column="order" class="w-5"><span class="title">&nbsp;</span></th>
                                 <th data-sort-column="name" data-filter-column="name" class="w-40"><span class="title">{{ trans('list.name') }}</span></th>
-                                <th class="w-20 d-xl-table-cell d-none"  {{-- hide on LG and smaller --}}>{{ __('list.linked_to_rules') }}</span></th>
-                                <th data-sort-column="amount" class="w-5 text-end"><span class="title">{{ trans('list.matchingAmount') }}</span></th>
-                                <th data-sort-column="last_paid_date" class="w-15"><span class="title">{{ trans('list.paid_current_period') }}</span></th>
-                                <th data-sort-column="next_expected_match" class="w-15"><span class="title">{{ trans('list.next_expected_match') }}</span></th>
-                                <th data-sort-column="repeat_freq" class="d-xl-table-cell d-none"><span class="title">{{ trans('list.repeat_freq') }}</span></th>
+                                <th x-cloak x-show.important="visibleColumns.includes('rules')" class="w-20 d-xl-table-cell d-none">{{ __('list.linked_to_rules') }}</span></th>
+                                <th x-cloak x-show.important="visibleColumns.includes('amount')" data-sort-column="amount" class="w-5 text-end"><span class="title">{{ trans('list.matchingAmount') }}</span></th>
+                                <th x-cloak x-show.important="visibleColumns.includes('last_paid_date')"  data-sort-column="last_paid_date" class="w-15"><span class="title">{{ trans('list.paid_current_period') }}</span></th>
+                                <th x-cloak x-show.important="visibleColumns.includes('next_expected_match')" data-sort-column="next_expected_match" class="w-15"><span class="title">{{ trans('list.next_expected_match') }}</span></th>
+                                <th x-cloak x-show.important="visibleColumns.includes('repeat_freq')" data-sort-column="repeat_freq" class="d-xl-table-cell d-none"><span class="title">{{ trans('list.repeat_freq') }}</span></th>
                                 <th>&nbsp;</th>
                             </tr>
                             </thead>
                             <tbody>
                             <template x-for="subscription in data.items" :key="subscription.id">
                                 <tr>
-                                    <td>
+                                    <td x-show="visibleColumns.includes('order')">
                                         <template x-if="'asc' === sortableTable.sortDirections[tableId] && 'order' === sortableTable.sortColumns[tableId] && groupedObjects[tableId].items.length > 1">
                                             <span class="btn btn-outline-secondary btn-sm bi bi-list object-handle"></span>
                                         </template>
@@ -124,7 +124,7 @@
                                             </div>
                                         </form>
                                     </td>
-                                    <td>
+                                    <td x-show="visibleColumns.includes('rules')">
                                         <template x-if="true === loadingRules[subscription.id]">
                                             <span class="spinner-border spinner-border-sm" role="status">
                                                 <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
@@ -141,13 +141,13 @@
                                             <span class="text-muted">{{ __('firefly.none_in_select_list') }}</span>
                                         </template>
                                     </td>
-                                    <td class="text-end">
+                                    <td x-show="visibleColumns.includes('amount')" class="text-end">
                                         <span class="mr-2 money-positive" :title="subscription.amount_min_formatted + ' -- ' + subscription.amount_max_formatted" x-text="subscription.amount_formatted"></span>
                                         <template x-if="null !== subscription.pc_amount_min">
                                             ~ <span class=" money-positive" :title="subscription.pc_amount_min_formatted + ' -- ' + subscription.pc_amount_max_formatted" x-text="subscription.pc_amount_formatted"></span>
                                         </template>
                                     </td>
-                                    <td>
+                                    <td x-show="visibleColumns.includes('last_paid_date')">
                                         <template x-for="item in subscription.paid_dates" :key="item.id">
                                             <span>
                                                 <span class="money-negative" x-text="item.amount_formatted"></span>
@@ -167,7 +167,7 @@
                                             </span>
                                         </template>
                                     </td>
-                                    <td>
+                                    <td x-show="visibleColumns.includes('next_expected_match')">
                                         <template x-if="0 === subscription.pay_dates.length">
                                             <span class="text-muted">{{ __('firefly.not_expected_period') }}</span>
                                         </template>
@@ -177,7 +177,7 @@
                                                 </span>
                                         </template>
                                     </td>
-                                    <td>
+                                    <td x-show="visibleColumns.includes('repeat_freq')">
                                         <span x-text="subscription.repeat_freq"></span>
                                         <template x-if="'' !== subscription.skip">
                                             <span>(<span x-text="subscription.skip"></span>)</span>
@@ -201,18 +201,28 @@
                             <template x-for="(entry, key) in totalSubscriptions[tableId]">
                                 <template x-if="entry > 0">
                                 <tr>
-                                    <td class="text-end" colspan="3">{{ __('firefly.sum') }} (<span x-text="key"></span>) ({{ __('firefly.active_bills_only') }})</td>
-                                    <td class="text-end"><span class="money-positive" x-text="formatMoney(entry, key)"></span></td>
-                                    <td colspan="4">&nbsp;</td>
+                                    <td x-cloak x-show.important="visibleColumns.includes('order')">&nbsp;</td>
+                                    <td class="text-end">{{ __('firefly.sum') }} (<span x-text="key"></span>) ({{ __('firefly.active_bills_only') }})</td> <!-- name column -->
+                                    <td x-cloak x-show.important="visibleColumns.includes('rules')">&nbsp;</td>
+                                    <td x-cloak x-show.important="visibleColumns.includes('amount')" class="text-end"><span class="money-positive" x-text="formatMoney(entry, key)"></span></td>
+                                    <td x-cloak x-show.important="visibleColumns.includes('last_paid_date')">&nbsp;</td>
+                                    <td x-cloak x-show.important="visibleColumns.includes('next_expected_match')">&nbsp;</td>
+                                    <td x-cloak x-show.important="visibleColumns.includes('repeat_freq')">&nbsp;</td>
+                                    <td>&nbsp;</td>
                                 </tr>
                                 </template>
                             </template>
                             <template x-for="(entry, key) in totalExpectedSubscriptions[tableId]">
                                 <template x-if="entry > 0">
                                     <tr>
-                                        <td class="text-end" colspan="3">{{ __('firefly.sum') }} (<span x-text="key"></span>) ({{ __('firefly.active_exp_bills_only') }})</td>
-                                        <td class="text-end"><span class="money-positive" x-text="formatMoney(entry, key)"></span></td>
-                                        <td colspan="4">&nbsp;</td>
+                                        <td x-cloak x-show.important="visibleColumns.includes('order')">&nbsp;</td>
+                                        <td class="text-end">{{ __('firefly.sum') }} (<span x-text="key"></span>) ({{ __('firefly.active_exp_bills_only') }})</td>
+                                        <td x-cloak x-show.important="visibleColumns.includes('rules')">&nbsp;</td>
+                                        <td x-cloak x-show.important="visibleColumns.includes('amount')" class="text-end"><span class="money-positive" x-text="formatMoney(entry, key)"></span></td>
+                                        <td x-cloak x-show.important="visibleColumns.includes('last_paid_date')">&nbsp;</td>
+                                        <td x-cloak x-show.important="visibleColumns.includes('next_expected_match')">&nbsp;</td>
+                                        <td x-cloak x-show.important="visibleColumns.includes('repeat_freq')">&nbsp;</td>
+                                        <td>&nbsp;</td>
                                     </tr>
                                 </template>
                             </template>
@@ -240,6 +250,39 @@
             </div>
         </template>
         </template>
+
+        <!-- wizard modal -->
+        <div class="modal fade" tabindex="-1" role="dialog" id="wizard_modal">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">{{ __('firefly.advanced_options') }}</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col">
+                                <h5>{{ __('firefly.columns_to_show') }}</h5>
+
+                                <template x-for="column in visibleColumnsAll" :key="column">
+                                    <div class="form-check">
+                                        <input :checked="columnVisible(column)" @change="changeColumnVisibility(column)" class="form-check-input" type="checkbox" :value="column" :id="'visible_column_' + column">
+                                        <label class="form-check-label" :for="'visible_column_' + column">
+                                            <span x-text="i18next.t('firefly.subscriptions_visible_columns_' + column)"></span>
+                                        </label>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{ trans('firefly.close') }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 @endsection
 @section('scripts')

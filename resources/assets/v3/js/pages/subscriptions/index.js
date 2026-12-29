@@ -26,7 +26,17 @@ import formatMoney from "../../util/format-money.js";
 import formatDate from "../../util/format-date.js";
 import i18next from "i18next";
 import { getVariable } from "../../store/get-variable.js";
-import { getSortInstructions, initFromLocalStorage, initFromQueryParams, launchSortableTable, respondToSortChange, sortGroupedObjects, storeFilterAndSort, updateHistory } from "../shared/sortable-tables.js";
+import { setVariable } from "../../store/set-variable.js";
+import {
+    getSortInstructions,
+    initFromLocalStorage,
+    initFromQueryParams,
+    launchSortableTable,
+    respondToSortChange,
+    sortGroupedObjects,
+    storeFilterAndSort,
+    updateHistory
+} from "../shared/sortable-tables.js";
 import Get from "../../api/model/subscription/get.js";
 import Put from "../../api/model/subscription/put.js";
 import { addDrag } from "../shared/drag-and-droppable-rows.js";
@@ -34,7 +44,7 @@ import { getViewRange } from "../../support/get-viewrange.js";
 
 window.enableDates = false;
 
-let index = function () {
+let index = function() {
     return {
         // necessary for index
         listPageSize: 50,
@@ -67,23 +77,35 @@ let index = function () {
         // default settings for sortable tables.
         storageKey: "subscriptions",
         defaultSortColumns: {
-            main: "order",
+            main: "order"
         },
         defaultSortDirections: {
-            main: "asc",
+            main: "asc"
         },
         defaultPages: {
-            main: 1,
+            main: 1
         },
         defaultFilters: {},
         pageNavUrl: "./subscriptions/",
         filter: {},
 
         // options for visible columns:
-        // missing: rules, accounts
-        visibleColumnsDefault: ["order", "name", "amount", "paid_this_period", "next_expected_match", "repeat_freq"],
+        visibleColumnsAll: ["order", "rules", "amount", "last_paid_date", "next_expected_match", "repeat_freq"],
+        visibleColumnsDefault: ["order", "amount", "last_paid_date", "next_expected_match", "repeat_freq"],
         visibleColumns: [],
         visibleColumnOption: "subscriptions_visible_columns",
+
+        // methods for visible columns:
+        columnVisible(column) {
+            return this.visibleColumns.includes(column);
+        },
+        changeColumnVisibility(column) {
+            if (this.columnVisible(column)) {
+                this.visibleColumns = this.visibleColumns.filter((c) => c !== column);
+                return;
+            }
+            this.visibleColumns.push(column);
+        },
 
         // sort functions, imported
         formatMoney: formatMoney,
@@ -102,7 +124,7 @@ let index = function () {
             new Get()
                 .list({
                     limit: 1,
-                    page: 1,
+                    page: 1
                 })
                 .then((response) => {
                     this.count = response.data.data.length;
@@ -115,11 +137,16 @@ let index = function () {
             this.initFromLocalStorage();
             this.initFromQueryParams();
 
-            // watch for changes in the sortable table instructions.
             document.addEventListener("sortable-table-sort-change", this.respondToSortChange.bind(this));
+
+            // prep work for visible columns.
             getVariable(this.visibleColumnOption, this.visibleColumnsDefault).then((visibleColumns) => {
                 this.visibleColumns = visibleColumns;
-                console.log("Visible columns are:", this.visibleColumns);
+
+                // after setting the variable, add a watch to update it in the database.
+                this.$watch("visibleColumns", (value) => {
+                    setVariable(this.visibleColumnOption, value);
+                });
             });
 
             // respond to drag and drop.
@@ -127,6 +154,7 @@ let index = function () {
                 this.listPageSize = listPageSize;
                 this.downloadObjects(null);
 
+                // watch for changes in the sortable table instructions.
                 document.addEventListener("firefly-iii-drag-complete", (e) => {
                     for (let i = 0; i < e.detail.length; i++) {
                         if (Object.hasOwn(e.detail, i)) {
@@ -135,11 +163,11 @@ let index = function () {
                                 // PUT new order to system.
                                 new Put().put(
                                     {
-                                        order: item.order,
+                                        order: item.order
                                     },
                                     {
-                                        id: item.id,
-                                    },
+                                        id: item.id
+                                    }
                                 );
 
                                 // save new order as current order in the row.
@@ -201,7 +229,7 @@ let index = function () {
                     end: end,
                     limit: 1337,
                     page: page,
-                    filter: filter,
+                    filter: filter
                 };
                 // empty the sum:
                 this.totalExpectedSubscriptions.ungrouped = {};
@@ -225,10 +253,10 @@ let index = function () {
                     page: page,
                     start: start,
                     end: end,
-                    filter: filter, // same.
+                    filter: filter // same.
                 };
                 this.groupedObjects[tableId] = {
-                    items: [],
+                    items: []
                 };
             }
             // console.log("Download parameters are:", downloadParams);
@@ -260,7 +288,7 @@ let index = function () {
                             title: "ungrouped",
                             order: 0,
                             items: [],
-                            total: 0,
+                            total: 0
                         };
                     }
 
@@ -289,7 +317,7 @@ let index = function () {
                                     title: null === current.attributes.object_group_title ? "ungrouped" : current.attributes.object_group_title,
                                     order: null === current.attributes.object_group_order ? 0 : parseInt(current.attributes.object_group_order),
                                     items: [],
-                                    total: 0,
+                                    total: 0
                                 };
                             }
                             downloadedObjectGroups[group].total += 1;
@@ -351,7 +379,7 @@ let index = function () {
                                 end_date: null === current.attributes.end_date ? "" : formatDate(current.attributes.end_date, this.dateFormat, locale),
                                 extension_date: null === current.attributes.extension_date ? "" : formatDate(current.attributes.extension_date, this.dateFormat, locale),
                                 expired_end_date: expiredEndDate,
-                                expired_extension_date: expiredExtensionDate,
+                                expired_extension_date: expiredExtensionDate
 
                                 //last_activity: lastActivity,
                                 //no_last_activity: noLastActivity,
@@ -389,14 +417,14 @@ let index = function () {
                                     pc_amount: currentPaid.pc_amount,
                                     pc_amount_formatted: formatMoney(currentPaid.pc_amount, current.attributes.primary_currency_code),
                                     pc_foreign_amount: currentPaid.pc_foreign_amount,
-                                    pc_foreign_amount_formatted: formatMoney(currentPaid.pc_foreign_amount, current.attributes.primary_currency_code),
+                                    pc_foreign_amount_formatted: formatMoney(currentPaid.pc_foreign_amount, current.attributes.primary_currency_code)
                                 };
                                 subscription.paid_dates.push(item);
                             }
 
                             if (subscription.active) {
                                 // to be paid:
-                                console.log("processing pay dates for subscription", subscription.name);
+                                //console.log("processing pay dates for subscription", subscription.name);
                                 for (let j = 0; j < current.attributes.pay_dates.length; j++) {
                                     let currentPayDate = new Date(current.attributes.pay_dates[j]);
                                     // only add for the current period
@@ -431,7 +459,7 @@ let index = function () {
                             this.groupedObjects[tableId].items = downloadedObjectGroups[tableId].items;
                         } else {
                             this.groupedObjects[tableId] = {
-                                items: [],
+                                items: []
                             };
                         }
                     }
@@ -449,16 +477,16 @@ let index = function () {
                 })
                 .then(() => {
                     // check for collapsed cards.
-                    document.querySelectorAll(".subscriptions-card").forEach(function (v) {
+                    document.querySelectorAll(".subscriptions-card").forEach(function(v) {
                         let configName = "subscription-card-collapse-" + v.dataset.group;
 
                         // also listen for close and open.
-                        v.addEventListener("collapsed.lte.card-widget", function (e) {
+                        v.addEventListener("collapsed.lte.card-widget", function(e) {
                             var box = e.currentTarget;
                             let configName = "subscription-card-collapse-" + box.dataset.group;
                             window.store.set(configName, "collapsed");
                         });
-                        v.addEventListener("expanded.lte.card-widget", function (e) {
+                        v.addEventListener("expanded.lte.card-widget", function(e) {
                             var box = e.currentTarget;
                             let configName = "subscription-card-collapse-" + box.dataset.group;
                             window.store.set(configName, "expanded");
@@ -484,7 +512,7 @@ let index = function () {
                             let submission = {};
                             submission[field] = value;
                             put.put(submission, {
-                                id: id,
+                                id: id
                             })
                                 .then(() => {
                                     this.groupedObjects[tableId].items[i][field] = value;
@@ -526,7 +554,7 @@ let index = function () {
                 last7: 52.16,
                 last30: 12,
                 last90: 4,
-                last365: 1,
+                last365: 1
             };
             return totalAmount / (division[viewRange] || 1);
         },
@@ -572,14 +600,14 @@ let index = function () {
             this.totalExpectedSubscriptions[group][code] = this.totalExpectedSubscriptions[group][code] ?? 0;
             this.totalUnpaidSubscriptions[group][code] = this.totalUnpaidSubscriptions[group][code] ?? 0;
             // console.log("prepareSumArrays: Total is now", this.totalSubscriptions);
-        },
+        }
     };
 };
 
 const comps = {
     index,
     sidebar,
-    dates,
+    dates
 };
 
 function loadPage(comps) {
