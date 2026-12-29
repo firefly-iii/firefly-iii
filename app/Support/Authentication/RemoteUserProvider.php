@@ -72,7 +72,7 @@ final class RemoteUserProvider implements UserProvider
     {
         Log::debug(sprintf('Now at %s(%s)', __METHOD__, $identifier));
         $user    = User::query()->where('email', $identifier)->first();
-        if ($user->email !== $identifier) {
+        if (null !== $user && $user->email !== $identifier) {
             $message = sprintf('Firefly III is configured to use the "remote user guard", but was unable to link you to a user. Are you sure the "%s" header is in place?', config('auth.guard_header'));
 
             throw new FireflyException($message);

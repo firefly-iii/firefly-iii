@@ -147,7 +147,7 @@ final class RemoteUserGuard implements Guard
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));
         if (null === $this->user) {
-            Log::debug('User is NULL');
+            Log::debug('[a] User is NULL');
 
             return null;
         }
@@ -185,7 +185,7 @@ final class RemoteUserGuard implements Guard
         $user = $this->user;
 
         if (!$user instanceof User) {
-            Log::debug('User is NULL');
+            Log::debug('[b] User is NULL');
 
             return null;
         }
