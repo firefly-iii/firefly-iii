@@ -267,7 +267,7 @@
                                     <div class="form-check">
                                         <input :checked="columnVisible(column)" @change="changeColumnVisibility(column)" class="form-check-input" type="checkbox" :value="column" :id="'visible_column_' + column">
                                         <label class="form-check-label" :for="'visible_column_' + column">
-                                            <span x-text="i18next.t('firefly.subscriptions_visible_columns_' + column)"></span>
+                                            <span x-text="i18next.t('firefly.visible_column_' + column)"></span>
                                         </label>
                                     </div>
                                 </template>

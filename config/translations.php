@@ -116,6 +116,14 @@ return [
                 'pref_notification_many_failed_mfa',
                 'pref_notification_new_backup_codes',
 
+                // wizard dialogues
+                'visible_column_order',
+                'visible_column_rules',
+                'visible_column_amount',
+                'visible_column_last_paid_date',
+                'visible_column_next_expected_match',
+                'visible_column_repeat_freq',
+
                 // link types
                 'Paid_name',
                 'Refund_name',

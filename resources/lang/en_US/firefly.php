@@ -2551,6 +2551,14 @@ return [
     'in_active_accounts_only'                             => 'Inactive accounts only',
     'show_all_accounts'                                   => 'Show all accounts',
     'group_accounts'                                      => 'Group accounts',
+    'columns_to_show' => 'Columns to show',
+    'visible_column_order' => 'Order',
+    'visible_column_rules' => 'Relevant rules',
+    'visible_column_amount' => 'Amount',
+    'visible_column_last_paid_date' => 'Last paid date',
+    'visible_column_next_expected_match' => 'Next expected match',
+    'visible_column_repeat_freq' => 'Repeats',
+
 
     // piggy banks:
     'event_history'                                       => 'Event history',
