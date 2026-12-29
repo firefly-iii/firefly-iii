@@ -109,7 +109,6 @@
                             </div>
                         </template>
                         <template x-if="!account.loading && account.items.length > 0">
-                            <div>
                                 <div class="card-body p-0">
                                     <table class="table table-valign-middle table-sm table-hover">
                                         <tr style="display:none;">
@@ -136,53 +135,51 @@
                                             </tr>
                                         </template>
                                     </table>
-
                                 </div>
-                                <div class="card-footer d-print-none">
-                                    <div class="row">
-                                        <div class="col-6">
-                                            <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown"
-                                                    aria-expanded="false">{{ __('firefly.sidebar_frontpage_create') }}</button>
-                                            <ul class="dropdown-menu">
-                                                <li>
-                                                    <a class="dropdown-item"
-                                                       :href="'{{ route('transactions.create', ['withdrawal']) }}?source=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_withdrawal') }}</a>
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item"
-                                                       :href="'{{ route('transactions.create', ['deposit']) }}?destination=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_deposit') }}</a>
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item"
-                                                       :href="'{{ route('transactions.create', ['transfer']) }}?source=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_transfer') }}</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-6 text-end">
-                                            <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown"
-                                                    :title="account.balance_date" aria-expanded="false" x-text="account.balance"></button>
-                                            <ul class="dropdown-menu">
-                                                <li>
-                                                    <a class="dropdown-item" :href="'./accounts/show/' + account.id">{{ __('firefly.show') }}</a>
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item"
-                                                       :href="'./accounts/reconcile/' + account.id + '/index'">{{ __('firefly.reconcile') }}</a>
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item"
-                                                       :href="'./accounts/edit/' + account.id + '?_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.edit') }}</a>
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item"
-                                                       :href="'./accounts/delete/' + account.id + '?_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.delete') }}</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
+                        </template>
+                        <div class="card-footer d-print-none">
+                            <div class="row">
+                                <div class="col-6">
+                                    <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown"
+                                            aria-expanded="false">{{ __('firefly.sidebar_frontpage_create') }}</button>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item"
+                                               :href="'{{ route('transactions.create', ['withdrawal']) }}?source=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_withdrawal') }}</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                               :href="'{{ route('transactions.create', ['deposit']) }}?destination=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_deposit') }}</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                               :href="'{{ route('transactions.create', ['transfer']) }}?source=' + account.id + '&_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.create_new_transfer') }}</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown"
+                                            :title="account.balance_date" aria-expanded="false" x-text="account.balance"></button>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" :href="'./accounts/show/' + account.id">{{ __('firefly.show') }}</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                               :href="'./accounts/reconcile/' + account.id + '/index'">{{ __('firefly.reconcile') }}</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                               :href="'./accounts/edit/' + account.id + '?_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.edit') }}</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                               :href="'./accounts/delete/' + account.id + '?_from={{ urlencode($FF3_FROM) }}'">{{ __('firefly.delete') }}</a>
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
-                        </template>
+                        </div>
                     </div>
                 </template>
                 {{--

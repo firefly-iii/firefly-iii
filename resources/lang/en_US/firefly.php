@@ -2079,7 +2079,7 @@ return [
     'updated_account'                                     => 'Updated account ":name"',
     'updated_account_js'                                  => 'Updated account "<a href="accounts/show/{ID}">{title}</a>".',
     'credit_card_options'                                 => 'Credit card options',
-    'no_transactions_account'                             => 'There are no transactions (in this period) for asset account ":name".',
+    'no_transactions_account'                             => 'There are no transactions (in this period) for asset account "{{name}}".',
     'no_transactions_period'                              => 'There are no transactions (in this period).',
     'no_data_for_chart'                                   => 'There is not enough information (yet) to generate this chart.',
     'select_at_least_one_account'                         => 'Please select at least one asset account',
