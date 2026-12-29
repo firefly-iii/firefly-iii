@@ -27,7 +27,6 @@ namespace FireflyIII\Support\JsonApi\Enrichments;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Carbon\Exceptions\InvalidFormatException;
-use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Models\Bill;
 use FireflyIII\Models\Note;
 use FireflyIII\Models\ObjectGroup;
@@ -79,7 +78,6 @@ final class SubscriptionEnrichment implements EnrichmentInterface
         $this->collectObjectGroups();
         $this->collectPaidDates();
         $this->collectPayDates();
-        $this->sortData();
 
         // TODO clean me up.
 
@@ -141,8 +139,9 @@ final class SubscriptionEnrichment implements EnrichmentInterface
 
             return $item;
         });
+        $this->sortData();
 
-        return $collection;
+        return $this->collection;
     }
 
     #[Override]
@@ -482,21 +481,112 @@ final class SubscriptionEnrichment implements EnrichmentInterface
 
     private function sortData(): void
     {
-        $dbParams = config('firefly.allowed_db_sort_parameters.Bill', []);
+        $dbParams = config('firefly.allowed_sort_parameters.Bill', []);
 
         /** @var array $parameter */
         foreach ($this->sort as $parameter) {
-            if (in_array($parameter[0], $dbParams, true)) {
-                continue;
-            }
             $field = $parameter[0];
+            if (in_array($field, $dbParams, true)) {
+                $bottomSortInteger = 'desc' === $parameter[1] ? 0 : 2105267280;
 
-            switch ($field) {
-                default:
-                    throw new FireflyException(sprintf('Bill enrichment cannot sort on field "%s"', $field));
+                switch ($field) {
+                    case 'amount':
+                        $this->collection = $this->collection->sortBy(
+                            static function (Bill $bill): float {
+                                return (float) bcdiv(bcadd((string) $bill->amount_min, (string) $bill->amount_max), '2');
+                            },
+                            SORT_NUMERIC,
+                            'desc' === $parameter[1],
+                        );
 
-                case 'amount':
-                    $this->collection = $this->collection->sortBy(static fn (Bill $subscription) => ((float) $subscription->amount_max + (float) $subscription->amount_min) / 2, SORT_NUMERIC, 'desc' === $parameter[1]);
+                        break;
+
+                    case 'last_paid_date':
+                        $this->collection = $this->collection->sortBy(
+                            static function (Bill $bill) use ($bottomSortInteger): int {
+                                if (false === $bill->active) {
+                                    return $bottomSortInteger;
+                                }
+                                if ($bill->meta['last_paid_date'] instanceof Carbon) {
+                                    return $bill->meta['last_paid_date']->timestamp;
+                                }
+
+                                return $bottomSortInteger + 1;
+                            },
+                            SORT_REGULAR,
+                            'desc' === $parameter[1],
+                        );
+
+                        break;
+
+                    case 'next_expected_match':
+                        Log::debug('Sort by next_expected_match');
+                        $this->collection = $this->collection->sortBy(
+                            static function (Bill $bill) use ($bottomSortInteger): int {
+                                if (false === $bill->active) {
+                                    return $bottomSortInteger;
+                                }
+                                if ($bill->meta['nem'] instanceof Carbon) {
+                                    Log::debug(sprintf('Return "%d" (%s) for bill "%s"', $bill->meta['nem']->timestamp, $bill->meta['nem']->toW3cString(), $bill->name));
+
+                                    return $bill->meta['nem']->timestamp;
+                                }
+                                Log::debug(sprintf('Return ZERO for bill "%s"', $bill->name));
+
+                                return $bottomSortInteger + 1; // 17 sep 2038.
+                            },
+                            SORT_REGULAR,
+                            'desc' === $parameter[1],
+                        );
+
+                        break;
+
+                    case 'repeat_freq':
+                        // returns the number of times per year.
+                        $this->collection = $this->collection->sortBy(
+                            static function (Bill $bill): int {
+                                $number = 1;
+
+                                switch ($bill->repeat_freq) {
+                                    case 'daily':
+                                        $number = 365;
+
+                                        break;
+
+                                    case 'weekly':
+                                        $number = 52;
+
+                                        break;
+
+                                    case 'monthly':
+                                        $number = 12;
+
+                                        break;
+
+                                    case 'quarterly':
+                                        $number = 4;
+
+                                        break;
+
+                                    case 'half-year':
+                                        $number = 2;
+
+                                        break;
+
+                                    case 'yearly':
+                                        $number = 1;
+
+                                        break;
+                                }
+
+                                return $number / ((int) $bill->skip + 1);
+                            },
+                            SORT_NUMERIC,
+                            'desc' === $parameter[1],
+                        );
+
+                        break;
+                }
             }
         }
     }

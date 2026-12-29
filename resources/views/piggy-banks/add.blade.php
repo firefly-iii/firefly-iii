@@ -9,7 +9,7 @@
                 <div class="modal-body">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
                     @foreach($accounts as $account)
-                        @if(bccomp($account['max_amount'], '0') > -1)
+                        @if(1 === bccomp($account['max_amount'], '0'))
                             <div class="mb-2">
                                 <label for="basic-url" class="form-label">{{ $account['account']->name }} ({{ __('firefly.max_amount_add') }}: {!! format_amount_by_currency($piggyBank->transactionCurrency, $account['max_amount']) !!})</label>
                                 <div class="input-group">
@@ -18,7 +18,7 @@
                                 </div>
                             </div>
                         @endif
-                            @if(bccomp($account['max_amount'], '0') <= 0)
+                            @if(bccomp($account['max_amount'], '0') < 1)
                                 <div class="mb-2">
                                     <label for="basic-url" class="form-label">{{ $account['account']->name }} ({{ __('firefly.max_amount_add') }}: {!! format_amount_by_currency($piggyBank->transactionCurrency, $account['max_amount']) !!})</label>
                                     <div class="input-group">

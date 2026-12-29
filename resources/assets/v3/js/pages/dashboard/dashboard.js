@@ -42,12 +42,20 @@ let index = function () {
         piggyBanks: {},
         subscriptions: {},
         accounts: {},
+        userAccounts: {},
+        userAccountOrders: {},
+        loadingAllAccounts: true,
         piggyBankCount: 0,
         subscriptionCount: 0,
         anonymous: false,
         loadingPiggyBanks: true,
         loadingSubscriptions: true,
         convertToPrimary: false,
+        start: null,
+        end: null,
+
+        // keep reference to charts:
+        accountChart: null,
 
         dashboard_piggy_banks: null,
         dashboard_account_chart: null,
@@ -62,6 +70,8 @@ let index = function () {
         i18next: null,
 
         init() {
+            this.start = new Date(window.store.get("start"));
+            this.end = new Date(window.store.get("end"));
             this.i18next = i18next;
             this.convertToPrimary = window.store.get("convert_to_primary");
             // only if no tour!
@@ -80,8 +90,17 @@ let index = function () {
             });
             this.$watch("frontpage_accounts", (newValue, oldValue) => {
                 if (newValue !== oldValue) {
-                    setVariable("frontpage_accounts", newValue);
+                    setVariable("frontpageaccounts", newValue);
                     this.loadAccounts();
+                    if (0 !== oldValue.length) {
+                        //console.log("WILL REDRAW CHART [1]", newValue);
+                        this.accountChart?.destroy();
+                        drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "accounts-chart", this.anonymous, true, true).then(
+                            (chart) => {
+                                this.accountChart = chart;
+                            },
+                        );
+                    }
                 }
             });
             this.$watch("dashboard_subscriptions", (newValue, oldValue) => {
@@ -97,9 +116,11 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_account_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "accounts-chart", this.anonymous, true, true);
+                        drawMultiCurrencyChart("line", "api/v1/chart/account/overview?period=1D&start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "accounts-chart", this.anonymous, true, true).then(
+                            (chart) => {
+                                this.accountChart = chart;
+                            },
+                        );
                     }
                 }
             });
@@ -108,9 +129,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_budget_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "budgets-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("stacked-column", "api/v1/chart/budget/overview-with-limits?start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "budgets-chart", this.anonymous, false, true);
                     }
                 }
             });
@@ -119,9 +138,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_sankey_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        let sankey = new SankeyChart(start, end, this.anonymous, this.frontpage_accounts, "sankey-chart");
+                        let sankey = new SankeyChart(this.start, this.end, this.anonymous, this.frontpage_accounts, "sankey-chart");
                         sankey.loadChart();
                     }
                 }
@@ -131,9 +148,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_category_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        drawMultiCurrencyChart("column", "api/v1/chart/category/overview?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "categories-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("column", "api/v1/chart/category/overview?start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "categories-chart", this.anonymous, false, true);
                     }
                 }
             });
@@ -142,9 +157,7 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_expense_account_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        drawMultiCurrencyChart("column", "api/v1/chart/account/expense?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "expense-accounts-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("column", "api/v1/chart/account/expense?start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "expense-accounts-chart", this.anonymous, false, true);
                     }
                 }
             });
@@ -153,39 +166,64 @@ let index = function () {
                 if (newValue !== oldValue) {
                     setVariable("dashboard_revenue_account_chart", newValue);
                     if (true === newValue) {
-                        let start = new Date(window.store.get("start"));
-                        let end = new Date(window.store.get("end"));
-                        drawMultiCurrencyChart("column", "api/v1/chart/account/revenue?start=" + formatDate(start, "yyyy-LL-dd") + "&end=" + formatDate(end, "yyyy-LL-dd"), "revenue-accounts-chart", this.anonymous, false, true);
+                        drawMultiCurrencyChart("column", "api/v1/chart/account/revenue?start=" + formatDate(this.start, "yyyy-MM-dd") + "&end=" + formatDate(this.end, "yyyy-MM-dd"), "revenue-accounts-chart", this.anonymous, false, true);
                     }
                 }
             });
+            this.loadAllAccounts().then(() => {
+                // console.log('Final after ALL');
+                getVariables([
+                    "anonymous",
+                    "dashboard_subscriptions",
+                    "dashboard_piggy_banks",
+                    "dashboard_account_chart",
+                    "dashboard_budget_chart",
+                    "dashboard_category_chart",
+                    "dashboard_sankey_chart",
+                    "dashboard_expense_account_chart",
+                    "dashboard_revenue_account_chart",
+                    "frontpageaccounts",
+                ]).then((values) => {
+                    this.anonymous = values.anonymous;
 
-            getVariables([
-                "anonymous",
-                "dashboard_subscriptions",
-                "dashboard_piggy_banks",
-                "dashboard_account_chart",
-                "dashboard_budget_chart",
-                "dashboard_category_chart",
-                "dashboard_sankey_chart",
-                "dashboard_expense_account_chart",
-                "dashboard_revenue_account_chart",
-                "frontpageaccounts",
-            ]).then((values) => {
-                // let start = new Date(window.store.get("start"));
-                // let end = new Date(window.store.get("end"));
-                this.anonymous = values.anonymous;
-                this.frontpage_accounts = values.frontpageaccounts;
-                // store values, default to true:
-                this.dashboard_subscriptions = null === values.dashboard_subscriptions ? true : values.dashboard_subscriptions;
-                this.dashboard_piggy_banks = null === values.dashboard_piggy_banks ? true : values.dashboard_piggy_banks;
-                this.dashboard_account_chart = null === values.dashboard_account_chart ? true : values.dashboard_account_chart;
-                this.dashboard_budget_chart = null === values.dashboard_budget_chart ? true : values.dashboard_budget_chart;
-                this.dashboard_sankey_chart = null === values.dashboard_sankey_chart ? true : values.dashboard_sankey_chart;
-                this.dashboard_category_chart = null === values.dashboard_category_chart ? true : values.dashboard_category_chart;
-                this.dashboard_expense_account_chart = null === values.dashboard_expense_account_chart ? true : values.dashboard_expense_account_chart;
-                this.dashboard_revenue_account_chart = null === values.dashboard_revenue_account_chart ? true : values.dashboard_revenue_account_chart;
+                    this.frontpage_accounts = this.sortFrontPageAccounts(values.frontpageaccounts);
+                    // store values, default to true:
+                    this.dashboard_subscriptions = null === values.dashboard_subscriptions ? true : values.dashboard_subscriptions;
+                    this.dashboard_piggy_banks = null === values.dashboard_piggy_banks ? true : values.dashboard_piggy_banks;
+                    this.dashboard_account_chart = null === values.dashboard_account_chart ? true : values.dashboard_account_chart;
+                    this.dashboard_budget_chart = null === values.dashboard_budget_chart ? true : values.dashboard_budget_chart;
+                    this.dashboard_sankey_chart = null === values.dashboard_sankey_chart ? true : values.dashboard_sankey_chart;
+                    this.dashboard_category_chart = null === values.dashboard_category_chart ? true : values.dashboard_category_chart;
+                    this.dashboard_expense_account_chart = null === values.dashboard_expense_account_chart ? true : values.dashboard_expense_account_chart;
+                    this.dashboard_revenue_account_chart = null === values.dashboard_revenue_account_chart ? true : values.dashboard_revenue_account_chart;
+                });
             });
+        },
+        selectAccount(e) {
+            const accountId = parseInt(e.currentTarget.value);
+            const isChecked = e.currentTarget.checked;
+            if (1 === this.frontpage_accounts.length && !isChecked) {
+                e.currentTarget.checked = true;
+                return;
+            }
+            let frontpageAccounts = this.frontpage_accounts;
+            if (!isChecked) {
+                frontpageAccounts = this.frontpage_accounts.filter((id) => id !== accountId);
+            }
+            if (isChecked) {
+                frontpageAccounts.push(accountId);
+            }
+            this.frontpage_accounts = this.sortFrontPageAccounts(frontpageAccounts);
+        },
+        sortFrontPageAccounts(accounts) {
+            return accounts.sort((a, b) => {
+                const aIndex = this.userAccountOrders[a];
+                const bIndex = this.userAccountOrders[b];
+                return aIndex - bIndex;
+            });
+        },
+        selectedAccount(accountId) {
+            return this.frontpage_accounts.includes(accountId);
         },
         verifyWhatsNewDialog() {
             // get config, then get preference.
@@ -260,14 +298,73 @@ let index = function () {
         },
         loadAccounts() {
             this.accounts = {};
-            this.accountCount = 0;
+            //console.log("Loading accounts for frontpage_accounts: ", this.frontpage_accounts);
             for (let i = 0; i < this.frontpage_accounts.length; i++) {
                 let accountId = this.frontpage_accounts[i];
                 this.loadAccount(accountId);
             }
         },
+        loadAllAccounts() {
+            this.loadingAllAccounts = true;
+            this.userAccounts = {};
+            return this.downloadAllAccounts(1);
+        },
+        isCheckedAccount(accountId) {
+            accountId = parseInt(accountId);
+            return this.frontpage_accounts.includes(accountId);
+        },
+
+        downloadAllAccounts(page) {
+            return new AccountGet()
+                .list({
+                    page: page,
+                    limit: 1337,
+                    sort: "order",
+                    type: "assets_and_liabilities",
+                })
+                .then((response) => {
+                    for (let i = 0; i < response.data.data.length; i++) {
+                        if (Object.hasOwn(response.data.data, i)) {
+                            let current = response.data.data[i];
+                            let groupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
+                            let groupTitle = current.attributes.object_group_title ?? i18next.t("firefly.default_group_title_name");
+                            let groupOrder = current.attributes.object_group_order;
+
+                            this.userAccounts[groupId] ??= {
+                                id: groupId,
+                                title: groupTitle,
+                                order: groupOrder,
+                                items: [],
+                            };
+                            if (!current.attributes.active) {
+                                continue;
+                            }
+
+                            let account = {
+                                id: parseInt(current.id),
+                                name: current.attributes.name,
+                                type: current.attributes.type,
+                                order: parseInt(current.attributes.order),
+                            };
+
+                            //console.log(current.attributes.name, current.attributes);
+                            this.userAccounts[groupId].items.push(account);
+                            this.userAccountOrders[parseInt(current.id)] = parseInt(current.attributes.order);
+                        }
+                    }
+                    let totalPages = parseInt(response.data.meta.pagination.total_pages);
+                    if (totalPages > page) {
+                        return this.downloadAllAccounts(page + 1);
+                    }
+                    // sort groups.
+                    this.userAccounts = Object.values(this.userAccounts).sort((a, b) => a.order - b.order);
+                    this.loadingAllAccounts = false;
+                });
+        },
         loadAccount(accountId) {
-            this.accounts[accountId] ??= {
+            //console.log("Loading account: ", accountId);
+            const key = "account_" + accountId;
+            this.accounts[key] ??= {
                 id: accountId,
                 name: "",
                 balance: "",
@@ -278,19 +375,17 @@ let index = function () {
             // get transactions and account info at the same time,
             new AccountGet().get(accountId).then((response) => {
                 let current = response.data.data;
-                console.log(current);
-                this.accounts[accountId].name = current.attributes.name;
-                this.accounts[accountId].balance = formatMoney(current.attributes.current_balance, current.attributes.currency_code);
-                this.accounts[accountId].balance_date = current.attributes.current_balance_date;
+                //console.log(current);
+                this.accounts[key].name = current.attributes.name;
+                this.accounts[key].balance = formatMoney(current.attributes.current_balance, current.attributes.currency_code);
+                this.accounts[key].balance_date = current.attributes.current_balance_date;
                 if (this.anonymous) {
-                    this.accounts[accountId].balance = formatMoney(0, current.attributes.currency_code);
+                    this.accounts[key].balance = formatMoney(0, current.attributes.currency_code);
                 }
                 if (this.anonymous && this.convertToPrimary) {
-                    this.accounts[accountId].balance = formatMoney(current.attributes.pc_current_balance, current.attributes.primary_currency_code);
+                    this.accounts[key].balance = formatMoney(current.attributes.pc_current_balance, current.attributes.primary_currency_code);
                 }
             });
-            let start = new Date(window.store.get("start"));
-            let end = new Date(window.store.get("end"));
 
             let icons = {
                 withdrawal: "bi-arrow-left",
@@ -298,7 +393,7 @@ let index = function () {
                 transfer: "bi-arrow-left-right",
             };
 
-            new AccountGet().transactions(accountId, { limit: 10, start: start, end: end }).then((response) => {
+            new AccountGet().transactions(accountId, { limit: 10, start: this.start, end: this.end }).then((response) => {
                 let all = response.data.data;
                 for (let i = 0; i < all.length; i++) {
                     if (Object.hasOwn(all, i)) {
@@ -340,13 +435,13 @@ let index = function () {
                                     amount_class: amountClass,
                                 };
 
-                                this.accounts[accountId].items.push(transaction);
+                                this.accounts[key].items.push(transaction);
                             }
                         }
-                        // this.accounts[accountId].items.push(transaction);
+                        // this.accounts[key].items.push(transaction);
                     }
                 }
-                this.accounts[accountId].loading = false;
+                this.accounts[key].loading = false;
             });
         },
         downloadPiggyBanks(page) {
@@ -360,7 +455,7 @@ let index = function () {
                             let current = response.data.data[i];
 
                             let currentAmount = null === current.attributes.current_amount ? "0" : current.attributes.current_amount;
-                            let groupId = parseInt(current.attributes.object_group_id);
+                            let groupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
                             let targetAmount = null === current.attributes.target_amount ? "0" : current.attributes.target_amount;
                             let groupOrder = current.attributes.object_group_order;
                             let groupTitle = current.attributes.object_group_title ?? i18next.t("firefly.default_group_title_name");
@@ -412,19 +507,17 @@ let index = function () {
             this.downloadSubscriptions(1);
         },
         downloadSubscriptions(page) {
-            let start = new Date(window.store.get("start"));
-            let end = new Date(window.store.get("end"));
             new SubscriptionGet()
                 .list({
                     page: page,
-                    start: formatDate(start, "yyyy-LL-dd"),
-                    end: formatDate(end, "yyyy-LL-dd"),
+                    start: formatDate(this.start, "yyyy-MM-dd"),
+                    end: formatDate(this.end, "yyyy-MM-dd"),
                 })
                 .then((response) => {
                     for (let i = 0; i < response.data.data.length; i++) {
                         if (Object.hasOwn(response.data.data, i)) {
                             let current = response.data.data[i];
-                            let groupId = parseInt(current.attributes.object_group_id);
+                            let groupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
                             let groupTitle = current.attributes.object_group_title ?? i18next.t("firefly.default_group_title_name");
                             let groupOrder = current.attributes.object_group_order;
                             this.subscriptions[groupId] ??= {
@@ -439,7 +532,7 @@ let index = function () {
                             let include = false;
                             for (let j = 0; j < current.attributes.pay_dates.length; j++) {
                                 let payDate = new Date(current.attributes.pay_dates[j]);
-                                if (payDate >= start && payDate <= end) {
+                                if (payDate >= this.start && payDate <= this.end) {
                                     include = true;
                                     break;
                                 }

@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## v6.7.25 - 2026-12-29
+
+<!-- summary: This release fixes some minor bugs and tightens security. -->
+
+### Changed
+
+- Report page has a new account selector, groups by your groups.
+
+### Fixed
+
+- [Issue 13562](https://github.com/firefly-iii/firefly-iii/issues/13562) (Error after creating a transaction with postgres DB and webhooks enabled) reported by @absdjfh
+- [Issue 13570](https://github.com/firefly-iii/firefly-iii/issues/13570) (Incorrect ordering of asset accounts on the dashboard) reported by @MaxMapo
+- [Issue 13575](https://github.com/firefly-iii/firefly-iii/issues/13575) (Grouped asset accounts total balance) reported by @gianmarcoodorizzi
+- Fix missing translation.
+
+### Security
+
+- Added some fields to the Carbon object sanitization in the rule engine, found by @RahilSahu.
+- Make sure MFA backup codes are deleted when MFA is disabled, found by @khalifdarma.
+
 ## v6.7.24 - 2026-12-24
 
 <!-- summary: This release fixes some minor bugs, tightens security, and introduces a more configurable dashboard. -->
@@ -21,7 +41,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - [Issue 13534](https://github.com/firefly-iii/firefly-iii/issues/13534) (Incorrect previous and next year date ranges when using the yearly view (1Y)) reported by @Xorbio
 - [Issue 13541](https://github.com/firefly-iii/firefly-iii/issues/13541) (Unsent webhook messages that failed 3 times cost one query each, on every transaction) reported by @alexdrl
 - [Issue 13542](https://github.com/firefly-iii/firefly-iii/issues/13542) (Storing a transaction does ~25 useless journal_meta selects) reported by @alexdrl
-- [PR 13543](https://github.com/firefly-iii/firefly-iii/pull/13543) (Fewer queries on the budget overview) reported by @alexdrl
+- [Issue 13540](https://github.com/firefly-iii/firefly-iii/issues/13540) (Budget overview (/budgets) runs ~370 queries) reported by @alexdrl
 - [Issue 13557](https://github.com/firefly-iii/firefly-iii/issues/13557) (Changing the date range after paging through an account's transactions has no effect) reported by @a-johanes
 - Picking up the locale as possible language file gave some bugs in Vivaldi, reported by @erenfro. The issues are still present but at least it's only in Vivaldi :wink:
 

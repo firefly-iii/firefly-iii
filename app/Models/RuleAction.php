@@ -120,12 +120,13 @@ final class RuleAction extends Model
 
     private function sanitizeJournal(array $journal): array
     {
-        $journal['date'] = $journal['date']->toW3cString();
-        if (array_key_exists('created_at', $journal) && $journal['created_at'] instanceof Carbon) {
-            $journal['created_at'] = $journal['created_at']->toW3cString();
-        }
-        if (array_key_exists('updated_at', $journal) && $journal['updated_at'] instanceof Carbon) {
-            $journal['updated_at'] = $journal['updated_at']->toW3cString();
+        foreach ($journal as $key => $value) {
+            if (is_array($value)) {
+                $journal[$key] = $this->sanitizeJournal($value);
+            }
+            if ($value instanceof Carbon) {
+                $journal[$key] = $value->toW3cString();
+            }
         }
 
         return $journal;

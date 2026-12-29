@@ -42,7 +42,7 @@ final class PreferenceTransformer extends AbstractTransformer
         $userGroupId = 0 === $preference->user_group_id ? null : $preference->user_group_id;
 
         try {
-            $preference->data = SafeDecrypter::decryptString($preference->data);
+            $preference->data = SafeDecrypter::decryptValue($preference->data);
         } catch (DecryptException $e) {
             if ('The MAC is invalid.' === $e->getMessage()) {
                 Log::debug('Set data to NULL');
@@ -55,7 +55,7 @@ final class PreferenceTransformer extends AbstractTransformer
             'created_at'    => $preference->created_at->toAtomString(),
             'updated_at'    => $preference->updated_at->toAtomString(),
             'user_group_id' => $userGroupId,
-            'name'          => strtolower($preference->name),
+            'name'          => Preference::normalizeName($preference->name),
             'data'          => $preference->data,
         ];
     }

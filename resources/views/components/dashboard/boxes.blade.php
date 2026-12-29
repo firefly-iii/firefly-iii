@@ -16,7 +16,7 @@
                         <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
                     </span>
                     <a x-show="!loading && balanceBox.amounts.length > 0" style="display: none;"
-                       href="{{ route('reports.report.default', ['allAssetAccounts', $start->format('Ymd'), $end->format('Ymd')]) }}">{{ __('firefly.in_out_period') }}</a>
+                       :href="'./reports/default/allAssetAccounts/' + formatDate(start, 'yyyyLLdd') + '/' + formatDate(end, 'yyyyLLdd')">{{ __('firefly.in_out_period') }}</a>
                     <span x-show="!loading && balanceBox.amounts.length === 0" style="display: none;">&nbsp;</span>
                 </p>
             </div>

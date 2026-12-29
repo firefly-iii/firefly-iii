@@ -29,9 +29,10 @@ import formatDate from "../../util/format-date.js";
 import formatMoney from "../../util/format-money.js";
 import i18next from "i18next";
 import { addDrag } from "../shared/drag-and-droppable-rows.js";
-import { initFromLocalStorage, initFromQueryParams, sortGroupedObjects, respondToSortChange, storeFilterAndSort, launchSortableTable, getSortInstructions, updateHistory } from "../shared/sortable-tables.js";
+import { getSortInstructions, initFromLocalStorage, initFromQueryParams, launchSortableTable, respondToSortChange, sortGroupedObjects, storeFilterAndSort, updateHistory } from "../shared/sortable-tables.js";
+import { getViewRange } from "../../support/get-viewrange.js";
 
-window.enableDates = true;
+window.enableDates = false;
 
 let index = function () {
     return {
@@ -195,8 +196,14 @@ let index = function () {
             let keys = ["balance_difference", "current_balance", "debt_amount"];
             for (let i = 0; i < keys.length; i++) {
                 let key = keys[i];
-                account.attributes[prefix + key + "_formatted"] = formatMoney(account.attributes[prefix + key], code, true);
-                account.attributes[prefix + key + "_float"] = parseFloat(account.attributes[prefix + key]);
+                if (null === account.attributes[prefix + key]) {
+                    account.attributes[prefix + key + "_formatted"] = "";
+                    account.attributes[prefix + key + "_float"] = 0.0;
+                }
+                if (null !== account.attributes[prefix + key]) {
+                    account.attributes[prefix + key + "_formatted"] = formatMoney(account.attributes[prefix + key], code, true);
+                    account.attributes[prefix + key + "_float"] = parseFloat(account.attributes[prefix + key]);
+                }
             }
             return account;
         },
@@ -207,8 +214,11 @@ let index = function () {
             const fallBackId = null === tableId ? "ungrouped" : tableId;
             let sort = this.getSortInstructions(tableId);
             let page;
-            let start = window.store.get("start");
-            let end = window.store.get("end");
+            const viewRange = window.store.get("viewrange");
+            const today = new Date();
+            const range = getViewRange(viewRange, today);
+            let start = range.start;
+            let end = range.end;
             if (null === tableId) {
                 this.convertToPrimary = window.store.get("convert_to_primary");
 
@@ -373,7 +383,7 @@ let index = function () {
                             let account = {
                                 id: parseInt(current.id),
                                 name: current.attributes.name,
-                                object_group_id: parseInt(current.attributes.object_group_id),
+                                object_group_id: objectGroupId,
                                 object_group_title: current.attributes.object_group_title,
                                 location: null !== current.attributes.longitude && null !== current.attributes.latitude,
                                 has_attachments: current.attributes.has_attachments,
@@ -418,6 +428,11 @@ let index = function () {
                             downloadedObjectGroups[group].items.push(account);
                         }
                     }
+                    if (0 === downloadedObjectGroups["ungrouped"].items.length) {
+                        // unset:
+                        delete downloadedObjectGroups["ungrouped"];
+                    }
+
                     // after downloading and parsing, THEN do init.
                     // initialize sortable table.
                     if (null !== tableId) {
@@ -428,14 +443,12 @@ let index = function () {
                     if (null === tableId) {
                         downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listPageSize);
                         this.launchSortableTable(downloadedObjectGroups);
+                        console.log("sums", this.sums);
+                        console.log("debts", this.debts);
+                        console.log("differences", this.differences);
                     }
                 })
                 .then(() => {
-                    const tBodies = document.querySelectorAll(".sortable tbody");
-                    tBodies.forEach((tbody) => {
-                        addDrag(tbody);
-                    });
-
                     // check for collapsed cards:
                     document.querySelectorAll(".accounts-card").forEach(function (v) {
                         let key = v.dataset.group + v.dataset.type;
@@ -461,6 +474,15 @@ let index = function () {
                     });
 
                     this.loadingPage = false;
+                })
+                .then(() => {
+                    queueMicrotask(() => {
+                        const tBodies = document.querySelectorAll(".sortable tbody");
+                        // console.log("Adding drag and drop to " + tBodies.length + " tables.");
+                        tBodies.forEach((tbody) => {
+                            addDrag(tbody);
+                        });
+                    });
                 });
         },
 

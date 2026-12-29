@@ -93,13 +93,15 @@ final class PreferencesController extends Controller
         }
 
         $hiddenPreferences = config('firefly.api_hidden_preference_keys');
+        if (auth()->user()->hasRole('demo')) {
+            $hiddenPreferences = array_merge($hiddenPreferences, config('firefly.demo_hidden_preference_keys'));
+        }
         if (in_array($preference->name, $hiddenPreferences, true) || array_any($hiddenPreferences, fn (string $arrayValue) => str_starts_with($preference->name, $arrayValue))) {
             throw new NotFoundHttpException();
         }
 
         /** @var PreferenceTransformer $transformer */
         $transformer       = app(PreferenceTransformer::class);
-        $transformer->setParameters($this->parameters);
 
         $resource          = new Item($preference, $transformer, 'preferences');
 
@@ -136,7 +138,7 @@ final class PreferencesController extends Controller
         $manager     = $this->getManager();
         $data        = $request->getAll();
 
-        if ('currencyPreference' === $data['name']) {
+        if ('currencypreference' === $data['name']) {
             throw new FireflyException('Please use api/v1/currencies/default instead.');
         }
         if ('language' === $data['name'] && !in_array($data['data'], array_keys(config('firefly.languages')), true)) {
@@ -171,7 +173,7 @@ final class PreferencesController extends Controller
      */
     public function update(PreferenceUpdateRequest $request, Preference $preference): JsonResponse
     {
-        if ('currencyPreference' === $preference->name) {
+        if ('currencypreference' === $preference->name) {
             throw new FireflyException('Please use api/v1/currencies/primary instead.');
         }
 

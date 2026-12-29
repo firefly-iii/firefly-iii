@@ -40,6 +40,7 @@
                 resolved = 'dark';
             }
             document.documentElement.setAttribute('data-bs-theme', resolved);
+            document.documentElement.setAttribute('data-theme', resolved);
             document.documentElement.style.colorScheme = resolved;
 
             // bonus: overrule local storage with session data:

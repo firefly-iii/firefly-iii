@@ -102,7 +102,7 @@ final class StoreController extends Controller
             throw new ValidationException($validator);
         } catch (FireflyException $e) {
             Log::warning('Caught an exception. Return error message.');
-            Log::error($e->getMessage());
+            Log::error(sprintf('Error in transaction/store controller: %s', $e->getMessage()));
             $message   = sprintf('Internal exception: %s', $e->getMessage());
             $validator = Validator::make(['transactions' => [['description' => $message]]], ['transactions.0.description' => new IsDuplicateTransaction()]);
 

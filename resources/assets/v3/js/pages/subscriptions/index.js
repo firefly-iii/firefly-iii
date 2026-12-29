@@ -30,6 +30,7 @@ import { getSortInstructions, initFromLocalStorage, initFromQueryParams, launchS
 import Get from "../../api/model/subscription/get.js";
 import Put from "../../api/model/subscription/put.js";
 import { addDrag } from "../shared/drag-and-droppable-rows.js";
+import { getViewRange } from "../../support/get-viewrange.js";
 
 window.enableDates = false;
 
@@ -145,8 +146,11 @@ let index = function () {
             this.convertToPrimary = window.store.get("convert_to_primary");
             let downloadParams = {};
             const locale = window.store.get("locale");
-            const start = window.store.get("start");
-            const end = window.store.get("end");
+            const viewRange = window.store.get("viewrange");
+            const today = new Date();
+            const range = getViewRange(viewRange, today);
+            const start = range.start;
+            const end = range.end;
 
             //        // give the end some extra space when the user has last7, last30 or last90.
             //        if ('last7' === $viewRange || 'last30' === $viewRange) {
@@ -379,12 +383,15 @@ let index = function () {
                                 };
                                 subscription.paid_dates.push(item);
                             }
+
                             if (subscription.active) {
                                 // to be paid:
+                                console.log("processing pay dates for subscription", subscription.name);
                                 for (let j = 0; j < current.attributes.pay_dates.length; j++) {
+                                    let currentPayDate = new Date(current.attributes.pay_dates[j]);
                                     // only add for the current period
-                                    if (current.attributes.pay_dates[j] >= start && current.attributes.pay_dates[j] <= end) {
-                                        subscription.pay_dates.push(formatDate(current.attributes.pay_dates[j], this.dateFormat, locale));
+                                    if (currentPayDate >= start && currentPayDate <= end) {
+                                        subscription.pay_dates.push(formatDate(currentPayDate, this.dateFormat, locale));
 
                                         // add to list of expected amounts for this period, if it is IN this period.
                                         if (!this.convertToPrimary) {

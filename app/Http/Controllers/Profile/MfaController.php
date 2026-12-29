@@ -165,6 +165,7 @@ final class MfaController extends Controller
 
         Preferences::delete('temp-mfa-secret', true);
         Preferences::delete('temp-mfa-codes', true);
+        Preferences::delete('mfa_recovery', true);
         $repository->setMFACode($user, null);
         $repository->deleteMFATokens($user);
         Preferences::mark();

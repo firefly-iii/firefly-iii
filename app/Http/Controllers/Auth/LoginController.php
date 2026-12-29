@@ -47,8 +47,11 @@ use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Illuminate\Validation\UnauthorizedException;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response as ResponseAlias;
+
+use function Safe\json_encode;
 
 /**
  * Class LoginController
@@ -87,7 +90,17 @@ final class LoginController extends Controller
      */
     public function login(Request $request): JsonResponse|RedirectResponse
     {
-        Log::channel('audit')->info(sprintf('User is trying to login using "%s"', $request->input($this->username())));
+        $username = $request->input($this->username());
+        if (is_array($username)) {
+            // should not be an array
+            Log::channel('audit')->info(sprintf('User is trying to login using ARRAY %s', json_encode($username)));
+            Log::error(sprintf('User is trying to login using ARRAY %s', json_encode($username)));
+
+            throw new UnauthorizedException('This does not work.');
+        }
+        $username = trim((string) $username);
+        Log::channel('audit')->info(sprintf('User is trying to login using "%s"', $username));
+
         Log::debug('User is trying to login.');
 
         // first, check for too many login attempts:
@@ -98,8 +111,8 @@ final class LoginController extends Controller
         // the login attempts for this application. We'll key this by the username and
         // the IP address of the client making these requests into this application.
         if ($this->hasTooManyLoginAttempts($request)) {
-            Log::channel('audit')->warning(sprintf('Login for user "%s" was locked out.', $request->input($this->username())));
-            Log::error(sprintf('Login for user "%s" was locked out.', $request->input($this->username())));
+            Log::channel('audit')->warning(sprintf('Login for user "%s" was locked out.', $username));
+            Log::error(sprintf('Login for user "%s" was locked out.', $username));
             $this->fireLockoutEvent($request);
             $seconds = max($this->limiter()->availableIn($this->throttleKey($request)), 30);
             sleep(5);
@@ -120,7 +133,7 @@ final class LoginController extends Controller
 
         // Copied directly from AuthenticatesUsers, but with logging added:
         if ($this->attemptLogin($request)) {
-            Log::channel('audit')->info(sprintf('User "%s" has been logged in.', $request->input($this->username())));
+            Log::channel('audit')->info(sprintf('User "%s" has been logged in.', $username));
             Log::debug(sprintf('Redirect after login is %s.', $this->redirectPath()));
 
             // if you just logged in, it can't be that you have a valid 2FA cookie.
@@ -132,7 +145,6 @@ final class LoginController extends Controller
             return $this->sendLoginResponse($request);
         }
         Log::warning('Login attempt failed.');
-        $username = (string) $request->input($this->username());
         $user     = $this->repository->findByEmail($username);
         if (!$user instanceof User) {
             // send event to owner.
@@ -147,7 +159,7 @@ final class LoginController extends Controller
         // to log in and redirect the user back to the login form. Of course, when this
         // user surpasses their maximum number of attempts they will get locked out.
         $this->incrementLoginAttempts($request);
-        Log::channel('audit')->warning(sprintf('Login failed. Attempt for user "%s" failed.', $request->input($this->username())));
+        Log::channel('audit')->warning(sprintf('Login failed. Attempt for user "%s" failed.', $username));
 
         $this->sendFailedLoginResponse($request);
 

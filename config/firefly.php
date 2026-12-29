@@ -80,8 +80,8 @@ return [
         // see cer.php for exchange rates feature flag.
         'single_user_group'      => true,
     ],
-'version' => '6.7.24',
-'build_time' => 1798207538,
+'version' => '6.7.25',
+'build_time' => 1798534432,
     'api_version'                              => '2.1.0', // field is no longer used.
     'db_version'                               => 28, // field is no longer used.
 
@@ -147,7 +147,14 @@ return [
         'mfa_failure_count',
         'mfa_history',
         'mfa_recovery',
-        'temp-mfa-secret'],
+        'temp-mfa-secret',
+    ],
+    // cannot be accessed by the demo user:
+    'demo_hidden_preference_keys'              => [
+        'slack_webhook_url',
+        'pushover_app_token',
+        'pushover_user_token',
+    ],
 
 
     // enabled languages
@@ -881,7 +888,11 @@ return [
         ],
     ],
     'allowed_sort_parameters'                  => [
-        'Account'  => [
+        'TransactionGroup'  => [
+            'id',
+            'date',
+        ],
+        'Account'           => [
             'id',
             'order',
             'name',
@@ -905,23 +916,26 @@ return [
             'balance_difference',
             'pc_balance_difference',
         ],
-        'Category' => [
+        'Category'          => [
             'id',
             'name',
             'last_activity',
         ],
-        'Bill'     => [
+        'Bill'              => [
             'id',
-            'order',
             'name',
-            'active',
+            'order',
+            'last_paid_date',
+            'next_expected_match',
+            'repeat_freq',
             'amount',
         ],
     ],
     'allowed_db_sort_parameters'               => [
-        'Account'  => ['id', 'order', 'name', 'iban', 'active', 'account_type_id'],
-        'Category' => ['id', 'name'],
-        'Bill'     => ['id', 'name', 'order'],
+        'Account'           => ['id', 'order', 'name', 'iban', 'active', 'account_type_id'],
+        'Category'          => ['id', 'name'],
+        'Bill'              => ['id', 'name', 'order'],
+        'TransactionGroup'  => ['id', 'date', 'description'],
     ],
 
 
