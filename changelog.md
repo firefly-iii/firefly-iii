@@ -3,13 +3,19 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
-## v6.7.25 - 2026-12-28
+## v6.7.25 - 2026-12-29
 
 <!-- summary: This release fixes some minor bugs and tightens security. -->
+
+### Changed
+
+- Report page has a new account selector, groups by your groups.
 
 ### Fixed
 
 - [Issue 13562](https://github.com/firefly-iii/firefly-iii/issues/13562) (Error after creating a transaction with postgres DB and webhooks enabled) reported by @absdjfh
+- #13570
+- #13575
 - Fix missing translation.
 
 ### Security
