@@ -59,6 +59,32 @@
         </div>
     @endif
 
+    {{-- JS powered journals --}}
+    <div class="row">
+        <div class="@if(is_countable($periods) && count($periods) > 0) col-lg-10 col-md-10 col-sm-12 @else col-lg-12 col-md-12 col-sm-12 @endif">
+            <div class="card mb-2">
+                <x-elements.card-header-with-menu :cardTitle="$subTitle" :route="route('transactions.create', [$objectType])" :linkTitle="__('firefly.create_new_transaction')" />
+                <div class="card-body p-0">
+                    Body
+
+                </div>
+                <div class="card-footer">
+                    {{-- links for other views --}}
+                    @if(is_countable($periods) && count($periods) > 0)
+                        <p>
+                            <span class="bi bi-calendar"></span>
+                            <a href="{{ route('transactions.index.all', [$objectType]) }}">{{ __('firefly.show_all_no_filter') }}</a>
+                        </p>
+                    @else
+                        <p>
+                            <span class="bi bi-calendar"></span>
+                            <a href="{{ route('transactions.index', [$objectType]) }}">{{ __('firefly.show_the_current_period_and_overview') }}</a>
+                        </p>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
 
     {{-- list with journals --}}
     <div class="row">

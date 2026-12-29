@@ -79,6 +79,12 @@ let index = function () {
         pageNavUrl: "./subscriptions/",
         filter: {},
 
+        // options for visible columns:
+        // missing: rules, accounts
+        visibleColumnsDefault: ["order", "name", "amount", "paid_this_period", "next_expected_match", "repeat_freq"],
+        visibleColumns: [],
+        visibleColumnOption: "subscriptions_visible_columns",
+
         // sort functions, imported
         formatMoney: formatMoney,
         formatDate: formatDate,
@@ -111,6 +117,10 @@ let index = function () {
 
             // watch for changes in the sortable table instructions.
             document.addEventListener("sortable-table-sort-change", this.respondToSortChange.bind(this));
+            getVariable(this.visibleColumnOption, this.visibleColumnsDefault).then((visibleColumns) => {
+                this.visibleColumns = visibleColumns;
+                console.log("Visible columns are:", this.visibleColumns);
+            });
 
             // respond to drag and drop.
             getVariable("listpagesize").then((listPageSize) => {
