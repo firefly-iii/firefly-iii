@@ -14,8 +14,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 
 - [Issue 13562](https://github.com/firefly-iii/firefly-iii/issues/13562) (Error after creating a transaction with postgres DB and webhooks enabled) reported by @absdjfh
-- #13570
-- #13575
+- [Issue 13570](https://github.com/firefly-iii/firefly-iii/issues/13570) (Incorrect ordering of asset accounts on the dashboard) reported by @MaxMapo
+- [Issue 13575](https://github.com/firefly-iii/firefly-iii/issues/13575) (Grouped asset accounts total balance) reported by @gianmarcoodorizzi
 - Fix missing translation.
 
 ### Security
