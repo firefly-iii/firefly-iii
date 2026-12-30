@@ -74,8 +74,9 @@
                                 </template>
                                 <template x-for="(data, year) in dateMoments" :key="year">
                                     <div>
-                                        <a href="#" class="date-select" :data-start="data.start" :data-end="data.end" x-text="year"></a> (
-                                        <template x-for="(quarter, key) in data.quarters" :key="key"><span><a href="#" class="date-select"
+                                        <a href="#"
+                                           class="date-select" :data-start="data.start" :data-end="data.end" x-text="year"></a>
+                                        (<template x-for="(quarter, key) in data.quarters" :key="key"><span><a href="#" class="date-select"
                                                                                                               :data-start="quarter.start"
                                                                                                               :data-end="quarter.end"
                                                                                                               x-text="quarter.title"></a><span
@@ -241,17 +242,17 @@
                         </div>
                     </template>
                     <template x-if="!loadingDates">
-                    <ul>
-                        <li>
-                            <a href="{{ route('reports.report.audit',['allAssetAccounts', 'currentMonthStart','currentMonthEnd']) }}">{{ __('firefly.report_this_month_quick') }}</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('reports.report.audit',['allAssetAccounts', 'currentYearStart','currentYearEnd']) }}">{{ __('firefly.report_this_year_quick') }}</a>
-                        </li>
-                        <li>
-                            <a :href="'./reports/audit/allAssetAccounts/'+ formatDate(firstDate, 'yyyyMMdd') +'/currentMonthEnd'">{{ __('firefly.report_all_time_quick') }}</a>
-                        </li>
-                    </ul>
+                        <ul>
+                            <li>
+                                <a href="{{ route('reports.report.audit',['allAssetAccounts', 'currentMonthStart','currentMonthEnd']) }}">{{ __('firefly.report_this_month_quick') }}</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('reports.report.audit',['allAssetAccounts', 'currentYearStart','currentYearEnd']) }}">{{ __('firefly.report_this_year_quick') }}</a>
+                            </li>
+                            <li>
+                                <a :href="'./reports/audit/allAssetAccounts/'+ formatDate(firstDate, 'yyyyMMdd') +'/currentMonthEnd'">{{ __('firefly.report_all_time_quick') }}</a>
+                            </li>
+                        </ul>
                     </template>
                     <p>
                         <em>{{ __('firefly.reports_can_bookmark') }}</em>

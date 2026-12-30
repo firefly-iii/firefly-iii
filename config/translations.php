@@ -34,6 +34,7 @@ return [
                 'month_fns',
                 'quarter_fns',
                 'year_fns',
+                'time_no_minutes_fns',
             ],
             'form'       => [
                 'title',

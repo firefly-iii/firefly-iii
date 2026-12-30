@@ -6,9 +6,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## v6.7.26 - 2027-01-03
 
 
-### Fixed\
+### Fixed
 
 - #13591
+- #13593
 
 ## v6.7.25 - 2026-12-29
 

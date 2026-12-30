@@ -45,6 +45,7 @@ return [
     'date_time_js'             => 'MMMM Do, YYYY, @ HH:mm:ss',
     'date_time_fns'            => 'MMMM do, yyyy @ HH:mm:ss',
     'date_time_fns_short'      => 'MMMM do, yyyy @ HH:mm',
+    'time_no_minutes_fns'      => 'HH:mm',
 
     // 'specific_day'            => '%e %B %Y',
     'specific_day_js'          => 'D MMMM YYYY',
