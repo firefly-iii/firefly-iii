@@ -126,7 +126,7 @@
                     <div class="row">
                         <div class="col text-end">
                             <div class="btn-group">
-                                <button @click="addSplit()" class="btn btn-secondary"
+                                <button @click="addSplitAndFocus()" class="btn btn-secondary"
                                         :disabled="formStates.isSubmitting">{{ __('firefly.add_another_split')  }}</button>
                                 <template x-if="1 !== entries.length">
                                     <button :disabled="formStates.isSubmitting" class="btn btn-danger text-white"

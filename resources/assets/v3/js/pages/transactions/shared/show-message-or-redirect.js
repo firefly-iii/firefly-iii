@@ -72,6 +72,7 @@ export function showMessageOrRedirectUser() {
             this.groupProperties.totalAmount = 0;
             this.addSplit();
             this.detectTransactionType();
+            this.selectFirstSplit();
         }
 
         return;

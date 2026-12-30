@@ -49,7 +49,7 @@ export class sortableTable {
             let tableId = this.tableIds[i];
             //this.sortColumns[tableId] = this.defaultSortcolumns "order";
             //this.sortDirections[tableId] = "asc";
-            this.pages[tableId] = 1;
+            this.pages[tableId] = this.pages[tableId] ?? 1;
             this.totalPages[tableId] = Object.hasOwn(this.totalPages, tableId) ? this.totalPages[tableId] : 1;
             this.loadingNewSorts[tableId] = false;
             // this.tableIds[tableId] = {
@@ -653,6 +653,7 @@ export function launchSortableTable(groupedObjects) {
     const tables = Object.keys(groupedObjects);
     // console.log("All tables are", tables);
     this.sortableTable = new sortableTable(tables);
+    this.sortableTable.pages = this.defaultPages;
 
     for (let i = 0; i < tables.length; i++) {
         let table = tables[i];
@@ -660,14 +661,16 @@ export function launchSortableTable(groupedObjects) {
 
         // make sure grouped items is not longer than listPageSize.
         this.sortableTable.totalPages[table] = Math.ceil(groupedObjects[table].total / this.listPageSize);
+        console.log('pge', groupedObjects[table].page);
+        this.sortableTable.pages[table] = groupedObjects[table].page;
     }
+    console.log('pages', this.sortableTable.pages);
 
     // configure sortable table with final result (not filter).
     this.sortableTable.sortColumns = this.defaultSortColumns;
     this.sortableTable.sortDirections = this.defaultSortDirections;
     this.sortableTable.storageKey = this.storageKey;
     this.sortableTable.filter = this.defaultFilters;
-    this.sortableTable.pages = this.defaultPages;
     this.groupedObjects = groupedObjects;
     this.sortableTable.init(this);
 }

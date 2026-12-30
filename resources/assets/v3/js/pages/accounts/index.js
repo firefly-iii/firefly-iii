@@ -213,7 +213,13 @@ let index = function () {
             let downloadedObjectGroups = {};
             const fallBackId = null === tableId ? "ungrouped" : tableId;
             let sort = this.getSortInstructions(tableId);
-            let page;
+
+            let page = this.sortableTable?.pages[fallBackId] ?? 1;
+            if(Object.hasOwn(this.defaultPages, fallBackId)) {
+                page = this.defaultPages[fallBackId];
+            }
+
+            let offset= 0;
             const viewRange = window.store.get("viewrange");
             const today = new Date();
             const range = getViewRange(viewRange, today);
@@ -238,7 +244,6 @@ let index = function () {
                 // the sort instructions must be part of the group somehow?
                 // "main" is not the same as "ungrouped", main is the starting point.
 
-                page = 1;
                 downloadParams = {
                     active: this.active,
                     sort: sort,
@@ -249,16 +254,14 @@ let index = function () {
                     filter: filter,
                     end: end,
                 };
+                offset = (page -1) * this.listPageSize;
             }
             if (null !== tableId) {
                 this.sums[tableId] = {};
                 this.debts[tableId] = {};
                 this.differences[tableId] = {};
 
-                page = this.sortableTable.pages[tableId];
-                if(Object.hasOwn(this.defaultPages, tableId)) {
-                    page = this.defaultPages[tableId];
-                }
+
                 let filter = JSON.parse(JSON.stringify(this.filter))[tableId];
                 filter.object_group_id = 0;
                 if ("ungrouped" !== tableId) {
@@ -267,12 +270,13 @@ let index = function () {
                 downloadParams = {
                     active: this.active,
                     sort: sort,
-                    page: page, // because we download ALL.
+                    page: page,
                     type: this.objectType,
                     start: start,
                     filter: filter, // same.
                     end: end,
                 };
+                offset = (page - 1) * this.listPageSize;
             }
             new Get()
                 .list(downloadParams)
@@ -288,6 +292,7 @@ let index = function () {
                             this.downloadObjects(tableId);
                         }
                     }
+                    console.log('Offset is ', offset);
 
                     // for "ungrouped", we know the object group id, we can at least prepare that array.
                     if (!Object.hasOwn(downloadedObjectGroups, "ungrouped")) {
@@ -313,6 +318,9 @@ let index = function () {
                     // );
                     for (let i = 0; i < response.data.data.length; i++) {
                         if (Object.hasOwn(response.data.data, i)) {
+                            if(i < offset) {
+                                continue;
+                            }
                             let current = this.filterAmounts(response.data.data[i]);
                             let objectGroupTitle = current.attributes.object_group_title;
                             let objectGroupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
@@ -442,10 +450,11 @@ let index = function () {
 
                     if (null === tableId) {
                         downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listPageSize);
+                        console.log('New downloaded', downloadedObjectGroups);
                         this.launchSortableTable(downloadedObjectGroups);
-                        console.log("sums", this.sums);
-                        console.log("debts", this.debts);
-                        console.log("differences", this.differences);
+                        // console.log("sums", this.sums);
+                        // console.log("debts", this.debts);
+                        // console.log("differences", this.differences);
                     }
                 })
                 .then(() => {
