@@ -188,9 +188,11 @@ final class AccountEnrichment implements EnrichmentInterface
             // add object group if available
             if (array_key_exists($id, $this->mappedObjects)) {
                 $key                        = $this->mappedObjects[$id];
-                $meta['object_group_id']    = (string) $this->objectGroups[$key]['id'];
-                $meta['object_group_title'] = $this->objectGroups[$key]['title'];
-                $meta['object_group_order'] = $this->objectGroups[$key]['order'];
+                if(array_key_exists($key, $this->objectGroups)) {
+                    $meta['object_group_id']    = (string) $this->objectGroups[$key]['id'];
+                    $meta['object_group_title'] = $this->objectGroups[$key]['title'];
+                    $meta['object_group_order'] = $this->objectGroups[$key]['order'];
+                }
             }
 
             // if location, add location:
