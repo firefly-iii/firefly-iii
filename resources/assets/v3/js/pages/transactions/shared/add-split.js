@@ -39,14 +39,13 @@ export function selectFirstSplit() {
 
 export function addSplitAndFocus() {
     this.addSplit();
-    const count = this.entries.length-1;
-    const identifier = "#split-"+count+"-tab";
-    console.log('here we are', identifier);
+    const count = this.entries.length - 1;
+    const identifier = "#split-" + count + "-tab";
+    console.log("here we are", identifier);
     console.log(document.querySelector(identifier));
     // fall back to index 0
     queueMicrotask(() => {
         const triggerFirstTabEl = document.querySelector(identifier);
         triggerFirstTabEl.click();
     });
-
 }

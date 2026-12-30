@@ -215,11 +215,11 @@ let index = function () {
             let sort = this.getSortInstructions(tableId);
 
             let page = this.sortableTable?.pages[fallBackId] ?? 1;
-            if(Object.hasOwn(this.defaultPages, fallBackId)) {
+            if (Object.hasOwn(this.defaultPages, fallBackId)) {
                 page = this.defaultPages[fallBackId];
             }
 
-            let offset= 0;
+            let offset = 0;
             const viewRange = window.store.get("viewrange");
             const today = new Date();
             const range = getViewRange(viewRange, today);
@@ -254,13 +254,12 @@ let index = function () {
                     filter: filter,
                     end: end,
                 };
-                offset = (page -1) * this.listPageSize;
+                offset = (page - 1) * this.listPageSize;
             }
             if (null !== tableId) {
                 this.sums[tableId] = {};
                 this.debts[tableId] = {};
                 this.differences[tableId] = {};
-
 
                 let filter = JSON.parse(JSON.stringify(this.filter))[tableId];
                 filter.object_group_id = 0;
@@ -292,7 +291,7 @@ let index = function () {
                             this.downloadObjects(tableId);
                         }
                     }
-                    console.log('Offset is ', offset);
+                    console.log("Offset is ", offset);
 
                     // for "ungrouped", we know the object group id, we can at least prepare that array.
                     if (!Object.hasOwn(downloadedObjectGroups, "ungrouped")) {
@@ -318,7 +317,7 @@ let index = function () {
                     // );
                     for (let i = 0; i < response.data.data.length; i++) {
                         if (Object.hasOwn(response.data.data, i)) {
-                            if(i < offset) {
+                            if (i < offset) {
                                 continue;
                             }
                             let current = this.filterAmounts(response.data.data[i]);
@@ -450,7 +449,7 @@ let index = function () {
 
                     if (null === tableId) {
                         downloadedObjectGroups = sortGroupedObjects(downloadedObjectGroups, this.listPageSize);
-                        console.log('New downloaded', downloadedObjectGroups);
+                        console.log("New downloaded", downloadedObjectGroups);
                         this.launchSortableTable(downloadedObjectGroups);
                         // console.log("sums", this.sums);
                         // console.log("debts", this.debts);

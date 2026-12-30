@@ -8,8 +8,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- #13591
-- #13593
+- [Issue 13591](https://github.com/firefly-iii/firefly-iii/issues/13591) (Display issues after deleting asset accounts and groups) reported by @Monologize
+- [Issue 13593](https://github.com/firefly-iii/firefly-iii/issues/13593) (Pre-filled date ranges incorrect on report index) reported by @rdjong80
 
 ## v6.7.25 - 2026-12-29
 

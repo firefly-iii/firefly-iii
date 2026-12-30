@@ -45,7 +45,7 @@ import { keyUpFromDescription } from "./shared/keyup-from-description.js";
 import { changedAmount } from "./shared/changed-amount.js";
 import { changedForeignAmount } from "./shared/changed-foreign-amount.js";
 import { parseErrors } from "./shared/parse-errors.js";
-import { addSplit,addSplitAndFocus,selectFirstSplit } from "./shared/add-split.js";
+import { addSplit, addSplitAndFocus, selectFirstSplit } from "./shared/add-split.js";
 import { clearAmount, clearCategory, clearDescription, clearForeignAmount, clearDestinationAccount, clearSourceAccount } from "./shared/clear-fields.js";
 import { detectTransactionType } from "./shared/detect-transaction-type.js";
 import { determineAmountCurrency } from "./shared/determine-amount-currency.js";
