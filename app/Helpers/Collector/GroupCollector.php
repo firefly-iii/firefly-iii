@@ -474,6 +474,7 @@ final class GroupCollector implements GroupCollectorInterface
                     case 'date':
                         $dbSorting = true;
                         $this->query->orderBy('transaction_journals.date', $sort[1]);
+
                         break;
 
                     case 'description':
