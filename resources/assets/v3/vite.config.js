@@ -101,6 +101,7 @@ export default defineConfig(({ command }) => {
                     "js/pages/transactions/bulk-edit.js",
                     "js/pages/transactions/mass-edit.js",
                     "js/pages/transactions/show.js",
+                    "js/pages/transactions/index.js",
 
                     // tags
                     "js/pages/tags/index.js",

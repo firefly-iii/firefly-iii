@@ -67,9 +67,7 @@ let index = function () {
 
         // default settings for sortable tables.
         storageKey: "subscriptions",
-        defaultSortColumns: {
-            main: "order",
-        },
+        defaultSortColumns: { main: "order", },
         defaultSortDirections: {
             main: "asc",
         },
@@ -121,7 +119,6 @@ let index = function () {
                     this.count = response.data.data.length;
                 });
             this.dateFormat = i18next.t("config.month_and_day_fns");
-
             this.i18next = i18next;
             this.anonymous = window.store.get("anonymous");
 

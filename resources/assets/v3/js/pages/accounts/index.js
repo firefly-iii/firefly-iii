@@ -239,14 +239,11 @@ let index = function () {
                 // "main" is not the same as "ungrouped", main is the starting point.
 
                 page = 1;
-                if (null !== this.sortableTable) {
-                    page = this.sortableTable.pages["ungrouped"];
-                }
                 downloadParams = {
                     active: this.active,
                     sort: sort,
                     limit: 1337,
-                    page: page, // because we download ALL.
+                    page: 1, // because we download ALL.
                     type: this.objectType,
                     start: start,
                     filter: filter,
@@ -259,6 +256,9 @@ let index = function () {
                 this.differences[tableId] = {};
 
                 page = this.sortableTable.pages[tableId];
+                if(Object.hasOwn(this.defaultPages, tableId)) {
+                    page = this.defaultPages[tableId];
+                }
                 let filter = JSON.parse(JSON.stringify(this.filter))[tableId];
                 filter.object_group_id = 0;
                 if ("ungrouped" !== tableId) {
@@ -277,7 +277,7 @@ let index = function () {
             new Get()
                 .list(downloadParams)
                 .then((response) => {
-                    // console.log("After download", downloadParams);
+                    console.log("After download", downloadParams);
                     // safety catch for search.
                     if (null !== this.sortableTable) {
                         this.sortableTable.totalPages[fallBackId] = parseInt(response.data.meta.pagination.total_pages);
