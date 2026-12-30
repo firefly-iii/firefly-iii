@@ -29,25 +29,18 @@ import { setVariable } from "../../store/set-variable.js";
 import formatMoney from "../../util/format-money.js";
 import formatDate from "../../util/format-date.js";
 
-import {
-    getSortInstructions,
-    initFromLocalStorage,
-    initFromQueryParams,
-    launchSortableTable,
-    respondToSortChange, storeFilterAndSort,
-    updateHistory
-} from "../shared/sortable-tables.js";
+import { getSortInstructions, initFromLocalStorage, initFromQueryParams, launchSortableTable, respondToSortChange, storeFilterAndSort, updateHistory } from "../shared/sortable-tables.js";
 import { getViewRange } from "../../support/get-viewrange.js";
 
 window.enableDates = false;
 
-let index = function() {
+let index = function () {
     return {
         loadingPage: true,
         enabledTransactions: false,
         count: 0,
         listPageSize: 50,
-        objectType: 'all',
+        objectType: "all",
         convertToPrimary: false,
 
         // transaction specific date range settings
@@ -63,17 +56,16 @@ let index = function() {
 
         dateFormat: null,
         timeFormat: null,
-        locale: 'en-US',
+        locale: "en-US",
         i18next: null,
         anonymous: false,
-
 
         // sortable table
         storageKey: "transactions",
         pageNavUrl: "./transactions/",
         defaultSortColumns: { main: "date" },
         defaultSortDirections: { main: "desc" },
-        defaultPages: { main: 1, },
+        defaultPages: { main: 1 },
         defaultFilters: {},
         filter: {},
 
@@ -107,7 +99,7 @@ let index = function() {
                 .list({
                     limit: 1,
                     page: 1,
-                    type: this.objectType
+                    type: this.objectType,
                 })
                 .then((response) => {
                     this.count = response.data.data.length;
@@ -142,7 +134,6 @@ let index = function() {
                 this.listPageSize = listPageSize;
                 this.downloadObjects();
             });
-
         },
         downloadObjects() {
             console.log("Now in downloadObjects()");
@@ -159,12 +150,10 @@ let index = function() {
             let sort = this.getSortInstructions(null);
             let page;
 
-
             page = 1;
             if (null !== this.sortableTable) {
                 page = this.sortableTable.pages["ungrouped"];
             }
-
 
             this.groupedObjects = {};
             this.transactionGroups = {
@@ -173,7 +162,7 @@ let index = function() {
                 differentSortInstructions: false,
                 page: page,
                 items: [],
-                total: 0
+                total: 0,
             };
 
             const defaultFilters = Alpine.raw(this.defaultFilters);
@@ -190,7 +179,7 @@ let index = function() {
                 limit: this.listPageSize,
                 page: page,
                 filter: filter,
-                type: this.objectType
+                type: this.objectType,
             };
 
             console.log("Download parameters are:", downloadParams);
@@ -201,7 +190,7 @@ let index = function() {
                     // safety catch for search.
                     for (let i = 0; i < response.data.data.length; i++) {
                         if (Object.hasOwn(response.data.data, i)) {
-                            if(0 === i) {
+                            if (0 === i) {
                                 // console.log(response.data.meta.pagination.total);
                                 this.transactionGroups.total = parseInt(response.data.meta.pagination.total);
                             }
@@ -225,11 +214,9 @@ let index = function() {
                             let transactionGroup = {
                                 id: id,
                                 group_title: current.attributes.group_title,
-                                transactions: [
-
-                                ]
+                                transactions: [],
                             };
-                            for(let j = 0; j < current.attributes.transactions.length; j++) {
+                            for (let j = 0; j < current.attributes.transactions.length; j++) {
                                 let ct = current.attributes.transactions[j];
                                 console.log(ct);
                                 let transaction = {
@@ -245,25 +232,25 @@ let index = function() {
                                     source: {
                                         id: parseInt(ct.source_id),
                                         name: ct.source_name,
-                                        type: ct.source_type
+                                        type: ct.source_type,
                                     },
                                     destination: {
                                         id: parseInt(ct.destination_id),
                                         name: ct.destination_name,
-                                        type: ct.destination_type
+                                        type: ct.destination_type,
                                     },
                                     category: {
                                         id: null === ct.category_id ? 0 : parseInt(ct.category_id),
-                                        name: ct.category_name
+                                        name: ct.category_name,
                                     },
                                     budget: {
                                         id: null === ct.budget_id ? 0 : parseInt(ct.budget_id),
-                                        name: ct.budget_name
+                                        name: ct.budget_name,
                                     },
                                     tags: ct.tags,
                                     notes: ct.notes,
-                                }
-                                if(this.convertToPrimary) {
+                                };
+                                if (this.convertToPrimary) {
                                     transaction.amount = ct.pc_amount;
                                     transaction.currency_code = ct.pc_currency_code;
                                     transaction.amount_float = parseFloat(ct.pc_amount);
@@ -292,22 +279,21 @@ let index = function() {
                             //                 this.countAttachments(id);
                         }
                     }
-
                 })
                 .then(() => {
                     // create sortable table thing.
-                    let all = {"ungrouped": this.transactionGroups};
+                    let all = { ungrouped: this.transactionGroups };
                     this.launchSortableTable(all);
                     this.loadingPage = false;
                 });
-        }
+        },
     };
 };
 
 const comps = {
     index,
     sidebar,
-    dates
+    dates,
 };
 
 function loadPage(comps) {

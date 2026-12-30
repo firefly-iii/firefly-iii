@@ -473,14 +473,16 @@ final class GroupCollector implements GroupCollectorInterface
 
                     case 'date':
                         // ignore date desc it's the default sort.
-                        if('asc' === $sort[1]) {
+                        if ('asc' === $sort[1]) {
                             $dbSorting = true;
                             $this->query->orderBy('transaction_journals.date', 'ASC')
-                                        ->orderBy('transaction_journals.order', 'DESC')
-                                        ->orderBy('transaction_journals.id', 'ASC')
-                                        ->orderBy('transaction_journals.description', 'ASC')
-                                        ->orderBy('source.amount', 'DESC');
+                                ->orderBy('transaction_journals.order', 'DESC')
+                                ->orderBy('transaction_journals.id', 'ASC')
+                                ->orderBy('transaction_journals.description', 'ASC')
+                                ->orderBy('source.amount', 'DESC')
+                            ;
                         }
+
                         break;
 
                     case 'description':
@@ -497,7 +499,8 @@ final class GroupCollector implements GroupCollectorInterface
                 ->orderBy('transaction_journals.order', 'ASC')
                 ->orderBy('transaction_journals.id', 'DESC')
                 ->orderBy('transaction_journals.description', 'DESC')
-                ->orderBy('source.amount', 'DESC');
+                ->orderBy('source.amount', 'DESC')
+            ;
         }
 
         $result      = $this->query->get($this->fields);

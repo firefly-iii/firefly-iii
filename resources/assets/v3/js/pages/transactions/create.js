@@ -40,7 +40,7 @@ import { parseErrors } from "./shared/parse-errors.js";
 import i18next from "i18next";
 import { processUploadError } from "./shared/process-upload-error.js";
 import { showMessageOrRedirectUser } from "./shared/show-message-or-redirect.js";
-import { addSplit, addSplitAndFocus,selectFirstSplit } from "./shared/add-split.js";
+import { addSplit, addSplitAndFocus, selectFirstSplit } from "./shared/add-split.js";
 import { clearDestinationAccount, clearSourceAccount, clearCategory, clearDescription, clearAmount, clearForeignAmount } from "./shared/clear-fields.js";
 import { detectTransactionType } from "./shared/detect-transaction-type.js";
 import { determineAmountCurrency } from "./shared/determine-amount-currency.js";

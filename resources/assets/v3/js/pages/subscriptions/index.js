@@ -67,7 +67,7 @@ let index = function () {
 
         // default settings for sortable tables.
         storageKey: "subscriptions",
-        defaultSortColumns: { main: "order", },
+        defaultSortColumns: { main: "order" },
         defaultSortDirections: {
             main: "asc",
         },

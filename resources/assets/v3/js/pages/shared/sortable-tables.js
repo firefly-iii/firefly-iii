@@ -83,11 +83,11 @@ export class sortableTable {
     addWatch() {
         // console.log("Now in addWatch()");
         const params = new Proxy(new URLSearchParams(window.location.search), {
-            get: (searchParams, prop) => searchParams.get(prop)
+            get: (searchParams, prop) => searchParams.get(prop),
         });
         for (let i in this.tableIds) {
             const tableId = this.tableIds[i];
-            document.querySelectorAll("table[data-sort-identifier=\"" + tableId + "\"] thead th[data-filter-column]").forEach((th) => {
+            document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] thead th[data-filter-column]').forEach((th) => {
                 let column = th.getAttribute("data-filter-column");
                 //console.log('[class] Will watch "' + tableId + '" filter for column "' + column + '"');
 
@@ -202,11 +202,11 @@ export class sortableTable {
             tableId: tableId,
             sortColumn: this.sortColumns[tableId],
             sortDirection: this.sortDirections[tableId],
-            filter: this.filter[tableId]
+            filter: this.filter[tableId],
         };
         // console.log("Change sort instructions", obj);
         let event = new CustomEvent("sortable-table-sort-change", {
-            detail: obj
+            detail: obj,
         });
         if (this.disableRefresh) {
             // console.log("refresh is disabled, will not fire event.", tableId);
@@ -239,33 +239,33 @@ export class sortableTable {
             const tableId = this.tableIds[i];
             // console.log('Found table "' + tableId + '" for addClickEvents()');
             // add click events to column title:
-            document.querySelectorAll("table[data-sort-identifier=\"" + tableId + "\"] th[data-sort-column] span.title").forEach((el) => {
+            document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] th[data-sort-column] span.title').forEach((el) => {
                 el.addEventListener("click", this.clickColumnTitle.bind(this));
             });
 
             // create search buttons and inputs.
-            document.querySelectorAll("table[data-sort-identifier=\"" + tableId + "\"] th[data-filter-column]").forEach(
-                function(el) {
+            document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] th[data-filter-column]').forEach(
+                function (el) {
                     this.createSearchBox(el);
-                }.bind(this)
+                }.bind(this),
             );
 
             // add event to search-button.
-            document.querySelectorAll("table[data-sort-identifier=\"" + tableId + "\"] th[data-filter-column] .search-button").forEach((el) => {
+            document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] th[data-filter-column] .search-button').forEach((el) => {
                 el.addEventListener("click", () => {
                     const th = el.parentNode.parentNode;
                     showSearchBox(th);
                 });
             });
             // add event to edit button.
-            document.querySelectorAll("table[data-sort-identifier=\"" + tableId + "\"] .edit-button").forEach((el) => {
+            document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] .edit-button').forEach((el) => {
                 el.addEventListener("click", () => {
                     // const th = el.parentNode.parentNode;
                     this.showEditOptions(el);
                 });
             });
             // add event to close form button.
-            document.querySelectorAll("table[data-sort-identifier=\"" + tableId + "\"] .close-edit-button").forEach((el) => {
+            document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] .close-edit-button').forEach((el) => {
                 el.addEventListener("click", () => {
                     // console.log("Detected close-edit-button click");
                     // const th = el.parentNode.parentNode;
@@ -275,13 +275,13 @@ export class sortableTable {
 
             // add event to submit the data. Needs to fallback to the parent.
             // submit-data-button
-            document.querySelectorAll("table[data-sort-identifier=\"" + tableId + "\"] .submit-data-button").forEach((el) => {
+            document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] .submit-data-button').forEach((el) => {
                 el.addEventListener("click", () => {
                     let parent = getNearestParent(el, "form");
                     // console.log("I am parent", parent);
                     let id = parseInt(el.dataset.id);
                     let field = el.dataset.column;
-                    let value = parent.querySelector("input[type=\"text\"]").value;
+                    let value = parent.querySelector('input[type="text"]').value;
                     this.parent.submitInlineEdit(id, field, value);
                     // const th = el.parentNode.parentNode;
                     this.hideEditOptions(el);
@@ -321,7 +321,7 @@ export class sortableTable {
         let cell = getNearestParent(el, "td");
 
         // reset value in (now hidden) text input.
-        let input = cell.querySelector("input[type=\"text\"]");
+        let input = cell.querySelector('input[type="text"]');
         input.value = input.dataset.originalValue;
 
         // clear the filter for this group.
@@ -396,7 +396,7 @@ export class sortableTable {
             const tableId = this.tableIds[i];
             // console.log('Update headers for table "' + tableId + '"', tableId);
             // console.log('Found headers: ', document.querySelectorAll('table[data-sort-identifier="' + tableId + '"]').length);
-            document.querySelectorAll("table[data-sort-identifier=\"" + tableId + "\"] thead th[data-sort-column]").forEach((th) => {
+            document.querySelectorAll('table[data-sort-identifier="' + tableId + '"] thead th[data-sort-column]').forEach((th) => {
                 if (this.sortColumns[tableId] === th.dataset.sortColumn) {
                     th.classList.add("sortable_sorted");
                     if ("asc" === this.sortDirections[tableId]) {
@@ -542,17 +542,17 @@ export function updateHistory() {
             page: this.sortableTable.pages,
             column: this.sortableTable.sortColumns,
             direction: this.sortableTable.sortDirections,
-            filter: JSON.parse(JSON.stringify(this.filter))
+            filter: JSON.parse(JSON.stringify(this.filter)),
         };
         let string = objectToQueryString(obj);
         // console.log("Update history", string);
         let newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?" + string;
         window.history.pushState(
             {
-                path: newUrl
+                path: newUrl,
             },
             "",
-            newUrl
+            newUrl,
         );
     }
 }
@@ -561,7 +561,7 @@ export function storeFilterAndSort(storageKey, column, direction, filter) {
     let obj = {
         column: column,
         direction: direction,
-        filter: JSON.parse(JSON.stringify(filter))
+        filter: JSON.parse(JSON.stringify(filter)),
     };
     // console.log("storeFilterAndSort", storageKey, obj);
     window.store.set(storageKey, obj);
@@ -634,7 +634,7 @@ export function sortGroupedObjects(downloadedObjectGroups, pageSize) {
                     return b.last_activity_timestamp < a.last_activity_timestamp ? -1 : 1;
                 }
                 // otherwise, never sort on anything.
-                console.warn("Cannot do custom sort on \"" + sortInstructions + "\"!");
+                console.warn('Cannot do custom sort on "' + sortInstructions + '"!');
                 return a;
             });
             if (array[i].items.length > pageSize) {
@@ -661,10 +661,10 @@ export function launchSortableTable(groupedObjects) {
 
         // make sure grouped items is not longer than listPageSize.
         this.sortableTable.totalPages[table] = Math.ceil(groupedObjects[table].total / this.listPageSize);
-        console.log('pge', groupedObjects[table].page);
+        console.log("pge", groupedObjects[table].page);
         this.sortableTable.pages[table] = groupedObjects[table].page;
     }
-    console.log('pages', this.sortableTable.pages);
+    console.log("pages", this.sortableTable.pages);
 
     // configure sortable table with final result (not filter).
     this.sortableTable.sortColumns = this.defaultSortColumns;
