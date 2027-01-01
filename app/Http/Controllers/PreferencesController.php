@@ -79,40 +79,8 @@ final class PreferencesController extends Controller
      */
     public function index(AccountRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View
     {
-        $accounts              = $repository->getAccountsByType([
-            AccountTypeEnum::DEFAULT->value,
-            AccountTypeEnum::ASSET->value,
-            AccountTypeEnum::LOAN->value,
-            AccountTypeEnum::DEBT->value,
-            AccountTypeEnum::MORTGAGE->value,
-        ]);
         $isDocker              = config('firefly.is_docker');
-        $groupedAccounts       = [];
-
-        /** @var Account $account */
-        foreach ($accounts as $account) {
-            $type                                                                        = $account->accountType->type;
-            $role                                                                        = sprintf('opt_group_%s', $repository->getMetaValue($account, 'account_role'));
-
-            if (in_array($type, [AccountTypeEnum::MORTGAGE->value, AccountTypeEnum::DEBT->value, AccountTypeEnum::LOAN->value], true)) {
-                $role = sprintf('opt_group_l_%s', $type);
-            }
-
-            if ('opt_group_' === $role) {
-                $role = 'opt_group_defaultAsset';
-            }
-            $groupedAccounts[(string) trans(sprintf('firefly.%s', $role))][$account->id] = $account->name;
-        }
-        ksort($groupedAccounts);
-
-        /** @var array<int, int> $accountIds */
-        $accountIds            = $accounts->pluck('id')->toArray();
         $viewRange             = Navigation::getViewRange(false);
-        $frontpageAccountsPref = Preferences::get('frontpage_accounts', $accountIds);
-        $frontpageAccounts     = $frontpageAccountsPref->data;
-        if (!is_array($frontpageAccounts)) {
-            $frontpageAccounts = $accountIds;
-        }
         $language              = Steam::getLanguage();
         $languages             = config('firefly.languages');
         $locale                = Preferences::get('locale', config('firefly.default_locale', 'equal'))->data;
@@ -146,11 +114,6 @@ final class PreferencesController extends Controller
             $locales = [];
         }
         $locales               = ['equal' => (string) trans('firefly.equal_to_language')] + $locales;
-        // an important fallback is that the frontPageAccount array gets refilled automatically
-        // when it turns up empty.
-        if (0 === count($frontpageAccounts)) {
-            $frontpageAccounts = $accountIds;
-        }
 
         $mapEnabled            = true === AppConfiguration::get('enable_external_map', config('firefly.enable_external_map', false))->data;
 
@@ -158,9 +121,7 @@ final class PreferencesController extends Controller
             'anonymous'          => $anonymous,
             'language'           => $language,
             'mapEnabled'         => $mapEnabled,
-            'groupedAccounts'    => $groupedAccounts,
             'isDocker'           => $isDocker,
-            'frontpageAccounts'  => $frontpageAccounts,
             'languages'          => $languages,
             'darkMode'           => $darkMode,
             'availableDarkModes' => $availableDarkModes,
@@ -187,14 +148,14 @@ final class PreferencesController extends Controller
     {
         Log::debug('postIndex for preferences.');
         // front page accounts
-        $frontpageAccounts = [];
-        if (is_array($request->input('frontpageAccounts')) && count($request->input('frontpageAccounts')) > 0) {
-            foreach ($request->input('frontpageAccounts') as $id) {
-                $frontpageAccounts[] = (int) $id;
-            }
-            Log::debug('Update frontpageAccounts', $frontpageAccounts);
-            Preferences::set('frontpage_accounts', $frontpageAccounts);
-        }
+//        $frontpageAccounts = [];
+//        if (is_array($request->input('frontpageAccounts')) && count($request->input('frontpageAccounts')) > 0) {
+//            foreach ($request->input('frontpageAccounts') as $id) {
+//                $frontpageAccounts[] = (int) $id;
+//            }
+//            Log::debug('Update frontpageAccounts', $frontpageAccounts);
+//            Preferences::set('frontpage_accounts', $frontpageAccounts);
+//        }
 
         // extract notifications:
         //        $keys              = array_map(function (string $value): string {

@@ -93,7 +93,7 @@ final class Preference extends Model
 
             /** @var null|Preference $preference */
             $preference  = null;
-            $items       = config('firefly.admin_specific_prefs');
+            $items       = config('firefly.user_group_specific_prefs');
             $value       = self::normalizeName($value);
 
             if (null !== $userGroupId && in_array($value, $items, true)) {

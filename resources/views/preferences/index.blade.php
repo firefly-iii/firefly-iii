@@ -37,14 +37,6 @@
                                 type="button" role="tab" aria-controls="layout-tab-pane"
                                 aria-selected="false">{{ __('firefly.preferences_layout') }}</button>
                     </li>
-                    <!--
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="notifications-tab" data-bs-toggle="tab"
-                                data-bs-target="#notifications-tab-pane" type="button" role="tab"
-                                aria-controls="notifications-tab-pane"
-                                aria-selected="false">{{ __('firefly.preferences_notifications') }}</button>
-                    </li>
-                    -->
                 </ul>
                 <div class="tab-content" id="preferencesTabContent">
                     <div class="tab-pane fade show active" id="general-tab-pane" role="tabpanel" aria-labelledby="general-tab" tabindex="0">
@@ -209,27 +201,9 @@
                                     </div>
                                     <div class="card-body">
                                         <p>{{ __('firefly.pref_home_screen_accounts_help') }}</p>
-                                        @foreach($groupedAccounts as $type => $accounts)
-                                            <strong>{{ $type }}</strong>
-                                            @foreach($accounts as $id => $name)
-                                                <div class="form-group">
-                                                    <div class="col-sm-10">
-                                                        <div class="checkbox">
-                                                            <label>
-                                                                @if(in_array($id, $frontpageAccounts) || 0 === count($frontpageAccounts))
-                                                                    <input type="checkbox" name="frontpageAccounts[]"
-                                                                           value="{{ $id }}"
-                                                                           checked> {{ $name }}
-                                                                @else
-                                                                    <input type="checkbox" name="frontpageAccounts[]"
-                                                                           value="{{ $id }}"> {{ $name }}
-                                                                @endif
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        @endforeach
+                                        <p>
+                                            <button type="button" href="#" class="btn btn-secondary"><em class="bi bi-joystick"></em></button>
+                                        </p>
                                     </div>
                                 </div>
                             </div>

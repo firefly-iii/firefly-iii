@@ -216,7 +216,15 @@ return [
     ],
 
     // administration specific preferences
-    'admin_specific_prefs'                     => [],
+    'user_group_specific_prefs'                     => [],
+
+    // renamed preferences:
+    'renamed_preferences' => [
+        'frontpageAccounts' => 'frontpage_accounts',
+        'frontpageaccounts' => 'frontpage_accounts',
+        'darkMode' => 'dark_mode',
+        'darkmode' => 'dark_mode',
+    ],
 
     // default user-related values
     'darkMode'                                 => 'browser',

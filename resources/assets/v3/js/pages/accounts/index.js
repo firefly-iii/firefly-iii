@@ -275,7 +275,7 @@ let index = function () {
                     filter: filter, // same.
                     end: end,
                 };
-                offset = (page - 1) * this.listPageSize;
+                offset = 0;
             }
             new Get()
                 .list(downloadParams)
@@ -317,9 +317,6 @@ let index = function () {
                     // );
                     for (let i = 0; i < response.data.data.length; i++) {
                         if (Object.hasOwn(response.data.data, i)) {
-                            if (i < offset) {
-                                continue;
-                            }
                             let current = this.filterAmounts(response.data.data[i]);
                             let objectGroupTitle = current.attributes.object_group_title;
                             let objectGroupId = null === current.attributes.object_group_id ? 0 : parseInt(current.attributes.object_group_id);
@@ -345,6 +342,10 @@ let index = function () {
                                 };
                             }
                             downloadedObjectGroups[group].total += 1;
+
+                            if (i < offset) {
+                                continue;
+                            }
 
                             // we will stop adding items to this group once the list page size is reached.
                             // unless we must do a resorting later on.

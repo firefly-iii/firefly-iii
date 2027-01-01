@@ -51,6 +51,7 @@ export class sortableTable {
             //this.sortDirections[tableId] = "asc";
             this.pages[tableId] = this.pages[tableId] ?? 1;
             this.totalPages[tableId] = Object.hasOwn(this.totalPages, tableId) ? this.totalPages[tableId] : 1;
+            console.log('Total pages for table "' + tableId + '" is', this.totalPages[tableId]);
             this.loadingNewSorts[tableId] = false;
             // this.tableIds[tableId] = {
             //     sortColumn: "order",
@@ -661,8 +662,9 @@ export function launchSortableTable(groupedObjects) {
 
         // make sure grouped items is not longer than listPageSize.
         this.sortableTable.totalPages[table] = Math.ceil(groupedObjects[table].total / this.listPageSize);
-        console.log("pge", groupedObjects[table].page);
+        console.log("page: ", groupedObjects[table].page);
         this.sortableTable.pages[table] = groupedObjects[table].page;
+        console.log('pages for table "' + table + '" is', this.sortableTable.pages[table]);
     }
     console.log("pages", this.sortableTable.pages);
 

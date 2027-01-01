@@ -1405,7 +1405,7 @@ return [
     'dark_mode_preference'                                => 'Dark mode',
     'dark_mode_preference_help'                           => 'Tell Firefly III when to use dark mode.',
     'pref_home_screen_accounts'                           => 'Home screen accounts',
-    'pref_home_screen_accounts_help'                      => 'Which accounts should be displayed on the home page?',
+    'pref_home_screen_accounts_help'                      => 'This option is moved. Look for the icon below on the dashboard. It can be found in the top right corner.',
     'pref_view_range'                                     => 'View range',
     'pref_view_range_help'                                => 'Some charts are automatically grouped in periods. Your budgets will also be grouped in periods. What period would you prefer?',
     'pref_1D'                                             => 'One day',

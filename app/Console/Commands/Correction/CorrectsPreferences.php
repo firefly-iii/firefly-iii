@@ -36,14 +36,21 @@ final class CorrectsPreferences extends Command
     protected $description = 'Give Firefly III preferences a user group ID so they can be made administration specific.';
 
     #[Override]
-    protected $signature   = 'correction:preferences';
+    protected $signature = 'correction:preferences';
 
     /**
      * Execute the console command.
      */
     public function handle(): int
     {
-        $items = config('firefly.admin_specific_prefs'); // this array is currently empty.
+        $this->movePreferencesToUserGroup();
+        $this->renamePreferences();
+        return CommandAlias::SUCCESS;
+    }
+
+    private function movePreferencesToUserGroup(): void
+    {
+        $items = config('firefly.user_group_specific_prefs'); // this array is currently empty.
         $users = User::get();
 
         /** @var User $user */
@@ -66,6 +73,44 @@ final class CorrectsPreferences extends Command
             }
         }
 
-        return CommandAlias::SUCCESS;
+    }
+
+    private function newPreferenceExists(Preference $preference, string $name)
+    {
+        $set = Preference::query()
+                         ->where('name', $name)
+                         ->where('user_id', $preference->user_id)->get();
+        /** @var Preference $preference */
+        foreach ($set as $preference) {
+            if ($preference->name === $name) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private function renamePreferences(): void
+    {
+        $names       = config('firefly.renamed_preferences');
+        $preferences = Preference::query()->whereIn('name', array_keys($names))->get();
+
+        /** @var Preference $preference */
+        foreach ($preferences as $preference) {
+            /**
+             * @var string $oldName
+             * @var string $newName
+             */
+            foreach ($names as $oldName => $newName) {
+                if ($preference->name === $oldName) {
+                    if (!$this->newPreferenceExists($preference, $newName)) {
+                        $preference->name = $newName;
+                        $preference->save();
+                        $this->info(sprintf('Renamed preference "%s" to "%s" for user #%d ("%s").', $oldName, $newName, $preference->user_id, $preference->user->email));
+                        continue;
+                    }
+                    $preference->forceDelete();
+                }
+            }
+        }
     }
 }
