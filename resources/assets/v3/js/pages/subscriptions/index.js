@@ -457,13 +457,6 @@ let index = function () {
                     }
                 })
                 .then(() => {
-                    const tBodies = document.querySelectorAll(".sortable tbody");
-                    tBodies.forEach((tbody) => {
-                        addDrag(tbody);
-                    });
-                    // console.log("Total", this.totalSubscriptions);
-                })
-                .then(() => {
                     // check for collapsed cards.
                     document.querySelectorAll(".subscriptions-card").forEach(function (v) {
                         let configName = "subscription-card-collapse-" + v.dataset.group;
@@ -486,7 +479,15 @@ let index = function () {
                         }
                     });
                     this.loadingPage = false;
+                }).then(() => {
+                queueMicrotask(() => {
+                    const tBodies = document.querySelectorAll(".sortable tbody");
+                    console.log("Adding drag and drop to", tBodies.length, "tables.");
+                    tBodies.forEach((tbody) => {
+                        addDrag(tbody);
+                    });
                 });
+            });
         },
         submitInlineEdit(id, field, value) {
             let tableId;

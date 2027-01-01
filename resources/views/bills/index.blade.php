@@ -65,7 +65,7 @@
                             </thead>
                             <tbody>
                             <template x-for="subscription in data.items" :key="subscription.id">
-                                <tr>
+                                <tr :data-id="subscription.id">
                                     <td x-show="visibleColumns.includes('order')">
                                         <template x-if="'asc' === sortableTable.sortDirections[tableId] && 'order' === sortableTable.sortColumns[tableId] && groupedObjects[tableId].items.length > 1">
                                             <span class="btn btn-outline-secondary btn-sm bi bi-list object-handle"></span>
