@@ -51,7 +51,7 @@ store.set("cacheValid", localValue === serverValue);
 store.set("lastactivity", serverValue);
 
 // get a bunch of variables, and then use them to build the store
-const preferences = await getVariables(["view_range", "anonymous", "darkmode", "locale", "language", "convert_to_primary"]);
+const preferences = await getVariables(["view_range", "anonymous", "locale", "language", "convert_to_primary"]);
 
 const range = getViewRange(preferences.view_range, new Date());
 if (!store.get("start") || !store.get("end")) {

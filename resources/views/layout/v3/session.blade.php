@@ -352,7 +352,7 @@
 
         const setStoredTheme = (theme) => {
             localStorage.setItem(STORAGE_KEY, theme);
-            window.axios.put('api/v1/preferences/darkMode', {data: theme});
+            window.axios.put('api/v1/preferences/dark_mode', {data: theme});
         }
 
         const prefersDark = () => globalThis.matchMedia('(prefers-color-scheme: dark)').matches;

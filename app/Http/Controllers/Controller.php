@@ -155,7 +155,7 @@ abstract class Controller extends BaseController
                 $this->primaryCurrency  = Amount::getPrimaryCurrency();
                 $language               = Steam::getLanguage();
                 $locale                 = Steam::getLocale();
-                $darkMode               = Preferences::get('darkMode', 'browser')->data;
+                $darkMode               = Preferences::get('dark_mode', 'browser')->data;
                 $this->convertToPrimary = Amount::convertToPrimary();
                 $page                   = $this->getPageName();
                 $shownDemo              = $this->hasSeenDemo();

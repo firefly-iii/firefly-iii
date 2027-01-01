@@ -117,7 +117,7 @@ final class PreferencesController extends Controller
         $languages             = config('firefly.languages');
         $locale                = Preferences::get('locale', config('firefly.default_locale', 'equal'))->data;
         $listPageSize          = Preferences::get('listPageSize', 50)->data;
-        $darkMode              = Preferences::get('darkMode', 'browser')->data;
+        $darkMode              = Preferences::get('dark_mode', 'browser')->data;
         $customFiscalYear      = Preferences::get('customFiscalYear', 0)->data;
         $fiscalYearStartStr    = Preferences::get('fiscalYearStart', '01-01')->data;
         $convertToPrimary      = $this->convertToPrimary;
@@ -306,7 +306,7 @@ final class PreferencesController extends Controller
         // dark mode
         $darkMode          = $request->input('darkMode') ?? 'browser';
         if (in_array($darkMode, config('firefly.available_dark_modes'), true)) {
-            Preferences::set('darkMode', $darkMode);
+            Preferences::set('dark_mode', $darkMode);
         }
 
         // anonymous amounts?
