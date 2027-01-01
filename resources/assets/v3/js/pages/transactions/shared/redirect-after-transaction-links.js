@@ -5,7 +5,7 @@ export function redirectAfterTransactionLinks(oldI, oldJ) {
         if (Object.hasOwn(this.links, i)) {
             for (let j = 0; j < this.links[i].length; j++) {
                 if (Object.hasOwn(this.links[i], j)) {
-                    if (false === this.links[i][i].stored) {
+                    if (false === this.links[i][j].stored) {
                         completed = false;
                     }
                 }

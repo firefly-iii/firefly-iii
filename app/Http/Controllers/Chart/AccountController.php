@@ -376,11 +376,11 @@ final class AccountController extends Controller
         $end            = clone session('end', today(config('app.timezone'))->endOfMonth());
         $defaultSet     = $repository->getAccountsByType([AccountTypeEnum::DEFAULT->value, AccountTypeEnum::ASSET->value])->pluck('id')->toArray();
         // Log::debug('Default set is ', $defaultSet);
-        $frontpage      = Preferences::get('frontpageAccounts', $defaultSet);
+        $frontpage      = Preferences::get('frontpage_accounts', $defaultSet);
         $frontpageArray = is_array($frontpage->data) ? $frontpage->data : [];
         Log::debug('Frontpage preference set is ', $frontpageArray);
         if (0 === count($frontpageArray)) {
-            Preferences::set('frontpageAccounts', $defaultSet);
+            Preferences::set('frontpage_accounts', $defaultSet);
             Log::debug('frontpage set is empty!');
         }
         $accounts       = $repository->getAccountsById($frontpageArray);

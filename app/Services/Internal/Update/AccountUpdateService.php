@@ -346,7 +346,7 @@ final class AccountUpdateService
         if (true === $account->active) {
             return;
         }
-        $preference      = Preferences::getForUser($account->user, 'frontpageAccounts');
+        $preference      = Preferences::getForUser($account->user, 'frontpage_accounts');
         if (null === $preference) {
             return;
         }
@@ -365,6 +365,6 @@ final class AccountUpdateService
             }
         }
         Log::debug('Final new array is', $new);
-        Preferences::setForUser($account->user, 'frontpageAccounts', $new);
+        Preferences::setForUser($account->user, 'frontpage_accounts', $new);
     }
 }

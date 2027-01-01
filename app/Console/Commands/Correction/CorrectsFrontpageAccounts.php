@@ -51,7 +51,7 @@ final class CorrectsFrontpageAccounts extends Command
 
         /** @var User $user */
         foreach ($users as $user) {
-            $preference = Preferences::getForUser($user, 'frontpageAccounts');
+            $preference = Preferences::getForUser($user, 'frontpage_accounts');
             if (null !== $preference) {
                 $this->fixPreference($preference);
             }
@@ -81,6 +81,6 @@ final class CorrectsFrontpageAccounts extends Command
                 }
             }
         }
-        Preferences::setForUser($preference->user, 'frontpageAccounts', $fixed);
+        Preferences::setForUser($preference->user, 'frontpage_accounts', $fixed);
     }
 }

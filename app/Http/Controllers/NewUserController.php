@@ -111,7 +111,7 @@ final class NewUserController extends Controller
 
         // store frontpage preferences:
         $accounts      = $this->repository->getAccountsByType([AccountTypeEnum::ASSET->value])->pluck('id')->toArray();
-        Preferences::set('frontpageAccounts', $accounts);
+        Preferences::set('frontpage_accounts', $accounts);
 
         // mark.
         Preferences::mark();

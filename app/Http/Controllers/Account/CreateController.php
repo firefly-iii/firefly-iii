@@ -148,13 +148,13 @@ final class CreateController extends Controller
         Log::channel('audit')->info('Stored new account.', $data);
 
         // update preferences if necessary:
-        $frontpage = Preferences::get('frontpageAccounts', [])->data;
+        $frontpage = Preferences::get('frontpage_accounts', [])->data;
         if (!is_array($frontpage)) {
             $frontpage = [];
         }
         if (AccountTypeEnum::ASSET->value === $account->accountType->type) {
             $frontpage[] = $account->id;
-            Preferences::set('frontpageAccounts', $frontpage);
+            Preferences::set('frontpage_accounts', $frontpage);
         }
 
         // store attachment(s):

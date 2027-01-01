@@ -108,7 +108,7 @@ final class PreferencesController extends Controller
         /** @var array<int, int> $accountIds */
         $accountIds            = $accounts->pluck('id')->toArray();
         $viewRange             = Navigation::getViewRange(false);
-        $frontpageAccountsPref = Preferences::get('frontpageAccounts', $accountIds);
+        $frontpageAccountsPref = Preferences::get('frontpage_accounts', $accountIds);
         $frontpageAccounts     = $frontpageAccountsPref->data;
         if (!is_array($frontpageAccounts)) {
             $frontpageAccounts = $accountIds;
@@ -193,7 +193,7 @@ final class PreferencesController extends Controller
                 $frontpageAccounts[] = (int) $id;
             }
             Log::debug('Update frontpageAccounts', $frontpageAccounts);
-            Preferences::set('frontpageAccounts', $frontpageAccounts);
+            Preferences::set('frontpage_accounts', $frontpageAccounts);
         }
 
         // extract notifications:

@@ -90,7 +90,7 @@ let index = function () {
             });
             this.$watch("frontpage_accounts", (newValue, oldValue) => {
                 if (newValue !== oldValue) {
-                    setVariable("frontpageaccounts", newValue);
+                    setVariable("frontpage_accounts", newValue);
                     this.loadAccounts();
                     if (0 !== oldValue.length) {
                         //console.log("WILL REDRAW CHART [1]", newValue);
@@ -182,11 +182,11 @@ let index = function () {
                     "dashboard_sankey_chart",
                     "dashboard_expense_account_chart",
                     "dashboard_revenue_account_chart",
-                    "frontpageaccounts",
+                    "frontpage_accounts",
                 ]).then((values) => {
                     this.anonymous = values.anonymous;
 
-                    this.frontpage_accounts = this.sortFrontPageAccounts(values.frontpageaccounts);
+                    this.frontpage_accounts = this.sortFrontPageAccounts(values.frontpage_accounts);
                     // store values, default to true:
                     this.dashboard_subscriptions = null === values.dashboard_subscriptions ? true : values.dashboard_subscriptions;
                     this.dashboard_piggy_banks = null === values.dashboard_piggy_banks ? true : values.dashboard_piggy_banks;
