@@ -24,12 +24,10 @@ declare(strict_types=1);
 namespace FireflyIII\Http\Controllers;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
 use FireflyIII\Events\Preferences\UserGroupChangedPrimaryCurrency;
 use FireflyIII\Events\Test\UserTestsNotificationChannel;
 use FireflyIII\Exceptions\FireflyException;
 use FireflyIII\Http\Requests\PreferencesRequest;
-use FireflyIII\Models\Account;
 use FireflyIII\Models\Preference;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use FireflyIII\Support\Facades\AppConfiguration;
@@ -79,29 +77,29 @@ final class PreferencesController extends Controller
      */
     public function index(AccountRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View
     {
-        $isDocker              = config('firefly.is_docker');
-        $viewRange             = Navigation::getViewRange(false);
-        $language              = Steam::getLanguage();
-        $languages             = config('firefly.languages');
-        $locale                = Preferences::get('locale', config('firefly.default_locale', 'equal'))->data;
-        $listPageSize          = Preferences::get('list_page_size', 50)->data;
-        $darkMode              = Preferences::get('dark_mode', 'browser')->data;
-        $customFiscalYear      = Preferences::get('custom_fiscal_year', 0)->data;
-        $fiscalYearStartStr    = Preferences::get('fiscal_year_start', '01-01')->data;
-        $convertToPrimary      = $this->convertToPrimary;
+        $isDocker           = config('firefly.is_docker');
+        $viewRange          = Navigation::getViewRange(false);
+        $language           = Steam::getLanguage();
+        $languages          = config('firefly.languages');
+        $locale             = Preferences::get('locale', config('firefly.default_locale', 'equal'))->data;
+        $listPageSize       = Preferences::get('list_page_size', 50)->data;
+        $darkMode           = Preferences::get('dark_mode', 'browser')->data;
+        $customFiscalYear   = Preferences::get('custom_fiscal_year', 0)->data;
+        $fiscalYearStartStr = Preferences::get('fiscal_year_start', '01-01')->data;
+        $convertToPrimary   = $this->convertToPrimary;
         if (is_array($fiscalYearStartStr)) {
             $fiscalYearStartStr = '01-01';
         }
-        $fiscalYearStart       = sprintf('%s-%s', Carbon::now()->format('Y'), (string) $fiscalYearStartStr);
-        $tjOptionalFields      = Preferences::get('transaction_journal_optional_fields', [])->data;
+        $fiscalYearStart    = sprintf('%s-%s', Carbon::now()->format('Y'), (string) $fiscalYearStartStr);
+        $tjOptionalFields   = Preferences::get('transaction_journal_optional_fields', [])->data;
 
         // missing fields will give an error unless set, so:
         $tjOptionalFields['external_url'] ??= false;
         $tjOptionalFields['location']     ??= false;
         $tjOptionalFields['links']        ??= false;
 
-        $availableDarkModes    = config('firefly.available_dark_modes');
-        $anonymous             = Steam::anonymous();
+        $availableDarkModes = config('firefly.available_dark_modes');
+        $anonymous          = Steam::anonymous();
 
         ksort($languages);
 
@@ -113,9 +111,9 @@ final class PreferencesController extends Controller
             Log::error($e->getMessage());
             $locales = [];
         }
-        $locales               = ['equal' => (string) trans('firefly.equal_to_language')] + $locales;
+        $locales            = ['equal' => (string) trans('firefly.equal_to_language')] + $locales;
 
-        $mapEnabled            = true === AppConfiguration::get('enable_external_map', config('firefly.enable_external_map', false))->data;
+        $mapEnabled         = true === AppConfiguration::get('enable_external_map', config('firefly.enable_external_map', false))->data;
 
         return view('preferences.index', [
             'anonymous'          => $anonymous,
@@ -156,9 +154,8 @@ final class PreferencesController extends Controller
         session()->forget('end');
         session()->forget('range');
 
-
         // convert primary
-        $convertToPrimary  = 1 === (int) $request->input('convertToPrimary');
+        $convertToPrimary = 1 === (int) $request->input('convertToPrimary');
         if ($convertToPrimary && !$this->convertToPrimary) {
             // set to true!
             Log::debug('User sets convertToPrimary to true.');
@@ -170,9 +167,9 @@ final class PreferencesController extends Controller
         Preferences::set('convert_to_primary', $convertToPrimary);
 
         // custom fiscal year
-        $customFiscalYear  = 1 === (int) $request->input('customFiscalYear');
+        $customFiscalYear = 1 === (int) $request->input('customFiscalYear');
         Preferences::set('custom_fiscal_year', $customFiscalYear);
-        $fiscalYearString  = (string) $request->input('fiscalYearStart');
+        $fiscalYearString = (string) $request->input('fiscalYearStart');
         if ('' !== $fiscalYearString) {
             $fiscalYearStart = Carbon::parse($fiscalYearString, config('app.timezone'))->format('m-d');
             Preferences::set('fiscal_year_start', $fiscalYearStart);
@@ -180,15 +177,15 @@ final class PreferencesController extends Controller
 
         // save page size:
         Preferences::set('list_page_size', 50);
-        $listPageSize      = (int) $request->input('listPageSize');
+        $listPageSize     = (int) $request->input('listPageSize');
         if ($listPageSize > 0 && $listPageSize < 1337) {
             Preferences::set('list_page_size', $listPageSize);
         }
 
         // language:
         /** @var Preference $currentLang */
-        $currentLang       = Preferences::get('language', 'en_US');
-        $lang              = $request->input('language');
+        $currentLang      = Preferences::get('language', 'en_US');
+        $lang             = $request->input('language');
         if (array_key_exists($lang, config('firefly.languages'))) {
             Preferences::set('language', $lang);
         }
@@ -205,8 +202,8 @@ final class PreferencesController extends Controller
         }
 
         // optional fields for transactions:
-        $setOptions        = $request->input('tj') ?? [];
-        $optionalTj        = [
+        $setOptions       = $request->input('tj') ?? [];
+        $optionalTj       = [
             'interest_date'      => array_key_exists('interest_date', $setOptions),
             'book_date'          => array_key_exists('book_date', $setOptions),
             'process_date'       => array_key_exists('process_date', $setOptions),
@@ -223,13 +220,13 @@ final class PreferencesController extends Controller
         Preferences::set('transaction_journal_optional_fields', $optionalTj);
 
         // dark mode
-        $darkMode          = $request->input('darkMode') ?? 'browser';
+        $darkMode         = $request->input('darkMode') ?? 'browser';
         if (in_array($darkMode, config('firefly.available_dark_modes'), true)) {
             Preferences::set('dark_mode', $darkMode);
         }
 
         // anonymous amounts?
-        $anonymous         = '1' === $request->input('anonymous');
+        $anonymous        = '1' === $request->input('anonymous');
         Preferences::set('anonymous', $anonymous);
 
         // save and continue

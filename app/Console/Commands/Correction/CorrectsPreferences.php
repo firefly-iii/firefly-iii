@@ -36,7 +36,7 @@ final class CorrectsPreferences extends Command
     protected $description = 'Give Firefly III preferences a user group ID so they can be made administration specific.';
 
     #[Override]
-    protected $signature = 'correction:preferences';
+    protected $signature   = 'correction:preferences';
 
     /**
      * Execute the console command.
@@ -45,6 +45,7 @@ final class CorrectsPreferences extends Command
     {
         $this->movePreferencesToUserGroup();
         $this->renamePreferences();
+
         return CommandAlias::SUCCESS;
     }
 
@@ -72,20 +73,19 @@ final class CorrectsPreferences extends Command
                 $this->info(sprintf('Migrated %d preference(s) for user #%d ("%s").', $count, $user->id, $user->email));
             }
         }
-
     }
 
     private function newPreferenceExists(Preference $preference, string $name): bool
     {
-        $set = Preference::query()
-                         ->where('name', $name)
-                         ->where('user_id', $preference->user_id)->get();
+        $set = Preference::query()->where('name', $name)->where('user_id', $preference->user_id)->get();
+
         /** @var Preference $preference */
         foreach ($set as $preference) {
             if ($preference->name === $name) {
                 return true;
             }
         }
+
         return false;
     }
 
@@ -106,6 +106,7 @@ final class CorrectsPreferences extends Command
                         $preference->name = $newName;
                         $preference->save();
                         $this->info(sprintf('Renamed preference "%s" to "%s" for user #%d ("%s").', $oldName, $newName, $preference->user_id, $preference->user->email));
+
                         continue;
                     }
                     $preference->forceDelete();
