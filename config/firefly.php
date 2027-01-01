@@ -907,6 +907,7 @@ return [
         'TransactionGroup'  => [
             'id',
             'date',
+            'amount'
         ],
         'Account'           => [
             'id',

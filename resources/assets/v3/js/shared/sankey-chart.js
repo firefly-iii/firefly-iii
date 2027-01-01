@@ -78,6 +78,8 @@ export default class {
             end: format(this.end, "y-MM-dd"),
             type: "withdrawal,deposit",
             page: 1,
+            sort: 'amount',
+            'limit': 35
         };
         this.downloadTransactions(params);
     }
