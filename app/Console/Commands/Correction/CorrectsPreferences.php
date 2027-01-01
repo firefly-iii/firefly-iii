@@ -75,7 +75,7 @@ final class CorrectsPreferences extends Command
 
     }
 
-    private function newPreferenceExists(Preference $preference, string $name)
+    private function newPreferenceExists(Preference $preference, string $name): bool
     {
         $set = Preference::query()
                          ->where('name', $name)
