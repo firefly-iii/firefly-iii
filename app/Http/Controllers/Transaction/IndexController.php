@@ -84,7 +84,7 @@ final class IndexController extends Controller
         $subTitleIcon  = config('firefly.transactionIconsByType.'.$objectType);
         $types         = config('firefly.transactionTypesByType.'.$objectType);
         $page          = (int) $request->input('page');
-        $pageSize      = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize      = (int) Preferences::get('list_page_size', 50)->data;
 
         if (!$start instanceof Carbon) {
             $viewRange = Navigation::getViewRange(true);
@@ -146,7 +146,7 @@ final class IndexController extends Controller
         $types        = config('firefly.transactionTypesByType.'.$objectType);
         $page         = (int) $request->input('page');
         $page         = clamp($page, 1, 2 ** 16);
-        $pageSize     = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize     = (int) Preferences::get('list_page_size', 50)->data;
         $path         = route('transactions.index.all', [$objectType]);
         $first        = $this->repository->firstNull();
         $start        = $first instanceof TransactionJournal ? $first->date : new Carbon();

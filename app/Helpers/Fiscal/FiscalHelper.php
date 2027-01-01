@@ -41,7 +41,7 @@ final class FiscalHelper implements FiscalHelperInterface
      */
     public function __construct()
     {
-        $this->useCustomFiscalYear = (bool) Preferences::get('customFiscalYear', false)->data;
+        $this->useCustomFiscalYear = (bool) Preferences::get('custom_fiscal_year', false)->data;
     }
 
     /**
@@ -77,7 +77,7 @@ final class FiscalHelper implements FiscalHelperInterface
         // get start mm-dd. Then create a start date in the year passed.
         $startDate = clone $date;
         if ($this->useCustomFiscalYear) {
-            $prefStartStr = Preferences::get('fiscalYearStart', '01-01')->data;
+            $prefStartStr = Preferences::get('fiscal_year_start', '01-01')->data;
             if (is_array($prefStartStr)) {
                 $prefStartStr = '01-01';
             }

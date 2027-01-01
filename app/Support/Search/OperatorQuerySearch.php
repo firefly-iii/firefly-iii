@@ -260,7 +260,7 @@ final class OperatorQuerySearch implements SearchInterface
         $this->collector->setUser($user);
         $this->collector->withAccountInformation()->withCategoryInformation()->withBudgetInformation();
 
-        $this->setLimit((int) Preferences::getForUser($user, 'listPageSize', 50)->data);
+        $this->setLimit((int) Preferences::getForUser($user, 'list_page_size', 50)->data);
     }
 
     private function findCurrency(string $value): ?TransactionCurrency

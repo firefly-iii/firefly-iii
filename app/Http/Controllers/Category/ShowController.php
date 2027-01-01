@@ -86,7 +86,7 @@ final class ShowController extends Controller
         $page         = (int) $request->input('page');
         $page         = clamp($page, 1, 2 ** 16);
         $attachments  = $this->repository->getAttachments($category);
-        $pageSize     = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize     = (int) Preferences::get('list_page_size', 50)->data;
         $oldest       = $this->repository->firstUseDate($category) ?? today(config('app.timezone'))->startOfYear();
         $periods      = $this->getCategoryPeriodOverview($category, $oldest, $end);
         $path         = route('categories.show', [$category->id, $start->format('Y-m-d'), $end->format('Y-m-d')]);
@@ -129,7 +129,7 @@ final class ShowController extends Controller
         $subTitleIcon = 'bi-bookmark';
         $page         = (int) $request->input('page');
         $page         = clamp($page, 1, 2 ** 16);
-        $pageSize     = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize     = (int) Preferences::get('list_page_size', 50)->data;
         $start        = null;
         $end          = null;
         $periods      = new Collection();

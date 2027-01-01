@@ -116,7 +116,7 @@ final class ShowController extends Controller
         $today            = today(config('app.timezone'));
         $subTitleIcon     = config(sprintf('firefly.subIconsByIdentifier.%s', $account->accountType->type));
         $page             = (int) $request->input('page');
-        $pageSize         = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize         = (int) Preferences::get('list_page_size', 50)->data;
         $accountCurrency  = $this->repository->getAccountCurrency($account);
         $currency         = $accountCurrency ?? $this->primaryCurrency;
         $fStart           = $start->isoFormat($this->monthAndDayFormat);
@@ -198,7 +198,7 @@ final class ShowController extends Controller
         $subTitleIcon = config('firefly.subIconsByIdentifier.'.$account->accountType->type);
         $page         = (int) $request->input('page');
         $page         = clamp($page, 1, 2 ** 16);
-        $pageSize     = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize     = (int) Preferences::get('list_page_size', 50)->data;
         $currency     = $this->repository->getAccountCurrency($account) ?? $this->primaryCurrency;
         $subTitle     = (string) trans('firefly.all_journals_for_account', ['name' => $account->name]);
         $periods      = new Collection();

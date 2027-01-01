@@ -242,7 +242,7 @@ abstract class Controller extends BaseController
                 /** @var User $user */
                 $user     = auth()->user();
 
-                $pageSize = (int) Preferences::getForUser($user, 'listPageSize', 50)->data;
+                $pageSize = (int) Preferences::getForUser($user, 'list_page_size', 50)->data;
                 $bag->set($integer, $pageSize);
             }
         }

@@ -86,7 +86,7 @@ final class NoCategoryController extends Controller
         /** @var Carbon $end */
         $page      = (int) $request->input('page');
         $page      = clamp($page, 1, 2 ** 16);
-        $pageSize  = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize  = (int) Preferences::get('list_page_size', 50)->data;
         $subTitle  = trans('firefly.without_category_between', [
             'start' => $start->isoFormat($this->monthAndDayFormat),
             'end'   => $end->isoFormat($this->monthAndDayFormat),
@@ -128,7 +128,7 @@ final class NoCategoryController extends Controller
         $periods   = new Collection();
         $page      = (int) $request->input('page');
         $page      = clamp($page, 1, 2 ** 16);
-        $pageSize  = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize  = (int) Preferences::get('list_page_size', 50)->data;
         Log::debug('Start of noCategory()');
         $subTitle  = (string) trans('firefly.all_journals_without_category');
         $first     = $this->journalRepos->firstNull();

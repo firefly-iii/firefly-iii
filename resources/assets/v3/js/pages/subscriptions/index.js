@@ -138,7 +138,7 @@ let index = function () {
             });
 
             // respond to drag and drop.
-            getVariable("listpagesize").then((listPageSize) => {
+            getVariable("list_page_size").then((listPageSize) => {
                 this.listPageSize = listPageSize;
                 this.downloadObjects(null);
 

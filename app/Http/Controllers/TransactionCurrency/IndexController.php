@@ -73,7 +73,7 @@ final class IndexController extends Controller
         $user       = auth()->user();
         $page       = 0 === (int) $request->input('page') ? 1 : (int) $request->input('page');
         $page       = clamp($page, 1, 2 ** 16);
-        $pageSize   = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize   = (int) Preferences::get('list_page_size', 50)->data;
         $collection = $this->repository->getAll();
 
         // order so default and enabled are on top:

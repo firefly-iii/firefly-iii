@@ -88,10 +88,6 @@ final class PreferencesController extends Controller
         $manager           = $this->getManager();
         $preference->name  = Preference::normalizeName($preference->name);
         $preference->save();
-        if ('currencypreference' === $preference->name) {
-            throw new FireflyException('Please use api/v1/currencies/primary instead.');
-        }
-
         $hiddenPreferences = config('firefly.api_hidden_preference_keys');
         if (auth()->user()->hasRole('demo')) {
             $hiddenPreferences = array_merge($hiddenPreferences, config('firefly.demo_hidden_preference_keys'));
@@ -138,9 +134,6 @@ final class PreferencesController extends Controller
         $manager     = $this->getManager();
         $data        = $request->getAll();
 
-        if ('currencypreference' === $data['name']) {
-            throw new FireflyException('Please use api/v1/currencies/default instead.');
-        }
         if ('language' === $data['name'] && !in_array($data['data'], array_keys(config('firefly.languages')), true)) {
             throw new FireflyException('Invalid language specified.');
         }
@@ -173,10 +166,6 @@ final class PreferencesController extends Controller
      */
     public function update(PreferenceUpdateRequest $request, Preference $preference): JsonResponse
     {
-        if ('currencypreference' === $preference->name) {
-            throw new FireflyException('Please use api/v1/currencies/primary instead.');
-        }
-
         $manager     = $this->getManager();
         $data        = $request->getAll();
         $pref        = Preferences::set($preference->name, $data['data']);

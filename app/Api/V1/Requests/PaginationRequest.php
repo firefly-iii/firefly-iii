@@ -69,7 +69,7 @@ final class PaginationRequest extends ApiRequest
                 // get default for user:
                 /** @var User $user */
                 $user  = auth()->user();
-                $limit = (int) Preferences::getForUser($user, 'listPageSize', 50)->data;
+                $limit = (int) Preferences::getForUser($user, 'list_page_size', 50)->data;
             }
             $page   = $this->integerFromValue($data['page'] ?? '1');
 

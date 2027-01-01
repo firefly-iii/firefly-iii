@@ -50,7 +50,6 @@ final class Preferences
 
         return Preference::query()
             ->where('user_id', $user->id)
-            ->where('name', '!=', 'currencyPreference')
             ->where(static function (Builder $q) use ($user): void {
                 $q->whereNull('user_group_id');
                 $q->orWhere('user_group_id', $user->user_group_id);
@@ -72,7 +71,6 @@ final class Preferences
 
         $set               = Preference::query()
             ->where('user_id', $user->id)
-            ->where('name', '!=', 'currencyPreference')
             ->where(static function (Builder $q) use ($user): void {
                 $q->whereNull('user_group_id');
                 $q->orWhere('user_group_id', $user->user_group_id);

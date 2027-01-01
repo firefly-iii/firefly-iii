@@ -130,7 +130,7 @@ let index = function () {
 
             // TODO somewhere here must be the correct Get object to download transactions
             // see also above for the count thing.
-            getVariable("listpagesize").then((listPageSize) => {
+            getVariable("list_page_size").then((listPageSize) => {
                 this.listPageSize = listPageSize;
                 this.downloadObjects();
             });

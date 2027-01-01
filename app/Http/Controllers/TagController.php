@@ -216,7 +216,7 @@ final class TagController extends Controller
         // default values:
         $subTitleIcon = 'bi-tag';
         $page         = (int) $request->input('page');
-        $pageSize     = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize     = (int) Preferences::get('list_page_size', 50)->data;
         $start       ??= session('start');
         $end         ??= session('end');
         $location     = $this->repository->getLocation($tag);
@@ -276,7 +276,7 @@ final class TagController extends Controller
         $subTitleIcon = 'bi-tag';
         $page         = (int) $request->input('page');
         $page         = clamp(value: $page, min: 1, max: 2 ** 16);
-        $pageSize     = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize     = (int) Preferences::get('list_page_size', 50)->data;
         $periods      = [];
         $subTitle     = (string) trans('firefly.all_journals_for_tag', ['tag' => $tag->tag]);
         $start        = $this->repository->firstUseDate($tag) ?? today(config('app.timezone'));

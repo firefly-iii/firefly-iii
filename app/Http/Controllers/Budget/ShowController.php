@@ -98,7 +98,7 @@ final class ShowController extends Controller
         $periods   = $this->getNoModelPeriodOverview('budget', $firstDate, $end);
         $page      = (int) $request->input('page');
         $page      = clamp($page, 1, 2 ** 16);
-        $pageSize  = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize  = (int) Preferences::get('list_page_size', 50)->data;
 
         /** @var GroupCollectorInterface $collector */
         $collector = app(GroupCollectorInterface::class);
@@ -125,7 +125,7 @@ final class ShowController extends Controller
         $end       = today(config('app.timezone'));
         $page      = (int) $request->input('page');
         $page      = clamp($page, 1, 2 ** 16);
-        $pageSize  = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize  = (int) Preferences::get('list_page_size', 50)->data;
 
         /** @var GroupCollectorInterface $collector */
         $collector = app(GroupCollectorInterface::class);
@@ -151,7 +151,7 @@ final class ShowController extends Controller
         $allEnd      = today();
         $page        = (int) $request->input('page');
         $page        = clamp($page, 1, 2 ** 16);
-        $pageSize    = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize    = (int) Preferences::get('list_page_size', 50)->data;
         $limits      = $this->getLimits($budget, $allStart, $allEnd);
         $repetition  = null;
         $attachments = $this->repository->getAttachments($budget);
@@ -194,7 +194,7 @@ final class ShowController extends Controller
         $currencySymbol = $budgetLimit->transactionCurrency->symbol;
         $page           = (int) $request->input('page');
         $page           = clamp($page, 1, 2 ** 16);
-        $pageSize       = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize       = (int) Preferences::get('list_page_size', 50)->data;
         $subTitle       = trans('firefly.budget_in_period', [
             'name'     => $budget->name,
             'start'    => $budgetLimit->start_date->isoFormat($this->monthAndDayFormat),

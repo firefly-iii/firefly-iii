@@ -95,7 +95,7 @@ let index = function () {
             document.addEventListener("sortable-table-sort-change", this.respondToSortChange.bind(this));
 
             // respond to drag and drop.
-            getVariable("listpagesize").then((listPageSize) => {
+            getVariable("list_page_size").then((listPageSize) => {
                 this.listPageSize = listPageSize;
                 this.downloadObjects(null);
             });

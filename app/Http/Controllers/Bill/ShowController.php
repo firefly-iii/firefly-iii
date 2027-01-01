@@ -131,7 +131,7 @@ final class ShowController extends Controller
         $year                       = $start->year;
         $page                       = (int) $request->input('page');
         $page                       = clamp($page, 1, 2 ** 16);
-        $pageSize                   = (int) Preferences::get('listPageSize', 50)->data;
+        $pageSize                   = (int) Preferences::get('list_page_size', 50)->data;
         $yearAverage                = $this->repository->getYearAverage($bill, $start);
         $overallAverage             = $this->repository->getOverallAverage($bill);
         $manager                    = new Manager();

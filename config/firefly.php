@@ -224,6 +224,14 @@ return [
         'frontpageaccounts' => 'frontpage_accounts',
         'darkMode' => 'dark_mode',
         'darkmode' => 'dark_mode',
+        'listPageSize' => 'list_page_size',
+        'listpagesize' => 'list_page_size',
+        'customFiscalYear' => 'custom_fiscal_year',
+        'customfiscalyear' => 'custom_fiscal_year',
+        'fiscalYearStart' => 'fiscal_year_start',
+        'fiscalyearstart' => 'fiscal_year_start',
+        'convertToPrimary' => 'convert_to_primary',
+        'converttoprimary' => 'convert_to_primary',
     ],
 
     // default user-related values

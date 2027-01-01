@@ -84,10 +84,10 @@ final class PreferencesController extends Controller
         $language              = Steam::getLanguage();
         $languages             = config('firefly.languages');
         $locale                = Preferences::get('locale', config('firefly.default_locale', 'equal'))->data;
-        $listPageSize          = Preferences::get('listPageSize', 50)->data;
+        $listPageSize          = Preferences::get('list_page_size', 50)->data;
         $darkMode              = Preferences::get('dark_mode', 'browser')->data;
-        $customFiscalYear      = Preferences::get('customFiscalYear', 0)->data;
-        $fiscalYearStartStr    = Preferences::get('fiscalYearStart', '01-01')->data;
+        $customFiscalYear      = Preferences::get('custom_fiscal_year', 0)->data;
+        $fiscalYearStartStr    = Preferences::get('fiscal_year_start', '01-01')->data;
         $convertToPrimary      = $this->convertToPrimary;
         if (is_array($fiscalYearStartStr)) {
             $fiscalYearStartStr = '01-01';
@@ -147,33 +147,6 @@ final class PreferencesController extends Controller
     public function postIndex(PreferencesRequest $request): RedirectResponse
     {
         Log::debug('postIndex for preferences.');
-        // front page accounts
-//        $frontpageAccounts = [];
-//        if (is_array($request->input('frontpageAccounts')) && count($request->input('frontpageAccounts')) > 0) {
-//            foreach ($request->input('frontpageAccounts') as $id) {
-//                $frontpageAccounts[] = (int) $id;
-//            }
-//            Log::debug('Update frontpageAccounts', $frontpageAccounts);
-//            Preferences::set('frontpage_accounts', $frontpageAccounts);
-//        }
-
-        // extract notifications:
-        //        $keys              = array_map(function (string $value): string {
-        //            return sprintf('notification_%s', $value);
-        //        }, array_keys(config('notifications.notifications.user')));
-        //        $all               = $request->only($keys);
-        //        foreach (config('notifications.notifications.user') as $key => $info) {
-        //            $key = sprintf('notification_%s', $key);
-        //            if (array_key_exists($key, $all) && false === auth()->user()->hasRole('demo')) {
-        //                Log::debug(sprintf('update notification to true: %s', $key));
-        //                Preferences::set($key, true);
-        //
-        //                continue;
-        //            }
-        //            Log::debug(sprintf('update notification to false: %s', $key));
-        //            Preferences::set($key, false);
-        //        }
-        //        unset($all);
 
         // view range:
         Log::debug(sprintf('Let viewRange to "%s"', $request->input('viewRange')));
@@ -183,21 +156,6 @@ final class PreferencesController extends Controller
         session()->forget('end');
         session()->forget('range');
 
-        // notification settings, cannot be set by the demo user.
-        //        if (!auth()->user()->hasRole('demo')) {
-        //            $variables = ['slack_webhook_url', 'pushover_app_token', 'pushover_user_token', 'ntfy_server', 'ntfy_topic', 'ntfy_user', 'ntfy_pass'];
-        //            $all       = $request->only($variables);
-        //            foreach ($variables as $variable) {
-        //                if (!array_key_exists($variable, $all) || '' === $all[$variable]) {
-        //                    Preferences::delete($variable);
-        //                }
-        //                if (array_key_exists($variable, $all) && '' !== $all[$variable]) {
-        //                    Preferences::setEncrypted($variable, $all[$variable]);
-        //                }
-        //            }
-        //            Preferences::set('ntfy_auth', $all['ntfy_auth'] ?? false);
-        //        }
-        //        unset($all);
 
         // convert primary
         $convertToPrimary  = 1 === (int) $request->input('convertToPrimary');
@@ -213,18 +171,18 @@ final class PreferencesController extends Controller
 
         // custom fiscal year
         $customFiscalYear  = 1 === (int) $request->input('customFiscalYear');
-        Preferences::set('customFiscalYear', $customFiscalYear);
+        Preferences::set('custom_fiscal_year', $customFiscalYear);
         $fiscalYearString  = (string) $request->input('fiscalYearStart');
         if ('' !== $fiscalYearString) {
             $fiscalYearStart = Carbon::parse($fiscalYearString, config('app.timezone'))->format('m-d');
-            Preferences::set('fiscalYearStart', $fiscalYearStart);
+            Preferences::set('fiscal_year_start', $fiscalYearStart);
         }
 
         // save page size:
-        Preferences::set('listPageSize', 50);
+        Preferences::set('list_page_size', 50);
         $listPageSize      = (int) $request->input('listPageSize');
         if ($listPageSize > 0 && $listPageSize < 1337) {
-            Preferences::set('listPageSize', $listPageSize);
+            Preferences::set('list_page_size', $listPageSize);
         }
 
         // language:
