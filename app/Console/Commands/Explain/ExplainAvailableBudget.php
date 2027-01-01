@@ -62,7 +62,7 @@ final class ExplainAvailableBudget extends Command
     public function handle(): int
     {
         $date  = $this->getDate((string) $this->option('date'));
-        $range = Preferences::getForUser($this->getUser(), 'viewRange', '1M')->data ?? '1M';
+        $range = Preferences::getForUser($this->getUser(), 'view_range', '1M')->data ?? '1M';
         $title = Navigation::periodShow($date, $range);
         $this->line('This command explains why the "available" budget bar at the top of your /budget bar means.');
         $this->line(sprintf('You submitted date %s and your settings show a %s period, so this explanation concerns the period "%s".', $date->format('Y-m-d'), $range, $title));

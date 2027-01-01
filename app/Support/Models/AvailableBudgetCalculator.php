@@ -113,7 +113,7 @@ final class AvailableBudgetCalculator
         $this->abRepository->setUser($this->user);
         $this->blRepository->setUser($this->user);
 
-        $viewRange          = Preferences::getForUser($this->user, 'viewRange', '1M')->data;
+        $viewRange          = Preferences::getForUser($this->user, 'view_range', '1M')->data;
         $viewRange          = !is_string($viewRange) ? '1M' : $viewRange;
         $this->viewRange    = $this->correctViewRange($viewRange);
         $this->abRepository->cleanup();

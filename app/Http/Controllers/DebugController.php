@@ -113,7 +113,7 @@ final class DebugController extends Controller
             throw new FireflyException('This is not the moment.');
         }
         Preferences::mark();
-        $request->session()->forget(['start', 'end', '_previous', 'viewRange', 'range', 'is_custom_range', 'temp-mfa-secret', 'temp-mfa-codes']);
+        $request->session()->forget(['start', 'end', '_previous', 'view_range', 'range', 'is_custom_range', 'temp-mfa-secret', 'temp-mfa-codes']);
 
         Cache::clear();
         Artisan::call('config:clear');
@@ -561,7 +561,7 @@ final class DebugController extends Controller
             'locale_attempts'    => $localeAttempts,
             'locale'             => Steam::getLocale(),
             'language'           => Steam::getLanguage(),
-            'view_range'         => Preferences::get('viewRange', '1M')->data,
+            'view_range'         => Preferences::get('view_range', '1M')->data,
         ];
     }
 }

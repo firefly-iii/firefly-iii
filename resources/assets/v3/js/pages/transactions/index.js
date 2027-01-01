@@ -139,7 +139,7 @@ let index = function () {
             console.log("Now in downloadObjects()");
             this.convertToPrimary = window.store.get("convert_to_primary");
             // const locale = window.store.get("locale");
-            const viewRange = window.store.get("viewrange");
+            const viewRange = window.store.get("view_range");
             const today = new Date();
             const range = getViewRange(viewRange, today);
             const start = range.start;

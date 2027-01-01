@@ -98,7 +98,7 @@ let index = function () {
             this.loadAccounts();
 
             // generate pre-selectable date ranges:
-            const viewRange = window.store.get("viewrange");
+            const viewRange = window.store.get("view_range");
             const today = new Date();
             const range = getViewRange(viewRange, today);
             this.startDate = range.start;

@@ -220,7 +220,7 @@ let index = function () {
             }
 
             let offset = 0;
-            const viewRange = window.store.get("viewrange");
+            const viewRange = window.store.get("view_range");
             const today = new Date();
             const range = getViewRange(viewRange, today);
             let start = range.start;

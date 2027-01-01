@@ -216,7 +216,7 @@ final class PreferencesController extends Controller
 
         // view range:
         Log::debug(sprintf('Let viewRange to "%s"', $request->input('viewRange')));
-        Preferences::set('viewRange', $request->input('viewRange'));
+        Preferences::set('view_range', $request->input('viewRange'));
         // forget session values:
         session()->forget('start');
         session()->forget('end');

@@ -51,16 +51,16 @@ store.set("cacheValid", localValue === serverValue);
 store.set("lastactivity", serverValue);
 
 // get a bunch of variables, and then use them to build the store
-const preferences = await getVariables(["viewrange", "anonymous", "darkmode", "locale", "language", "convert_to_primary"]);
+const preferences = await getVariables(["view_range", "anonymous", "darkmode", "locale", "language", "convert_to_primary"]);
 
-const range = getViewRange(preferences.viewrange, new Date());
+const range = getViewRange(preferences.view_range, new Date());
 if (!store.get("start") || !store.get("end")) {
     // calculate new start and end, and store them.
     store.set("start", range.start);
     store.set("end", range.end);
 }
 // always set defaultStart and defaultEnd
-store.set("viewrange", preferences.viewrange);
+store.set("view_range", preferences.view_range);
 store.set("defaultstart", range.start);
 store.set("defaultend", range.end);
 store.set("anonymous", preferences.anonymous);
