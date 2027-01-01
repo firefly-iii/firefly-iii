@@ -912,6 +912,8 @@ return [
     'rule_trigger_transaction_type'                       => 'Transaction is of type ":trigger_value"',
     'rule_trigger_category_is_choice'                     => 'Category is..',
     'rule_trigger_category_is'                            => 'Category is ":trigger_value"',
+    'rule_trigger_has_foreign_amount_choice' => 'Has (any) amount in a foreign currency',
+    'rule_trigger_has_foreign_amount' => 'Has (any) amount in a foreign currency',
     'rule_trigger_amount_less_choice'                     => 'Amount is less than or equal to ..',
     'rule_trigger_amount_less'                            => 'Amount is less than or equal to :trigger_value',
     'rule_trigger_amount_is_choice'                       => 'Amount is..',
