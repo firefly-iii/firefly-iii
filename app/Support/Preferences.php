@@ -427,7 +427,7 @@ final class Preferences
 
     private function getUserGroupId(User $user, string $preferenceName): ?int
     {
-        $items   = config('firefly.user_group_specific_prefs') ?? [];
+        $items = config('firefly.user_group_specific_prefs') ?? [];
         if (in_array($preferenceName, $items, true)) {
             return (int) $user->user_group_id;
         }

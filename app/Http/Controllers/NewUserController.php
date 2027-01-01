@@ -110,7 +110,7 @@ final class NewUserController extends Controller
         $currencyRepository->makePrimary($currency);
 
         // store frontpage preferences:
-        $accounts      = $this->repository->getAccountsByType([AccountTypeEnum::ASSET->value], [],[],true)->pluck('id')->toArray();
+        $accounts      = $this->repository->getAccountsByType([AccountTypeEnum::ASSET->value], [], [], true)->pluck('id')->toArray();
         Preferences::set('frontpage_accounts', $accounts);
 
         // mark.
