@@ -116,7 +116,7 @@
                                             <td></td>
                                             <td></td>
                                         </tr>
-                                        <template x-for="transaction in account.items" :key="transaction.id">
+                                        <template x-for="transaction in account.items" :key="transaction.journal_id">
                                             <tr>
                                                 <td class="w-10">
                                                     <span :class="'bi ' + transaction.icon" :title="i18next.t('firefly.' + transaction.type)"></span>

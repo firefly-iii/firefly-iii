@@ -427,6 +427,7 @@ let index = function () {
 
                                 let transaction = {
                                     id: group.id,
+                                    journal_id: current.transaction_journal_id,
                                     type: current.type,
                                     icon: icons[current.type] ?? "bi-question",
                                     group_title: group.attributes.group_title,
@@ -434,7 +435,6 @@ let index = function () {
                                     amount: formatMoney(floatAmount, currencyCode),
                                     amount_class: amountClass,
                                 };
-
                                 this.accounts[key].items.push(transaction);
                             }
                         }
