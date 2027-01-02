@@ -65,21 +65,21 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property null|int                            $transactions_count
  * @property User                                $user
  *
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category onlyTrashed()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereColor($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereDeletedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereEncrypted($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereUserGroupId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category whereUserId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category withTrashed(bool $withTrashed = true)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Category withoutTrashed()
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> newModelQuery()
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> newQuery()
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> onlyTrashed()
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> query()
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> whereColor($value)
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> whereCreatedAt($value)
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> whereDeletedAt($value)
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> whereEncrypted($value)
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> whereId($value)
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> whereName($value)
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> whereUpdatedAt($value)
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> whereUserGroupId($value)
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> whereUserId($value)
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> withTrashed(bool $withTrashed = true)
+ * @method static Category|\Illuminate\Database\Eloquent\Builder<static> withoutTrashed()
  */
 #[ObservedBy([DeletedCategoryObserver::class])]
 final class Category extends Model

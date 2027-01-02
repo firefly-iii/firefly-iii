@@ -38,13 +38,13 @@ use Override;
  * @property Collection<int, Account> $accounts
  * @property null|int                 $accounts_count
  *
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType whereType($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountType whereUpdatedAt($value)
+ * @method static AccountType|\Illuminate\Database\Eloquent\Builder<static> newModelQuery()
+ * @method static AccountType|\Illuminate\Database\Eloquent\Builder<static> newQuery()
+ * @method static AccountType|\Illuminate\Database\Eloquent\Builder<static> query()
+ * @method static AccountType|\Illuminate\Database\Eloquent\Builder<static> whereCreatedAt($value)
+ * @method static AccountType|\Illuminate\Database\Eloquent\Builder<static> whereId($value)
+ * @method static AccountType|\Illuminate\Database\Eloquent\Builder<static> whereType($value)
+ * @method static AccountType|\Illuminate\Database\Eloquent\Builder<static> whereUpdatedAt($value)
  */
 final class AccountType extends Model
 {

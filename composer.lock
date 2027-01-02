@@ -2560,16 +2560,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.13.2",
+            "version": "2.13.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "1c5249bb58fd1996c3d28ebcd4c3458f45d0de66"
+                "reference": "cec95a471f788e9af85f8e1b1b2fc510d9d09445"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/1c5249bb58fd1996c3d28ebcd4c3458f45d0de66",
-                "reference": "1c5249bb58fd1996c3d28ebcd4c3458f45d0de66",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/cec95a471f788e9af85f8e1b1b2fc510d9d09445",
+                "reference": "cec95a471f788e9af85f8e1b1b2fc510d9d09445",
                 "shasum": ""
             },
             "require": {
@@ -2659,8 +2659,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-31T11:53:51+00:00",
-            "published-time": "2026-12-31T12:02:37+00:00"
+            "time": "2027-01-01T23:12:24+00:00",
+            "published-time": "2027-01-02T00:45:52+00:00"
         },
         {
             "name": "league/config",
@@ -10759,16 +10759,16 @@
         },
         {
             "name": "ergebnis/phpstan-rules",
-            "version": "2.21.0",
+            "version": "2.22.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ergebnis/phpstan-rules.git",
-                "reference": "2e30bc86d9cd6d18010675b1563fd63c4514da12"
+                "reference": "e4c18363b722c5bf4e37c74ac246c03aeffd02d5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ergebnis/phpstan-rules/zipball/2e30bc86d9cd6d18010675b1563fd63c4514da12",
-                "reference": "2e30bc86d9cd6d18010675b1563fd63c4514da12",
+                "url": "https://api.github.com/repos/ergebnis/phpstan-rules/zipball/e4c18363b722c5bf4e37c74ac246c03aeffd02d5",
+                "reference": "e4c18363b722c5bf4e37c74ac246c03aeffd02d5",
                 "shasum": ""
             },
             "require": {
@@ -10784,7 +10784,7 @@
                 "ergebnis/license": "^2.11.0",
                 "ergebnis/php-cs-fixer-config": "^6.69.1",
                 "ergebnis/phpunit-slow-test-detector": "^2.29.0",
-                "ergebnis/rector-config": "~0.6.1",
+                "ergebnis/rector-config": "~0.8.0",
                 "fakerphp/faker": "^1.24.1",
                 "phpstan/extension-installer": "^1.4.4",
                 "phpstan/phpstan-deprecation-rules": "^2.0.7",
@@ -10792,6 +10792,7 @@
                 "phpstan/phpstan-strict-rules": "^2.1.3",
                 "phpunit/phpunit": "^9.6.33",
                 "psr/container": "^2.0.2",
+                "shipmonk/composer-dependency-analyser": "^1.8.4",
                 "symfony/finder": "^5.4.45",
                 "symfony/process": "^5.4.51"
             },
@@ -10803,7 +10804,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "2.21-dev"
+                    "dev-main": "2.22-dev"
                 }
             },
             "autoload": {
@@ -10833,8 +10834,8 @@
                 "security": "https://github.com/ergebnis/phpstan-rules/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/phpstan-rules"
             },
-            "time": "2026-12-22T11:54:46+00:00",
-            "published-time": "2026-12-22T11:56:06+00:00"
+            "time": "2027-01-01T20:59:23+00:00",
+            "published-time": "2027-01-01T20:59:38+00:00"
         },
         {
             "name": "ergebnis/version",

@@ -48,22 +48,22 @@ use Override;
  * @property null|string         $native_amount
  * @property null|Budget         $budget
  *
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget onlyTrashed()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereAmount($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereAutoBudgetType($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereBudgetId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereDeletedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereNativeAmount($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget wherePeriod($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereTransactionCurrencyId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget withTrashed(bool $withTrashed = true)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AutoBudget withoutTrashed()
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> newModelQuery()
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> newQuery()
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> onlyTrashed()
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> query()
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> whereAmount($value)
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> whereAutoBudgetType($value)
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> whereBudgetId($value)
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> whereCreatedAt($value)
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> whereDeletedAt($value)
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> whereId($value)
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> whereNativeAmount($value)
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> wherePeriod($value)
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> whereTransactionCurrencyId($value)
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> whereUpdatedAt($value)
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> withTrashed(bool $withTrashed = true)
+ * @method static AutoBudget|\Illuminate\Database\Eloquent\Builder<static> withoutTrashed()
  */
 #[ObservedBy([AutoBudgetObserver::class])]
 final class AutoBudget extends Model

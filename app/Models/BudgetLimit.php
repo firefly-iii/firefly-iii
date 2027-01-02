@@ -58,22 +58,22 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property Collection<int, Note>           $notes
  * @property null|int                        $notes_count
  *
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereAmount($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereBudgetId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereEndDate($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereEndDateTz($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereGenerated($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereNativeAmount($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit wherePeriod($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereStartDate($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereStartDateTz($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereTransactionCurrencyId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|BudgetLimit whereUpdatedAt($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> newModelQuery()
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> newQuery()
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> query()
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereAmount($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereBudgetId($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereCreatedAt($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereEndDate($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereEndDateTz($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereGenerated($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereId($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereNativeAmount($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> wherePeriod($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereStartDate($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereStartDateTz($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereTransactionCurrencyId($value)
+ * @method static BudgetLimit|\Illuminate\Database\Eloquent\Builder<static> whereUpdatedAt($value)
  */
 #[ObservedBy([BudgetLimitObserver::class])]
 final class BudgetLimit extends Model

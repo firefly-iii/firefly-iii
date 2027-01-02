@@ -349,7 +349,7 @@ final class RecurringEnrichment implements EnrichmentInterface
         /** @var RecurrenceRepetition $repetition */
         foreach ($set as $repetition) {
             $recurrence                               = $this->collection->filter(static fn (Recurrence $item): bool => (int) $item->id === (int) $repetition->recurrence_id)->first();
-            $fromDate                                 = clone ($recurrence->latest_date ?? $recurrence->first_date);
+            $fromDate                                 = clone($recurrence->latest_date ?? $recurrence->first_date);
             $recurrenceId                             = (int) $repetition->recurrence_id;
             $repId                                    = (int) $repetition->id;
             $this->repetitions[$recurrenceId] ??= [];

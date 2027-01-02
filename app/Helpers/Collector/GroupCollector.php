@@ -470,6 +470,7 @@ final class GroupCollector implements GroupCollectorInterface
                         $this->query->orderBy('transaction_groups.id', $sort[1]);
 
                         break;
+
                     case 'amount':
                         $dbSorting = true;
                         $this->query->orderBy('source.amount', $sort[1]);
