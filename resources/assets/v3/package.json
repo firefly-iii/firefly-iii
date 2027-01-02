@@ -5,7 +5,7 @@
     "dependencies": {
         "@alpinejs/csp": "^3.17.4",
         "@fontsource/roboto": "^6.0.1",
-        "@lekoala/combobox": "^0.9.0",
+        "@lekoala/combobox": "^0.10.0",
         "@popperjs/core": "^2.11.8",
         "admin-lte": "^4.0.0",
         "axios": "^1.18",
