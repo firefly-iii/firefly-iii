@@ -1101,6 +1101,7 @@ final class ExportDataGenerator
                 // recurring transactions
                 $metaData['recurrence_total'],
                 $metaData['recurrence_count'],
+                $metaData['recurrence_date'],
             ];
         }
 
