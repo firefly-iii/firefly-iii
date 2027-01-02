@@ -42,15 +42,15 @@ use function Safe\json_encode;
  * @property string       $data
  * @property null|Account $account
  *
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereAccountId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereData($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|AccountMeta whereUpdatedAt($value)
+ * @method static AccountMeta|\Illuminate\Database\Eloquent\Builder<static> newModelQuery()
+ * @method static AccountMeta|\Illuminate\Database\Eloquent\Builder<static> newQuery()
+ * @method static AccountMeta|\Illuminate\Database\Eloquent\Builder<static> query()
+ * @method static AccountMeta|\Illuminate\Database\Eloquent\Builder<static> whereAccountId($value)
+ * @method static AccountMeta|\Illuminate\Database\Eloquent\Builder<static> whereCreatedAt($value)
+ * @method static AccountMeta|\Illuminate\Database\Eloquent\Builder<static> whereData($value)
+ * @method static AccountMeta|\Illuminate\Database\Eloquent\Builder<static> whereId($value)
+ * @method static AccountMeta|\Illuminate\Database\Eloquent\Builder<static> whereName($value)
+ * @method static AccountMeta|\Illuminate\Database\Eloquent\Builder<static> whereUpdatedAt($value)
  */
 final class AccountMeta extends Model
 {

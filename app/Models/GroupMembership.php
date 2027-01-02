@@ -45,16 +45,16 @@ use Override;
  * @property UserGroup   $userGroup
  * @property UserRole    $userRole
  *
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereDeletedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUserGroupId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUserId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMembership whereUserRoleId($value)
+ * @method static GroupMembership|\Illuminate\Database\Eloquent\Builder<static> newModelQuery()
+ * @method static GroupMembership|\Illuminate\Database\Eloquent\Builder<static> newQuery()
+ * @method static GroupMembership|\Illuminate\Database\Eloquent\Builder<static> query()
+ * @method static GroupMembership|\Illuminate\Database\Eloquent\Builder<static> whereCreatedAt($value)
+ * @method static GroupMembership|\Illuminate\Database\Eloquent\Builder<static> whereDeletedAt($value)
+ * @method static GroupMembership|\Illuminate\Database\Eloquent\Builder<static> whereId($value)
+ * @method static GroupMembership|\Illuminate\Database\Eloquent\Builder<static> whereUpdatedAt($value)
+ * @method static GroupMembership|\Illuminate\Database\Eloquent\Builder<static> whereUserGroupId($value)
+ * @method static GroupMembership|\Illuminate\Database\Eloquent\Builder<static> whereUserId($value)
+ * @method static GroupMembership|\Illuminate\Database\Eloquent\Builder<static> whereUserRoleId($value)
  */
 final class GroupMembership extends Model
 {

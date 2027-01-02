@@ -84,28 +84,28 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property Collection<int, Transaction>     $transactions
  * @property null|int                         $transactions_count
  *
- * @method static EloquentBuilder<static>|Account    accountTypeIn(array $types)
+ * @method static Account|EloquentBuilder<static>    accountTypeIn(array $types)
  * @method static \Database\Factories\AccountFactory factory($count = null, $state = [])
- * @method static EloquentBuilder<static>|Account    newModelQuery()
- * @method static EloquentBuilder<static>|Account    newQuery()
- * @method static EloquentBuilder<static>|Account    onlyTrashed()
- * @method static EloquentBuilder<static>|Account    query()
- * @method static EloquentBuilder<static>|Account    whereAccountTypeId($value)
- * @method static EloquentBuilder<static>|Account    whereActive($value)
- * @method static EloquentBuilder<static>|Account    whereCreatedAt($value)
- * @method static EloquentBuilder<static>|Account    whereDeletedAt($value)
- * @method static EloquentBuilder<static>|Account    whereEncrypted($value)
- * @method static EloquentBuilder<static>|Account    whereIban($value)
- * @method static EloquentBuilder<static>|Account    whereId($value)
- * @method static EloquentBuilder<static>|Account    whereName($value)
- * @method static EloquentBuilder<static>|Account    whereNativeVirtualBalance($value)
- * @method static EloquentBuilder<static>|Account    whereOrder($value)
- * @method static EloquentBuilder<static>|Account    whereUpdatedAt($value)
- * @method static EloquentBuilder<static>|Account    whereUserGroupId($value)
- * @method static EloquentBuilder<static>|Account    whereUserId($value)
- * @method static EloquentBuilder<static>|Account    whereVirtualBalance($value)
- * @method static EloquentBuilder<static>|Account    withTrashed(bool $withTrashed = true)
- * @method static EloquentBuilder<static>|Account    withoutTrashed()
+ * @method static Account|EloquentBuilder<static>    newModelQuery()
+ * @method static Account|EloquentBuilder<static>    newQuery()
+ * @method static Account|EloquentBuilder<static>    onlyTrashed()
+ * @method static Account|EloquentBuilder<static>    query()
+ * @method static Account|EloquentBuilder<static>    whereAccountTypeId($value)
+ * @method static Account|EloquentBuilder<static>    whereActive($value)
+ * @method static Account|EloquentBuilder<static>    whereCreatedAt($value)
+ * @method static Account|EloquentBuilder<static>    whereDeletedAt($value)
+ * @method static Account|EloquentBuilder<static>    whereEncrypted($value)
+ * @method static Account|EloquentBuilder<static>    whereIban($value)
+ * @method static Account|EloquentBuilder<static>    whereId($value)
+ * @method static Account|EloquentBuilder<static>    whereName($value)
+ * @method static Account|EloquentBuilder<static>    whereNativeVirtualBalance($value)
+ * @method static Account|EloquentBuilder<static>    whereOrder($value)
+ * @method static Account|EloquentBuilder<static>    whereUpdatedAt($value)
+ * @method static Account|EloquentBuilder<static>    whereUserGroupId($value)
+ * @method static Account|EloquentBuilder<static>    whereUserId($value)
+ * @method static Account|EloquentBuilder<static>    whereVirtualBalance($value)
+ * @method static Account|EloquentBuilder<static>    withTrashed(bool $withTrashed = true)
+ * @method static Account|EloquentBuilder<static>    withoutTrashed()
  */
 #[ObservedBy([DeletedAccountObserver::class])]
 final class Account extends Model
@@ -125,7 +125,8 @@ final class Account extends Model
     /**
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
-     * @throws AuthenticationException|NotFoundHttpException
+     * @throws AuthenticationException
+     * @throws NotFoundHttpException
      */
     public static function routeBinder(self|string $value): self
     {

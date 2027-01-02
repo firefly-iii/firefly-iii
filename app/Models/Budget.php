@@ -66,22 +66,22 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @property null|int                            $transactions_count
  * @property User                                $user
  *
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget onlyTrashed()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereActive($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereDeletedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereEncrypted($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereOrder($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereUserGroupId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget whereUserId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget withTrashed(bool $withTrashed = true)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Budget withoutTrashed()
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> newModelQuery()
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> newQuery()
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> onlyTrashed()
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> query()
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> whereActive($value)
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> whereCreatedAt($value)
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> whereDeletedAt($value)
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> whereEncrypted($value)
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> whereId($value)
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> whereName($value)
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> whereOrder($value)
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> whereUpdatedAt($value)
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> whereUserGroupId($value)
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> whereUserId($value)
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> withTrashed(bool $withTrashed = true)
+ * @method static Budget|\Illuminate\Database\Eloquent\Builder<static> withoutTrashed()
  */
 final class Budget extends Model
 {

@@ -212,7 +212,7 @@ final class DebugController extends Controller
                 }
             }
 
-            exit;
+            exit();
         }
 
         $return = [];
@@ -256,7 +256,7 @@ final class DebugController extends Controller
             }
         }
 
-        exit;
+        exit();
     }
 
     /**

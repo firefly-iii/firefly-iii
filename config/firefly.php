@@ -80,8 +80,8 @@ return [
         // see cer.php for exchange rates feature flag.
         'single_user_group'      => true,
     ],
-'version' => 'develop/2027-01-01',
-'build_time' => 1798825515,
+'version' => 'develop/2027-01-02',
+'build_time' => 1798867039,
     'api_version'                                   => '2.1.0', // field is no longer used.
     'db_version'                                    => 28, // field is no longer used.
 
@@ -907,7 +907,7 @@ return [
         'TransactionGroup'  => [
             'id',
             'date',
-            'amount'
+            'amount',
         ],
         'Account'           => [
             'id',

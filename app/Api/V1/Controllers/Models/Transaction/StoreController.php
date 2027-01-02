@@ -82,7 +82,9 @@ final class StoreController extends Controller
      *
      * Store a new transaction.
      *
-     * @throws FireflyException|GoneHttpException|ValidationException
+     * @throws FireflyException
+     * @throws GoneHttpException
+     * @throws ValidationException
      */
     public function store(StoreRequest $request): JsonResponse
     {

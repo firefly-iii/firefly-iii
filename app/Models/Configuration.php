@@ -41,18 +41,18 @@ use function Safe\json_encode;
  * @property null|Carbon $deleted_at
  * @property string      $name
  *
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration onlyTrashed()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereData($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereDeletedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration withTrashed(bool $withTrashed = true)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Configuration withoutTrashed()
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> newModelQuery()
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> newQuery()
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> onlyTrashed()
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> query()
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> whereCreatedAt($value)
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> whereData($value)
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> whereDeletedAt($value)
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> whereId($value)
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> whereName($value)
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> whereUpdatedAt($value)
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> withTrashed(bool $withTrashed = true)
+ * @method static Configuration|\Illuminate\Database\Eloquent\Builder<static> withoutTrashed()
  */
 final class Configuration extends Model
 {
